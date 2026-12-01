@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Go-Vex | Placas NFC y QR para Negocios en Morelia</title>
+  <meta name="description" content="Instalamos placas físicas NFC y QR listas para usar en tu negocio en Morelia. Más reseñas en Google Maps y Wi-Fi automático desde $400 MXN pago único, sin mensualidades." />
+
+  <!-- Google Fonts: Inter (400, 500, 600, 700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0B0F19',
+            slateBody: '#475569',
+            surfaceLight: '#F8FAFC',
+            hairline: '#E2E8F0',
+            brand: '#2563EB',
+            brandLight: '#3B82F6',
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          letterSpacing: {
+            editorial: '-0.03em',
+            tighter2: '-0.025em',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-white text-ink font-sans antialiased selection:bg-brand selection:text-white overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY MINIMALIST NAVBAR                                           -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo SVG -->
+      <a href="#" class="flex items-center gap-2.5 group focus:outline-none" aria-label="Go-Vex Inicio">
+        <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+          <rect x="2.5" y="2.5" width="35" height="35" rx="3.5" stroke="#0B0F19" stroke-width="2.8"/>
+          <rect x="9" y="9" width="9" height="9" rx="1.2" fill="#0B0F19"/>
+          <rect x="22" y="9" width="9" height="9" rx="1.2" fill="#3B82F6"/>
+          <rect x="9" y="22" width="9" height="9" rx="1.2" fill="#0B0F19"/>
+          <circle cx="26.5" cy="26.5" r="4.5" fill="#0B0F19"/>
+        </svg>
+        <span class="font-semibold text-lg tracking-tighter2 text-ink">Go-Vex</span>
+      </a>
+
+      <!-- Center Navigation (Desktop) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slateBody">
+        <a href="#como-funciona" class="hover:text-ink transition-colors">Cómo funciona</a>
+        <a href="#paquetes" class="hover:text-ink transition-colors">Paquetes</a>
+        <a href="#nosotros" class="hover:text-ink transition-colors">Nosotros</a>
+        <a href="#preguntas" class="hover:text-ink transition-colors">Preguntas</a>
+      </nav>
+
+      <!-- Right Action & Mobile Trigger -->
+      <div class="flex items-center gap-2.5">
+        <a href="#" data-wa-msg="Hola Go-Vex, quiero cotizar una placa NFC/QR para mi negocio en Morelia."
+           class="wa-link inline-flex items-center gap-2 bg-ink hover:bg-slate-800 text-white text-xs sm:text-sm font-medium px-4 py-2 rounded-full transition-colors">
+          <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2C6.512 2 2.022 6.489 2.022 12.008c0 1.763.46 3.485 1.335 5.002L2 22l5.118-1.341a9.967 9.967 0 004.913 1.292h.004c5.518 0 10.008-4.489 10.008-10.008C22.043 6.489 17.55 2 12.031 2zm5.828 14.132c-.246.693-1.425 1.326-1.976 1.409-.506.076-1.163.108-1.878-.119-.435-.138-.993-.323-1.709-.632-3.008-1.298-4.972-4.337-5.122-4.537-.15-.2-1.224-1.629-1.224-3.108 0-1.479.774-2.206 1.049-2.506.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.515.25.6.85 2.077.925 2.227.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.778 1.284 1.671 2.08 1.148 1.024 2.116 1.341 2.416 1.491.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.418z"/></svg>
+          <span>Cotizar por WhatsApp</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menú"
+                class="md:hidden p-2 rounded-lg border border-hairline text-ink hover:bg-surfaceLight transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-hairline px-4 py-4 space-y-1">
+      <a href="#como-funciona" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateBody hover:text-ink hover:bg-surfaceLight">Cómo funciona</a>
+      <a href="#paquetes" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateBody hover:text-ink hover:bg-surfaceLight">Paquetes</a>
+      <a href="#nosotros" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateBody hover:text-ink hover:bg-surfaceLight">Nosotros</a>
+      <a href="#preguntas" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateBody hover:text-ink hover:bg-surfaceLight">Preguntas frecuentes</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- 2. EDITORIAL SPLIT HERO SECTION                                     -->
+    <!-- =================================================================== -->
+    <section class="pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+
+          <!-- Left Column: Editorial Copy -->
+          <div class="lg:col-span-6 space-y-6">
+            <!-- Understated Eyebrow -->
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surfaceLight border border-hairline text-xs font-medium text-slateBody">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span>Servicio presencial en Morelia, Michoacán</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-[2.85rem] font-bold text-ink tracking-editorial leading-[1.12]">
+              Más reseñas en Google Maps desde tu mostrador.
+            </h1>
+
+            <p class="text-base sm:text-lg text-slateBody leading-[1.6] max-w-xl">
+              Instalamos placas físicas NFC y QR listas para usar en tu negocio. Tus clientes acercan su celular, te califican con 5 estrellas y se conectan a tu Wi-Fi en segundos. Pago único, sin mensualidades.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+              <a href="#paquetes"
+                 class="inline-flex items-center justify-center gap-2 bg-ink hover:bg-slate-800 text-white text-sm font-medium px-6 py-3.5 rounded-xl transition-colors">
+                <span>Ver paquetes desde $400</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </a>
+              <a href="#" data-wa-msg="Hola Go-Vex, quiero pedir información sobre las placas NFC y QR en Morelia."
+                 class="wa-link inline-flex items-center justify-center gap-2 bg-white hover:bg-surfaceLight text-ink text-sm font-medium px-6 py-3.5 rounded-xl border border-hairline transition-colors">
+                <span>Pedir por WhatsApp</span>
+                <svg class="w-4 h-4 text-slateBody" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </a>
+            </div>
+
+            <!-- Horizontal Trust Bar -->
+            <div class="pt-5 border-t border-hairline grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs font-medium text-slateBody">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-brand shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Entrega en 24–48 hrs en Morelia</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-brand shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Sin rentas mensuales</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-brand shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                <span>Pago contra entrega</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Real Installation Photo -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-2xl border border-hairline bg-surfaceLight p-2.5 shadow-[0_20px_50px_-20px_rgba(11,15,25,0.12)]">
+              <div class="relative overflow-hidden rounded-xl aspect-[4/4.3] bg-slate-100">
+                <img
+                  src="https://i.ibb.co/Sjdt933/Whats-App-Image-2026-11-30-at-21-00-44.jpg"
+                  alt="Placa física NFC y QR de Google Maps instalada en un estudio de belleza en Morelia"
+                  class="w-full h-full object-cover object-center"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x860/F8FAFC/0B0F19?text=Instalacion+Real+Go-Vex+Morelia';"
+                />
+                <!-- Subtle Floating Caption Card -->
+                <div class="absolute bottom-3.5 left-3.5 right-3.5 bg-white/95 backdrop-blur-md border border-hairline/80 rounded-xl px-4 py-3 flex items-center justify-between gap-3 shadow-sm">
+                  <div>
+                    <p class="text-xs font-semibold text-ink">Instalación real · Estudio en Morelia</p>
+                    <p class="text-[11px] text-slateBody mt-0.5">Compatible con iPhone y Android sin apps</p>
+                  </div>
+                  <span class="shrink-0 inline-flex items-center px-2.5 py-1 rounded-md bg-surfaceLight border border-hairline text-[11px] font-medium text-ink">
+                    NFC + QR
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. PROOF & LOCAL METRICS STRIP                                      -->
+    <!-- =================================================================== -->
+    <section class="bg-surfaceLight border-y border-hairline py-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="space-y-1">
+            <p class="text-2xl sm:text-3xl font-bold text-ink tracking-editorial">+27</p>
+            <p class="text-xs sm:text-sm text-slateBody">Negocios locales equipados en Morelia</p>
+          </div>
+          <div class="space-y-1">
+            <p class="text-2xl sm:text-3xl font-bold text-ink tracking-editorial">5 seg</p>
+            <p class="text-xs sm:text-sm text-slateBody">Tiempo promedio para dejar una reseña</p>
+          </div>
+          <div class="space-y-1">
+            <p class="text-2xl sm:text-3xl font-bold text-ink tracking-editorial">$0 / mes</p>
+            <p class="text-xs sm:text-sm text-slateBody">Cero suscripciones ni rentas ocultas</p>
+          </div>
+          <div class="space-y-1">
+            <p class="text-2xl sm:text-3xl font-bold text-ink tracking-editorial">24–48 hrs</p>
+            <p class="text-xs sm:text-sm text-slateBody">Instalación y entrega directa en tu local</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. INTERACTIVE PRODUCT PREVIEW (DARK CONTRAST SECTION)              -->
+    <!-- =================================================================== -->
+    <section id="como-funciona" class="bg-ink text-white py-20 lg:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <p class="text-xs font-semibold uppercase tracking-widest text-brandLight mb-2">Así funciona en tu mostrador</p>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-editorial text-white">
+            Compara las dos formas de equipar tu caja.
+          </h2>
+          <p class="text-sm sm:text-base text-slate-400 mt-3 leading-[1.6]">
+            Cambia entre la Placa Directa ($400) y el Kit con Landing Page ($600) para ver exactamente qué aparece en el celular de tu cliente.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Column: Mode Switcher + 3 Concise Steps -->
+          <div class="lg:col-span-6 space-y-8">
+            <!-- Mode Toggle Pills -->
+            <div class="inline-flex p-1 rounded-xl bg-white/[0.06] border border-white/[0.1] w-full sm:w-auto">
+              <button type="button" id="tab-directa" data-mode="directa"
+                      class="mode-tab flex-1 sm:flex-none px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-300 hover:text-white">
+                Placa Directa ($400)
+              </button>
+              <button type="button" id="tab-kit" data-mode="kit"
+                      class="mode-tab flex-1 sm:flex-none px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-brand text-white shadow-sm">
+                Kit con Landing Page ($600)
+              </button>
+            </div>
+
+            <!-- 3 Numbered Steps -->
+            <div class="space-y-6">
+              <div class="flex gap-4">
+                <div class="w-7 h-7 rounded-full bg-white/[0.08] border border-white/[0.12] flex items-center justify-center text-xs font-semibold text-white shrink-0 mt-0.5">1</div>
+                <div>
+                  <h3 class="text-base font-semibold text-white">El cliente acerca su celular (NFC) o escanea el QR</h3>
+                  <p class="text-sm text-slate-400 mt-1 leading-[1.6]">La placa se coloca en tu mostrador o mesa de cobro. Funciona con la cámara o acercando la parte superior del teléfono.</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-7 h-7 rounded-full bg-white/[0.08] border border-white/[0.12] flex items-center justify-center text-xs font-semibold text-white shrink-0 mt-0.5">2</div>
+                <div>
+                  <h3 class="text-base font-semibold text-white">Se abre tu enlace o página personalizada sin apps</h3>
+                  <p class="text-sm text-slate-400 mt-1 leading-[1.6]">Con la placa de $400 abre directo Google Maps. Con el Kit de $600 abre una página diseñada con tu marca, Wi-Fi y redes.</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-7 h-7 rounded-full bg-white/[0.08] border border-white/[0.12] flex items-center justify-center text-xs font-semibold text-white shrink-0 mt-0.5">3</div>
+                <div>
+                  <h3 class="text-base font-semibold text-white">Te deja reseña en Google o se conecta al Wi-Fi al instante</h3>
+                  <p class="text-sm text-slate-400 mt-1 leading-[1.6]">Eliminas la fricción de buscar tu negocio manualmente y dejes de dictar la clave del Wi-Fi todo el día.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Clean Interactive iPhone Frame -->
+          <div class="lg:col-span-6 flex flex-col items-center">
+            <!-- Business Type Switcher (Visible only in Kit mode) -->
+            <div id="business-switcher" class="flex flex-wrap justify-center gap-2 mb-5">
+              <button type="button" data-biz="unas" class="biz-tab px-3 py-1.5 rounded-full text-xs font-medium bg-white text-ink transition-colors">
+                Estudio de Uñas
+              </button>
+              <button type="button" data-biz="dental" class="biz-tab px-3 py-1.5 rounded-full text-xs font-medium bg-white/[0.08] text-slate-300 hover:text-white transition-colors">
+                Consultorio Dental
+              </button>
+              <button type="button" data-biz="cafe" class="biz-tab px-3 py-1.5 rounded-full text-xs font-medium bg-white/[0.08] text-slate-300 hover:text-white transition-colors">
+                Cafetería
+              </button>
+            </div>
+
+            <!-- Minimalist iPhone Frame -->
+            <div class="w-full max-w-[300px] rounded-[36px] bg-[#161C2A] border-[6px] border-[#293347] p-3.5 shadow-2xl">
+              <!-- Speaker / Dynamic Island -->
+              <div class="w-20 h-4 bg-[#0B0F19] rounded-full mx-auto mb-3"></div>
+
+              <!-- Screen View A: Placa Directa ($400) -> Google Maps Review Modal -->
+              <div id="screen-directa" class="hidden bg-white text-ink rounded-[24px] p-5 min-h-[370px] flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center gap-2 pb-3 border-b border-hairline">
+                    <span class="w-6 h-6 rounded-full bg-blue-50 text-brand font-bold text-xs flex items-center justify-center">G</span>
+                    <span class="text-xs font-semibold text-ink">Google Maps · Calificar</span>
+                  </div>
+                  <div class="mt-5 text-center">
+                    <p class="text-sm font-semibold text-ink">Tu Negocio en Morelia</p>
+                    <p class="text-xs text-slateBody mt-0.5">Comparte tu experiencia</p>
+                    <!-- Interactive 5 Stars -->
+                    <div class="flex items-center justify-center gap-1.5 my-4 text-amber-400">
+                      <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                      <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                      <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                      <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                      <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                    <div class="rounded-xl border border-hairline bg-surfaceLight p-3 text-left text-xs text-slateBody">
+                      "Excelente atención y servicio muy rápido, 100% recomendado..."
+                    </div>
+                  </div>
+                </div>
+                <div class="pt-4">
+                  <button type="button" data-feedback="Reseña enviada directo a tu perfil de Google Maps."
+                          class="demo-btn w-full py-2.5 rounded-xl bg-brand text-white text-xs font-semibold hover:bg-blue-700 transition-colors">
+                    Publicar reseña
+                  </button>
+                </div>
+              </div>
+
+              <!-- Screen View B: Kit Completo ($600) -> Custom Branded Landing Page -->
+              <div id="screen-kit" class="bg-white text-ink rounded-[24px] p-5 min-h-[370px] flex flex-col justify-between">
+                <div>
+                  <!-- Brand Header -->
+                  <div class="text-center pb-4 border-b border-hairline">
+                    <div id="kit-avatar" class="w-11 h-11 rounded-xl bg-ink text-white font-semibold text-sm flex items-center justify-center mx-auto mb-2">
+                      MS
+                    </div>
+                    <p id="kit-name" class="text-sm font-semibold text-ink">Muccas Nail Studio</p>
+                    <p id="kit-loc" class="text-[11px] text-slateBody mt-0.5">Morelia, Mich. · 4.9 en Google</p>
+                  </div>
+
+                  <!-- Action Links -->
+                  <div class="mt-4 space-y-2.5">
+                    <button type="button" data-feedback="Abriendo formulario directo de 5 estrellas en Google Maps."
+                            class="demo-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-brand text-white text-xs font-medium hover:bg-blue-700 transition-colors">
+                      <span>Califícanos en Google Maps</span>
+                      <span>5★</span>
+                    </button>
+
+                    <button type="button" id="wifi-demo-btn"
+                            class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-surfaceLight border border-hairline text-ink text-xs font-medium hover:bg-slate-100 transition-colors">
+                      <span id="kit-wifi">Conectar a Wi-Fi Clientes</span>
+                      <span id="wifi-badge" class="text-[10px] font-semibold text-brand">1 toque</span>
+                    </button>
+
+                    <button type="button" data-feedback="Abriendo perfil oficial de Instagram del negocio."
+                            class="demo-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-surfaceLight border border-hairline text-ink text-xs font-medium hover:bg-slate-100 transition-colors">
+                      <span id="kit-ig">Instagram · @muccas.nails</span>
+                      <span class="text-slateBody">→</span>
+                    </button>
+
+                    <button type="button" data-feedback="Abriendo chat directo de WhatsApp del negocio."
+                            class="demo-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-surfaceLight border border-hairline text-ink text-xs font-medium hover:bg-slate-100 transition-colors">
+                      <span id="kit-wa">Agendar por WhatsApp</span>
+                      <span class="text-emerald-600 font-semibold">●</span>
+                    </button>
+                  </div>
+                </div>
+
+                <p class="text-[10px] text-center text-slate-400 pt-3">Sistema de mostrador por Go-Vex</p>
+              </div>
+            </div>
+
+            <!-- Inline Interactive Feedback Pill -->
+            <p id="phone-feedback" class="mt-3 text-xs text-slate-300 h-5 text-center transition-opacity opacity-0">
+              Listo
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. PRICING / PACKAGES SECTION (#paquetes)                           -->
+    <!-- =================================================================== -->
+    <section id="paquetes" class="py-20 lg:py-28 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-14">
+          <p class="text-xs font-semibold uppercase tracking-widest text-brand mb-2">Paquetes</p>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tracking-editorial">
+            Precios claros. Pago único.
+          </h2>
+          <p class="text-sm sm:text-base text-slateBody mt-3 leading-[1.6]">
+            Sin letras chiquitas ni mensualidades. Configuramos todo por ti y entregamos personalmente en Morelia.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+
+          <!-- Card 1: BÁSICO / ENTRADA ($400) -->
+          <div class="rounded-2xl bg-white border border-hairline p-7 flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slateBody">Entrada</p>
+              <h3 class="text-xl font-bold text-ink tracking-tighter2 mt-2">Placa NFC + QR Directa</h3>
+              <p class="text-sm text-slateBody mt-2 leading-[1.55]">
+                Ideal si solo necesitas multiplicar tus reseñas en Google Maps de forma inmediata.
+              </p>
+
+              <div class="mt-6 pb-6 border-b border-hairline flex items-baseline gap-2">
+                <span class="text-3xl font-bold text-ink tracking-editorial">$400 MXN</span>
+                <span class="text-xs font-medium px-2 py-0.5 rounded-md bg-surfaceLight border border-hairline text-slateBody">Pago único</span>
+              </div>
+
+              <ul class="mt-6 space-y-3 text-sm text-slateBody">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-ink shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>1 Placa física de acrílico con chip NFC y código QR</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-ink shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Enlace directo a tu formulario de reseñas en Google Maps</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-ink shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Configuración completa incluida</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-ink shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Entrega e instalación en tu local en Morelia (24–48 hrs)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-ink shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Cero mensualidades</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8">
+              <a href="#" data-wa-msg="Hola Go-Vex, me interesa la Placa NFC + QR Directa ($400 MXN pago único) instalada en mi local en Morelia."
+                 class="wa-link w-full inline-flex items-center justify-center bg-surfaceLight hover:bg-slate-200/70 text-ink text-sm font-medium py-3 px-4 rounded-xl border border-hairline transition-colors">
+                Pedir Placa Directa ($400)
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 2: RECOMENDADO ($600) -->
+          <div class="rounded-2xl bg-white border-2 border-brand p-7 flex flex-col justify-between shadow-[0_20px_50px_-24px_rgba(37,99,235,0.22)] relative">
+            <span class="absolute -top-3 left-7 px-3 py-0.5 rounded-full bg-brand text-white text-[11px] font-semibold tracking-wide">
+              Más elegido
+            </span>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-brand">Recomendado</p>
+              <h3 class="text-xl font-bold text-ink tracking-tighter2 mt-2">Kit de Mostrador Completo</h3>
+              <p class="text-sm text-slateBody mt-2 leading-[1.55]">
+                Placa física + página web personalizada con tu marca. Resuelve reseñas, Wi-Fi y redes en un solo lugar.
+              </p>
+
+              <div class="mt-6 pb-6 border-b border-hairline flex items-baseline gap-2">
+                <span class="text-3xl font-bold text-ink tracking-editorial">$600 MXN</span>
+                <span class="text-xs font-medium px-2 py-0.5 rounded-md bg-blue-50 text-brand">Pago único</span>
+              </div>
+
+              <ul class="mt-6 space-y-3 text-sm text-ink">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-brand shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>1 Placa física NFC + QR lista para mostrador</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-brand shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Página web (Landing Page) diseñada con tu logo y colores</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-brand shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Botón directo a reseñas de Google Maps</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-brand shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Acceso a tu red Wi-Fi (deja de dictar la clave)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-brand shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Enlaces a tu Instagram, Facebook y WhatsApp</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-brand shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Entrega personal en Morelia en 24–48 hrs · Sin rentas</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8">
+              <a href="#" data-wa-msg="Hola Go-Vex, quiero pedir el Kit de Mostrador Completo ($600 MXN pago único) con placa y página personalizada en Morelia."
+                 class="wa-link w-full inline-flex items-center justify-center bg-brand hover:bg-blue-700 text-white text-sm font-medium py-3 px-4 rounded-xl transition-colors">
+                Pedir Kit Completo ($600)
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 3: SIN MOSTRADOR ($350) -->
+          <div class="rounded-2xl bg-white border border-hairline p-7 flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slateBody">Sin mostrador</p>
+              <h3 class="text-xl font-bold text-ink tracking-tighter2 mt-2">Tarjeta Digital Profesional</h3>
+              <p class="text-sm text-slateBody mt-2 leading-[1.55]">
+                Para profesionistas, asesores o negocios sin local físico que quieren compartir su contacto con nivel.
+              </p>
+
+              <div class="mt-6 pb-6 border-b border-hairline flex items-baseline gap-2">
+                <span class="text-3xl font-bold text-ink tracking-editorial">$350 MXN</span>
+                <span class="text-xs font-medium px-2 py-0.5 rounded-md bg-surfaceLight border border-hairline text-slateBody">Pago único</span>
+              </div>
+
+              <ul class="mt-6 space-y-3 text-sm text-slateBody">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-ink shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Página web personalizada con tu foto o logo</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-ink shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Botones a WhatsApp, llamadas, ubicación y redes</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-ink shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Código QR en alta resolución para tu celular o tarjetas</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-ink shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Compatible con cualquier dispositivo · Sin mensualidades</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8">
+              <a href="#" data-wa-msg="Hola Go-Vex, me interesa la Tarjeta Digital Profesional ($350 MXN pago único)."
+                 class="wa-link w-full inline-flex items-center justify-center bg-surfaceLight hover:bg-slate-200/70 text-ink text-sm font-medium py-3 px-4 rounded-xl border border-hairline transition-colors">
+                Pedir Tarjeta Digital ($350)
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Subtle Footnote -->
+        <p class="mt-8 text-center text-xs sm:text-sm text-slateBody">
+          ¿Necesitas menú digital interactivo o catálogo directo a WhatsApp para tu cafetería o restaurante?
+          <a href="#" data-wa-msg="Hola Go-Vex, quiero cotizar mi placa con menú digital o catálogo directo a WhatsApp." class="wa-link text-brand font-medium hover:underline">
+            Pregúntanos al cotizar tu placa.
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. CORPORATE SECTION ("Nosotros")                                   -->
+    <!-- =================================================================== -->
+    <section id="nosotros" class="py-20 lg:py-24 bg-surfaceLight border-y border-hairline">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left Column: Quiénes somos -->
+          <div class="lg:col-span-5 space-y-4">
+            <p class="text-xs font-semibold uppercase tracking-widest text-brand">Nosotros</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-editorial">
+              Quiénes somos
+            </h2>
+            <p class="text-sm sm:text-base text-slateBody leading-[1.65]">
+              Go-Vex es un estudio de soluciones digitales prácticas en Morelia, Michoacán. Nacimos con una premisa clara: los negocios locales no necesitan agencias complejas con contratos mensuales eternos, sino herramientas concretas en su mostrador que generen confianza, reseñas reales y mejores ventas desde el primer día.
+            </p>
+          </div>
+
+          <!-- Right Column: Misión & Visión Stacked Cards -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="rounded-2xl bg-white border border-hairline p-6 sm:p-7">
+              <h3 class="text-base font-semibold text-ink">Misión</h3>
+              <p class="text-sm text-slateBody mt-2 leading-[1.6]">
+                Equipar a comercios, estudios y consultorios en Morelia con tecnología NFC y web accesible, eliminando la fricción entre el cliente satisfecho y su recomendación en internet.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-white border border-hairline p-6 sm:p-7">
+              <h3 class="text-base font-semibold text-ink">Visión</h3>
+              <p class="text-sm text-slateBody mt-2 leading-[1.6]">
+                Convertirnos en el aliado tecnológico de referencia para los negocios locales en Michoacán, modernizando su punto de venta con sistemas simples, rentables y sin rentas ocultas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. FAQ ACCORDION                                                    -->
+    <!-- =================================================================== -->
+    <section id="preguntas" class="py-20 lg:py-24 bg-white">
+      <div class="max-w-[760px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <p class="text-xs font-semibold uppercase tracking-widest text-brand mb-2">Preguntas frecuentes</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-editorial">
+            Dudas comunes antes de pedir tu placa.
+          </h2>
+        </div>
+
+        <div class="divide-y divide-hairline border-y border-hairline">
+          <!-- FAQ 1 -->
+          <div class="faq-item">
+            <button type="button" class="faq-btn w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:text-brand transition-colors">
+              <span>¿De verdad no cobran mensualidad ni anualidad?</span>
+              <span class="faq-icon text-slateBody text-xl leading-none shrink-0">+</span>
+            </button>
+            <div class="faq-content hidden pb-5 text-sm text-slateBody leading-[1.6]">
+              Es correcto. Todos nuestros paquetes son de pago único. Una vez que liquidas tu placa o tu kit, queda funcionando de forma permanente sin rentas ni renovaciones.
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item">
+            <button type="button" class="faq-btn w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:text-brand transition-colors">
+              <span>¿Funciona con cualquier celular (iPhone y Android)?</span>
+              <span class="faq-icon text-slateBody text-xl leading-none shrink-0">+</span>
+            </button>
+            <div class="faq-content hidden pb-5 text-sm text-slateBody leading-[1.6]">
+              Sí. La mayoría de los iPhone y Android actuales leen el chip NFC con solo acercar el teléfono. Además, cada placa lleva impreso su código QR de respaldo para que el 100% de tus clientes pueda escanearla con su cámara.
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item">
+            <button type="button" class="faq-btn w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:text-brand transition-colors">
+              <span>¿Cuál es la diferencia real entre la placa de $400 y el kit de $600?</span>
+              <span class="faq-icon text-slateBody text-xl leading-none shrink-0">+</span>
+            </button>
+            <div class="faq-content hidden pb-5 text-sm text-slateBody leading-[1.6]">
+              La placa de $400 abre directamente tu perfil de reseñas en Google Maps. El kit de $600 incluye esa misma placa física pero conectada a una página web personalizada con tu marca, donde tus clientes ven tus reseñas de Google, se conectan a tu Wi-Fi y abren tus redes sociales desde un solo lugar.
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item">
+            <button type="button" class="faq-btn w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:text-brand transition-colors">
+              <span>¿Cómo es el proceso de entrega y pago en Morelia?</span>
+              <span class="faq-icon text-slateBody text-xl leading-none shrink-0">+</span>
+            </button>
+            <div class="faq-content hidden pb-5 text-sm text-slateBody leading-[1.6]">
+              Nos escribes por WhatsApp con el nombre de tu negocio y datos básicos. En 24 a 48 horas pasamos personalmente a tu local en Morelia, probamos la placa contigo en tu mostrador y pagas contra entrega (efectivo o transferencia).
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item">
+            <button type="button" class="faq-btn w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:text-brand transition-colors">
+              <span>¿Qué pasa si cambio mi clave de Wi-Fi o mis redes después?</span>
+              <span class="faq-icon text-slateBody text-xl leading-none shrink-0">+</span>
+            </button>
+            <div class="faq-content hidden pb-5 text-sm text-slateBody leading-[1.6]">
+              Si elegiste el Kit Completo ($600), actualizamos tu contraseña de Wi-Fi, número de WhatsApp o enlaces directamente en tu página web sin que tengas que cambiar tu placa física.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 8. FINAL CTA BANNER                                                 -->
+    <!-- =================================================================== -->
+    <section class="pb-20 px-4 sm:px-6 lg:px-8 bg-white">
+      <div class="max-w-5xl mx-auto rounded-2xl bg-ink border border-slate-800 px-6 py-12 sm:px-12 sm:py-14 text-center">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-editorial">
+          Moderniza tu mostrador esta misma semana.
+        </h2>
+        <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto mt-3 leading-[1.6]">
+          Escríbenos por WhatsApp, dinos el giro de tu negocio y te enviamos un ejemplo real funcionando.
+        </p>
+        <div class="mt-7">
+          <a href="#" data-wa-msg="Hola Go-Vex, quiero ver un ejemplo real y cotizar una placa para mi negocio en Morelia."
+             class="wa-link inline-flex items-center justify-center gap-2.5 bg-brand hover:bg-blue-600 text-white text-sm font-medium px-6 py-3.5 rounded-xl transition-colors">
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2C6.512 2 2.022 6.489 2.022 12.008c0 1.763.46 3.485 1.335 5.002L2 22l5.118-1.341a9.967 9.967 0 004.913 1.292h.004c5.518 0 10.008-4.489 10.008-10.008C22.043 6.489 17.55 2 12.031 2zm5.828 14.132c-.246.693-1.425 1.326-1.976 1.409-.506.076-1.163.108-1.878-.119-.435-.138-.993-.323-1.709-.632-3.008-1.298-4.972-4.337-5.122-4.537-.15-.2-1.224-1.629-1.224-3.108 0-1.479.774-2.206 1.049-2.506.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.515.25.6.85 2.077.925 2.227.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.778 1.284 1.671 2.08 1.148 1.024 2.116 1.341 2.416 1.491.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.418z"/></svg>
+            <span>Escribir por WhatsApp (443 479 6559)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 9. MINIMAL FOOTER                                                     -->
+  <!-- ===================================================================== -->
+  <footer class="bg-surfaceLight border-t border-hairline py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <svg width="24" height="24" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2.5" y="2.5" width="35" height="35" rx="3.5" stroke="#0B0F19" stroke-width="2.8"/>
+          <rect x="9" y="9" width="9" height="9" rx="1.2" fill="#0B0F19"/>
+          <rect x="22" y="9" width="9" height="9" rx="1.2" fill="#3B82F6"/>
+          <rect x="9" y="22" width="9" height="9" rx="1.2" fill="#0B0F19"/>
+          <circle cx="26.5" cy="26.5" r="4.5" fill="#0B0F19"/>
+        </svg>
+        <span class="font-semibold text-sm text-ink">Go-Vex</span>
+        <span class="text-xs text-slateBody hidden sm:inline">· Morelia, Michoacán · Atención local directa</span>
+      </div>
+      <div class="flex items-center gap-5 text-xs text-slateBody">
+        <a href="#" data-wa-msg="Hola Go-Vex, quiero información sobre sus placas NFC y QR." class="wa-link font-medium text-ink hover:text-brand transition-colors">
+          WhatsApp: 443 479 6559
+        </a>
+        <span>© 2026 Go-Vex</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- VANILLA JAVASCRIPT                                                    -->
+  <!-- ===================================================================== -->
+  <script>
+    const WHATSAPP_NUMBER = "524434796559";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Wire all WhatsApp links with pre-filled messages
+      document.querySelectorAll(".wa-link").forEach((el) => {
+        const msg = el.getAttribute("data-wa-msg") || "Hola Go-Vex, quiero información sobre sus placas NFC y QR en Morelia.";
+        el.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+        el.target = "_blank";
+        el.rel = "noopener noreferrer";
+      });
+
+      // 2. Mobile menu toggle
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      mobileBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+      });
+
+      // 3. Interactive Phone Preview (Directa vs Kit + 3 Business Types)
+      const modeTabs = document.querySelectorAll(".mode-tab");
+      const screenDirecta = document.getElementById("screen-directa");
+      const screenKit = document.getElementById("screen-kit");
+      const bizSwitcher = document.getElementById("business-switcher");
+      const feedbackEl = document.getElementById("phone-feedback");
+      let feedbackTimer = null;
+
+      function showFeedback(text) {
+        feedbackEl.textContent = text;
+        feedbackEl.classList.remove("opacity-0");
+        feedbackEl.classList.add("opacity-100");
+        clearTimeout(feedbackTimer);
+        feedbackTimer = setTimeout(() => {
+          feedbackEl.classList.remove("opacity-100");
+          feedbackEl.classList.add("opacity-0");
+        }, 2500);
+      }
+
+      modeTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const mode = tab.getAttribute("data-mode");
+          modeTabs.forEach((t) => {
+            const active = t.getAttribute("data-mode") === mode;
+            t.className = active
+              ? "mode-tab flex-1 sm:flex-none px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-brand text-white shadow-sm"
+              : "mode-tab flex-1 sm:flex-none px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-300 hover:text-white";
+          });
+
+          if (mode === "directa") {
+            screenDirecta.classList.remove("hidden");
+            screenKit.classList.add("hidden");
+            bizSwitcher.classList.add("hidden");
+          } else {
+            screenDirecta.classList.add("hidden");
+            screenKit.classList.remove("hidden");
+            bizSwitcher.classList.remove("hidden");
+          }
+        });
+      });
+
+      // Business profiles for Kit preview
+      const bizData = {
+        unas: {
+          avatar: "MS",
+          name: "Muccas Nail Studio",
+          loc: "Morelia, Mich. · 4.9 en Google",
+          wifi: "Conectar a Wi-Fi Clientes",
+          ig: "Instagram · @muccas.nails",
+          wa: "Agendar por WhatsApp"
+        },
+        dental: {
+          avatar: "CD",
+          name: "Clínica Dental Las Américas",
+          loc: "Morelia, Mich. · 5.0 en Google",
+          wifi: "Wi-Fi Sala de Espera",
+          ig: "Instagram · @dental.americas",
+          wa: "Agendar valoración"
+        },
+        cafe: {
+          avatar: "BC",
+          name: "Boreal Café de Barra",
+          loc: "Centro, Morelia · 4.8 en Google",
+          wifi: "Wi-Fi Boreal Gratis",
+          ig: "Instagram · @borealcafe.mlm",
+          wa: "Pedir para llevar"
+        }
+      };
+
+      const kitAvatar = document.getElementById("kit-avatar");
+      const kitName = document.getElementById("kit-name");
+      const kitLoc = document.getElementById("kit-loc");
+      const kitWifi = document.getElementById("kit-wifi");
+      const kitIg = document.getElementById("kit-ig");
+      const kitWa = document.getElementById("kit-wa");
+      const wifiBadge = document.getElementById("wifi-badge");
+
+      document.querySelectorAll(".biz-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-biz");
+          const data = bizData[key];
+          if (!data) return;
+
+          document.querySelectorAll(".biz-tab").forEach((b) => {
+            const active = b.getAttribute("data-biz") === key;
+            b.className = active
+              ? "biz-tab px-3 py-1.5 rounded-full text-xs font-medium bg-white text-ink transition-colors"
+              : "biz-tab px-3 py-1.5 rounded-full text-xs font-medium bg-white/[0.08] text-slate-300 hover:text-white transition-colors";
+          });
+
+          kitAvatar.textContent = data.avatar;
+          kitName.textContent = data.name;
+          kitLoc.textContent = data.loc;
+          kitWifi.textContent = data.wifi;
+          kitIg.textContent = data.ig;
+          kitWa.textContent = data.wa;
+          wifiBadge.textContent = "1 toque";
+          wifiBadge.className = "text-[10px] font-semibold text-brand";
+        });
+      });
+
+      // Interactive Wi-Fi button inside phone
+      document.getElementById("wifi-demo-btn").addEventListener("click", () => {
+        wifiBadge.textContent = "Conectado";
+        wifiBadge.className = "text-[10px] font-semibold text-emerald-600";
+        showFeedback("Red Wi-Fi copiada y conectada sin dictar la clave.");
+      });
+
+      // Other demo buttons inside phone
+      document.querySelectorAll(".demo-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          showFeedback(btn.getAttribute("data-feedback"));
+        });
+      });
+
+      // 4. FAQ Accordion
+      document.querySelectorAll(".faq-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".faq-item");
+          const content = item.querySelector(".faq-content");
+          const icon = item.querySelector(".faq-icon");
+          const isOpen = !content.classList.contains("hidden");
+
+          document.querySelectorAll(".faq-content").forEach((c) => c.classList.add("hidden"));
+          document.querySelectorAll(".faq-icon").forEach((i) => (i.textContent = "+"));
+
+          if (!isOpen) {
+            content.classList.remove("hidden");
+            icon.textContent = "−";
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

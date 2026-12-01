@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Go-Vex | Placas NFC y QR para Negocios en Morelia</title>
-  <meta name="description" content="Instalamos placas físicas NFC y QR listas para usar en tu negocio en Morelia. Más reseñas en Google Maps y Wi-Fi automático desde $400 MXN pago único, sin mensualidades." />
+  <meta name="description" content="Instalamos placas físicas NFC y QR listas para usar en tu negocio en Morelia. Más reseñas en Google Maps y acceso a tu clave Wi-Fi en 1 toque desde $400 MXN pago único, sin mensualidades." />
 
   <!-- Google Fonts: Inter (400, 500, 600, 700) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,24 +40,25 @@
 <body class="bg-white text-ink font-sans antialiased selection:bg-brand selection:text-white overflow-x-hidden">
 
   <!-- ===================================================================== -->
-  <!-- 1. STICKY MINIMALIST NAVBAR                                           -->
+  <!-- 1. STICKY MINIMALIST NAVBAR (COMPACT ON MOBILE)                       -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-hairline">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
       <!-- Brand Logo SVG -->
-      <a href="#" class="flex items-center gap-2.5 group focus:outline-none" aria-label="Go-Vex Inicio">
-        <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+      <a href="#" class="flex items-center gap-2 sm:gap-2.5 group focus:outline-none shrink-0" aria-label="Go-Vex Inicio">
+        <svg width="26" height="26" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 sm:w-7 sm:h-7">
           <rect x="2.5" y="2.5" width="35" height="35" rx="3.5" stroke="#0B0F19" stroke-width="2.8"/>
           <rect x="9" y="9" width="9" height="9" rx="1.2" fill="#0B0F19"/>
           <rect x="22" y="9" width="9" height="9" rx="1.2" fill="#3B82F6"/>
           <rect x="9" y="22" width="9" height="9" rx="1.2" fill="#0B0F19"/>
           <circle cx="26.5" cy="26.5" r="4.5" fill="#0B0F19"/>
         </svg>
-        <span class="font-semibold text-lg tracking-tighter2 text-ink">Go-Vex</span>
+        <span class="font-semibold text-base sm:text-lg tracking-tighter2 text-ink">Go-Vex</span>
       </a>
 
       <!-- Center Navigation (Desktop) -->
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slateBody">
+        <a href="#el-problema" class="hover:text-ink transition-colors">El problema</a>
         <a href="#como-funciona" class="hover:text-ink transition-colors">Cómo funciona</a>
         <a href="#paquetes" class="hover:text-ink transition-colors">Paquetes</a>
         <a href="#nosotros" class="hover:text-ink transition-colors">Nosotros</a>
@@ -65,71 +66,73 @@
       </nav>
 
       <!-- Right Action & Mobile Trigger -->
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2">
         <a href="#" data-wa-msg="Hola Go-Vex, quiero cotizar una placa NFC/QR para mi negocio en Morelia."
-           class="wa-link inline-flex items-center gap-2 bg-ink hover:bg-slate-800 text-white text-xs sm:text-sm font-medium px-4 py-2 rounded-full transition-colors">
+           class="wa-link inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-ink hover:bg-slate-800 text-white text-xs sm:text-sm font-medium px-3.5 sm:px-4 min-h-[38px] sm:min-h-[40px] rounded-full transition-colors">
           <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2C6.512 2 2.022 6.489 2.022 12.008c0 1.763.46 3.485 1.335 5.002L2 22l5.118-1.341a9.967 9.967 0 004.913 1.292h.004c5.518 0 10.008-4.489 10.008-10.008C22.043 6.489 17.55 2 12.031 2zm5.828 14.132c-.246.693-1.425 1.326-1.976 1.409-.506.076-1.163.108-1.878-.119-.435-.138-.993-.323-1.709-.632-3.008-1.298-4.972-4.337-5.122-4.537-.15-.2-1.224-1.629-1.224-3.108 0-1.479.774-2.206 1.049-2.506.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.515.25.6.85 2.077.925 2.227.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.778 1.284 1.671 2.08 1.148 1.024 2.116 1.341 2.416 1.491.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.418z"/></svg>
-          <span>Cotizar por WhatsApp</span>
+          <span class="sm:hidden">WhatsApp</span>
+          <span class="hidden sm:inline">Cotizar por WhatsApp</span>
         </a>
         <button id="mobile-menu-btn" type="button" aria-label="Abrir menú"
-                class="md:hidden p-2 rounded-lg border border-hairline text-ink hover:bg-surfaceLight transition-colors">
+                class="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border border-hairline text-ink hover:bg-surfaceLight transition-colors">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
     </div>
 
     <!-- Mobile Dropdown -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-hairline px-4 py-4 space-y-1">
-      <a href="#como-funciona" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateBody hover:text-ink hover:bg-surfaceLight">Cómo funciona</a>
-      <a href="#paquetes" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateBody hover:text-ink hover:bg-surfaceLight">Paquetes</a>
-      <a href="#nosotros" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateBody hover:text-ink hover:bg-surfaceLight">Nosotros</a>
-      <a href="#preguntas" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateBody hover:text-ink hover:bg-surfaceLight">Preguntas frecuentes</a>
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-hairline px-4 py-3 space-y-1 shadow-sm">
+      <a href="#el-problema" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-xl text-sm font-medium text-slateBody hover:text-ink hover:bg-surfaceLight">El problema</a>
+      <a href="#como-funciona" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-xl text-sm font-medium text-slateBody hover:text-ink hover:bg-surfaceLight">Cómo funciona (Demo)</a>
+      <a href="#paquetes" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-xl text-sm font-medium text-slateBody hover:text-ink hover:bg-surfaceLight">Paquetes</a>
+      <a href="#nosotros" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-xl text-sm font-medium text-slateBody hover:text-ink hover:bg-surfaceLight">Nosotros</a>
+      <a href="#preguntas" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-xl text-sm font-medium text-slateBody hover:text-ink hover:bg-surfaceLight">Preguntas frecuentes</a>
     </div>
   </header>
 
   <main>
     <!-- =================================================================== -->
-    <!-- 2. EDITORIAL SPLIT HERO SECTION                                     -->
+    <!-- 2. EDITORIAL SPLIT HERO SECTION (MOBILE-FIRST)                      -->
     <!-- =================================================================== -->
-    <section class="pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 bg-white">
+    <section class="pt-8 pb-12 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 bg-white">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
 
           <!-- Left Column: Editorial Copy -->
-          <div class="lg:col-span-6 space-y-6">
+          <div class="lg:col-span-6 space-y-5 sm:space-y-6">
             <!-- Understated Eyebrow -->
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surfaceLight border border-hairline text-xs font-medium text-slateBody">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surfaceLight border border-hairline text-xs font-medium text-slateBody">
               <span class="relative flex h-2 w-2">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-              <span>Servicio presencial en Morelia, Michoacán</span>
+              <span>Negocios locales en Morelia, Michoacán</span>
             </div>
 
-            <h1 class="text-3xl sm:text-4xl lg:text-[2.85rem] font-bold text-ink tracking-editorial leading-[1.12]">
-              Más reseñas en Google Maps desde tu mostrador.
+            <h1 class="text-[1.95rem] leading-[1.15] sm:text-4xl lg:text-[2.85rem] font-bold text-ink tracking-editorial lg:leading-[1.12]">
+              Tus clientes salen felices, pero casi nadie te deja reseña.
             </h1>
 
-            <p class="text-base sm:text-lg text-slateBody leading-[1.6] max-w-xl">
-              Instalamos placas físicas NFC y QR listas para usar en tu negocio. Tus clientes acercan su celular, te califican con 5 estrellas y se conectan a tu Wi-Fi en segundos. Pago único, sin mensualidades.
+            <p class="text-[15px] sm:text-lg text-slateBody leading-[1.6] max-w-xl">
+              Sin reseñas constantes en Google Maps pierdes prestigio y clientes nuevos frente a tu competencia. Convierte cada visita en reseñas de 5★, seguidores en redes y acceso rápido a tu Wi-Fi — con una sola solución en tu mostrador. Pago único, sin mensualidades.
             </p>
 
-            <!-- Action Buttons -->
+            <!-- Action Buttons (48px min touch height, full width on mobile) -->
             <div class="flex flex-col sm:flex-row gap-3 pt-1">
-              <a href="#paquetes"
-                 class="inline-flex items-center justify-center gap-2 bg-ink hover:bg-slate-800 text-white text-sm font-medium px-6 py-3.5 rounded-xl transition-colors">
-                <span>Ver paquetes desde $400</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              <a href="#como-funciona"
+                 class="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 bg-ink hover:bg-slate-800 text-white text-sm font-medium px-6 py-3 rounded-xl transition-colors">
+                <span>Ver cómo se resuelve</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
               </a>
-              <a href="#" data-wa-msg="Hola Go-Vex, quiero pedir información sobre las placas NFC y QR en Morelia."
-                 class="wa-link inline-flex items-center justify-center gap-2 bg-white hover:bg-surfaceLight text-ink text-sm font-medium px-6 py-3.5 rounded-xl border border-hairline transition-colors">
-                <span>Pedir por WhatsApp</span>
-                <svg class="w-4 h-4 text-slateBody" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              <a href="#paquetes"
+                 class="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 bg-white hover:bg-surfaceLight text-ink text-sm font-medium px-6 py-3 rounded-xl border border-hairline transition-colors">
+                <span>Ver paquetes desde $400</span>
+                <svg class="w-4 h-4 text-brand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
               </a>
             </div>
 
             <!-- Horizontal Trust Bar -->
-            <div class="pt-5 border-t border-hairline grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs font-medium text-slateBody">
+            <div class="pt-4 sm:pt-5 border-t border-hairline grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5 text-xs font-medium text-slateBody">
               <div class="flex items-center gap-2">
                 <svg class="w-4 h-4 text-brand shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 <span>Entrega en 24–48 hrs en Morelia</span>
@@ -147,16 +150,16 @@
 
           <!-- Right Column: Real Installation Photo -->
           <div class="lg:col-span-6">
-            <div class="relative rounded-2xl border border-hairline bg-surfaceLight p-2.5 shadow-[0_20px_50px_-20px_rgba(11,15,25,0.12)]">
-              <div class="relative overflow-hidden rounded-xl aspect-[4/4.3] bg-slate-100">
+            <div class="relative rounded-2xl border border-hairline bg-surfaceLight p-2 sm:p-2.5 shadow-[0_20px_50px_-20px_rgba(11,15,25,0.12)]">
+              <div class="relative overflow-hidden rounded-xl aspect-[4/3.6] sm:aspect-[4/4.2] bg-slate-100">
                 <img
                   src="https://i.ibb.co/Sjdt933/Whats-App-Image-2026-11-30-at-21-00-44.jpg"
                   alt="Placa física NFC y QR de Google Maps instalada en un estudio de belleza en Morelia"
                   class="w-full h-full object-cover object-center"
-                  onerror="this.onerror=null; this.src='https://placehold.co/800x860/F8FAFC/0B0F19?text=Instalacion+Real+Go-Vex+Morelia';"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x840/F8FAFC/0B0F19?text=Instalacion+Real+Go-Vex+Morelia';"
                 />
                 <!-- Subtle Floating Caption Card -->
-                <div class="absolute bottom-3.5 left-3.5 right-3.5 bg-white/95 backdrop-blur-md border border-hairline/80 rounded-xl px-4 py-3 flex items-center justify-between gap-3 shadow-sm">
+                <div class="absolute bottom-3 left-3 right-3 sm:bottom-3.5 sm:left-3.5 sm:right-3.5 bg-white/95 backdrop-blur-md border border-hairline/80 rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center justify-between gap-3 shadow-sm">
                   <div>
                     <p class="text-xs font-semibold text-ink">Instalación real · Estudio en Morelia</p>
                     <p class="text-[11px] text-slateBody mt-0.5">Compatible con iPhone y Android sin apps</p>
@@ -174,57 +177,139 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 3. PROOF & LOCAL METRICS STRIP                                      -->
+    <!-- 3. PROOF & LOCAL METRICS STRIP (2x2 CARDS ON MOBILE, 4 COLS ON LG)  -->
     <!-- =================================================================== -->
-    <section class="bg-surfaceLight border-y border-hairline py-10">
+    <section class="bg-surfaceLight border-y border-hairline py-8 sm:py-10">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
-          <div class="space-y-1">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
+          <div class="rounded-xl bg-white lg:bg-transparent border border-hairline lg:border-0 p-4 lg:p-0 space-y-1">
             <p class="text-2xl sm:text-3xl font-bold text-ink tracking-editorial">+27</p>
-            <p class="text-xs sm:text-sm text-slateBody">Negocios locales equipados en Morelia</p>
+            <p class="text-xs sm:text-sm text-slateBody leading-snug">Negocios locales equipados en Morelia</p>
           </div>
-          <div class="space-y-1">
+          <div class="rounded-xl bg-white lg:bg-transparent border border-hairline lg:border-0 p-4 lg:p-0 space-y-1">
             <p class="text-2xl sm:text-3xl font-bold text-ink tracking-editorial">5 seg</p>
-            <p class="text-xs sm:text-sm text-slateBody">Tiempo promedio para dejar una reseña</p>
+            <p class="text-xs sm:text-sm text-slateBody leading-snug">Tiempo promedio para dejar una reseña</p>
           </div>
-          <div class="space-y-1">
+          <div class="rounded-xl bg-white lg:bg-transparent border border-hairline lg:border-0 p-4 lg:p-0 space-y-1">
             <p class="text-2xl sm:text-3xl font-bold text-ink tracking-editorial">$0 / mes</p>
-            <p class="text-xs sm:text-sm text-slateBody">Cero suscripciones ni rentas ocultas</p>
+            <p class="text-xs sm:text-sm text-slateBody leading-snug">Cero suscripciones ni rentas ocultas</p>
           </div>
-          <div class="space-y-1">
+          <div class="rounded-xl bg-white lg:bg-transparent border border-hairline lg:border-0 p-4 lg:p-0 space-y-1">
             <p class="text-2xl sm:text-3xl font-bold text-ink tracking-editorial">24–48 hrs</p>
-            <p class="text-xs sm:text-sm text-slateBody">Instalación y entrega directa en tu local</p>
+            <p class="text-xs sm:text-sm text-slateBody leading-snug">Instalación y entrega directa en tu local</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- 4. INTERACTIVE PRODUCT PREVIEW (DARK CONTRAST SECTION)              -->
+    <!-- 3.5 PROBLEM -> SOLUTION SECTION (#el-problema)                      -->
     <!-- =================================================================== -->
-    <section id="como-funciona" class="bg-ink text-white py-20 lg:py-24">
+    <section id="el-problema" class="py-16 sm:py-20 lg:py-24 bg-white">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-12">
-          <p class="text-xs font-semibold uppercase tracking-widest text-brandLight mb-2">Así funciona en tu mostrador</p>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-editorial text-white">
-            Compara las dos formas de equipar tu caja.
+        <div class="max-w-2xl mb-10 sm:mb-14">
+          <p class="text-xs font-semibold uppercase tracking-widest text-brand mb-2">Por qué pierdes clientes cada semana</p>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tracking-editorial leading-[1.15]">
+            Dar un gran servicio ya no basta si nadie lo ve en internet.
           </h2>
-          <p class="text-sm sm:text-base text-slate-400 mt-3 leading-[1.6]">
-            Cambia entre la Placa Directa ($400) y el Kit con Landing Page ($600) para ver exactamente qué aparece en el celular de tu cliente.
+          <p class="text-sm sm:text-base text-slateBody mt-3 leading-[1.6]">
+            Estos tres problemas ocurren todos los días en negocios con mostrador en Morelia — y tienen una solución simple:
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- Problem Card 1 -->
+          <div class="rounded-2xl bg-white border border-hairline flex flex-col justify-between overflow-hidden">
+            <div class="p-6 sm:p-7 space-y-3">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-rose-50 border border-rose-200/70 text-[11px] font-semibold uppercase tracking-wider text-rose-700">
+                Problema
+              </span>
+              <h3 class="text-lg font-bold text-ink tracking-tighter2">
+                Clientes satisfechos que nunca reseñan
+              </h3>
+              <p class="text-sm text-slateBody leading-[1.6]">
+                Buscar tu negocio en Google da flojera. Sin reseñas constantes pierdes prestigio y Google muestra primero a tu competencia.
+              </p>
+            </div>
+            <div class="px-6 py-4 sm:px-7 bg-surfaceLight border-t border-hairline">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-brand mb-1">Solución Go-Vex</p>
+              <p class="text-sm font-medium text-ink leading-[1.5]">
+                En 5 segundos y sin buscar nada, te califican con 5★ antes de salir.
+              </p>
+            </div>
+          </div>
+
+          <!-- Problem Card 2 -->
+          <div class="rounded-2xl bg-white border border-hairline flex flex-col justify-between overflow-hidden">
+            <div class="p-6 sm:p-7 space-y-3">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-rose-50 border border-rose-200/70 text-[11px] font-semibold uppercase tracking-wider text-rose-700">
+                Problema
+              </span>
+              <h3 class="text-lg font-bold text-ink tracking-tighter2">
+                Visitas que no se vuelven seguidores
+              </h3>
+              <p class="text-sm text-slateBody leading-[1.6]">
+                Te compran hoy y mañana olvidan tu nombre porque nadie busca tu Instagram manualmente.
+              </p>
+            </div>
+            <div class="px-6 py-4 sm:px-7 bg-surfaceLight border-t border-hairline">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-brand mb-1">Solución Go-Vex</p>
+              <p class="text-sm font-medium text-ink leading-[1.5]">
+                Un solo toque abre tu Instagram, Facebook y WhatsApp para que vuelvan a comprarte.
+              </p>
+            </div>
+          </div>
+
+          <!-- Problem Card 3 -->
+          <div class="rounded-2xl bg-white border border-hairline flex flex-col justify-between overflow-hidden">
+            <div class="p-6 sm:p-7 space-y-3">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-rose-50 border border-rose-200/70 text-[11px] font-semibold uppercase tracking-wider text-rose-700">
+                Problema
+              </span>
+              <h3 class="text-lg font-bold text-ink tracking-tighter2">
+                Dictar la clave del Wi-Fi todo el día
+              </h3>
+              <p class="text-sm text-slateBody leading-[1.6]">
+                Interrumpe la atención en caja, se ve poco profesional y hace perder tiempo a tu equipo.
+              </p>
+            </div>
+            <div class="px-6 py-4 sm:px-7 bg-surfaceLight border-t border-hairline">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-brand mb-1">Solución Go-Vex</p>
+              <p class="text-sm font-medium text-ink leading-[1.5]">
+                Tu cliente copia la clave en 1 toque mientras ve tus redes y deja su reseña.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. RICH SELF-CONTAINED INTERACTIVE DEMO (DARK CONTRAST SECTION)     -->
+    <!-- =================================================================== -->
+    <section id="como-funciona" class="bg-ink text-white py-16 sm:py-20 lg:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10 sm:mb-12">
+          <p class="text-xs font-semibold uppercase tracking-widest text-brandLight mb-2">La solución en acción</p>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-editorial text-white">
+            Así conviertes una visita normal en prestigio y clientes nuevos.
+          </h2>
+          <p class="text-sm sm:text-base text-slate-400 mt-3 leading-[1.6]">
+            Compara cómo funciona la Placa Directa ($400) frente al Kit Completo ($600) y toca cualquier botón dentro del celular para probar la experiencia.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <!-- Left Column: Mode Switcher + 3 Concise Steps -->
-          <div class="lg:col-span-6 space-y-8">
-            <!-- Mode Toggle Pills -->
-            <div class="inline-flex p-1 rounded-xl bg-white/[0.06] border border-white/[0.1] w-full sm:w-auto">
-              <button type="button" id="tab-directa" data-mode="directa"
-                      class="mode-tab flex-1 sm:flex-none px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-300 hover:text-white">
+          <div class="lg:col-span-6 space-y-7 sm:space-y-8 order-2 lg:order-1">
+            <!-- Mode Toggle Pills (Desktop/Tablet visible here too, synced with mobile) -->
+            <div class="hidden lg:inline-flex p-1 rounded-xl bg-white/[0.06] border border-white/[0.1]">
+              <button type="button" data-mode="directa"
+                      class="mode-tab min-h-[44px] px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-300 hover:text-white">
                 Placa Directa ($400)
               </button>
-              <button type="button" id="tab-kit" data-mode="kit"
-                      class="mode-tab flex-1 sm:flex-none px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-brand text-white shadow-sm">
+              <button type="button" data-mode="kit"
+                      class="mode-tab min-h-[44px] px-4 py-2 rounded-lg text-sm font-medium transition-all bg-brand text-white shadow-sm">
                 Kit con Landing Page ($600)
               </button>
             </div>
@@ -232,128 +317,323 @@
             <!-- 3 Numbered Steps -->
             <div class="space-y-6">
               <div class="flex gap-4">
-                <div class="w-7 h-7 rounded-full bg-white/[0.08] border border-white/[0.12] flex items-center justify-center text-xs font-semibold text-white shrink-0 mt-0.5">1</div>
+                <div class="w-8 h-8 rounded-full bg-white/[0.08] border border-white/[0.12] flex items-center justify-center text-xs font-semibold text-white shrink-0 mt-0.5">1</div>
                 <div>
                   <h3 class="text-base font-semibold text-white">El cliente acerca su celular (NFC) o escanea el QR</h3>
                   <p class="text-sm text-slate-400 mt-1 leading-[1.6]">La placa se coloca en tu mostrador o mesa de cobro. Funciona con la cámara o acercando la parte superior del teléfono.</p>
                 </div>
               </div>
               <div class="flex gap-4">
-                <div class="w-7 h-7 rounded-full bg-white/[0.08] border border-white/[0.12] flex items-center justify-center text-xs font-semibold text-white shrink-0 mt-0.5">2</div>
+                <div class="w-8 h-8 rounded-full bg-white/[0.08] border border-white/[0.12] flex items-center justify-center text-xs font-semibold text-white shrink-0 mt-0.5">2</div>
                 <div>
                   <h3 class="text-base font-semibold text-white">Se abre tu enlace o página personalizada sin apps</h3>
-                  <p class="text-sm text-slate-400 mt-1 leading-[1.6]">Con la placa de $400 abre directo Google Maps. Con el Kit de $600 abre una página diseñada con tu marca, Wi-Fi y redes.</p>
+                  <p class="text-sm text-slate-400 mt-1 leading-[1.6]">Con la placa de $400 abre directo Google Maps. Con el Kit de $600 abre una página diseñada con tu marca, clave Wi-Fi y redes.</p>
                 </div>
               </div>
               <div class="flex gap-4">
-                <div class="w-7 h-7 rounded-full bg-white/[0.08] border border-white/[0.12] flex items-center justify-center text-xs font-semibold text-white shrink-0 mt-0.5">3</div>
+                <div class="w-8 h-8 rounded-full bg-white/[0.08] border border-white/[0.12] flex items-center justify-center text-xs font-semibold text-white shrink-0 mt-0.5">3</div>
                 <div>
-                  <h3 class="text-base font-semibold text-white">Te deja reseña en Google o se conecta al Wi-Fi al instante</h3>
-                  <p class="text-sm text-slate-400 mt-1 leading-[1.6]">Eliminas la fricción de buscar tu negocio manualmente y dejes de dictar la clave del Wi-Fi todo el día.</p>
+                  <h3 class="text-base font-semibold text-white">Te deja reseña en Google o copia tu clave de Wi-Fi en 1 toque</h3>
+                  <p class="text-sm text-slate-400 mt-1 leading-[1.6]">Eliminas la fricción de buscar tu negocio manualmente y dejas de dictar la clave del Wi-Fi todo el día.</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Right Column: Clean Interactive iPhone Frame -->
-          <div class="lg:col-span-6 flex flex-col items-center">
+          <!-- Right Column: Interactive iPhone Demo (Shown first on mobile for immediate engagement) -->
+          <div class="lg:col-span-6 flex flex-col items-center order-1 lg:order-2">
+            <!-- Clear Demo Pill -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/15 border border-blue-400/25 text-xs font-medium text-blue-200 mb-4 text-center">
+              <span class="w-2 h-2 rounded-full bg-brandLight animate-pulse"></span>
+              <span>Demo interactiva · Toca cualquier botón para probar</span>
+            </div>
+
+            <!-- Mobile/Tablet Mode Toggle Pills -->
+            <div class="lg:hidden grid grid-cols-2 p-1 rounded-xl bg-white/[0.06] border border-white/[0.1] w-full max-w-[330px] mb-4">
+              <button type="button" data-mode="directa"
+                      class="mode-tab min-h-[44px] px-2.5 py-2 rounded-lg text-xs font-medium transition-all text-slate-300 hover:text-white">
+                Placa Directa ($400)
+              </button>
+              <button type="button" data-mode="kit"
+                      class="mode-tab min-h-[44px] px-2.5 py-2 rounded-lg text-xs font-medium transition-all bg-brand text-white shadow-sm">
+                Kit Landing ($600)
+              </button>
+            </div>
+
             <!-- Business Type Switcher (Visible only in Kit mode) -->
             <div id="business-switcher" class="flex flex-wrap justify-center gap-2 mb-5">
-              <button type="button" data-biz="unas" class="biz-tab px-3 py-1.5 rounded-full text-xs font-medium bg-white text-ink transition-colors">
+              <button type="button" data-biz="unas" class="biz-tab min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-ink transition-colors">
                 Estudio de Uñas
               </button>
-              <button type="button" data-biz="dental" class="biz-tab px-3 py-1.5 rounded-full text-xs font-medium bg-white/[0.08] text-slate-300 hover:text-white transition-colors">
+              <button type="button" data-biz="dental" class="biz-tab min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/[0.08] text-slate-300 hover:text-white transition-colors">
                 Consultorio Dental
               </button>
-              <button type="button" data-biz="cafe" class="biz-tab px-3 py-1.5 rounded-full text-xs font-medium bg-white/[0.08] text-slate-300 hover:text-white transition-colors">
+              <button type="button" data-biz="cafe" class="biz-tab min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/[0.08] text-slate-300 hover:text-white transition-colors">
                 Cafetería
               </button>
             </div>
 
             <!-- Minimalist iPhone Frame -->
-            <div class="w-full max-w-[300px] rounded-[36px] bg-[#161C2A] border-[6px] border-[#293347] p-3.5 shadow-2xl">
-              <!-- Speaker / Dynamic Island -->
+            <div id="phone-frame" class="w-full max-w-[316px] rounded-[38px] bg-[#161C2A] border-[6px] border-[#293347] p-3 shadow-2xl transition-all duration-300">
+              <!-- Dynamic Island -->
               <div class="w-20 h-4 bg-[#0B0F19] rounded-full mx-auto mb-3"></div>
 
-              <!-- Screen View A: Placa Directa ($400) -> Google Maps Review Modal -->
-              <div id="screen-directa" class="hidden bg-white text-ink rounded-[24px] p-5 min-h-[370px] flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 pb-3 border-b border-hairline">
-                    <span class="w-6 h-6 rounded-full bg-blue-50 text-brand font-bold text-xs flex items-center justify-center">G</span>
-                    <span class="text-xs font-semibold text-ink">Google Maps · Calificar</span>
-                  </div>
-                  <div class="mt-5 text-center">
-                    <p class="text-sm font-semibold text-ink">Tu Negocio en Morelia</p>
-                    <p class="text-xs text-slateBody mt-0.5">Comparte tu experiencia</p>
-                    <!-- Interactive 5 Stars -->
-                    <div class="flex items-center justify-center gap-1.5 my-4 text-amber-400">
-                      <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                      <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                      <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                      <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                      <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <!-- Phone Screen Container -->
+              <div class="bg-white text-ink rounded-[26px] overflow-hidden min-h-[410px] flex flex-col justify-between relative">
+
+                <!-- ======================================================= -->
+                <!-- SUB-VIEW 1: KIT HOME SCREEN ($600)                      -->
+                <!-- ======================================================= -->
+                <div id="view-kit-home" class="phone-view p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <!-- Brand Header -->
+                    <div class="text-center pb-4 border-b border-hairline">
+                      <div id="kit-avatar" class="w-12 h-12 rounded-2xl bg-ink text-white font-semibold text-sm flex items-center justify-center mx-auto mb-2.5 shadow-sm">
+                        MS
+                      </div>
+                      <p id="kit-name" class="text-sm font-bold text-ink">Muccas Nail Studio</p>
+                      <p id="kit-loc" class="text-[11px] text-slateBody mt-0.5">Morelia, Mich. · 4.9★ en Google</p>
                     </div>
-                    <div class="rounded-xl border border-hairline bg-surfaceLight p-3 text-left text-xs text-slateBody">
-                      "Excelente atención y servicio muy rápido, 100% recomendado..."
+
+                    <!-- Interactive Action Buttons -->
+                    <div class="mt-4 space-y-2.5">
+                      <button type="button" data-open-view="view-google"
+                              class="open-subview-btn w-full min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-brand text-white text-xs font-semibold hover:bg-blue-700 active:scale-[0.99] transition-all">
+                        <span>Califícanos en Google Maps</span>
+                        <span class="bg-white/20 px-2 py-0.5 rounded-md text-[11px]">5★</span>
+                      </button>
+
+                      <button type="button" data-open-view="view-wifi"
+                              class="open-subview-btn w-full min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-surfaceLight border border-hairline text-ink text-xs font-medium hover:bg-slate-100 active:scale-[0.99] transition-all">
+                        <span>Copiar clave Wi-Fi</span>
+                        <span class="text-[10px] font-semibold text-brand bg-blue-50 px-2 py-0.5 rounded-md">1 toque</span>
+                      </button>
+
+                      <button type="button" data-open-view="view-instagram"
+                              class="open-subview-btn w-full min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-surfaceLight border border-hairline text-ink text-xs font-medium hover:bg-slate-100 active:scale-[0.99] transition-all">
+                        <span id="kit-ig-label">Instagram · @muccas.nails</span>
+                        <span class="text-slateBody">→</span>
+                      </button>
+
+                      <button type="button" data-open-view="view-whatsapp"
+                              class="open-subview-btn w-full min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-surfaceLight border border-hairline text-ink text-xs font-medium hover:bg-slate-100 active:scale-[0.99] transition-all">
+                        <span id="kit-wa-label">Agendar por WhatsApp</span>
+                        <span class="text-emerald-600 font-semibold text-xs">●</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <p class="text-[10px] text-center text-slate-400 pt-4">Sistema de mostrador por Go-Vex</p>
+                </div>
+
+                <!-- ======================================================= -->
+                <!-- SUB-VIEW 2: GOOGLE MAPS REVIEW (DIRECTA $400 & KIT)     -->
+                <!-- ======================================================= -->
+                <div id="view-google" class="phone-view hidden p-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <!-- Top Bar (Back button shown only in Kit mode) -->
+                    <div class="flex items-center justify-between pb-3 border-b border-hairline">
+                      <button type="button" class="back-to-home-btn inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline min-h-[32px] pr-2">
+                        ← Volver
+                      </button>
+                      <span class="google-direct-badge hidden text-xs font-semibold text-ink">Google Maps</span>
+                      <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-surfaceLight border border-hairline text-slateBody">Vista ilustrativa</span>
+                    </div>
+
+                    <!-- Review Form -->
+                    <div id="google-form-box" class="mt-4 text-center">
+                      <div class="w-9 h-9 rounded-full bg-blue-50 text-brand font-bold text-sm flex items-center justify-center mx-auto mb-2">G</div>
+                      <p id="google-biz-name" class="text-sm font-bold text-ink">Muccas Nail Studio</p>
+                      <p class="text-[11px] text-slateBody mt-0.5">Toca las estrellas para calificar</p>
+
+                      <!-- Clickable 1-5 Stars -->
+                      <div id="star-rating" class="flex items-center justify-center gap-1 my-3.5">
+                        <button type="button" data-star="1" class="star-btn p-1 text-amber-400 transition-transform active:scale-90" aria-label="1 estrella">
+                          <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </button>
+                        <button type="button" data-star="2" class="star-btn p-1 text-amber-400 transition-transform active:scale-90" aria-label="2 estrellas">
+                          <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </button>
+                        <button type="button" data-star="3" class="star-btn p-1 text-amber-400 transition-transform active:scale-90" aria-label="3 estrellas">
+                          <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </button>
+                        <button type="button" data-star="4" class="star-btn p-1 text-amber-400 transition-transform active:scale-90" aria-label="4 estrellas">
+                          <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </button>
+                        <button type="button" data-star="5" class="star-btn p-1 text-amber-400 transition-transform active:scale-90" aria-label="5 estrellas">
+                          <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </button>
+                      </div>
+
+                      <div class="rounded-xl border border-hairline bg-surfaceLight p-3 text-left text-xs text-slateBody leading-relaxed">
+                        "Excelente atención y servicio muy rápido, 100% recomendado en Morelia."
+                      </div>
+                    </div>
+
+                    <!-- Confirmation State -->
+                    <div id="google-success-box" class="hidden mt-8 text-center space-y-2.5 px-2">
+                      <div class="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                      </div>
+                      <p class="text-sm font-bold text-ink">¡Gracias por tu reseña!</p>
+                      <p class="text-xs text-slateBody leading-relaxed">Así de rápido aparece una nueva calificación de 5★ en tu perfil de Google Maps.</p>
+                      <button type="button" id="reset-google-btn" class="text-xs font-semibold text-brand hover:underline pt-1">
+                        Probar de nuevo
+                      </button>
+                    </div>
+                  </div>
+
+                  <div id="google-submit-wrap" class="pt-4">
+                    <button type="button" id="publish-review-btn"
+                            class="w-full min-h-[44px] py-2.5 rounded-xl bg-brand text-white text-xs font-semibold hover:bg-blue-700 transition-colors">
+                      Publicar reseña
+                    </button>
+                  </div>
+                </div>
+
+                <!-- ======================================================= -->
+                <!-- SUB-VIEW 3: WI-FI COPY CARD (1 TOQUE)                   -->
+                <!-- ======================================================= -->
+                <div id="view-wifi" class="phone-view hidden p-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between pb-3 border-b border-hairline">
+                      <button type="button" class="back-to-home-btn inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline min-h-[32px] pr-2">
+                        ← Volver
+                      </button>
+                      <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-surfaceLight border border-hairline text-slateBody">Vista ilustrativa</span>
+                    </div>
+
+                    <div class="mt-5 text-center">
+                      <div class="w-11 h-11 rounded-2xl bg-blue-50 text-brand flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
+                      </div>
+                      <p class="text-sm font-bold text-ink">Wi-Fi para Clientes</p>
+                      <p class="text-[11px] text-slateBody mt-0.5">Copia la clave sin pedirla en mostrador</p>
+
+                      <div class="mt-4 rounded-xl bg-surfaceLight border border-hairline p-3.5 text-left space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                          <span class="text-slateBody">Red:</span>
+                          <span id="wifi-ssid" class="font-semibold text-ink">Muccas_Clientes_5G</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs pt-2 border-t border-hairline">
+                          <span class="text-slateBody">Clave:</span>
+                          <span id="wifi-pass" class="font-mono font-semibold text-ink">Muccas2026</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="pt-4 space-y-2">
+                    <button type="button" id="copy-wifi-btn"
+                            class="w-full min-h-[44px] py-2.5 px-3 rounded-xl bg-brand hover:bg-blue-700 text-white text-xs font-semibold transition-colors">
+                      Copiar contraseña
+                    </button>
+                    <p id="wifi-copied-msg" class="hidden text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg py-2 px-2.5 text-center">
+                      ✓ Clave copiada · Pégala en Ajustes &gt; Wi-Fi
+                    </p>
+                  </div>
+                </div>
+
+                <!-- ======================================================= -->
+                <!-- SUB-VIEW 4: MINI INSTAGRAM PROFILE                      -->
+                <!-- ======================================================= -->
+                <div id="view-instagram" class="phone-view hidden p-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between pb-3 border-b border-hairline">
+                      <button type="button" class="back-to-home-btn inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline min-h-[32px] pr-2">
+                        ← Volver
+                      </button>
+                      <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-surfaceLight border border-hairline text-slateBody">Vista ilustrativa</span>
+                    </div>
+
+                    <div class="mt-4">
+                      <div class="flex items-center gap-3">
+                        <div id="ig-avatar" class="w-12 h-12 rounded-full bg-ink text-white font-bold text-xs flex items-center justify-center shrink-0">MS</div>
+                        <div class="grid grid-cols-3 gap-2 text-center flex-1">
+                          <div>
+                            <p class="text-xs font-bold text-ink">148</p>
+                            <p class="text-[10px] text-slateBody">Posts</p>
+                          </div>
+                          <div>
+                            <p id="ig-followers" class="text-xs font-bold text-ink">2.4k</p>
+                            <p class="text-[10px] text-slateBody">Seguidores</p>
+                          </div>
+                          <div>
+                            <p class="text-xs font-bold text-ink">310</p>
+                            <p class="text-[10px] text-slateBody">Seguidos</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="mt-3">
+                        <p id="ig-handle" class="text-xs font-bold text-ink">@muccas.nails</p>
+                        <p id="ig-bio" class="text-[11px] text-slateBody mt-0.5">Estudio de uñas en Morelia · Citas por DM o WhatsApp</p>
+                      </div>
+
+                      <button type="button" id="ig-follow-btn"
+                              class="mt-3 w-full min-h-[38px] rounded-lg bg-brand text-white text-xs font-semibold hover:bg-blue-700 transition-colors">
+                        Seguir
+                      </button>
+
+                      <!-- Mini Grid Preview -->
+                      <div class="grid grid-cols-3 gap-1.5 mt-3.5">
+                        <div class="aspect-square rounded-md bg-slate-200 flex items-center justify-center text-[10px] font-medium text-slateBody">Foto 1</div>
+                        <div class="aspect-square rounded-md bg-blue-50 flex items-center justify-center text-[10px] font-medium text-brand">Trabajo</div>
+                        <div class="aspect-square rounded-md bg-slate-100 flex items-center justify-center text-[10px] font-medium text-slateBody">Reel</div>
+                      </div>
                     </div>
                   </div>
                 </div>
-                <div class="pt-4">
-                  <button type="button" data-feedback="Reseña enviada directo a tu perfil de Google Maps."
-                          class="demo-btn w-full py-2.5 rounded-xl bg-brand text-white text-xs font-semibold hover:bg-blue-700 transition-colors">
-                    Publicar reseña
-                  </button>
-                </div>
-              </div>
 
-              <!-- Screen View B: Kit Completo ($600) -> Custom Branded Landing Page -->
-              <div id="screen-kit" class="bg-white text-ink rounded-[24px] p-5 min-h-[370px] flex flex-col justify-between">
-                <div>
-                  <!-- Brand Header -->
-                  <div class="text-center pb-4 border-b border-hairline">
-                    <div id="kit-avatar" class="w-11 h-11 rounded-xl bg-ink text-white font-semibold text-sm flex items-center justify-center mx-auto mb-2">
-                      MS
+                <!-- ======================================================= -->
+                <!-- SUB-VIEW 5: MINI WHATSAPP CHAT                          -->
+                <!-- ======================================================= -->
+                <div id="view-whatsapp" class="phone-view hidden p-4 flex-1 flex flex-col justify-between bg-[#F0F4F8]">
+                  <div>
+                    <div class="flex items-center justify-between pb-2.5 border-b border-hairline">
+                      <button type="button" class="back-to-home-btn inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline min-h-[32px] pr-2">
+                        ← Volver
+                      </button>
+                      <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white border border-hairline text-slateBody">Vista ilustrativa</span>
                     </div>
-                    <p id="kit-name" class="text-sm font-semibold text-ink">Muccas Nail Studio</p>
-                    <p id="kit-loc" class="text-[11px] text-slateBody mt-0.5">Morelia, Mich. · 4.9 en Google</p>
+
+                    <div class="flex items-center gap-2 py-2.5">
+                      <div id="wa-avatar" class="w-8 h-8 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0">MS</div>
+                      <div>
+                        <p id="wa-biz-name" class="text-xs font-bold text-ink leading-tight">Muccas Nail Studio</p>
+                        <p class="text-[10px] text-emerald-700">En línea</p>
+                      </div>
+                    </div>
+
+                    <!-- Chat Messages -->
+                    <div id="wa-chat-log" class="space-y-2 mt-1 max-h-[190px] overflow-y-auto pr-1">
+                      <div class="bg-white rounded-xl rounded-tl-none px-3 py-2 text-[11px] text-ink shadow-sm max-w-[88%]">
+                        ¡Hola! Gracias por visitarnos. ¿En qué te podemos ayudar hoy?
+                      </div>
+                    </div>
                   </div>
 
-                  <!-- Action Links -->
-                  <div class="mt-4 space-y-2.5">
-                    <button type="button" data-feedback="Abriendo formulario directo de 5 estrellas en Google Maps."
-                            class="demo-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-brand text-white text-xs font-medium hover:bg-blue-700 transition-colors">
-                      <span>Califícanos en Google Maps</span>
-                      <span>5★</span>
-                    </button>
-
-                    <button type="button" id="wifi-demo-btn"
-                            class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-surfaceLight border border-hairline text-ink text-xs font-medium hover:bg-slate-100 transition-colors">
-                      <span id="kit-wifi">Conectar a Wi-Fi Clientes</span>
-                      <span id="wifi-badge" class="text-[10px] font-semibold text-brand">1 toque</span>
-                    </button>
-
-                    <button type="button" data-feedback="Abriendo perfil oficial de Instagram del negocio."
-                            class="demo-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-surfaceLight border border-hairline text-ink text-xs font-medium hover:bg-slate-100 transition-colors">
-                      <span id="kit-ig">Instagram · @muccas.nails</span>
-                      <span class="text-slateBody">→</span>
-                    </button>
-
-                    <button type="button" data-feedback="Abriendo chat directo de WhatsApp del negocio."
-                            class="demo-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-surfaceLight border border-hairline text-ink text-xs font-medium hover:bg-slate-100 transition-colors">
-                      <span id="kit-wa">Agendar por WhatsApp</span>
-                      <span class="text-emerald-600 font-semibold">●</span>
+                  <!-- Pre-filled Input + Simulated Send -->
+                  <div class="pt-3 flex items-center gap-1.5">
+                    <div id="wa-prefill-text" class="flex-1 bg-white border border-hairline rounded-xl px-2.5 py-2 text-[11px] text-slateBody truncate">
+                      Hola, quiero agendar mi próxima cita.
+                    </div>
+                    <button type="button" id="wa-sim-send"
+                            class="min-h-[38px] px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shrink-0 transition-colors">
+                      Enviar
                     </button>
                   </div>
                 </div>
 
-                <p class="text-[10px] text-center text-slate-400 pt-3">Sistema de mostrador por Go-Vex</p>
               </div>
             </div>
 
-            <!-- Inline Interactive Feedback Pill -->
-            <p id="phone-feedback" class="mt-3 text-xs text-slate-300 h-5 text-center transition-opacity opacity-0">
-              Listo
-            </p>
+            <!-- Subtle NFC Tap Simulator Button -->
+            <button type="button" id="sim-nfc-btn"
+                    class="mt-4 min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.07] hover:bg-white/[0.12] border border-white/[0.14] text-xs font-medium text-slate-200 transition-colors">
+              <svg class="w-4 h-4 text-brandLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0"/></svg>
+              <span>Simular toque NFC</span>
+            </button>
           </div>
         </div>
       </div>
@@ -362,22 +642,22 @@
     <!-- =================================================================== -->
     <!-- 5. PRICING / PACKAGES SECTION (#paquetes)                           -->
     <!-- =================================================================== -->
-    <section id="paquetes" class="py-20 lg:py-28 bg-white">
+    <section id="paquetes" class="py-16 sm:py-20 lg:py-28 bg-white">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-14">
+        <div class="max-w-2xl mb-10 sm:mb-14">
           <p class="text-xs font-semibold uppercase tracking-widest text-brand mb-2">Paquetes</p>
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tracking-editorial">
-            Precios claros. Pago único.
+            Elige el nivel de solución que necesita tu negocio.
           </h2>
           <p class="text-sm sm:text-base text-slateBody mt-3 leading-[1.6]">
             Sin letras chiquitas ni mensualidades. Configuramos todo por ti y entregamos personalmente en Morelia.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
 
           <!-- Card 1: BÁSICO / ENTRADA ($400) -->
-          <div class="rounded-2xl bg-white border border-hairline p-7 flex flex-col justify-between">
+          <div class="rounded-2xl bg-white border border-hairline p-6 sm:p-7 flex flex-col justify-between">
             <div>
               <p class="text-xs font-semibold uppercase tracking-wider text-slateBody">Entrada</p>
               <h3 class="text-xl font-bold text-ink tracking-tighter2 mt-2">Placa NFC + QR Directa</h3>
@@ -416,22 +696,22 @@
 
             <div class="mt-8">
               <a href="#" data-wa-msg="Hola Go-Vex, me interesa la Placa NFC + QR Directa ($400 MXN pago único) instalada en mi local en Morelia."
-                 class="wa-link w-full inline-flex items-center justify-center bg-surfaceLight hover:bg-slate-200/70 text-ink text-sm font-medium py-3 px-4 rounded-xl border border-hairline transition-colors">
+                 class="wa-link w-full min-h-[48px] inline-flex items-center justify-center bg-surfaceLight hover:bg-slate-200/70 text-ink text-sm font-medium py-3 px-4 rounded-xl border border-hairline transition-colors">
                 Pedir Placa Directa ($400)
               </a>
             </div>
           </div>
 
           <!-- Card 2: RECOMENDADO ($600) -->
-          <div class="rounded-2xl bg-white border-2 border-brand p-7 flex flex-col justify-between shadow-[0_20px_50px_-24px_rgba(37,99,235,0.22)] relative">
-            <span class="absolute -top-3 left-7 px-3 py-0.5 rounded-full bg-brand text-white text-[11px] font-semibold tracking-wide">
+          <div class="rounded-2xl bg-white border-2 border-brand p-6 sm:p-7 flex flex-col justify-between shadow-[0_20px_50px_-24px_rgba(37,99,235,0.22)] relative">
+            <span class="absolute -top-3 left-6 sm:left-7 px-3 py-0.5 rounded-full bg-brand text-white text-[11px] font-semibold tracking-wide">
               Más elegido
             </span>
             <div>
               <p class="text-xs font-semibold uppercase tracking-wider text-brand">Recomendado</p>
               <h3 class="text-xl font-bold text-ink tracking-tighter2 mt-2">Kit de Mostrador Completo</h3>
               <p class="text-sm text-slateBody mt-2 leading-[1.55]">
-                Placa física + página web personalizada con tu marca. Resuelve reseñas, Wi-Fi y redes en un solo lugar.
+                Placa física + página web personalizada con tu marca. Resuelve reseñas, clave Wi-Fi y redes en un solo lugar.
               </p>
 
               <div class="mt-6 pb-6 border-b border-hairline flex items-baseline gap-2">
@@ -454,7 +734,7 @@
                 </li>
                 <li class="flex items-start gap-2.5">
                   <svg class="w-4 h-4 text-brand shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                  <span>Acceso a tu red Wi-Fi (deja de dictar la clave)</span>
+                  <span>Botón para copiar la clave de tu Wi-Fi al instante (deja de dictarla)</span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <svg class="w-4 h-4 text-brand shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
@@ -469,14 +749,14 @@
 
             <div class="mt-8">
               <a href="#" data-wa-msg="Hola Go-Vex, quiero pedir el Kit de Mostrador Completo ($600 MXN pago único) con placa y página personalizada en Morelia."
-                 class="wa-link w-full inline-flex items-center justify-center bg-brand hover:bg-blue-700 text-white text-sm font-medium py-3 px-4 rounded-xl transition-colors">
+                 class="wa-link w-full min-h-[48px] inline-flex items-center justify-center bg-brand hover:bg-blue-700 text-white text-sm font-medium py-3 px-4 rounded-xl transition-colors">
                 Pedir Kit Completo ($600)
               </a>
             </div>
           </div>
 
           <!-- Card 3: SIN MOSTRADOR ($350) -->
-          <div class="rounded-2xl bg-white border border-hairline p-7 flex flex-col justify-between">
+          <div class="rounded-2xl bg-white border border-hairline p-6 sm:p-7 flex flex-col justify-between md:col-span-2 lg:col-span-1">
             <div>
               <p class="text-xs font-semibold uppercase tracking-wider text-slateBody">Sin mostrador</p>
               <h3 class="text-xl font-bold text-ink tracking-tighter2 mt-2">Tarjeta Digital Profesional</h3>
@@ -511,7 +791,7 @@
 
             <div class="mt-8">
               <a href="#" data-wa-msg="Hola Go-Vex, me interesa la Tarjeta Digital Profesional ($350 MXN pago único)."
-                 class="wa-link w-full inline-flex items-center justify-center bg-surfaceLight hover:bg-slate-200/70 text-ink text-sm font-medium py-3 px-4 rounded-xl border border-hairline transition-colors">
+                 class="wa-link w-full min-h-[48px] inline-flex items-center justify-center bg-surfaceLight hover:bg-slate-200/70 text-ink text-sm font-medium py-3 px-4 rounded-xl border border-hairline transition-colors">
                 Pedir Tarjeta Digital ($350)
               </a>
             </div>
@@ -532,9 +812,9 @@
     <!-- =================================================================== -->
     <!-- 6. CORPORATE SECTION ("Nosotros")                                   -->
     <!-- =================================================================== -->
-    <section id="nosotros" class="py-20 lg:py-24 bg-surfaceLight border-y border-hairline">
+    <section id="nosotros" class="py-16 sm:py-20 lg:py-24 bg-surfaceLight border-y border-hairline">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start">
           <!-- Left Column: Quiénes somos -->
           <div class="lg:col-span-5 space-y-4">
             <p class="text-xs font-semibold uppercase tracking-widest text-brand">Nosotros</p>
@@ -547,7 +827,7 @@
           </div>
 
           <!-- Right Column: Misión & Visión Stacked Cards -->
-          <div class="lg:col-span-7 space-y-5">
+          <div class="lg:col-span-7 space-y-4 sm:space-y-5">
             <div class="rounded-2xl bg-white border border-hairline p-6 sm:p-7">
               <h3 class="text-base font-semibold text-ink">Misión</h3>
               <p class="text-sm text-slateBody mt-2 leading-[1.6]">
@@ -568,9 +848,9 @@
     <!-- =================================================================== -->
     <!-- 7. FAQ ACCORDION                                                    -->
     <!-- =================================================================== -->
-    <section id="preguntas" class="py-20 lg:py-24 bg-white">
+    <section id="preguntas" class="py-16 sm:py-20 lg:py-24 bg-white">
       <div class="max-w-[760px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-10">
+        <div class="mb-8 sm:mb-10">
           <p class="text-xs font-semibold uppercase tracking-widest text-brand mb-2">Preguntas frecuentes</p>
           <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-editorial">
             Dudas comunes antes de pedir tu placa.
@@ -580,7 +860,7 @@
         <div class="divide-y divide-hairline border-y border-hairline">
           <!-- FAQ 1 -->
           <div class="faq-item">
-            <button type="button" class="faq-btn w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:text-brand transition-colors">
+            <button type="button" class="faq-btn w-full min-h-[52px] py-4 sm:py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:text-brand transition-colors">
               <span>¿De verdad no cobran mensualidad ni anualidad?</span>
               <span class="faq-icon text-slateBody text-xl leading-none shrink-0">+</span>
             </button>
@@ -591,7 +871,7 @@
 
           <!-- FAQ 2 -->
           <div class="faq-item">
-            <button type="button" class="faq-btn w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:text-brand transition-colors">
+            <button type="button" class="faq-btn w-full min-h-[52px] py-4 sm:py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:text-brand transition-colors">
               <span>¿Funciona con cualquier celular (iPhone y Android)?</span>
               <span class="faq-icon text-slateBody text-xl leading-none shrink-0">+</span>
             </button>
@@ -602,18 +882,18 @@
 
           <!-- FAQ 3 -->
           <div class="faq-item">
-            <button type="button" class="faq-btn w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:text-brand transition-colors">
+            <button type="button" class="faq-btn w-full min-h-[52px] py-4 sm:py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:text-brand transition-colors">
               <span>¿Cuál es la diferencia real entre la placa de $400 y el kit de $600?</span>
               <span class="faq-icon text-slateBody text-xl leading-none shrink-0">+</span>
             </button>
             <div class="faq-content hidden pb-5 text-sm text-slateBody leading-[1.6]">
-              La placa de $400 abre directamente tu perfil de reseñas en Google Maps. El kit de $600 incluye esa misma placa física pero conectada a una página web personalizada con tu marca, donde tus clientes ven tus reseñas de Google, se conectan a tu Wi-Fi y abren tus redes sociales desde un solo lugar.
+              La placa de $400 abre directamente tu perfil de reseñas en Google Maps. El kit de $600 incluye esa misma placa física pero conectada a una página web personalizada con tu marca, donde tus clientes ven tus reseñas de Google, copian tu clave de Wi-Fi en 1 toque y abren tus redes sociales desde un solo lugar.
             </div>
           </div>
 
           <!-- FAQ 4 -->
           <div class="faq-item">
-            <button type="button" class="faq-btn w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:text-brand transition-colors">
+            <button type="button" class="faq-btn w-full min-h-[52px] py-4 sm:py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:text-brand transition-colors">
               <span>¿Cómo es el proceso de entrega y pago en Morelia?</span>
               <span class="faq-icon text-slateBody text-xl leading-none shrink-0">+</span>
             </button>
@@ -624,7 +904,7 @@
 
           <!-- FAQ 5 -->
           <div class="faq-item">
-            <button type="button" class="faq-btn w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:text-brand transition-colors">
+            <button type="button" class="faq-btn w-full min-h-[52px] py-4 sm:py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:text-brand transition-colors">
               <span>¿Qué pasa si cambio mi clave de Wi-Fi o mis redes después?</span>
               <span class="faq-icon text-slateBody text-xl leading-none shrink-0">+</span>
             </button>
@@ -639,8 +919,8 @@
     <!-- =================================================================== -->
     <!-- 8. FINAL CTA BANNER                                                 -->
     <!-- =================================================================== -->
-    <section class="pb-20 px-4 sm:px-6 lg:px-8 bg-white">
-      <div class="max-w-5xl mx-auto rounded-2xl bg-ink border border-slate-800 px-6 py-12 sm:px-12 sm:py-14 text-center">
+    <section class="pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 bg-white">
+      <div class="max-w-5xl mx-auto rounded-2xl bg-ink border border-slate-800 px-6 py-10 sm:px-12 sm:py-14 text-center">
         <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-editorial">
           Moderniza tu mostrador esta misma semana.
         </h2>
@@ -649,7 +929,7 @@
         </p>
         <div class="mt-7">
           <a href="#" data-wa-msg="Hola Go-Vex, quiero ver un ejemplo real y cotizar una placa para mi negocio en Morelia."
-             class="wa-link inline-flex items-center justify-center gap-2.5 bg-brand hover:bg-blue-600 text-white text-sm font-medium px-6 py-3.5 rounded-xl transition-colors">
+             class="wa-link w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 bg-brand hover:bg-blue-600 text-white text-sm font-medium px-6 py-3.5 rounded-xl transition-colors">
             <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2C6.512 2 2.022 6.489 2.022 12.008c0 1.763.46 3.485 1.335 5.002L2 22l5.118-1.341a9.967 9.967 0 004.913 1.292h.004c5.518 0 10.008-4.489 10.008-10.008C22.043 6.489 17.55 2 12.031 2zm5.828 14.132c-.246.693-1.425 1.326-1.976 1.409-.506.076-1.163.108-1.878-.119-.435-.138-.993-.323-1.709-.632-3.008-1.298-4.972-4.337-5.122-4.537-.15-.2-1.224-1.629-1.224-3.108 0-1.479.774-2.206 1.049-2.506.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.515.25.6.85 2.077.925 2.227.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.778 1.284 1.671 2.08 1.148 1.024 2.116 1.341 2.416 1.491.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.418z"/></svg>
             <span>Escribir por WhatsApp (443 479 6559)</span>
           </a>
@@ -659,9 +939,9 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- 9. MINIMAL FOOTER                                                     -->
+  <!-- 9. MINIMAL FOOTER (EXTRA BOTTOM PADDING ON MOBILE FOR STICKY BAR)     -->
   <!-- ===================================================================== -->
-  <footer class="bg-surfaceLight border-t border-hairline py-10">
+  <footer class="bg-surfaceLight border-t border-hairline pt-10 pb-24 md:pb-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-2.5">
         <svg width="24" height="24" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -682,6 +962,21 @@
       </div>
     </div>
   </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 10. STICKY MOBILE-ONLY BOTTOM ACTION BAR                              -->
+  <!-- ===================================================================== -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-hairline px-4 py-2.5 flex items-center gap-2.5 shadow-[0_-8px_24px_rgba(11,15,25,0.06)]">
+    <a href="#como-funciona"
+       class="flex-1 min-h-[44px] inline-flex items-center justify-center rounded-xl border border-hairline bg-surfaceLight text-ink text-xs font-semibold">
+      Probar demo
+    </a>
+    <a href="#" data-wa-msg="Hola Go-Vex, quiero cotizar una placa NFC/QR para mi negocio en Morelia."
+       class="wa-link flex-[1.35] min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand text-white text-xs font-semibold">
+      <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2C6.512 2 2.022 6.489 2.022 12.008c0 1.763.46 3.485 1.335 5.002L2 22l5.118-1.341a9.967 9.967 0 004.913 1.292h.004c5.518 0 10.008-4.489 10.008-10.008C22.043 6.489 17.55 2 12.031 2zm5.828 14.132c-.246.693-1.425 1.326-1.976 1.409-.506.076-1.163.108-1.878-.119-.435-.138-.993-.323-1.709-.632-3.008-1.298-4.972-4.337-5.122-4.537-.15-.2-1.224-1.629-1.224-3.108 0-1.479.774-2.206 1.049-2.506.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.515.25.6.85 2.077.925 2.227.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.778 1.284 1.671 2.08 1.148 1.024 2.116 1.341 2.416 1.491.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.418z"/></svg>
+      <span>Cotizar por WhatsApp</span>
+    </a>
+  </div>
 
   <!-- ===================================================================== -->
   <!-- VANILLA JAVASCRIPT                                                    -->
@@ -708,119 +1003,276 @@
         link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
       });
 
-      // 3. Interactive Phone Preview (Directa vs Kit + 3 Business Types)
-      const modeTabs = document.querySelectorAll(".mode-tab");
-      const screenDirecta = document.getElementById("screen-directa");
-      const screenKit = document.getElementById("screen-kit");
-      const bizSwitcher = document.getElementById("business-switcher");
-      const feedbackEl = document.getElementById("phone-feedback");
-      let feedbackTimer = null;
+      // 3. Interactive Demo State & Data
+      let currentMode = "kit"; // "kit" | "directa"
+      let currentBizKey = "unas";
+      let isFollowing = false;
 
-      function showFeedback(text) {
-        feedbackEl.textContent = text;
-        feedbackEl.classList.remove("opacity-0");
-        feedbackEl.classList.add("opacity-100");
-        clearTimeout(feedbackTimer);
-        feedbackTimer = setTimeout(() => {
-          feedbackEl.classList.remove("opacity-100");
-          feedbackEl.classList.add("opacity-0");
-        }, 2500);
-      }
-
-      modeTabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          const mode = tab.getAttribute("data-mode");
-          modeTabs.forEach((t) => {
-            const active = t.getAttribute("data-mode") === mode;
-            t.className = active
-              ? "mode-tab flex-1 sm:flex-none px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-brand text-white shadow-sm"
-              : "mode-tab flex-1 sm:flex-none px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-300 hover:text-white";
-          });
-
-          if (mode === "directa") {
-            screenDirecta.classList.remove("hidden");
-            screenKit.classList.add("hidden");
-            bizSwitcher.classList.add("hidden");
-          } else {
-            screenDirecta.classList.add("hidden");
-            screenKit.classList.remove("hidden");
-            bizSwitcher.classList.remove("hidden");
-          }
-        });
-      });
-
-      // Business profiles for Kit preview
       const bizData = {
         unas: {
           avatar: "MS",
           name: "Muccas Nail Studio",
-          loc: "Morelia, Mich. · 4.9 en Google",
-          wifi: "Conectar a Wi-Fi Clientes",
-          ig: "Instagram · @muccas.nails",
-          wa: "Agendar por WhatsApp"
+          loc: "Morelia, Mich. · 4.9★ en Google",
+          igHandle: "@muccas.nails",
+          igLabel: "Instagram · @muccas.nails",
+          igBio: "Estudio de uñas en Morelia · Citas por DM o WhatsApp",
+          igFollowers: "2.4k",
+          waLabel: "Agendar por WhatsApp",
+          waPrefill: "Hola, quiero agendar mi próxima cita de uñas.",
+          wifiSsid: "Muccas_Clientes_5G",
+          wifiPass: "Muccas2026"
         },
         dental: {
           avatar: "CD",
           name: "Clínica Dental Las Américas",
-          loc: "Morelia, Mich. · 5.0 en Google",
-          wifi: "Wi-Fi Sala de Espera",
-          ig: "Instagram · @dental.americas",
-          wa: "Agendar valoración"
+          loc: "Morelia, Mich. · 5.0★ en Google",
+          igHandle: "@dental.americas",
+          igLabel: "Instagram · @dental.americas",
+          igBio: "Odontología estética y ortodoncia en Morelia.",
+          igFollowers: "1.8k",
+          waLabel: "Agendar valoración",
+          waPrefill: "Hola, quisiera agendar una cita de valoración dental.",
+          wifiSsid: "Dental_SalaEspera",
+          wifiPass: "Sonrisa2026"
         },
         cafe: {
           avatar: "BC",
           name: "Boreal Café de Barra",
-          loc: "Centro, Morelia · 4.8 en Google",
-          wifi: "Wi-Fi Boreal Gratis",
-          ig: "Instagram · @borealcafe.mlm",
-          wa: "Pedir para llevar"
+          loc: "Centro, Morelia · 4.8★ en Google",
+          igHandle: "@borealcafe.mlm",
+          igLabel: "Instagram · @borealcafe.mlm",
+          igBio: "Café de especialidad y panadería artesanal en Morelia.",
+          igFollowers: "4.1k",
+          waLabel: "Pedir para llevar",
+          waPrefill: "Hola, quiero hacer un pedido de café para recoger.",
+          wifiSsid: "Boreal_WiFi_Gratis",
+          wifiPass: "CafeMorelia26"
         }
       };
 
-      const kitAvatar = document.getElementById("kit-avatar");
-      const kitName = document.getElementById("kit-name");
-      const kitLoc = document.getElementById("kit-loc");
-      const kitWifi = document.getElementById("kit-wifi");
-      const kitIg = document.getElementById("kit-ig");
-      const kitWa = document.getElementById("kit-wa");
-      const wifiBadge = document.getElementById("wifi-badge");
+      const modeTabs = document.querySelectorAll(".mode-tab");
+      const bizSwitcher = document.getElementById("business-switcher");
+      const phoneViews = document.querySelectorAll(".phone-view");
+      const phoneFrame = document.getElementById("phone-frame");
 
+      // Helper to show a specific view inside the phone
+      function showPhoneView(viewId) {
+        phoneViews.forEach((v) => {
+          if (v.id === viewId) {
+            v.classList.remove("hidden");
+          } else {
+            v.classList.add("hidden");
+          }
+        });
+
+        // In Directa mode, hide "Volver" on Google view and show "Google Maps" title
+        const googleBackBtn = document.querySelector("#view-google .back-to-home-btn");
+        const googleDirectBadge = document.querySelector("#view-google .google-direct-badge");
+        if (currentMode === "directa") {
+          googleBackBtn.classList.add("hidden");
+          googleDirectBadge.classList.remove("hidden");
+        } else {
+          googleBackBtn.classList.remove("hidden");
+          googleDirectBadge.classList.add("hidden");
+        }
+      }
+
+      // Reset interactive sub-view states
+      function resetSubViewStates() {
+        // Google review
+        document.getElementById("google-form-box").classList.remove("hidden");
+        document.getElementById("google-submit-wrap").classList.remove("hidden");
+        document.getElementById("google-success-box").classList.add("hidden");
+        setStars(5);
+
+        // Wi-Fi copied state
+        const copyBtn = document.getElementById("copy-wifi-btn");
+        copyBtn.textContent = "Copiar contraseña";
+        copyBtn.className = "w-full min-h-[44px] py-2.5 px-3 rounded-xl bg-brand hover:bg-blue-700 text-white text-xs font-semibold transition-colors";
+        document.getElementById("wifi-copied-msg").classList.add("hidden");
+
+        // Instagram follow
+        isFollowing = false;
+        const followBtn = document.getElementById("ig-follow-btn");
+        followBtn.textContent = "Seguir";
+        followBtn.className = "mt-3 w-full min-h-[38px] rounded-lg bg-brand text-white text-xs font-semibold hover:bg-blue-700 transition-colors";
+
+        // WhatsApp chat log
+        const chatLog = document.getElementById("wa-chat-log");
+        chatLog.innerHTML = `<div class="bg-white rounded-xl rounded-tl-none px-3 py-2 text-[11px] text-ink shadow-sm max-w-[88%]">¡Hola! Gracias por visitarnos. ¿En qué te podemos ayudar hoy?</div>`;
+      }
+
+      function applyBusinessData(key) {
+        currentBizKey = key;
+        const d = bizData[key];
+        if (!d) return;
+
+        document.getElementById("kit-avatar").textContent = d.avatar;
+        document.getElementById("kit-name").textContent = d.name;
+        document.getElementById("kit-loc").textContent = d.loc;
+        document.getElementById("kit-ig-label").textContent = d.igLabel;
+        document.getElementById("kit-wa-label").textContent = d.waLabel;
+
+        document.getElementById("google-biz-name").textContent = currentMode === "directa" ? "Tu Negocio en Morelia" : d.name;
+        document.getElementById("wifi-ssid").textContent = d.wifiSsid;
+        document.getElementById("wifi-pass").textContent = d.wifiPass;
+
+        document.getElementById("ig-avatar").textContent = d.avatar;
+        document.getElementById("ig-handle").textContent = d.igHandle;
+        document.getElementById("ig-bio").textContent = d.igBio;
+        document.getElementById("ig-followers").textContent = d.igFollowers;
+
+        document.getElementById("wa-avatar").textContent = d.avatar;
+        document.getElementById("wa-biz-name").textContent = d.name;
+        document.getElementById("wa-prefill-text").textContent = d.waPrefill;
+
+        resetSubViewStates();
+      }
+
+      // Sync Mode Tabs (Desktop + Mobile)
+      function setMode(mode) {
+        currentMode = mode;
+        modeTabs.forEach((t) => {
+          const active = t.getAttribute("data-mode") === mode;
+          const isDesktop = t.closest(".hidden.lg\\:inline-flex") !== null;
+          if (active) {
+            t.className = isDesktop
+              ? "mode-tab min-h-[44px] px-4 py-2 rounded-lg text-sm font-medium transition-all bg-brand text-white shadow-sm"
+              : "mode-tab min-h-[44px] px-2.5 py-2 rounded-lg text-xs font-medium transition-all bg-brand text-white shadow-sm";
+          } else {
+            t.className = isDesktop
+              ? "mode-tab min-h-[44px] px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-300 hover:text-white"
+              : "mode-tab min-h-[44px] px-2.5 py-2 rounded-lg text-xs font-medium transition-all text-slate-300 hover:text-white";
+          }
+        });
+
+        applyBusinessData(currentBizKey);
+
+        if (mode === "directa") {
+          bizSwitcher.classList.add("hidden");
+          showPhoneView("view-google");
+        } else {
+          bizSwitcher.classList.remove("hidden");
+          showPhoneView("view-kit-home");
+        }
+      }
+
+      modeTabs.forEach((tab) => {
+        tab.addEventListener("click", () => setMode(tab.getAttribute("data-mode")));
+      });
+
+      // Business Switcher Tabs
       document.querySelectorAll(".biz-tab").forEach((btn) => {
         btn.addEventListener("click", () => {
           const key = btn.getAttribute("data-biz");
-          const data = bizData[key];
-          if (!data) return;
-
           document.querySelectorAll(".biz-tab").forEach((b) => {
             const active = b.getAttribute("data-biz") === key;
             b.className = active
-              ? "biz-tab px-3 py-1.5 rounded-full text-xs font-medium bg-white text-ink transition-colors"
-              : "biz-tab px-3 py-1.5 rounded-full text-xs font-medium bg-white/[0.08] text-slate-300 hover:text-white transition-colors";
+              ? "biz-tab min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-ink transition-colors"
+              : "biz-tab min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/[0.08] text-slate-300 hover:text-white transition-colors";
           });
-
-          kitAvatar.textContent = data.avatar;
-          kitName.textContent = data.name;
-          kitLoc.textContent = data.loc;
-          kitWifi.textContent = data.wifi;
-          kitIg.textContent = data.ig;
-          kitWa.textContent = data.wa;
-          wifiBadge.textContent = "1 toque";
-          wifiBadge.className = "text-[10px] font-semibold text-brand";
+          applyBusinessData(key);
+          showPhoneView("view-kit-home");
         });
       });
 
-      // Interactive Wi-Fi button inside phone
-      document.getElementById("wifi-demo-btn").addEventListener("click", () => {
-        wifiBadge.textContent = "Conectado";
-        wifiBadge.className = "text-[10px] font-semibold text-emerald-600";
-        showFeedback("Red Wi-Fi copiada y conectada sin dictar la clave.");
-      });
-
-      // Other demo buttons inside phone
-      document.querySelectorAll(".demo-btn").forEach((btn) => {
+      // Open Sub-views from Kit Home
+      document.querySelectorAll(".open-subview-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          showFeedback(btn.getAttribute("data-feedback"));
+          const target = btn.getAttribute("data-open-view");
+          showPhoneView(target);
         });
+      });
+
+      // Back to Kit Home
+      document.querySelectorAll(".back-to-home-btn").forEach((btn) => {
+        btn.addEventListener("click", () => showPhoneView("view-kit-home"));
+      });
+
+      // Interactive Google Stars
+      const starBtns = document.querySelectorAll(".star-btn");
+      function setStars(count) {
+        starBtns.forEach((btn) => {
+          const val = parseInt(btn.getAttribute("data-star"), 10);
+          if (val <= count) {
+            btn.classList.add("text-amber-400");
+            btn.classList.remove("text-slate-200");
+          } else {
+            btn.classList.remove("text-amber-400");
+            btn.classList.add("text-slate-200");
+          }
+        });
+      }
+      starBtns.forEach((btn) => {
+        btn.addEventListener("click", () => setStars(parseInt(btn.getAttribute("data-star"), 10)));
+      });
+
+      // Publish Review Confirmation
+      document.getElementById("publish-review-btn").addEventListener("click", () => {
+        document.getElementById("google-form-box").classList.add("hidden");
+        document.getElementById("google-submit-wrap").classList.add("hidden");
+        document.getElementById("google-success-box").classList.remove("hidden");
+      });
+      document.getElementById("reset-google-btn").addEventListener("click", () => {
+        document.getElementById("google-form-box").classList.remove("hidden");
+        document.getElementById("google-submit-wrap").classList.remove("hidden");
+        document.getElementById("google-success-box").classList.add("hidden");
+      });
+
+      // Working Wi-Fi Password Copy (iFrame-safe using execCommand)
+      document.getElementById("copy-wifi-btn").addEventListener("click", () => {
+        const password = document.getElementById("wifi-pass").textContent;
+        const tempInput = document.createElement("textarea");
+        tempInput.value = password;
+        tempInput.style.position = "fixed";
+        tempInput.style.opacity = "0";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand("copy");
+        } catch (err) {
+          // Fallback silent
+        }
+        document.body.removeChild(tempInput);
+
+        const copyBtn = document.getElementById("copy-wifi-btn");
+        copyBtn.textContent = "✓ Contraseña copiada";
+        copyBtn.className = "w-full min-h-[44px] py-2.5 px-3 rounded-xl bg-emerald-600 text-white text-xs font-semibold transition-colors";
+        document.getElementById("wifi-copied-msg").classList.remove("hidden");
+      });
+
+      // Instagram Follow Toggle
+      document.getElementById("ig-follow-btn").addEventListener("click", (e) => {
+        isFollowing = !isFollowing;
+        const btn = e.currentTarget;
+        if (isFollowing) {
+          btn.textContent = "Siguiendo ✓";
+          btn.className = "mt-3 w-full min-h-[38px] rounded-lg bg-surfaceLight border border-hairline text-ink text-xs font-semibold transition-colors";
+        } else {
+          btn.textContent = "Seguir";
+          btn.className = "mt-3 w-full min-h-[38px] rounded-lg bg-brand text-white text-xs font-semibold hover:bg-blue-700 transition-colors";
+        }
+      });
+
+      // WhatsApp Simulated Send
+      document.getElementById("wa-sim-send").addEventListener("click", () => {
+        const chatLog = document.getElementById("wa-chat-log");
+        const prefill = document.getElementById("wa-prefill-text").textContent;
+        const bubble = document.createElement("div");
+        bubble.className = "bg-emerald-600 text-white rounded-xl rounded-tr-none px-3 py-2 text-[11px] shadow-sm max-w-[88%] ml-auto";
+        bubble.textContent = prefill;
+        chatLog.appendChild(bubble);
+        chatLog.scrollTop = chatLog.scrollHeight;
+      });
+
+      // Simulate NFC Tap Pulse
+      document.getElementById("sim-nfc-btn").addEventListener("click", () => {
+        phoneFrame.classList.add("ring-4", "ring-brandLight/60", "scale-[1.02]");
+        resetSubViewStates();
+        showPhoneView(currentMode === "directa" ? "view-google" : "view-kit-home");
+        setTimeout(() => {
+          phoneFrame.classList.remove("ring-4", "ring-brandLight/60", "scale-[1.02]");
+        }, 420);
       });
 
       // 4. FAQ Accordion

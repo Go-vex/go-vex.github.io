@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Gala Cosmetics | Perfil Digital NFC & QR</title>
+  <meta name="description" content="Conecta con Gala Cosmetics en Morelia, Michoacán. Consulta nuestro catálogo, ubicación, horarios y déjanos tu reseña en Google en un solo toque." />
+  <meta name="theme-color" content="#2D050E" />
+
+  <!-- ===================================================================== -->
+  <!-- VISTA PREVIA GRANDE EN WHATSAPP / REDES (Imagen 1200x630px < 300KB)   -->
+  <!-- ===================================================================== -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Gala Cosmetics · Perfil Digital" />
+  <meta property="og:description" content="Catálogo, ubicación, redes sociales y reseñas en Google en un toque." />
+  <meta property="og:url" content="https://TU-USUARIO.github.io/gala-cosmetics/" />
+  <meta property="og:image" content="https://TU-USUARIO.github.io/gala-cosmetics/preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gala Cosmetics · Perfil Digital" />
+  <meta name="twitter:description" content="Catálogo, ubicación, redes sociales y reseñas en Google en un toque." />
+  <meta name="twitter:image" content="https://TU-USUARIO.github.io/gala-cosmetics/preview.jpg" />
+
+  <!-- Google Fonts: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            outerBg: '#E7E4DD',
+            canvas: '#F7F6F2',
+            obsidian: '#111827',
+            midnight: '#0F172A',
+            slateDark: '#1E293B',
+            muted: '#6B7280',
+            inkSoft: '#4B5563',
+            cardBorder: '#E5E7EB',
+            brandPrimary: '#9E1030',
+            brandHover: '#820D27',
+            brandLight: '#BE183C',
+            iconTint: '#FDF2F4',
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          letterSpacing: {
+            editorial: '-0.025em',
+          },
+          boxShadow: {
+            card: '0 12px 32px -8px rgba(17, 24, 39, 0.08), 0 2px 6px -1px rgba(17, 24, 39, 0.04)',
+            cardHover: '0 16px 38px -8px rgba(17, 24, 39, 0.12), 0 4px 10px -2px rgba(17, 24, 39, 0.05)',
+            pill: '0 8px 22px -6px rgba(15, 23, 42, 0.38)',
+            brandGlow: '0 10px 22px -5px rgba(7, 94, 84, 0.40)',
+            sheet: '0 -16px 48px -12px rgba(17, 24, 39, 0.24)',
+          },
+          keyframes: {
+            sheenSweep: {
+              '0%': { transform: 'translateX(-160%) skewX(-22deg)' },
+              '38%, 100%': { transform: 'translateX(360%) skewX(-22deg)' },
+            },
+          },
+          animation: {
+            sheen: 'sheenSweep 4.2s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    #app-shell {
+      opacity: 0;
+      transform: scale(0.985);
+      filter: blur(6px);
+      transition:
+        opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .app-ready #app-shell {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .app-ready .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-outerBg sm:py-8 min-h-screen flex justify-center items-start font-sans text-obsidian antialiased tracking-editorial selection:bg-brandPrimary selection:text-white overflow-x-hidden">
+
+  <!-- CONTENEDOR MÓVIL PRINCIPAL -->
+  <div id="app-shell" class="relative w-full max-w-[430px] min-h-screen sm:min-h-[840px] bg-canvas sm:rounded-[40px] sm:shadow-[0_28px_80px_-16px_rgba(17,24,39,0.24)] overflow-x-hidden flex flex-col justify-between">
+
+    <!-- Cabecera Superior Oscura -->
+    <div
+      id="hero-banner"
+      class="absolute top-0 inset-x-0 h-[195px] pointer-events-none overflow-hidden"
+      style="background: linear-gradient(135deg, #2D050E 0%, #0F0205 100%);"
+    >
+      <div
+        id="hero-glow"
+        class="absolute -top-16 left-1/2 -translate-x-1/2 w-[360px] h-[230px] rounded-full"
+        style="background: radial-gradient(circle, rgba(158, 16, 48, 0.35) 0%, rgba(15, 2, 5, 0) 72%);"
+      ></div>
+    </div>
+
+    <!-- PANTALLA PRINCIPAL -->
+    <main class="relative z-10 px-5 pt-24 pb-6 flex-1 flex flex-col">
+
+      <!-- 1. TARJETA HERO CON LOGO CENTRADO Y BOTÓN DE RESEÑA -->
+      <section class="reveal-item relative bg-[#FFFFFF] border border-[#E5E7EB] rounded-[26px] shadow-card px-5 pt-14 pb-5 text-center" style="transition-delay: 120ms;">
+
+        <!-- Contenedor Circular del Logo -->
+        <div id="logo-wrapper" class="absolute -top-11 left-1/2 -translate-x-1/2 w-[88px] h-[88px] rounded-full bg-[#FFFFFF] ring-[5px] ring-[#F3E8E8] shadow-md flex items-center justify-center overflow-hidden">
+          <img
+            id="biz-logo"
+            src="gala-cosmetic.webp"
+            alt="Logo Gala Cosmetics"
+            class="w-[78%] h-[78%] object-contain block"
+          />
+        </div>
+
+        <h1 id="biz-name" class="text-[22px] font-bold text-[#111827] leading-tight tracking-editorial">
+          Gala Cosmetics
+        </h1>
+        <p id="biz-tagline" class="text-[13px] font-normal text-[#6B7280] mt-1">
+          Morelia, Michoacán
+        </p>
+
+        <!-- Botón Principal Único -> Abre directo Google Maps Reseñas -->
+        <div class="mt-5">
+          <a
+            id="link-reviews"
+            href="https://www.google.com/maps/place//@19.718242,-101.2040161,17z/data=!3m1!4b1!4m3!3m2!1s0x842d0f001c6ed221:0x7971cd52ad25acfd!12e1?entry=ttu"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group relative overflow-hidden w-full min-h-[46px] px-4 py-2.5 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-[#FFFFFF] text-[13.5px] font-semibold shadow-pill flex items-center justify-center gap-2.5 active:scale-[0.97] transition-all duration-150"
+          >
+            <span class="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-sheen"></span>
+            <svg class="w-4 h-4 text-[#FFFFFF] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.345-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z"/>
+            </svg>
+            <span>Déjanos una reseña</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. FILA DE BOTONES CIRCULARES (ENLACES REALES) -->
+      <section aria-label="Redes y contacto directo" class="reveal-item mt-7 px-3" style="transition-delay: 240ms;">
+        <div id="social-grid" class="grid grid-cols-3 gap-4 text-center">
+
+          <!-- WhatsApp (Sin mensaje predeterminado) -->
+          <a
+            id="link-whatsapp"
+            href="https://wa.me/524432716931"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex flex-col items-center gap-2 focus:outline-none"
+          >
+            <div
+              id="wa-circle-bg"
+              class="relative w-[56px] h-[56px] rounded-full text-white shadow-brandGlow ring-4 ring-[#075E54]/20 flex items-center justify-center group-active:scale-[0.94] transition-all duration-150"
+              style="background: #075E54;"
+            >
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.031 2C6.512 2 2.022 6.489 2.022 12.008c0 1.763.46 3.485 1.335 5.002L2 22l5.118-1.341a9.967 9.967 0 004.913 1.292h.004c5.518 0 10.008-4.489 10.008-10.008C22.043 6.489 17.55 2 12.031 2zm5.828 14.132c-.246.693-1.425 1.326-1.976 1.409-.506.076-1.163.108-1.878-.119-.435-.138-.993-.323-1.709-.632-3.008-1.298-4.972-4.337-5.122-4.537-.15-.2-1.224-1.629-1.224-3.108 0-1.479.774-2.206 1.049-2.506.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.515.25.6.85 2.077.925 2.227.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.778 1.284 1.671 2.08 1.148 1.024 2.116 1.341 2.416 1.491.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.418z"/>
+              </svg>
+            </div>
+            <span id="wa-label" class="text-xs font-semibold text-[#111827]">WhatsApp</span>
+          </a>
+
+          <!-- Instagram -->
+          <a
+            id="link-instagram"
+            href="https://www.instagram.com/galacosmetics03?gwpx=bmpvM2dpeXVlODFm&utm_source=ig_contact_invite"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex flex-col items-center gap-2 focus:outline-none"
+          >
+            <div class="w-[56px] h-[56px] rounded-full bg-[#9E1030] group-hover:bg-[#820D27] text-white shadow-card flex items-center justify-center group-active:scale-[0.94] transition-all duration-150">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </div>
+            <span class="text-xs font-medium text-[#111827]">Instagram</span>
+          </a>
+
+          <!-- Facebook -->
+          <a
+            id="link-facebook"
+            href="https://www.facebook.com/share/1B5SaQ7j2d/?mibextid=wwXIfr"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex flex-col items-center gap-2 focus:outline-none"
+          >
+            <div class="w-[56px] h-[56px] rounded-full bg-[#112A46] group-hover:bg-[#0B1D31] text-white shadow-card flex items-center justify-center group-active:scale-[0.94] transition-all duration-150">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.05.29-1.73 1.76-1.73z"/>
+              </svg>
+            </div>
+            <span class="text-xs font-medium text-[#111827]">Facebook</span>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- 3. CUADRÍCULA BENTO (CATÁLOGO ALARGADO ARRIBA + UBICACIÓN Y HORARIOS SIMÉTRICOS ABAJO) -->
+      <section aria-label="Accesos principales" class="reveal-item mt-7 grid grid-cols-2 gap-3.5" style="transition-delay: 360ms;">
+
+        <!-- Tarjeta 1: Catálogo (Ocupa todo el ancho superior) -->
+        <button
+          id="card-services"
+          type="button"
+          class="col-span-2 group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex items-center justify-between gap-4"
+        >
+          <div class="flex items-center gap-3.5">
+            <div class="w-[42px] h-[42px] rounded-full bg-[#FDF2F4] text-[#9E1030] flex items-center justify-center shrink-0">
+              <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              </svg>
+            </div>
+            <div>
+              <h2 id="services-card-title" class="text-[15px] font-semibold text-[#111827] leading-snug">Catálogo</h2>
+              <p id="services-card-subtitle" class="text-xs text-[#6B7280] mt-0.5">Ver artículos</p>
+            </div>
+          </div>
+          <svg class="w-4 h-4 text-[#6B7280] group-hover:text-[#9E1030] group-hover:translate-x-0.5 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <!-- Tarjeta 2: Ubicación -> Enlace real directo a Google Maps -->
+        <a
+          id="link-maps"
+          href="https://maps.app.goo.gl/utNZ9iNk9Q35bUy98?g_st=ic"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[130px]"
+        >
+          <div class="w-[38px] h-[38px] rounded-full bg-[#FDF2F4] text-[#9E1030] flex items-center justify-center">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </div>
+          <div class="mt-4">
+            <h2 class="text-[15px] font-semibold text-[#111827] leading-snug">Ubicación</h2>
+            <p class="text-xs text-[#6B7280] mt-0.5">Cómo llegar</p>
+          </div>
+        </a>
+
+        <!-- Tarjeta 3: Horarios -> Abre exclusivamente el panel de Horarios -->
+        <button
+          id="card-hours"
+          type="button"
+          data-open-sheet="sheet-horarios"
+          class="group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[130px]"
+        >
+          <div class="w-[38px] h-[38px] rounded-full bg-[#FDF2F4] text-[#9E1030] flex items-center justify-center">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </div>
+          <div class="mt-4">
+            <h2 class="text-[15px] font-semibold text-[#111827] leading-snug">Horarios</h2>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span id="hours-dot" class="w-1.5 h-1.5 rounded-full bg-[#10B981] shrink-0"></span>
+              <p id="hours-subtitle" class="text-xs text-[#6B7280]">Abierto hoy</p>
+            </div>
+          </div>
+        </button>
+
+      </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="reveal-item relative z-10 py-5 text-center" style="transition-delay: 480ms;">
+      <p id="footer-text" class="text-[11px] font-medium text-[#6B7280]/85 tracking-wide">
+        Morelia, Michoacán
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- BACKDROP PARA BOTTOM SHEETS (Fuera de #app-shell para evitar scroll extra) -->
+  <div
+    id="sheet-backdrop"
+    class="hidden fixed inset-0 z-40 bg-[#111827]/45 backdrop-blur-[3px] opacity-0 pointer-events-none transition-opacity duration-300"
+  ></div>
+
+  <!-- BOTTOM SHEET: HORARIOS (Oculto por defecto hasta pulsar en Horarios) -->
+  <div
+    id="sheet-horarios"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="title-horarios"
+    class="bottom-sheet hidden fixed inset-x-0 bottom-0 z-50 mx-auto max-w-[430px] bg-white rounded-t-[28px] shadow-sheet px-5 pt-3 pb-8 translate-y-full transition-transform duration-300 ease-out"
+  >
+    <div class="w-10 h-1 rounded-full bg-stone-200 mx-auto mb-4"></div>
+    <div class="flex items-center justify-between pb-3.5">
+      <div>
+        <h3 id="title-horarios" class="text-base font-bold text-[#111827]">Horarios de Atención</h3>
+        <p id="hours-sheet-status" class="text-xs text-[#6B7280]">Morelia, Michoacán</p>
+      </div>
+      <button type="button" class="close-sheet-btn w-8 h-8 rounded-full bg-canvas hover:bg-stone-200/70 text-[#111827] flex items-center justify-center text-xs font-bold transition-colors" aria-label="Cerrar">
+        ✕
+      </button>
+    </div>
+
+    <ul id="schedule-list-container" class="mt-2 space-y-2"></ul>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONFIGURACIÓN ÚNICA DEL CLIENTE                                       -->
+  <!-- ===================================================================== -->
+  <script>
+    const BUSINESS_CONFIG = {
+      businessName: "Gala Cosmetics",
+      tagline: "Morelia, Michoacán",
+      footerText: "Morelia, Michoacán",
+
+      /* LOGO: Caso B (contain) para mostrar el labial y letras completos */
+      logoFile: "gala-cosmetic.webp",
+      logoCircleBg: "#FFFFFF",
+      logoFullBleed: false,
+
+      /* COLORES DEL BANNER SUPERIOR Y BOTÓN WHATSAPP */
+      heroGradient: "linear-gradient(135deg, #2D050E 0%, #0F0205 100%)",
+      heroGlow: "radial-gradient(circle, rgba(158, 16, 48, 0.35) 0%, rgba(15, 2, 5, 0) 72%)",
+      whatsappGradient: "#075E54",
+
+      /* ENLACES REALES DEL CLIENTE */
+      links: {
+        googleReviews: "https://www.google.com/maps/place//@19.718242,-101.2040161,17z/data=!3m1!4b1!4m3!3m2!1s0x842d0f001c6ed221:0x7971cd52ad25acfd!12e1?entry=ttu",
+        googleMaps: "https://maps.app.goo.gl/utNZ9iNk9Q35bUy98?g_st=ic",
+        whatsappPhone: "524432716931",
+        whatsappLabel: "WhatsApp",
+        whatsappDefaultMsg: "",
+        instagram: "https://www.instagram.com/galacosmetics03?gwpx=bmpvM2dpeXVlODFm&utm_source=ig_contact_invite",
+        facebook: "https://www.facebook.com/share/1B5SaQ7j2d/?mibextid=wwXIfr",
+        externalCatalogUrl: "https://catalogo-sass.vercel.app/c/gala-cosmetics"
+      },
+
+      /* CONFIGURACIÓN DE TARJETA DE CATÁLOGO */
+      catalogCard: {
+        title: "Catálogo",
+        subtitle: "Ver artículos"
+      },
+
+      /* HORARIOS EN VIVO */
+      schedule: [
+        { dayIndex: 1, day: "Lunes", open: "11:00", close: "18:00", closed: false },
+        { dayIndex: 2, day: "Martes", open: "11:00", close: "18:00", closed: false },
+        { dayIndex: 3, day: "Miércoles", open: "11:00", close: "18:00", closed: false },
+        { dayIndex: 4, day: "Jueves", open: "11:00", close: "18:00", closed: false },
+        { dayIndex: 5, day: "Viernes", open: "11:00", close: "18:00", closed: false },
+        { dayIndex: 6, day: "Sábado", open: "11:00", close: "18:00", closed: false },
+        { dayIndex: 0, day: "Domingo", open: "11:00", close: "16:00", closed: false }
+      ]
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Entrada suave
+      const reveal = () => {
+        setTimeout(() => {
+          requestAnimationFrame(() => document.body.classList.add("app-ready"));
+        }, 60);
+      };
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(reveal);
+      } else {
+        reveal();
+      }
+
+      // 2. Aplicar textos, colores y logo
+      document.title = `${BUSINESS_CONFIG.businessName} | Perfil Digital NFC & QR`;
+      document.getElementById("biz-name").textContent = BUSINESS_CONFIG.businessName;
+      document.getElementById("biz-tagline").textContent = BUSINESS_CONFIG.tagline;
+      document.getElementById("footer-text").textContent = BUSINESS_CONFIG.footerText;
+
+      document.getElementById("hero-banner").style.background = BUSINESS_CONFIG.heroGradient;
+      document.getElementById("hero-glow").style.background = BUSINESS_CONFIG.heroGlow;
+      document.getElementById("wa-circle-bg").style.background = BUSINESS_CONFIG.whatsappGradient;
+
+      const logoWrapper = document.getElementById("logo-wrapper");
+      const logoImg = document.getElementById("biz-logo");
+      logoWrapper.style.backgroundColor = BUSINESS_CONFIG.logoCircleBg;
+      logoImg.src = BUSINESS_CONFIG.logoFile;
+      logoImg.alt = `Logo ${BUSINESS_CONFIG.businessName}`;
+      if (BUSINESS_CONFIG.logoFullBleed) {
+        logoImg.className = "w-full h-full object-cover rounded-full block";
+      } else {
+        logoImg.className = "w-[78%] h-[78%] object-contain block";
+      }
+
+      // 3. Inyectar enlaces reales (WhatsApp directo sin mensaje predeterminado)
+      const waBaseUrl = BUSINESS_CONFIG.links.whatsappDefaultMsg
+        ? `https://wa.me/${BUSINESS_CONFIG.links.whatsappPhone}?text=${encodeURIComponent(BUSINESS_CONFIG.links.whatsappDefaultMsg)}`
+        : `https://wa.me/${BUSINESS_CONFIG.links.whatsappPhone}`;
+
+      document.getElementById("link-reviews").href = BUSINESS_CONFIG.links.googleReviews;
+      document.getElementById("link-maps").href = BUSINESS_CONFIG.links.googleMaps;
+      document.getElementById("link-whatsapp").href = waBaseUrl;
+      document.getElementById("wa-label").textContent = BUSINESS_CONFIG.links.whatsappLabel;
+
+      // Ocultar redes vacías y centrar automáticamente
+      const igLink = document.getElementById("link-instagram");
+      const fbLink = document.getElementById("link-facebook");
+      const socialGrid = document.getElementById("social-grid");
+      let visibleSocials = 1;
+
+      if (BUSINESS_CONFIG.links.instagram) {
+        igLink.href = BUSINESS_CONFIG.links.instagram;
+        visibleSocials++;
+      } else {
+        igLink.classList.add("hidden");
+      }
+
+      if (BUSINESS_CONFIG.links.facebook) {
+        fbLink.href = BUSINESS_CONFIG.links.facebook;
+        visibleSocials++;
+      } else {
+        fbLink.classList.add("hidden");
+      }
+
+      socialGrid.style.gridTemplateColumns = `repeat(${visibleSocials}, minmax(0, 1fr))`;
+
+      // 4. Tarjeta de Catálogo (Abre enlace externo)
+      const servicesCard = document.getElementById("card-services");
+      document.getElementById("services-card-title").textContent = BUSINESS_CONFIG.catalogCard.title;
+      document.getElementById("services-card-subtitle").textContent = BUSINESS_CONFIG.catalogCard.subtitle;
+
+      if (BUSINESS_CONFIG.links.externalCatalogUrl) {
+        servicesCard.addEventListener("click", () => {
+          window.open(BUSINESS_CONFIG.links.externalCatalogUrl, "_blank", "noopener,noreferrer");
+        });
+      }
+
+      // 5. Control de Bottom Sheet de Horarios
+      const backdrop = document.getElementById("sheet-backdrop");
+      const sheets = document.querySelectorAll(".bottom-sheet");
+      let closeTimer = null;
+
+      function openSheet(sheetId) {
+        const target = document.getElementById(sheetId);
+        if (!target) return;
+        clearTimeout(closeTimer);
+
+        sheets.forEach((s) => {
+          if (s !== target) {
+            s.classList.add("translate-y-full", "hidden");
+          }
+        });
+
+        backdrop.classList.remove("hidden");
+        target.classList.remove("hidden");
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            backdrop.classList.remove("opacity-0", "pointer-events-none");
+            target.classList.remove("translate-y-full");
+          });
+        });
+      }
+
+      function closeAllSheets() {
+        backdrop.classList.add("opacity-0", "pointer-events-none");
+        sheets.forEach((s) => s.classList.add("translate-y-full"));
+        clearTimeout(closeTimer);
+        closeTimer = setTimeout(() => {
+          backdrop.classList.add("hidden");
+          sheets.forEach((s) => s.classList.add("hidden"));
+        }, 300);
+      }
+
+      document.querySelectorAll("[data-open-sheet]").forEach((btn) => {
+        btn.addEventListener("click", () => openSheet(btn.getAttribute("data-open-sheet")));
+      });
+      document.querySelectorAll(".close-sheet-btn").forEach((btn) => btn.addEventListener("click", closeAllSheets));
+      backdrop.addEventListener("click", closeAllSheets);
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAllSheets(); });
+
+      // 6. Horarios en Tiempo Real (Morelia / America/Mexico_City)
+      function toMinutes(hhmm) {
+        const [h, m] = (hhmm || "00:00").split(":").map(Number);
+        return h * 60 + (m || 0);
+      }
+
+      function format12Hour(hhmm) {
+        const [h24, m] = (hhmm || "00:00").split(":").map(Number);
+        const period = h24 >= 12 ? "PM" : "AM";
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        const minPart = m === 0 ? ":00" : `:${String(m).padStart(2, "0")}`;
+        return `${h12}${minPart} ${period}`;
+      }
+
+      function getMoreliaTime() {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Mexico_City",
+          weekday: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }).formatToParts(now);
+
+        const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+        let dayIndex = now.getDay();
+        let hour = now.getHours();
+        let minute = now.getMinutes();
+
+        parts.forEach((p) => {
+          if (p.type === "weekday" && dayMap[p.value] !== undefined) dayIndex = dayMap[p.value];
+          if (p.type === "hour") hour = parseInt(p.value, 10) % 24;
+          if (p.type === "minute") minute = parseInt(p.value, 10);
+        });
+
+        return { dayIndex, minutesNow: hour * 60 + minute };
+      }
+
+      function syncSchedule() {
+        const { dayIndex, minutesNow } = getMoreliaTime();
+        const byDay = {};
+        BUSINESS_CONFIG.schedule.forEach((item) => { byDay[item.dayIndex] = item; });
+
+        const today = byDay[dayIndex];
+        let isOpen = false;
+        if (today && !today.closed) {
+          isOpen = minutesNow >= toMinutes(today.open) && minutesNow < toMinutes(today.close);
+        }
+
+        const hoursDot = document.getElementById("hours-dot");
+        const hoursSubtitle = document.getElementById("hours-subtitle");
+        const hoursSheetStatus = document.getElementById("hours-sheet-status");
+
+        if (isOpen) {
+          hoursDot.className = "w-1.5 h-1.5 rounded-full bg-[#10B981] shrink-0";
+          hoursSubtitle.textContent = "Abierto hoy";
+          hoursSheetStatus.textContent = `Abierto ahora · Cierra ${format12Hour(today.close)}`;
+        } else {
+          hoursDot.className = "w-1.5 h-1.5 rounded-full bg-stone-400 shrink-0";
+          hoursSubtitle.textContent = "Cerrado hoy";
+          hoursSheetStatus.textContent = "Cerrado ahora · Morelia, Mich.";
+        }
+
+        const scheduleContainer = document.getElementById("schedule-list-container");
+        scheduleContainer.innerHTML = BUSINESS_CONFIG.schedule
+          .map((slot) => {
+            const isToday = slot.dayIndex === dayIndex;
+            const timeLabel = slot.closed ? "Cerrado" : `${format12Hour(slot.open)} – ${format12Hour(slot.close)}`;
+            return `
+              <li class="flex items-center justify-between px-4 py-2.5 rounded-xl text-xs ${
+                isToday ? "bg-[#FDF2F4] font-semibold text-[#111827]" : "bg-canvas/70 text-[#6B7280]"
+              }">
+                <span class="flex items-center gap-2">
+                  ${isToday ? '<span class="w-2 h-2 rounded-full bg-[#9E1030]"></span>' : ""}
+                  <span>${slot.day}${isToday ? " (Hoy)" : ""}</span>
+                </span>
+                <span class="${isToday ? "text-[#9E1030] font-bold" : ""}">${timeLabel}</span>
+              </li>
+            `;
+          })
+          .join("");
+      }
+
+      syncSchedule();
+      setInterval(syncSchedule, 60000);
+    });
+  </script>
+</body>
+</html>

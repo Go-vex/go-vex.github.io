@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Ceppa | 3M Proshop</title>
-  <meta name="description" content="CEPPA · Centro de Protección y Personalización Automotriz en Morelia, Michoacán. Ubicación, horarios, redes sociales y reseñas en Google en un toque." />
+  <title>Ceppa | 3M Proshop | Perfil Digital NFC & QR</title>
+  <meta name="description" content="Ceppa | 3M Proshop · Centro de Protección y Personalización Automotriz. Cotiza película nanocerámica, PPF, recubrimiento cerámico, vinil y control solar." />
   <meta name="theme-color" content="#181B22" />
 
   <!-- ===================================================================== -->
@@ -12,7 +12,7 @@
   <!-- ===================================================================== -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Ceppa | 3M Proshop · Perfil Digital" />
-  <meta property="og:description" content="Centro de Protección y Personalización Automotriz. Ubicación, horarios, redes y reseñas en Google en un toque." />
+  <meta property="og:description" content="Servicios de protección y personalización automotriz, cotización por WhatsApp, ubicación y horarios en un toque." />
   <meta property="og:url" content="https://TU-USUARIO.github.io/ceppa/" />
   <meta property="og:image" content="https://TU-USUARIO.github.io/ceppa/preview.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -20,7 +20,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ceppa | 3M Proshop · Perfil Digital" />
-  <meta name="twitter:description" content="Centro de Protección y Personalización Automotriz. Ubicación, horarios, redes y reseñas en Google en un toque." />
+  <meta name="twitter:description" content="Servicios de protección y personalización automotriz, cotización por WhatsApp, ubicación y horarios en un toque." />
   <meta name="twitter:image" content="https://TU-USUARIO.github.io/ceppa/preview.jpg" />
 
   <!-- Google Fonts: Inter + JetBrains Mono -->
@@ -129,11 +129,11 @@
       <!-- 1. TARJETA HERO CON LOGO CENTRADO Y BOTÓN DE RESEÑA -->
       <section class="reveal-item relative bg-[#FFFFFF] border border-[#E5E7EB] rounded-[26px] shadow-card px-5 pt-14 pb-5 text-center" style="transition-delay: 120ms;">
 
-        <!-- Contenedor Circular del Logo (88px x 88px centrado mitad en banner y mitad en tarjeta) -->
-        <div id="logo-wrapper" class="absolute -top-11 left-1/2 -translate-x-1/2 w-[88px] h-[88px] rounded-full bg-[#11141A] ring-[4px] ring-[#2E333D] shadow-md flex items-center justify-center overflow-hidden">
+        <!-- Contenedor Circular del Logo (88px x 88px centrado mitad en banner y mitad en tarjeta, fondo #11141A con borde #2E333D) -->
+        <div id="logo-wrapper" class="absolute -top-11 left-1/2 -translate-x-1/2 w-[88px] h-[88px] rounded-full bg-[#11141A] ring-[3px] ring-[#2E333D] shadow-md flex items-center justify-center overflow-hidden">
           <img
             id="biz-logo"
-            src="logo.png"
+            src="ceppa.webp"
             alt="Logo Ceppa | 3M Proshop"
             class="w-[78%] h-[78%] object-contain block"
           />
@@ -143,7 +143,7 @@
           Ceppa | 3M Proshop
         </h1>
         <p id="biz-tagline" class="text-[13px] font-normal text-[#6B7280] mt-1">
-          Centro de Protección y Personalización Automotriz · Morelia, Michoacán
+          Morelia, Michoacán
         </p>
 
         <!-- Botón Principal Único -> Abre directo Google Maps Reseñas -->
@@ -222,7 +222,7 @@
             <span class="text-xs font-medium text-[#111827]">Facebook</span>
           </a>
 
-          <!-- TikTok (Oculto automáticamente mientras no se indique enlace) -->
+          <!-- TikTok (Oculto automáticamente porque no se proporcionó enlace) -->
           <a
             id="link-tiktok"
             href=""
@@ -241,10 +241,36 @@
         </div>
       </section>
 
-      <!-- 3. CUADRÍCULA BENTO (UBICACIÓN Y HORARIOS SIMÉTRICOS) -->
+      <!-- 3. CUADRÍCULA BENTO (SERVICIOS A ANCHO COMPLETO ARRIBA + UBICACIÓN Y HORARIOS SIMÉTRICOS ABAJO) -->
       <section aria-label="Accesos principales" class="reveal-item mt-7 grid grid-cols-2 gap-3.5" style="transition-delay: 360ms;">
 
-        <!-- Tarjeta 1: Ubicación -> Enlace real directo a Google Maps -->
+        <!-- Tarjeta 1: Servicios (Ocupa todo el ancho superior al no haber Wi-Fi) -->
+        <button
+          id="card-services"
+          type="button"
+          data-open-sheet="sheet-servicios"
+          class="col-span-2 group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[130px]"
+        >
+          <div class="w-full flex items-center justify-between">
+            <div class="w-[38px] h-[38px] rounded-full bg-[#F1F5F9] text-[#1E293B] flex items-center justify-center">
+              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              </svg>
+            </div>
+            <svg class="w-4 h-4 text-[#6B7280] group-hover:text-[#1E293B] group-hover:translate-x-0.5 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+          <div class="mt-4">
+            <h2 id="services-card-title" class="text-[15px] font-semibold text-[#111827] leading-snug">Servicios</h2>
+            <p id="services-card-subtitle" class="text-xs text-[#6B7280] mt-0.5">Ver servicios</p>
+          </div>
+        </button>
+
+        <!-- Tarjeta 2: Ubicación -> Enlace real directo a Google Maps -->
         <a
           id="link-maps"
           href="https://share.google/foGWZYfQpUspnlLoj"
@@ -264,7 +290,7 @@
           </div>
         </a>
 
-        <!-- Tarjeta 2: Horarios -> Abre exclusivamente el panel de Horarios -->
+        <!-- Tarjeta 3: Horarios -> Abre exclusivamente el panel de Horarios -->
         <button
           id="card-hours"
           type="button"
@@ -304,7 +330,41 @@
     class="hidden fixed inset-0 z-40 bg-[#111827]/45 backdrop-blur-[3px] opacity-0 pointer-events-none transition-opacity duration-300"
   ></div>
 
-  <!-- BOTTOM SHEET: HORARIOS -->
+  <!-- BOTTOM SHEET 1: SERVICIOS PARA COTIZAR POR WHATSAPP -->
+  <div
+    id="sheet-servicios"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="title-servicios"
+    class="bottom-sheet hidden fixed inset-x-0 bottom-0 z-50 mx-auto max-w-[430px] bg-white rounded-t-[28px] shadow-sheet px-5 pt-3 pb-8 translate-y-full transition-transform duration-300 ease-out"
+  >
+    <div class="w-10 h-1 rounded-full bg-stone-200 mx-auto mb-4"></div>
+    <div class="flex items-center justify-between pb-3.5">
+      <div>
+        <h3 id="title-servicios" class="text-base font-bold text-[#111827]">Servicios</h3>
+        <p id="subtitle-servicios" class="text-xs text-[#6B7280]">Toca un servicio para cotizar por WhatsApp</p>
+      </div>
+      <button type="button" class="close-sheet-btn w-8 h-8 rounded-full bg-[#F8F9FA] hover:bg-stone-200/70 text-[#111827] flex items-center justify-center text-xs font-bold transition-colors" aria-label="Cerrar">
+        ✕
+      </button>
+    </div>
+
+    <div id="services-list-container" class="mt-2 max-h-[56vh] overflow-y-auto no-scrollbar space-y-2"></div>
+
+    <div class="mt-5">
+      <a
+        id="sheet-wa-cta"
+        href="https://wa.me/524431661208?text=Hola%20%F0%9F%91%8B%2C%20quiero%20cotizar%20un%20servicio%20en%20Ceppa%20%7C%203M%20Proshop"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full min-h-[46px] rounded-full bg-[#111827] hover:bg-[#1E293B] text-white text-xs font-semibold shadow-pill flex items-center justify-center gap-2 active:scale-[0.98] transition-all"
+      >
+        <span>Solicitar cotización por WhatsApp ↗</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- BOTTOM SHEET 2: HORARIOS -->
   <div
     id="sheet-horarios"
     role="dialog"
@@ -332,11 +392,11 @@
   <script>
     const BUSINESS_CONFIG = {
       businessName: "Ceppa | 3M Proshop",
-      tagline: "Centro de Protección y Personalización Automotriz · Morelia, Michoacán",
+      tagline: "Morelia, Michoacán",
       footerText: "Ceppa | 3M Proshop · Morelia, Michoacán",
 
-      /* LOGO: Caso B (contain) por defecto; cambia logoFullBleed a true si es círculo lleno */
-      logoFile: "logo.png",
+      /* LOGO: Caso B (contain) sobre #11141A con borde #2E333D (cambia logoFullBleed a true si subes un círculo lleno) */
+      logoFile: "ceppa.webp",
       logoCircleBg: "#11141A",
       logoFullBleed: false,
 
@@ -352,10 +412,28 @@
         whatsappPhone: "524431661208",
         whatsappLabel: "WhatsApp",
         whatsappDefaultMsg: "",
+        whatsappSheetCtaMsg: "Hola 👋, quiero cotizar un servicio en Ceppa | 3M Proshop",
         instagram: "https://www.instagram.com/ceppa.mxofficial?utm_source=qr&fqnt=MWZhMnd0dzg2cmt3cw==",
         facebook: "https://www.facebook.com/share/1ESZ5R6MLs/",
         tiktok: ""
       },
+
+      /* CONFIGURACIÓN DE TARJETA DE SERVICIOS */
+      catalogCard: {
+        title: "Servicios",
+        subtitle: "Ver servicios",
+        sheetTitle: "Servicios",
+        sheetSubtitle: "Toca un servicio para cotizar por WhatsApp"
+      },
+
+      /* LISTA DE SERVICIOS (SIN DESCRIPCIÓN -> ABRE WHATSAPP CON MENSAJE DE COTIZACIÓN) */
+      services: [
+        "Película Nanocerámica",
+        "PPF (Película protectora de pintura)",
+        "Recubrimiento cerámico para pintura",
+        "Diseños en vinil",
+        "Película residencial de control solar"
+      ],
 
       /* HORARIOS EN VIVO (ESPAÑOL) */
       schedule: [
@@ -383,7 +461,7 @@
       }
 
       // 2. Aplicar textos, colores y logo
-      document.title = `${BUSINESS_CONFIG.businessName}`;
+      document.title = `${BUSINESS_CONFIG.businessName} | Perfil Digital NFC & QR`;
       document.getElementById("biz-name").textContent = BUSINESS_CONFIG.businessName;
       document.getElementById("biz-tagline").textContent = BUSINESS_CONFIG.tagline;
       document.getElementById("footer-text").textContent = BUSINESS_CONFIG.footerText;
@@ -398,20 +476,24 @@
       logoImg.src = BUSINESS_CONFIG.logoFile;
       logoImg.alt = `Logo ${BUSINESS_CONFIG.businessName}`;
       if (BUSINESS_CONFIG.logoFullBleed) {
+        logoWrapper.classList.add("p-0");
         logoImg.className = "w-full h-full object-cover rounded-full block";
       } else {
+        logoWrapper.classList.remove("p-0");
         logoImg.className = "w-[78%] h-[78%] object-contain block";
       }
 
-      // 3. Inyectar enlaces reales (WhatsApp directo sin mensaje predeterminado)
+      // 3. Inyectar enlaces reales (WhatsApp principal directo sin mensaje predeterminado)
       const waBaseUrl = BUSINESS_CONFIG.links.whatsappDefaultMsg
         ? `https://wa.me/${BUSINESS_CONFIG.links.whatsappPhone}?text=${encodeURIComponent(BUSINESS_CONFIG.links.whatsappDefaultMsg)}`
         : `https://wa.me/${BUSINESS_CONFIG.links.whatsappPhone}`;
+      const waSheetCtaUrl = `https://wa.me/${BUSINESS_CONFIG.links.whatsappPhone}?text=${encodeURIComponent(BUSINESS_CONFIG.links.whatsappSheetCtaMsg)}`;
 
       document.getElementById("link-reviews").href = BUSINESS_CONFIG.links.googleReviews;
       document.getElementById("link-maps").href = BUSINESS_CONFIG.links.googleMaps;
       document.getElementById("link-whatsapp").href = waBaseUrl;
       document.getElementById("wa-label").textContent = BUSINESS_CONFIG.links.whatsappLabel;
+      document.getElementById("sheet-wa-cta").href = waSheetCtaUrl;
 
       // Ocultar redes vacías y ajustar cuadrícula simétrica
       const igLink = document.getElementById("link-instagram");
@@ -446,7 +528,37 @@
 
       socialGrid.style.gridTemplateColumns = `repeat(${visibleSocials}, minmax(0, 1fr))`;
 
-      // 4. Control de Bottom Sheet (Horarios)
+      // 4. Textos de Tarjeta y Modal de Servicios
+      document.getElementById("services-card-title").textContent = BUSINESS_CONFIG.catalogCard.title;
+      document.getElementById("services-card-subtitle").textContent = BUSINESS_CONFIG.catalogCard.subtitle;
+      document.getElementById("title-servicios").textContent = BUSINESS_CONFIG.catalogCard.sheetTitle;
+      document.getElementById("subtitle-servicios").textContent = BUSINESS_CONFIG.catalogCard.sheetSubtitle;
+
+      // 5. Renderizar Lista de Servicios (Solo nombre + botón Cotizar -> WhatsApp)
+      const servicesContainer = document.getElementById("services-list-container");
+      servicesContainer.innerHTML = BUSINESS_CONFIG.services
+        .map((serviceName) => {
+          const itemMsg = `Hola 👋, quiero cotizar ${serviceName}`;
+          const itemWaUrl = `https://wa.me/${BUSINESS_CONFIG.links.whatsappPhone}?text=${encodeURIComponent(itemMsg)}`;
+          return `
+            <a
+              href="${itemWaUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group w-full text-left flex items-center justify-between gap-3 rounded-2xl bg-[#F8F9FA] hover:bg-[#F1F5F9] border border-[#E5E7EB]/80 px-4 py-3.5 transition-colors"
+            >
+              <span class="text-xs font-semibold text-[#111827] group-hover:text-[#1E293B] leading-snug transition-colors">
+                ${serviceName}
+              </span>
+              <span class="shrink-0 text-[11px] font-semibold text-[#1E293B] bg-[#F1F5F9] group-hover:bg-[#1E293B] group-hover:text-white px-3 py-1.5 rounded-full transition-colors">
+                Cotizar ↗
+              </span>
+            </a>
+          `;
+        })
+        .join("");
+
+      // 6. Control de Bottom Sheets (Servicios y Horarios)
       const backdrop = document.getElementById("sheet-backdrop");
       const sheets = document.querySelectorAll(".bottom-sheet");
       let closeTimer = null;
@@ -490,7 +602,7 @@
       backdrop.addEventListener("click", closeAllSheets);
       document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAllSheets(); });
 
-      // 5. Horarios en Tiempo Real (Morelia / America/Mexico_City)
+      // 7. Horarios en Tiempo Real (Morelia / America/Mexico_City)
       function toMinutes(hhmm) {
         const [h, m] = (hhmm || "00:00").split(":").map(Number);
         return h * 60 + (m || 0);

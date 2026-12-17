@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DENTAL CM | Odontología Integral</title>
+  <meta name="description" content="DENTAL CM · Odontología Integral en Morelia, Michoacán. Tarjeta digital, especialidades, horarios, ubicación y cotización por WhatsApp en un toque." />
+  <meta name="theme-color" content="#23272A" />
+
+  <!-- ===================================================================== -->
+  <!-- VISTA PREVIA GRANDE EN WHATSAPP / REDES (Imagen 1200x630px < 300KB)   -->
+  <!-- ===================================================================== -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DENTAL CM · Odontología Integral" />
+  <meta property="og:description" content="Tarjeta digital, especialidades, cotización por WhatsApp, ubicación, horarios y reseñas en Google en un toque." />
+  <meta property="og:url" content="https://TU-USUARIO.github.io/dental-cm/" />
+  <meta property="og:image" content="https://TU-USUARIO.github.io/dental-cm/preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DENTAL CM · Odontología Integral" />
+  <meta name="twitter:description" content="Tarjeta digital, especialidades, cotización por WhatsApp, ubicación, horarios y reseñas en Google en un toque." />
+  <meta name="twitter:image" content="https://TU-USUARIO.github.io/dental-cm/preview.jpg" />
+
+  <!-- Google Fonts: Inter + JetBrains Mono + EB Garamond (para la tarjeta digital) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            outerBg: '#F8F9FA',
+            canvas: '#F8F9FA',
+            obsidian: '#111827',
+            midnight: '#0F172A',
+            slateDark: '#1E293B',
+            muted: '#6B7280',
+            inkSoft: '#4B5563',
+            cardBorder: '#E5E7EB',
+            brandPrimary: '#3F7316',
+            brandHover: '#315A11',
+            brandLight: '#EFF6E8',
+            iconTint: '#EFF6E8',
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+            serifCard: ['"EB Garamond"', 'Georgia', 'Cambria', '"Times New Roman"', 'serif'],
+          },
+          letterSpacing: {
+            editorial: '-0.025em',
+          },
+          boxShadow: {
+            card: '0 12px 32px -8px rgba(17, 24, 39, 0.08), 0 2px 6px -1px rgba(17, 24, 39, 0.04)',
+            cardHover: '0 16px 38px -8px rgba(17, 24, 39, 0.12), 0 4px 10px -2px rgba(17, 24, 39, 0.05)',
+            pill: '0 8px 22px -6px rgba(15, 23, 42, 0.38)',
+            brandGlow: '0 10px 22px -5px rgba(21, 128, 61, 0.35)',
+            sheet: '0 -16px 48px -12px rgba(17, 24, 39, 0.24)',
+            walletPass: '0 14px 30px -10px rgba(17, 24, 39, 0.22), 0 2px 6px -1px rgba(17, 24, 39, 0.08)',
+          },
+          keyframes: {
+            sheenSweep: {
+              '0%': { transform: 'translateX(-160%) skewX(-22deg)' },
+              '38%, 100%': { transform: 'translateX(360%) skewX(-22deg)' },
+            },
+            walletSlideUp: {
+              '0%': { opacity: '0', transform: 'translateY(14px) scale(0.985)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+            },
+          },
+          animation: {
+            sheen: 'sheenSweep 4.2s ease-in-out infinite',
+            walletPop: 'walletSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    #app-shell {
+      opacity: 0;
+      transform: scale(0.985);
+      filter: blur(6px);
+      transition:
+        opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .app-ready #app-shell {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .app-ready .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Estilos específicos de la tarjeta estilo Wallet */
+    .wallet-tab-active {
+      background-color: #FFFFFF;
+      color: #111827;
+      box-shadow: 0 2px 6px rgba(17, 24, 39, 0.08);
+    }
+    .wallet-tab-inactive {
+      color: #6B7280;
+    }
+    .wallet-pass-enter {
+      animation: walletSlideUp 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="bg-[#F8F9FA] sm:py-8 min-h-screen flex justify-center items-start font-sans text-[#111827] antialiased tracking-editorial selection:bg-[#3F7316] selection:text-white overflow-x-hidden">
+
+  <!-- CONTENEDOR MÓVIL PRINCIPAL -->
+  <div id="app-shell" class="relative w-full max-w-[430px] min-h-screen sm:min-h-[840px] bg-[#F8F9FA] sm:border sm:border-[#E5E7EB] sm:rounded-[40px] sm:shadow-[0_28px_80px_-16px_rgba(17,24,39,0.20)] overflow-x-hidden flex flex-col justify-between">
+
+    <!-- Cabecera Superior Grafito Oscuro Mate -->
+    <div
+      id="hero-banner"
+      class="absolute top-0 inset-x-0 h-[195px] pointer-events-none overflow-hidden"
+      style="background: linear-gradient(155deg, #23272A 0%, #111416 100%);"
+    >
+      <div
+        id="hero-glow"
+        class="absolute -top-16 left-1/2 -translate-x-1/2 w-[360px] h-[230px] rounded-full"
+        style="background: radial-gradient(circle, rgba(63, 115, 22, 0.24) 0%, rgba(17, 20, 22, 0) 72%);"
+      ></div>
+    </div>
+
+    <!-- PANTALLA PRINCIPAL -->
+    <main class="relative z-10 px-5 pt-24 pb-6 flex-1 flex flex-col">
+
+      <!-- 1. TARJETA HERO CON LOGO CENTRADO Y BOTÓN DE RESEÑA -->
+      <section class="reveal-item relative bg-[#FFFFFF] border border-[#E5E7EB] rounded-[26px] shadow-card px-5 pt-14 pb-5 text-center" style="transition-delay: 120ms;">
+
+        <!-- Contenedor Circular del Logo (88px x 88px centrado mitad en banner y mitad en tarjeta, padding: 10px y object-fit: contain) -->
+        <div id="logo-wrapper" class="absolute -top-11 left-1/2 -translate-x-1/2 w-[88px] h-[88px] rounded-full bg-[#FFFFFF] ring-[5px] ring-[#E5E7EB] shadow-md flex items-center justify-center overflow-hidden p-[10px]">
+          <img
+            id="biz-logo"
+            src="dental.webp"
+            alt="Logo DENTAL CM"
+            class="w-full h-full object-contain block"
+          />
+        </div>
+
+        <h1 id="biz-name" class="text-[22px] font-bold text-[#111827] leading-tight tracking-editorial">
+          DENTAL CM
+        </h1>
+        <p id="biz-tagline" class="text-[13px] font-normal text-[#6B7280] mt-1">
+          Odontología Integral · Morelia, Michoacán
+        </p>
+
+        <!-- Botón Principal Único -> Abre directo Google Maps Reseñas -->
+        <div class="mt-5">
+          <a
+            id="link-reviews"
+            href="https://www.google.com/maps/place//@19.398656,-99.1363072,17z/data=!3m1!4b1!4m3!3m2!1s0x842d0d0adb66635f:0x94e98ab8c07c070f!12e1?entry=ttu"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group relative overflow-hidden w-full min-h-[46px] px-4 py-2.5 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-[#FFFFFF] text-[13.5px] font-semibold shadow-pill flex items-center justify-center gap-2.5 active:scale-[0.97] transition-all duration-150"
+          >
+            <span class="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-sheen"></span>
+            <svg class="w-4 h-4 text-[#FFFFFF] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.345-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z"/>
+            </svg>
+            <span>Déjanos una reseña</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. FILA DE BOTONES CIRCULARES (3 REDES SIMÉTRICAS: WHATSAPP, INSTAGRAM Y FACEBOOK) -->
+      <section aria-label="Redes y contacto directo" class="reveal-item mt-7 px-3" style="transition-delay: 240ms;">
+        <div id="social-grid" class="grid grid-cols-3 gap-4 text-center">
+
+          <!-- WhatsApp -->
+          <a
+            id="link-whatsapp"
+            href="https://wa.me/524433740714"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex flex-col items-center gap-2 focus:outline-none"
+          >
+            <div
+              id="wa-circle-bg"
+              class="relative w-[56px] h-[56px] rounded-full text-white shadow-brandGlow ring-4 ring-[#15803D]/20 flex items-center justify-center group-active:scale-[0.94] transition-all duration-150"
+              style="background: #15803D;"
+            >
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.031 2C6.512 2 2.022 6.489 2.022 12.008c0 1.763.46 3.485 1.335 5.002L2 22l5.118-1.341a9.967 9.967 0 004.913 1.292h.004c5.518 0 10.008-4.489 10.008-10.008C22.043 6.489 17.55 2 12.031 2zm5.828 14.132c-.246.693-1.425 1.326-1.976 1.409-.506.076-1.163.108-1.878-.119-.435-.138-.993-.323-1.709-.632-3.008-1.298-4.972-4.337-5.122-4.537-.15-.2-1.224-1.629-1.224-3.108 0-1.479.774-2.206 1.049-2.506.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.515.25.6.85 2.077.925 2.227.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.778 1.284 1.671 2.08 1.148 1.024 2.116 1.341 2.416 1.491.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.418z"/>
+              </svg>
+            </div>
+            <span id="wa-label" class="text-xs font-semibold text-[#111827]">WhatsApp</span>
+          </a>
+
+          <!-- Instagram (grafito #333A3E para evitar chocar con el verde de WhatsApp) -->
+          <a
+            id="link-instagram"
+            href="https://www.instagram.com/cm_dental?cnvx=MWRvM2tqOWllM3Q3bA=="
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex flex-col items-center gap-2 focus:outline-none"
+          >
+            <div class="w-[56px] h-[56px] rounded-full bg-[#333A3E] group-hover:bg-[#23272A] text-white shadow-card flex items-center justify-center group-active:scale-[0.94] transition-all duration-150">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </div>
+            <span class="text-xs font-medium text-[#111827]">Instagram</span>
+          </a>
+
+          <!-- Facebook -->
+          <a
+            id="link-facebook"
+            href="https://www.facebook.com/share/1FRUpWxjnR/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex flex-col items-center gap-2 focus:outline-none"
+          >
+            <div class="w-[56px] h-[56px] rounded-full bg-[#1E4B7A] group-hover:bg-[#16385C] text-white shadow-card flex items-center justify-center group-active:scale-[0.94] transition-all duration-150">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.05.29-1.73 1.76-1.73z"/>
+              </svg>
+            </div>
+            <span class="text-xs font-medium text-[#111827]">Facebook</span>
+          </a>
+
+          <!-- TikTok (Oculto automáticamente porque no se proporcionó enlace) -->
+          <a
+            id="link-tiktok"
+            href=""
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden group flex flex-col items-center gap-2 focus:outline-none"
+          >
+            <div class="w-[56px] h-[56px] rounded-full bg-[#111827] group-hover:bg-[#1E293B] text-white shadow-card flex items-center justify-center group-active:scale-[0.94] transition-all duration-150">
+              <svg class="w-[22px] h-[22px] fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+            </div>
+            <span class="text-xs font-medium text-[#111827]">TikTok</span>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- 3. CUADRÍCULA BENTO (TARJETA DIGITAL & SERVICIOS ESTILO WALLET ARRIBA + UBICACIÓN Y HORARIOS ABAJO) -->
+      <section aria-label="Accesos principales" class="reveal-item mt-7 grid grid-cols-2 gap-3.5" style="transition-delay: 360ms;">
+
+        <!-- Tarjeta 1: Tarjeta Digital & Servicios (Abre la pestaña estilo Wallet en la misma página) -->
+        <button
+          id="card-wallet"
+          type="button"
+          data-open-sheet="sheet-wallet"
+          class="col-span-2 group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[130px]"
+        >
+          <div class="w-full flex items-center justify-between">
+            <div class="w-[38px] h-[38px] rounded-full bg-[#EFF6E8] text-[#3F7316] flex items-center justify-center">
+              <!-- Icono Wallet / Tarjeta -->
+              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="2.5"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+            </div>
+            <svg class="w-4 h-4 text-[#6B7280] group-hover:text-[#3F7316] group-hover:translate-x-0.5 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+          <div class="mt-4">
+            <h2 id="wallet-card-title" class="text-[15px] font-semibold text-[#111827] leading-snug">Tarjeta y Servicios</h2>
+            <p id="wallet-card-subtitle" class="text-xs text-[#6B7280] mt-0.5">Abrir tarjeta digital · Cotizar especialidades</p>
+          </div>
+        </button>
+
+        <!-- Tarjeta 2: Ubicación -> Enlace real directo a Google Maps -->
+        <a
+          id="link-maps"
+          href="https://maps.app.goo.gl/VPwpBMrkvjBfZo9A7?g_st=ac"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[130px]"
+        >
+          <div class="w-[38px] h-[38px] rounded-full bg-[#EFF6E8] text-[#3F7316] flex items-center justify-center">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </div>
+          <div class="mt-4">
+            <h2 class="text-[15px] font-semibold text-[#111827] leading-snug">Ubicación</h2>
+            <p class="text-xs text-[#6B7280] mt-0.5">Cómo llegar</p>
+          </div>
+        </a>
+
+        <!-- Tarjeta 3: Horarios -> Abre exclusivamente el panel de Horarios -->
+        <button
+          id="card-hours"
+          type="button"
+          data-open-sheet="sheet-horarios"
+          class="group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[130px]"
+        >
+          <div class="w-[38px] h-[38px] rounded-full bg-[#EFF6E8] text-[#3F7316] flex items-center justify-center">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </div>
+          <div class="mt-4">
+            <h2 class="text-[15px] font-semibold text-[#111827] leading-snug">Horarios</h2>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span id="hours-dot" class="w-1.5 h-1.5 rounded-full bg-[#10B981] shrink-0"></span>
+              <p id="hours-subtitle" class="text-xs text-[#6B7280]">Abierto hoy</p>
+            </div>
+          </div>
+        </button>
+
+      </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="reveal-item relative z-10 py-5 text-center" style="transition-delay: 480ms;">
+      <p id="footer-text" class="text-[11px] font-medium text-[#6B7280]/85 tracking-wide">
+        DENTAL CM · Morelia, Michoacán
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- BACKDROP PARA BOTTOM SHEETS -->
+  <div
+    id="sheet-backdrop"
+    class="hidden fixed inset-0 z-40 bg-[#111827]/50 backdrop-blur-[3px] opacity-0 pointer-events-none transition-opacity duration-300"
+  ></div>
+
+  <!-- ===================================================================== -->
+  <!-- BOTTOM SHEET 1: TARJETA DIGITAL ESTILO WALLET (2 CARAS INTERACTIVAS)  -->
+  <!-- ===================================================================== -->
+  <div
+    id="sheet-wallet"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="title-wallet"
+    class="bottom-sheet hidden fixed inset-x-0 bottom-0 z-50 mx-auto max-w-[430px] max-h-[90vh] flex flex-col bg-[#F8F9FA] rounded-t-[28px] shadow-sheet pt-3 pb-6 translate-y-full transition-transform duration-300 ease-out"
+  >
+    <div class="w-10 h-1 rounded-full bg-stone-300 mx-auto mb-3 shrink-0"></div>
+
+    <!-- Header del cajón Wallet -->
+    <div class="flex items-center justify-between px-5 pb-3 shrink-0">
+      <div>
+        <h3 id="title-wallet" class="text-base font-bold text-[#111827] leading-tight">Tarjeta Digital</h3>
+        <p class="text-[11.5px] text-[#6B7280]">Toca una tarjeta o cambia de vista</p>
+      </div>
+      <button type="button" class="close-sheet-btn w-8 h-8 rounded-full bg-white border border-[#E5E7EB] hover:bg-stone-100 text-[#111827] flex items-center justify-center text-xs font-bold transition-colors" aria-label="Cerrar">
+        ✕
+      </button>
+    </div>
+
+    <!-- Selector tipo Wallet (Frente / Servicios) -->
+    <div class="px-5 mb-3 shrink-0">
+      <div class="grid grid-cols-2 gap-1 p-1 rounded-full bg-[#E5E7EB]/75 text-xs font-semibold">
+        <button
+          id="tab-wallet-front"
+          type="button"
+          data-wallet-tab="front"
+          class="wallet-tab-active py-2 rounded-full transition-all duration-200"
+        >
+          Frente · Contacto
+        </button>
+        <button
+          id="tab-wallet-back"
+          type="button"
+          data-wallet-tab="back"
+          class="wallet-tab-inactive py-2 rounded-full transition-all duration-200"
+        >
+          Servicios · Cotizar
+        </button>
+      </div>
+    </div>
+
+    <!-- Contenido scrollable del deck estilo Wallet -->
+    <div class="px-5 pb-2 overflow-y-auto no-scrollbar flex-1">
+
+      <!-- VISTA 1: FRENTE (Tarjeta Blanca + asomo del reverso verde estilo Apple Wallet) -->
+      <div id="wallet-view-front" class="wallet-pass-enter">
+        <!-- Tarjeta Frontal (Réplica fiel de la 2da imagen) -->
+        <div class="rounded-[18px] bg-[#FFFFFF] border border-[#23272A]/25 shadow-walletPass overflow-hidden">
+          <!-- Zona Principal Blanca -->
+          <div class="grid grid-cols-[40%_1px_1fr] items-center gap-3 px-4 py-5 bg-[#FFFFFF]">
+            <!-- Izquierda: Logotipo -->
+            <div class="flex items-center justify-center pr-1">
+              <img
+                src="dental.webp"
+                alt="DENTAL CM Odontología Integral"
+                class="w-full max-w-[125px] h-auto object-contain mix-blend-multiply"
+              />
+            </div>
+
+            <!-- Divisor Vertical Fino -->
+            <div class="w-px self-stretch bg-[#D1D5DB] my-1"></div>
+
+            <!-- Derecha: Direcciones y Teléfonos -->
+            <div class="space-y-3 pl-1 font-serifCard text-[#2B3034]">
+              <!-- Sucursal 1 -->
+              <div class="space-y-0.5">
+                <div class="flex items-start gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-[#6CB132] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>
+                  </svg>
+                  <p class="text-[11px] leading-[1.3]">
+                    Blvd. Arriaga Rivera No. 977 Int. 1<br />
+                    Col. Nueva Chapultepec<br />
+                    Morelia, Michoacán.
+                  </p>
+                </div>
+                <a href="tel:4433046253" class="inline-flex items-center gap-1.5 hover:text-[#3F7316] transition-colors">
+                  <svg class="w-3 h-3 text-[#6CB132] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/>
+                  </svg>
+                  <span class="text-[11.5px] font-semibold tracking-tight">4433 04 62 53</span>
+                </a>
+              </div>
+
+              <!-- Sucursal 2 -->
+              <div class="space-y-0.5">
+                <div class="flex items-start gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-[#6CB132] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>
+                  </svg>
+                  <p class="text-[11px] leading-[1.3]">
+                    Francisco Márquez No. 694<br />
+                    Planta Alta. Col. Chapultepec Sur<br />
+                    Morelia, Michoacán.
+                  </p>
+                </div>
+                <a href="tel:4432750030" class="inline-flex items-center gap-1.5 hover:text-[#3F7316] transition-colors">
+                  <svg class="w-3 h-3 text-[#6CB132] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/>
+                  </svg>
+                  <span class="text-[11.5px] font-semibold tracking-tight">4432 75 00 30</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Franja inferior gris claro con nombre de la Doctora -->
+          <div class="bg-[#F2F3F4] border-t border-[#E5E7EB]/80 px-5 py-3 flex items-center justify-center gap-3">
+            <!-- Escudo decorativo minimalista (si deseas el oficial de la UMSNH, reemplaza este SVG por un <img>) -->
+            <svg class="w-8 h-9 text-[#333A3E] shrink-0 opacity-85" viewBox="0 0 40 46" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M20 3L5 8v15c0 10.5 6.8 17.5 15 20 8.2-2.5 15-9.5 15-20V8L20 3z" />
+              <path d="M20 8L9 11.7V23c0 7.7 4.9 13 11 15 6.1-2 11-7.3 11-15V11.7L20 8z" stroke-width="1" />
+              <line x1="20" y1="11" x2="20" y2="34" stroke-width="1" />
+              <line x1="11" y1="21" x2="29" y2="21" stroke-width="1" />
+              <circle cx="20" cy="21" r="4" fill="currentColor" opacity="0.18" />
+            </svg>
+            <p class="font-serifCard text-[16px] font-medium text-[#2B3034] tracking-tight leading-none">
+              C.D. Gabriela Martínez Soto
+            </p>
+          </div>
+        </div>
+
+        <!-- Asomo de la segunda tarjeta (estilo Apple Wallet: clic para subirla) -->
+        <button
+          type="button"
+          data-wallet-tab="back"
+          class="w-full -mt-3 relative z-10 text-left rounded-[18px] px-4 pt-5 pb-4 text-white border border-[#4E8320]/40 shadow-walletPass active:scale-[0.985] transition-all flex items-center justify-between gap-3"
+          style="background: linear-gradient(145deg, #74B835 0%, #5F9D27 100%);"
+        >
+          <div>
+            <p class="text-[10.5px] uppercase tracking-wider text-white/85 font-semibold">Reverso · Especialidades</p>
+            <p class="font-serifCard text-[16.5px] font-semibold leading-snug mt-0.5">Ver servicios y cotizar por WhatsApp</p>
+          </div>
+          <span class="shrink-0 w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white text-sm font-bold">
+            ↑
+          </span>
+        </button>
+      </div>
+
+      <!-- VISTA 2: REVERSO (Asomo superior del frente + Tarjeta Verde completa + lista para cotizar) -->
+      <div id="wallet-view-back" class="hidden wallet-pass-enter">
+        <!-- Asomo superior del frente (clic para volver al contacto) -->
+        <button
+          type="button"
+          data-wallet-tab="front"
+          class="w-full text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-t-[18px] px-4 pt-3 pb-5 -mb-3 flex items-center justify-between shadow-sm hover:bg-stone-50 active:scale-[0.99] transition-all"
+        >
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-[#3F7316] shrink-0"></span>
+            <p class="font-serifCard text-[13.5px] font-semibold text-[#2B3034] truncate">C.D. Gabriela Martínez Soto · Direcciones y teléfonos</p>
+          </div>
+          <span class="text-[11px] font-semibold text-[#6B7280] shrink-0 ml-2">Ver frente</span>
+        </button>
+
+        <!-- Tarjeta Verde Trasera (Réplica fiel de la 2da imagen con cada especialidad tocable) -->
+        <div
+          class="relative z-10 rounded-[18px] border border-[#4E8320]/45 shadow-walletPass px-4 py-5 grid grid-cols-[57%_1fr] items-center gap-3"
+          style="background: linear-gradient(145deg, #74B835 0%, #5F9D27 100%);"
+        >
+          <!-- Izquierda: Lista alineada a la derecha con punto, idéntica a la tarjeta impresa -->
+          <div id="card-back-services" class="flex flex-col items-end space-y-1.5 font-serifCard"></div>
+
+          <!-- Derecha: Mismo logo dental.webp en cápsula blanca limpia -->
+          <div class="flex flex-col items-center justify-center pl-1">
+            <div class="w-full max-w-[130px] bg-white/95 rounded-2xl px-2.5 py-3 shadow-sm flex items-center justify-center">
+              <img
+                src="dental.webp"
+                alt="Logo DENTAL CM"
+                class="w-full h-auto object-contain"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Lista interactiva clara debajo de la tarjeta para cotizar en un toque -->
+        <div class="mt-4">
+          <p class="text-[11px] font-semibold text-[#6B7280] uppercase tracking-wider px-1 mb-2">
+            Cotizar especialidad por WhatsApp
+          </p>
+          <div id="services-list-container" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Botón general de WhatsApp al pie del cajón -->
+      <div class="mt-4 pt-1">
+        <a
+          id="sheet-wa-cta"
+          href="https://wa.me/524433740714?text=Hola%20%F0%9F%91%8B%2C%20quiero%20agendar%20o%20cotizar%20un%20servicio%20en%20DENTAL%20CM"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full min-h-[46px] rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-semibold shadow-pill flex items-center justify-center gap-2 active:scale-[0.98] transition-all"
+        >
+          <span>Solicitar cita o cotización por WhatsApp ↗</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BOTTOM SHEET 2: HORARIOS (CON TURNOS PARTIDOS REALES) -->
+  <div
+    id="sheet-horarios"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="title-horarios"
+    class="bottom-sheet hidden fixed inset-x-0 bottom-0 z-50 mx-auto max-w-[430px] bg-white rounded-t-[28px] shadow-sheet px-5 pt-3 pb-8 translate-y-full transition-transform duration-300 ease-out"
+  >
+    <div class="w-10 h-1 rounded-full bg-stone-200 mx-auto mb-4"></div>
+    <div class="flex items-center justify-between pb-3.5">
+      <div>
+        <h3 id="title-horarios" class="text-base font-bold text-[#111827]">Horarios de Atención</h3>
+        <p id="hours-sheet-status" class="text-xs text-[#6B7280]">Morelia, Michoacán</p>
+      </div>
+      <button type="button" class="close-sheet-btn w-8 h-8 rounded-full bg-[#F8F9FA] hover:bg-stone-200/70 text-[#111827] flex items-center justify-center text-xs font-bold transition-colors" aria-label="Cerrar">
+        ✕
+      </button>
+    </div>
+
+    <ul id="schedule-list-container" class="mt-2 space-y-2"></ul>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONFIGURACIÓN ÚNICA DEL CLIENTE                                       -->
+  <!-- ===================================================================== -->
+  <script>
+    const BUSINESS_CONFIG = {
+      businessName: "DENTAL CM",
+      tagline: "Odontología Integral · Morelia, Michoacán",
+      footerText: "DENTAL CM · Morelia, Michoacán",
+
+      /* LOGO: Caso B (contain) sobre fondo blanco #FFFFFF con borde #E5E7EB y padding: 10px */
+      logoFile: "dental.webp",
+      logoCircleBg: "#FFFFFF",
+      logoFullBleed: false,
+
+      /* COLORES DEL BANNER SUPERIOR Y BOTÓN WHATSAPP */
+      heroGradient: "linear-gradient(155deg, #23272A 0%, #111416 100%)",
+      heroGlow: "radial-gradient(circle, rgba(63, 115, 22, 0.24) 0%, rgba(17, 20, 22, 0) 72%)",
+      whatsappGradient: "#15803D",
+
+      /* ENLACES REALES DEL CLIENTE */
+      links: {
+        googleReviews: "https://www.google.com/maps/place//@19.398656,-99.1363072,17z/data=!3m1!4b1!4m3!3m2!1s0x842d0d0adb66635f:0x94e98ab8c07c070f!12e1?entry=ttu",
+        googleMaps: "https://maps.app.goo.gl/VPwpBMrkvjBfZo9A7?g_st=ac",
+        whatsappPhone: "524433740714",
+        whatsappLabel: "WhatsApp",
+        whatsappDefaultMsg: "",
+        whatsappSheetCtaMsg: "Hola 👋, quiero agendar o cotizar un servicio en DENTAL CM",
+        instagram: "https://www.instagram.com/cm_dental?cnvx=MWRvM2tqOWllM3Q3bA==",
+        facebook: "https://www.facebook.com/share/1FRUpWxjnR/",
+        tiktok: ""
+      },
+
+      /* CONFIGURACIÓN DE TARJETA WALLET */
+      walletCard: {
+        title: "Tarjeta y Servicios",
+        subtitle: "Abrir tarjeta digital · Cotizar especialidades"
+      },
+
+      /* ESPECIALIDADES EXACTAS DE LA TARJETA IMPRESA (REVERSO VERDE) */
+      services: [
+        "Odontopediatría",
+        "Ortodoncia",
+        "Ortopedia Maxilar",
+        "Endodoncia",
+        "Cirugía Maxilofacial",
+        "Periodoncia e Implantes",
+        "Prótesis Bucal"
+      ],
+
+      /* HORARIOS EN VIVO CON TURNOS PARTIDOS (ESPAÑOL) */
+      schedule: [
+        { dayIndex: 1, day: "Lunes", closed: false, shifts: [{ open: "09:00", close: "14:00" }, { open: "16:00", close: "19:00" }] },
+        { dayIndex: 2, day: "Martes", closed: false, shifts: [{ open: "09:00", close: "14:00" }, { open: "16:00", close: "19:00" }] },
+        { dayIndex: 3, day: "Miércoles", closed: false, shifts: [{ open: "09:00", close: "14:00" }, { open: "16:00", close: "19:00" }] },
+        { dayIndex: 4, day: "Jueves", closed: false, shifts: [{ open: "09:00", close: "14:00" }, { open: "16:00", close: "19:00" }] },
+        { dayIndex: 5, day: "Viernes", closed: false, shifts: [{ open: "09:00", close: "14:00" }, { open: "16:00", close: "19:00" }] },
+        { dayIndex: 6, day: "Sábado", closed: false, shifts: [{ open: "09:00", close: "14:00" }] },
+        { dayIndex: 0, day: "Domingo", closed: true, shifts: [] }
+      ]
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Entrada suave
+      const reveal = () => {
+        setTimeout(() => {
+          requestAnimationFrame(() => document.body.classList.add("app-ready"));
+        }, 60);
+      };
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(reveal);
+      } else {
+        reveal();
+      }
+
+      // 2. Aplicar textos, colores y logo
+      document.title = `${BUSINESS_CONFIG.businessName} | Odontología Integral`;
+      document.getElementById("biz-name").textContent = BUSINESS_CONFIG.businessName;
+      document.getElementById("biz-tagline").textContent = BUSINESS_CONFIG.tagline;
+      document.getElementById("footer-text").textContent = BUSINESS_CONFIG.footerText;
+
+      document.getElementById("hero-banner").style.background = BUSINESS_CONFIG.heroGradient;
+      document.getElementById("hero-glow").style.background = BUSINESS_CONFIG.heroGlow;
+      document.getElementById("wa-circle-bg").style.background = BUSINESS_CONFIG.whatsappGradient;
+
+      const logoWrapper = document.getElementById("logo-wrapper");
+      const logoImg = document.getElementById("biz-logo");
+      logoWrapper.style.backgroundColor = BUSINESS_CONFIG.logoCircleBg;
+      logoImg.src = BUSINESS_CONFIG.logoFile;
+      logoImg.alt = `Logo ${BUSINESS_CONFIG.businessName}`;
+      if (BUSINESS_CONFIG.logoFullBleed) {
+        logoWrapper.classList.remove("p-[10px]");
+        logoWrapper.classList.add("p-0");
+        logoImg.className = "w-full h-full object-cover rounded-full block";
+      } else {
+        logoWrapper.classList.remove("p-0");
+        logoWrapper.classList.add("p-[10px]");
+        logoImg.className = "w-full h-full object-contain block";
+      }
+
+      // 3. Inyectar enlaces reales (WhatsApp principal directo sin mensaje predeterminado)
+      const waBaseUrl = BUSINESS_CONFIG.links.whatsappDefaultMsg
+        ? `https://wa.me/${BUSINESS_CONFIG.links.whatsappPhone}?text=${encodeURIComponent(BUSINESS_CONFIG.links.whatsappDefaultMsg)}`
+        : `https://wa.me/${BUSINESS_CONFIG.links.whatsappPhone}`;
+      const waSheetCtaUrl = `https://wa.me/${BUSINESS_CONFIG.links.whatsappPhone}?text=${encodeURIComponent(BUSINESS_CONFIG.links.whatsappSheetCtaMsg)}`;
+
+      document.getElementById("link-reviews").href = BUSINESS_CONFIG.links.googleReviews;
+      document.getElementById("link-maps").href = BUSINESS_CONFIG.links.googleMaps;
+      document.getElementById("link-whatsapp").href = waBaseUrl;
+      document.getElementById("wa-label").textContent = BUSINESS_CONFIG.links.whatsappLabel;
+      document.getElementById("sheet-wa-cta").href = waSheetCtaUrl;
+
+      // Ocultar redes vacías y ajustar cuadrícula simétrica
+      const igLink = document.getElementById("link-instagram");
+      const fbLink = document.getElementById("link-facebook");
+      const ttLink = document.getElementById("link-tiktok");
+      const socialGrid = document.getElementById("social-grid");
+      let visibleSocials = 1;
+
+      if (BUSINESS_CONFIG.links.instagram) {
+        igLink.href = BUSINESS_CONFIG.links.instagram;
+        igLink.classList.remove("hidden");
+        visibleSocials++;
+      } else {
+        igLink.classList.add("hidden");
+      }
+
+      if (BUSINESS_CONFIG.links.facebook) {
+        fbLink.href = BUSINESS_CONFIG.links.facebook;
+        fbLink.classList.remove("hidden");
+        visibleSocials++;
+      } else {
+        fbLink.classList.add("hidden");
+      }
+
+      if (BUSINESS_CONFIG.links.tiktok) {
+        ttLink.href = BUSINESS_CONFIG.links.tiktok;
+        ttLink.classList.remove("hidden");
+        visibleSocials++;
+      } else {
+        ttLink.classList.add("hidden");
+      }
+
+      socialGrid.style.gridTemplateColumns = `repeat(${visibleSocials}, minmax(0, 1fr))`;
+
+      // 4. Textos de Tarjeta Principal Wallet
+      document.getElementById("wallet-card-title").textContent = BUSINESS_CONFIG.walletCard.title;
+      document.getElementById("wallet-card-subtitle").textContent = BUSINESS_CONFIG.walletCard.subtitle;
+
+      // 5. Renderizar Especialidades: tanto en la Tarjeta Verde (tocables) como en la lista de cotización rápida debajo
+      const cardBackServices = document.getElementById("card-back-services");
+      const servicesListContainer = document.getElementById("services-list-container");
+
+      cardBackServices.innerHTML = BUSINESS_CONFIG.services
+        .map((serviceName) => {
+          const itemMsg = `Hola 👋, quiero cotizar ${serviceName} en DENTAL CM`;
+          const itemWaUrl = `https://wa.me/${BUSINESS_CONFIG.links.whatsappPhone}?text=${encodeURIComponent(itemMsg)}`;
+          return `
+            <a
+              href="${itemWaUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-end gap-1.5 text-white hover:text-[#EFF6E8] active:opacity-75 text-[13px] font-semibold leading-tight tracking-tight transition-opacity"
+            >
+              <span>${serviceName}</span>
+              <span class="w-1 h-1 rounded-full bg-[#D9F0B8] shrink-0"></span>
+            </a>
+          `;
+        })
+        .join("");
+
+      servicesListContainer.innerHTML = BUSINESS_CONFIG.services
+        .map((serviceName) => {
+          const itemMsg = `Hola 👋, quiero cotizar ${serviceName} en DENTAL CM`;
+          const itemWaUrl = `https://wa.me/${BUSINESS_CONFIG.links.whatsappPhone}?text=${encodeURIComponent(itemMsg)}`;
+          return `
+            <a
+              href="${itemWaUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group w-full text-left flex items-center justify-between gap-3 rounded-2xl bg-[#FFFFFF] hover:bg-[#EFF6E8] border border-[#E5E7EB] px-4 py-3 transition-colors"
+            >
+              <span class="text-xs font-semibold text-[#111827] group-hover:text-[#3F7316] leading-snug transition-colors">
+                ${serviceName}
+              </span>
+              <span class="shrink-0 text-[11px] font-semibold text-[#3F7316] bg-[#EFF6E8] group-hover:bg-[#3F7316] group-hover:text-white px-3 py-1.5 rounded-full transition-colors">
+                Cotizar ↗
+              </span>
+            </a>
+          `;
+        })
+        .join("");
+
+      // 6. Control de pestañas internas estilo Wallet (Frente / Reverso Servicios)
+      const tabFront = document.getElementById("tab-wallet-front");
+      const tabBack = document.getElementById("tab-wallet-back");
+      const viewFront = document.getElementById("wallet-view-front");
+      const viewBack = document.getElementById("wallet-view-back");
+
+      function setWalletSide(side) {
+        if (side === "back") {
+          viewFront.classList.add("hidden");
+          viewBack.classList.remove("hidden");
+          viewBack.classList.remove("wallet-pass-enter");
+          void viewBack.offsetWidth;
+          viewBack.classList.add("wallet-pass-enter");
+
+          tabBack.classList.add("wallet-tab-active");
+          tabBack.classList.remove("wallet-tab-inactive");
+          tabFront.classList.remove("wallet-tab-active");
+          tabFront.classList.add("wallet-tab-inactive");
+        } else {
+          viewBack.classList.add("hidden");
+          viewFront.classList.remove("hidden");
+          viewFront.classList.remove("wallet-pass-enter");
+          void viewFront.offsetWidth;
+          viewFront.classList.add("wallet-pass-enter");
+
+          tabFront.classList.add("wallet-tab-active");
+          tabFront.classList.remove("wallet-tab-inactive");
+          tabBack.classList.remove("wallet-tab-active");
+          tabBack.classList.add("wallet-tab-inactive");
+        }
+      }
+
+      document.querySelectorAll("[data-wallet-tab]").forEach((el) => {
+        el.addEventListener("click", () => setWalletSide(el.getAttribute("data-wallet-tab")));
+      });
+
+      // 7. Control de Bottom Sheets (Wallet y Horarios)
+      const backdrop = document.getElementById("sheet-backdrop");
+      const sheets = document.querySelectorAll(".bottom-sheet");
+      let closeTimer = null;
+
+      function openSheet(sheetId) {
+        const target = document.getElementById(sheetId);
+        if (!target) return;
+        clearTimeout(closeTimer);
+
+        sheets.forEach((s) => {
+          if (s !== target) {
+            s.classList.add("translate-y-full", "hidden");
+          }
+        });
+
+        // Al abrir el Wallet, empezar en la cara frontal (Frente · Contacto)
+        if (sheetId === "sheet-wallet") {
+          setWalletSide("front");
+        }
+
+        backdrop.classList.remove("hidden");
+        target.classList.remove("hidden");
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            backdrop.classList.remove("opacity-0", "pointer-events-none");
+            target.classList.remove("translate-y-full");
+          });
+        });
+      }
+
+      function closeAllSheets() {
+        backdrop.classList.add("opacity-0", "pointer-events-none");
+        sheets.forEach((s) => s.classList.add("translate-y-full"));
+        clearTimeout(closeTimer);
+        closeTimer = setTimeout(() => {
+          backdrop.classList.add("hidden");
+          sheets.forEach((s) => s.classList.add("hidden"));
+        }, 300);
+      }
+
+      document.querySelectorAll("[data-open-sheet]").forEach((btn) => {
+        btn.addEventListener("click", () => openSheet(btn.getAttribute("data-open-sheet")));
+      });
+      document.querySelectorAll(".close-sheet-btn").forEach((btn) => btn.addEventListener("click", closeAllSheets));
+      backdrop.addEventListener("click", closeAllSheets);
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAllSheets(); });
+
+      // 8. Horarios en Tiempo Real con Turnos Partidos (Morelia / America/Mexico_City)
+      function toMinutes(hhmm) {
+        const [h, m] = (hhmm || "00:00").split(":").map(Number);
+        return h * 60 + (m || 0);
+      }
+
+      function format12Hour(hhmm) {
+        const [h24, m] = (hhmm || "00:00").split(":").map(Number);
+        const period = h24 >= 12 ? "PM" : "AM";
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        const minPart = m === 0 ? ":00" : `:${String(m).padStart(2, "0")}`;
+        return `${h12}${minPart} ${period}`;
+      }
+
+      function getMoreliaTime() {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Mexico_City",
+          weekday: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }).formatToParts(now);
+
+        const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+        let dayIndex = now.getDay();
+        let hour = now.getHours();
+        let minute = now.getMinutes();
+
+        parts.forEach((p) => {
+          if (p.type === "weekday" && dayMap[p.value] !== undefined) dayIndex = dayMap[p.value];
+          if (p.type === "hour") hour = parseInt(p.value, 10) % 24;
+          if (p.type === "minute") minute = parseInt(p.value, 10);
+        });
+
+        return { dayIndex, minutesNow: hour * 60 + minute };
+      }
+
+      function syncSchedule() {
+        const { dayIndex, minutesNow } = getMoreliaTime();
+        const byDay = {};
+        BUSINESS_CONFIG.schedule.forEach((item) => { byDay[item.dayIndex] = item; });
+
+        const today = byDay[dayIndex];
+        let activeShift = null;
+        let nextShiftToday = null;
+
+        if (today && !today.closed && Array.isArray(today.shifts)) {
+          activeShift = today.shifts.find((s) => minutesNow >= toMinutes(s.open) && minutesNow < toMinutes(s.close));
+          if (!activeShift) {
+            nextShiftToday = today.shifts.find((s) => minutesNow < toMinutes(s.open));
+          }
+        }
+
+        const hoursDot = document.getElementById("hours-dot");
+        const hoursSubtitle = document.getElementById("hours-subtitle");
+        const hoursSheetStatus = document.getElementById("hours-sheet-status");
+
+        if (activeShift) {
+          hoursDot.className = "w-1.5 h-1.5 rounded-full bg-[#10B981] shrink-0";
+          hoursSubtitle.textContent = "Abierto ahora";
+          hoursSheetStatus.textContent = `Abierto ahora · Cierra ${format12Hour(activeShift.close)}`;
+        } else if (nextShiftToday) {
+          hoursDot.className = "w-1.5 h-1.5 rounded-full bg-stone-400 shrink-0";
+          hoursSubtitle.textContent = `Abre ${format12Hour(nextShiftToday.open)}`;
+          hoursSheetStatus.textContent = `Cerrado ahora · Abre ${format12Hour(nextShiftToday.open)}`;
+        } else {
+          hoursDot.className = "w-1.5 h-1.5 rounded-full bg-stone-400 shrink-0";
+          hoursSubtitle.textContent = "Cerrado hoy";
+          hoursSheetStatus.textContent = "Cerrado ahora · Morelia, Mich.";
+        }
+
+        const scheduleContainer = document.getElementById("schedule-list-container");
+        scheduleContainer.innerHTML = BUSINESS_CONFIG.schedule
+          .map((slot) => {
+            const isToday = slot.dayIndex === dayIndex;
+            const timeLabel = slot.closed || !slot.shifts.length
+              ? "Cerrado"
+              : slot.shifts
+                  .map((s) => `${format12Hour(s.open)} – ${format12Hour(s.close)}`)
+                  .join("<br>");
+            return `
+              <li class="flex items-center justify-between px-4 py-2.5 rounded-xl text-xs ${
+                isToday ? "bg-[#EFF6E8] font-semibold text-[#111827]" : "bg-[#F8F9FA] text-[#6B7280]"
+              }">
+                <span class="flex items-center gap-2">
+                  ${isToday ? '<span class="w-2 h-2 rounded-full bg-[#3F7316]"></span>' : ""}
+                  <span>${slot.day}${isToday ? " (Hoy)" : ""}</span>
+                </span>
+                <span class="text-right leading-snug ${isToday ? "text-[#3F7316] font-bold" : ""}">${timeLabel}</span>
+              </li>
+            `;
+          })
+          .join("");
+      }
+
+      syncSchedule();
+      setInterval(syncSchedule, 60000);
+    });
+  </script>
+</body>
+</html>

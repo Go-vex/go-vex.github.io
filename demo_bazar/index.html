@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Go-Vex · Demo Bazar | Perfil Digital NFC & QR</title>
+  <meta name="description" content="Demo interactiva de tarjeta digital inteligente NFC y QR · Go-Vex Morelia. Simula guardar contacto en iPhone/Android, redes sociales, mapa y transferencia BBVA." />
+  <meta name="theme-color" content="#18362E" />
+
+  <!-- Google Fonts: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            outerBg: '#F8F9FA',
+            canvas: '#F8F9FA',
+            obsidian: '#111827',
+            slateDark: '#1F2937',
+            muted: '#6B7280',
+            cardBorder: '#E5E7EB',
+            brandPrimary: '#2563EB',
+            brandLight: '#EFF6FF',
+            bbvaDark: '#002147',
+            bbvaMid: '#004481',
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          letterSpacing: {
+            editorial: '-0.025em',
+          },
+          boxShadow: {
+            card: '0 12px 32px -8px rgba(17, 24, 39, 0.08), 0 2px 6px -1px rgba(17, 24, 39, 0.04)',
+            cardHover: '0 16px 38px -8px rgba(17, 24, 39, 0.12), 0 4px 10px -2px rgba(17, 24, 39, 0.05)',
+            pill: '0 8px 22px -6px rgba(17, 24, 39, 0.38)',
+            brandGlow: '0 10px 22px -5px rgba(21, 128, 61, 0.35)',
+            walletPass: '0 22px 50px -12px rgba(0, 33, 71, 0.55), 0 6px 16px -4px rgba(17, 24, 39, 0.25)',
+            sheet: '0 -16px 48px -12px rgba(17, 24, 39, 0.24)',
+          },
+          keyframes: {
+            sheenSweep: {
+              '0%': { transform: 'translateX(-160%) skewX(-22deg)' },
+              '38%, 100%': { transform: 'translateX(360%) skewX(-22deg)' },
+            },
+          },
+          animation: {
+            sheen: 'sheenSweep 4.2s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Smooth entrance animations */
+    #app-shell {
+      opacity: 0;
+      transform: scale(0.985);
+      filter: blur(6px);
+      transition:
+        opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .app-ready #app-shell {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .app-ready .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hide scrollbars cleanly */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 3D Flip Card styles */
+    .flip-scene {
+      perspective: 1200px;
+      -webkit-perspective: 1200px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 260px;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform-style: preserve-3d;
+    }
+    .flip-face-front {
+      position: relative;
+      z-index: 2;
+      transform: rotateY(0deg) translateZ(0.1px);
+    }
+    .flip-face-back {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      transform: rotateY(180deg) translateZ(0.1px);
+      pointer-events: none;
+    }
+    .flip-card-inner.is-flipped .flip-face-front {
+      pointer-events: none;
+      z-index: 1;
+    }
+    .flip-card-inner.is-flipped .flip-face-back {
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    /* Modal / overlay transitions */
+    .overlay-panel {
+      transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .overlay-panel.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(20px) scale(0.98);
+    }
+
+    .modal-backdrop {
+      transition: opacity 0.26s ease;
+    }
+    .modal-backdrop.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .modal-card {
+      transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-card.is-hidden {
+      opacity: 0;
+      transform: scale(0.93) translateY(14px);
+    }
+
+    /* Floating toast */
+    #toast-msg {
+      transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="bg-[#F8F9FA] sm:py-8 min-h-screen flex justify-center items-start font-sans text-[#111827] antialiased tracking-editorial selection:bg-[#111827] selection:text-white overflow-x-hidden">
+
+  <!-- CONTENEDOR MÓVIL PRINCIPAL (430px) -->
+  <div id="app-shell" class="relative w-full max-w-[430px] min-h-screen sm:min-h-[844px] bg-[#F8F9FA] sm:border sm:border-[#E5E7EB] sm:rounded-[40px] sm:shadow-[0_28px_80px_-16px_rgba(17,24,39,0.20)] overflow-x-hidden flex flex-col justify-between">
+
+    <!-- Cabecera Superior Verde Eucalipto Profundo -->
+    <div
+      id="hero-banner"
+      class="absolute top-0 inset-x-0 h-[195px] pointer-events-none overflow-hidden"
+      style="background: linear-gradient(155deg, #18362E 0%, #0D1F1A 100%);"
+    >
+      <div
+        class="absolute -top-16 left-1/2 -translate-x-1/2 w-[360px] h-[230px] rounded-full"
+        style="background: radial-gradient(circle, rgba(52, 120, 99, 0.28) 0%, rgba(13, 31, 26, 0) 72%);"
+      ></div>
+    </div>
+
+    <!-- PANTALLA PRINCIPAL -->
+    <main class="relative z-10 px-5 pt-24 pb-6 flex-1 flex flex-col">
+
+      <!-- 1. TARJETA HERO -->
+      <section class="reveal-item relative bg-[#FFFFFF] border border-[#E5E7EB] rounded-[26px] shadow-card px-5 pt-14 pb-5 text-center" style="transition-delay: 100ms;">
+        <!-- Logo Circular 88x88px con Monograma SVG GV -->
+        <div class="absolute -top-11 left-1/2 -translate-x-1/2 w-[88px] h-[88px] rounded-full bg-[#FFFFFF] ring-[5px] ring-[#E5E7EB] shadow-md flex items-center justify-center overflow-hidden p-[10px]">
+          <svg class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Go-Vex">
+            <rect x="4" y="4" width="56" height="56" rx="16" fill="#0F172A"/>
+            <path d="M29.5 22.5H20.5C17.4624 22.5 15 24.9624 15 28V36C15 39.0376 17.4624 41.5 20.5 41.5H26C28.4853 41.5 30.5 39.4853 30.5 37V32.5H23.5" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M35.5 22.5L42 41.5L48.5 22.5" stroke="#60A5FA" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <h1 class="text-[22px] font-bold text-[#111827] leading-tight tracking-editorial">
+          Go-Vex · Demo Bazar
+        </h1>
+        <p class="text-[13px] font-normal text-[#6B7280] mt-1">
+          Perfil Digital NFC &amp; QR · Morelia, Michoacán
+        </p>
+
+        <!-- Botón Principal Único -> Guardar mi contacto -->
+        <div class="mt-5">
+          <button
+            id="btn-save-contact"
+            type="button"
+            class="group relative overflow-hidden w-full min-h-[46px] px-4 py-2.5 rounded-full bg-[#111827] hover:bg-[#1F2937] text-[#FFFFFF] text-[13.5px] font-semibold shadow-pill flex items-center justify-center gap-2.5 active:scale-[0.97] transition-all duration-150"
+          >
+            <span class="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-sheen"></span>
+            <svg class="w-4 h-4 text-[#FFFFFF] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="8.5" cy="7" r="4"></circle>
+              <line x1="20" y1="8" x2="20" y2="14"></line>
+              <line x1="23" y1="11" x2="17" y2="11"></line>
+            </svg>
+            <span>Guardar mi contacto</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. FILA DE 3 BOTONES CIRCULARES (SOLO WHATSAPP, INSTAGRAM Y FACEBOOK) -->
+      <section aria-label="Redes y contacto directo" class="reveal-item mt-7 px-3" style="transition-delay: 200ms;">
+        <div class="grid grid-cols-3 gap-4 text-center">
+
+          <!-- WhatsApp -->
+          <button type="button" data-open-overlay="overlay-whatsapp" class="group flex flex-col items-center gap-2 focus:outline-none">
+            <div class="w-[56px] h-[56px] rounded-full bg-[#15803D] text-white shadow-brandGlow ring-4 ring-[#15803D]/20 flex items-center justify-center group-active:scale-[0.94] transition-all duration-150">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.031 2C6.512 2 2.022 6.489 2.022 12.008c0 1.763.46 3.485 1.335 5.002L2 22l5.118-1.341a9.967 9.967 0 004.913 1.292h.004c5.518 0 10.008-4.489 10.008-10.008C22.043 6.489 17.55 2 12.031 2zm5.828 14.132c-.246.693-1.425 1.326-1.976 1.409-.506.076-1.163.108-1.878-.119-.435-.138-.993-.323-1.709-.632-3.008-1.298-4.972-4.337-5.122-4.537-.15-.2-1.224-1.629-1.224-3.108 0-1.479.774-2.206 1.049-2.506.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.515.25.6.85 2.077.925 2.227.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.778 1.284 1.671 2.08 1.148 1.024 2.116 1.341 2.416 1.491.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.418z"/>
+              </svg>
+            </div>
+            <span class="text-xs font-semibold text-[#111827]">WhatsApp</span>
+          </button>
+
+          <!-- Instagram -->
+          <button type="button" data-open-overlay="overlay-instagram" class="group flex flex-col items-center gap-2 focus:outline-none">
+            <div class="w-[56px] h-[56px] rounded-full bg-[#9D4452] text-white shadow-card flex items-center justify-center group-active:scale-[0.94] transition-all duration-150">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </div>
+            <span class="text-xs font-medium text-[#111827]">Instagram</span>
+          </button>
+
+          <!-- Facebook -->
+          <button type="button" data-open-overlay="overlay-facebook" class="group flex flex-col items-center gap-2 focus:outline-none">
+            <div class="w-[56px] h-[56px] rounded-full bg-[#1E4B7A] text-white shadow-card flex items-center justify-center group-active:scale-[0.94] transition-all duration-150">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.05.29-1.73 1.76-1.73z"/>
+              </svg>
+            </div>
+            <span class="text-xs font-medium text-[#111827]">Facebook</span>
+          </button>
+
+        </div>
+      </section>
+
+      <!-- 3. CUADRÍCULA BENTO (2 COLUMNAS) -->
+      <section aria-label="Accesos principales" class="reveal-item mt-7 grid grid-cols-2 gap-3.5" style="transition-delay: 300ms;">
+
+        <!-- Tarjeta 1 (Ancho completo): Datos para transferir (Abre MODAL GRANDE 3D) -->
+        <button
+          id="btn-open-bank-modal"
+          type="button"
+          class="col-span-2 group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[126px]"
+        >
+          <div class="w-full flex items-center justify-between">
+            <div class="w-[40px] h-[40px] rounded-full bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center">
+              <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+            </div>
+            <svg class="w-4 h-4 text-[#6B7280] group-hover:text-[#2563EB] group-hover:translate-x-0.5 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+          <div class="mt-4">
+            <h2 class="text-[15.5px] font-semibold text-[#111827] leading-snug">Datos para transferir</h2>
+            <p class="text-xs text-[#6B7280] mt-0.5">Ver tarjeta y CLABE BBVA</p>
+          </div>
+        </button>
+
+        <!-- Tarjeta 2 (Izquierda): Cómo llegar -->
+        <button
+          type="button"
+          data-open-overlay="overlay-maps"
+          class="group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[128px]"
+        >
+          <div class="w-[38px] h-[38px] rounded-full bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </div>
+          <div class="mt-4">
+            <h2 class="text-[15px] font-semibold text-[#111827] leading-snug">Cómo llegar</h2>
+            <p class="text-xs text-[#6B7280] mt-0.5">Ver ubicación en mapa</p>
+          </div>
+        </button>
+
+        <!-- Tarjeta 3 (Derecha): Horarios -->
+        <button
+          id="btn-open-hours"
+          type="button"
+          class="group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[128px]"
+        >
+          <div class="w-[38px] h-[38px] rounded-full bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </div>
+          <div class="mt-4">
+            <h2 class="text-[15px] font-semibold text-[#111827] leading-snug">Horarios</h2>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span id="hours-dot" class="w-1.5 h-1.5 rounded-full bg-[#10B981] shrink-0"></span>
+              <p id="hours-subtitle" class="text-xs text-[#6B7280]">Abierto hoy</p>
+            </div>
+          </div>
+        </button>
+
+      </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="reveal-item relative z-10 py-5 text-center" style="transition-delay: 400ms;">
+      <p class="text-[11px] font-medium text-[#6B7280]/85 tracking-wide">
+        Go-Vex · Morelia, Michoacán
+      </p>
+    </footer>
+
+    <!-- =================================================================== -->
+    <!-- MODAL GRANDE Y CENTRADO: TARJETA BBVA 3D                            -->
+    <!-- =================================================================== -->
+    <div id="bank-modal-backdrop" class="modal-backdrop is-hidden fixed sm:absolute inset-0 z-50 bg-[#0B1220]/75 backdrop-blur-md flex items-center justify-center p-3">
+      <div id="bank-modal-card" class="modal-card is-hidden w-[95%] max-w-[400px] flex flex-col items-center">
+        <!-- Encabezado del modal -->
+        <div class="w-full flex items-center justify-between text-white mb-3 px-1">
+          <div>
+            <p class="text-[15px] font-bold tracking-tight">Datos para transferir</p>
+            <p class="text-[11.5px] text-white/75">Toca la tarjeta para ver CLABE y copiar</p>
+          </div>
+          <button id="btn-close-bank-x" type="button" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition-colors">
+            Cerrar ✕
+          </button>
+        </div>
+
+        <!-- Escena 3D de la Tarjeta BBVA (min-h-[260px]) -->
+        <div class="flip-scene w-full">
+          <div id="flip-card-inner" class="flip-card-inner">
+
+            <!-- FRENTE BBVA -->
+            <div class="flip-face flip-face-front">
+              <div
+                class="relative overflow-hidden min-h-[260px] rounded-[24px] p-6 text-white shadow-walletPass border border-white/15 flex flex-col justify-between"
+                style="background: linear-gradient(135deg, #004481 0%, #002D5A 55%, #002147 100%);"
+              >
+                <div class="pointer-events-none absolute -top-16 -right-16 w-52 h-52 rounded-full bg-white/10 blur-2xl"></div>
+                <div class="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-white/12 to-transparent animate-sheen"></div>
+
+                <!-- Banco + Contactless -->
+                <div class="relative z-10 flex items-center justify-between">
+                  <div>
+                    <span class="text-[28px] font-extrabold tracking-wider">BBVA</span>
+                    <span class="text-[10.5px] uppercase tracking-[0.2em] text-white/75 block -mt-1">México · Débito</span>
+                  </div>
+                  <svg class="w-7 h-7 text-white/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8.5 16.5a5 5 0 0 1 0-9"></path>
+                    <path d="M12 19a9 9 0 0 1 0-14"></path>
+                    <path d="M15.5 21.5a13 13 0 0 1 0-19"></path>
+                  </svg>
+                </div>
+
+                <!-- Chip EMV + Número enmascarado -->
+                <div class="relative z-10 my-5 flex items-center gap-4">
+                  <div class="w-12 h-9 rounded-[7px] bg-gradient-to-br from-[#FDE68A] via-[#F59E0B] to-[#D97706] border border-white/30 shadow-inner flex items-center justify-center shrink-0">
+                    <div class="w-8 h-6 border border-[#92400E]/45 rounded-[3px] grid grid-cols-2">
+                      <div class="border-r border-[#92400E]/45"></div>
+                      <div></div>
+                    </div>
+                  </div>
+                  <p class="font-mono text-[17px] tracking-[0.16em] text-white font-semibold">
+                    4152 •••• •••• 3456
+                  </p>
+                </div>
+
+                <!-- Titular GRANDE -->
+                <div class="relative z-10 flex items-end justify-between gap-2">
+                  <div>
+                    <p class="text-[10px] uppercase tracking-[0.18em] text-white/65 font-semibold">Titular de la cuenta</p>
+                    <p class="text-[18px] font-bold tracking-wide text-white mt-0.5 leading-tight">
+                      EZEQUIEL ARREOLA JAIMES
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- REVERSO BBVA (Alto contraste, tipografía grande) -->
+            <div class="flip-face flip-face-back">
+              <div class="min-h-[260px] h-full rounded-[24px] bg-[#FFFFFF] border border-[#E5E7EB] shadow-walletPass overflow-hidden flex flex-col justify-between">
+                <!-- Banda oscura superior -->
+                <div class="w-full h-10 bg-[#002147] flex items-center justify-between px-4">
+                  <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-white/85">BBVA México</span>
+                  <span class="text-[11px] font-semibold text-white truncate">Ezequiel Arreola Jaimes</span>
+                </div>
+
+                <div class="p-4 space-y-2.5 flex-1 flex flex-col justify-between">
+                  <div class="space-y-2.5">
+                    <!-- CLABE -->
+                    <div class="rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] px-3.5 py-2.5">
+                      <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-[10.5px] uppercase tracking-wider font-bold text-[#6B7280]">CLABE Interbancaria</span>
+                        <button type="button" id="btn-copy-clabe" class="px-3 py-1 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[11px] font-bold text-[#2563EB] active:scale-[0.95] transition-all">
+                          Copiar
+                        </button>
+                      </div>
+                      <p class="text-[14.5px] font-mono font-bold text-[#111827] tracking-wider leading-tight">
+                        0124 7001 5512 3456 78
+                      </p>
+                    </div>
+
+                    <!-- Cuenta -->
+                    <div class="flex items-center justify-between gap-2 rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] px-3.5 py-2.5">
+                      <div class="min-w-0">
+                        <span class="text-[10.5px] uppercase tracking-wider font-bold text-[#6B7280] block">Número de Cuenta</span>
+                        <p class="text-[15px] font-mono font-bold text-[#111827] tracking-wider mt-0.5">
+                          1551 2345 67
+                        </p>
+                      </div>
+                      <button type="button" id="btn-copy-account" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[11px] font-bold text-[#2563EB] active:scale-[0.95] transition-all">
+                        Copiar
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Copiar todo -->
+                  <button
+                    id="btn-copy-all"
+                    type="button"
+                    class="w-full min-h-[42px] rounded-full bg-[#111827] hover:bg-[#1F2937] text-white text-[13px] font-bold shadow-sm flex items-center justify-center gap-2 active:scale-[0.97] transition-all"
+                  >
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span>Copiar todo</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Botones inferiores del modal -->
+        <div class="w-full mt-4 space-y-2.5">
+          <button
+            id="btn-flip-toggle"
+            type="button"
+            class="w-full rounded-[16px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-4 py-3.5 text-[14px] font-bold shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            <span id="flip-btn-label">Ver reverso y copiar CLABE</span>
+          </button>
+
+          <button
+            id="btn-close-bank-top"
+            type="button"
+            class="w-full rounded-[16px] bg-white/15 hover:bg-white/25 text-white px-4 py-3 text-[13px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all"
+          >
+            <span>Cerrar y volver arriba ↑</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- OVERLAY 1: GUARDAR CONTACTO (iPhone vCard <-> Android Teclado)      -->
+    <!-- =================================================================== -->
+    <div id="overlay-contact" class="overlay-panel is-hidden fixed sm:absolute inset-0 z-50 bg-[#0F172A] flex flex-col">
+      <!-- Tabs iOS / Android -->
+      <div class="px-4 pt-4 pb-3 flex items-center justify-between border-b border-white/10">
+        <div class="flex items-center bg-white/10 p-1 rounded-full">
+          <button id="tab-ios" type="button" class="px-3.5 py-1 rounded-full text-xs font-semibold bg-white text-[#0F172A] transition-all">
+            iPhone (vCard)
+          </button>
+          <button id="tab-android" type="button" class="px-3.5 py-1 rounded-full text-xs font-semibold text-white/80 hover:text-white transition-all">
+            Android (Teclado)
+          </button>
+        </div>
+        <button type="button" class="close-overlay-btn px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold">
+          Volver
+        </button>
+      </div>
+
+      <!-- Vista iPhone -->
+      <div id="view-ios" class="flex-1 bg-[#F2F2F7] text-[#111827] overflow-y-auto no-scrollbar px-4 py-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-[15px] mb-4">
+            <button type="button" class="close-overlay-btn text-[#007AFF] font-medium">Cancelar</button>
+            <span class="font-semibold">Nuevo contacto</span>
+            <button id="btn-ios-ok" type="button" class="text-[#007AFF] font-semibold">OK</button>
+          </div>
+
+          <div class="flex flex-col items-center py-4">
+            <div class="w-24 h-24 rounded-full bg-[#18362E] text-white text-3xl font-bold flex items-center justify-center shadow-md">
+              EA
+            </div>
+            <h3 class="text-[20px] font-bold mt-3">Ezequiel Arreola Jaimes</h3>
+            <p class="text-[13px] text-[#6B7280]">Go-Vex · Soluciones NFC &amp; QR</p>
+          </div>
+
+          <div class="bg-white rounded-2xl divide-y divide-[#E5E7EB] shadow-sm overflow-hidden">
+            <div class="px-4 py-3">
+              <p class="text-[11px] text-[#007AFF] font-medium">celular</p>
+              <p class="text-[15px] font-medium mt-0.5">+52 443 000 0000</p>
+            </div>
+            <div class="px-4 py-3">
+              <p class="text-[11px] text-[#007AFF] font-medium">correo</p>
+              <p class="text-[15px] font-medium mt-0.5">hola@go-vex.mx</p>
+            </div>
+            <div class="px-4 py-3">
+              <p class="text-[11px] text-[#007AFF] font-medium">ubicación</p>
+              <p class="text-[15px] font-medium mt-0.5">Morelia, Michoacán</p>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-ios-save" type="button" class="mt-6 w-full py-3.5 rounded-2xl bg-[#007AFF] hover:bg-[#0066D6] text-white text-[15px] font-semibold shadow-sm active:scale-[0.98] transition-all">
+          Descargar y guardar contacto (.vcf)
+        </button>
+      </div>
+
+      <!-- Vista Android -->
+      <div id="view-android" class="hidden flex-1 bg-[#FFFFFF] text-[#111827] overflow-y-auto no-scrollbar px-6 py-5 flex flex-col justify-between">
+        <div class="text-center pt-2">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#15803D] bg-[#EFF6E8] px-3 py-1 rounded-full mb-3">
+            ✓ Número listo para guardar
+          </span>
+          <p class="text-[28px] font-mono font-semibold tracking-wider text-[#111827]">
+            +52 443 000 0000
+          </p>
+          <p class="text-xs text-[#2563EB] font-medium mt-1">+ Crear contacto nuevo</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-y-4 gap-x-6 my-5 text-center select-none">
+          <div class="py-1"><span class="text-2xl font-medium block">1</span><span class="text-[9px] text-gray-400">∞</span></div>
+          <div class="py-1"><span class="text-2xl font-medium block">2</span><span class="text-[9px] text-gray-400">ABC</span></div>
+          <div class="py-1"><span class="text-2xl font-medium block">3</span><span class="text-[9px] text-gray-400">DEF</span></div>
+          <div class="py-1"><span class="text-2xl font-medium block">4</span><span class="text-[9px] text-gray-400">GHI</span></div>
+          <div class="py-1"><span class="text-2xl font-medium block">5</span><span class="text-[9px] text-gray-400">JKL</span></div>
+          <div class="py-1"><span class="text-2xl font-medium block">6</span><span class="text-[9px] text-gray-400">MNO</span></div>
+          <div class="py-1"><span class="text-2xl font-medium block">7</span><span class="text-[9px] text-gray-400">PQRS</span></div>
+          <div class="py-1"><span class="text-2xl font-medium block">8</span><span class="text-[9px] text-gray-400">TUV</span></div>
+          <div class="py-1"><span class="text-2xl font-medium block">9</span><span class="text-[9px] text-gray-400">WXYZ</span></div>
+          <div class="py-1"><span class="text-2xl font-medium block">*</span></div>
+          <div class="py-1"><span class="text-2xl font-medium block">0</span><span class="text-[9px] text-gray-400">+</span></div>
+          <div class="py-1"><span class="text-2xl font-medium block">#</span></div>
+        </div>
+
+        <div class="flex flex-col items-center gap-3 pb-1">
+          <button id="btn-android-call" type="button" class="w-16 h-16 rounded-full bg-[#15803D] text-white shadow-brandGlow flex items-center justify-center active:scale-[0.94] transition-transform" aria-label="Llamar">
+            <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+              <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/>
+            </svg>
+          </button>
+          <button type="button" class="close-overlay-btn text-xs font-semibold text-[#6B7280] hover:text-[#111827]">
+            Volver a la tarjeta
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- OVERLAY 2: WHATSAPP SIMULADO                                        -->
+    <!-- =================================================================== -->
+    <div id="overlay-whatsapp" class="overlay-panel is-hidden fixed sm:absolute inset-0 z-50 bg-[#EFEAE2] flex flex-col">
+      <div class="bg-[#075E54] text-white px-3 py-3 flex items-center justify-between shadow-sm">
+        <div class="flex items-center gap-2.5">
+          <button type="button" class="close-overlay-btn p-1 rounded-full hover:bg-white/10" aria-label="Volver">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="w-9 h-9 rounded-full bg-[#18362E] border border-white/25 flex items-center justify-center font-bold text-xs">GV</div>
+          <div>
+            <p class="text-[14px] font-semibold leading-tight">Go-Vex Morelia</p>
+            <p class="text-[11px] text-white/80">En línea · Vista previa</p>
+          </div>
+        </div>
+        <button type="button" class="close-overlay-btn px-3 py-1 rounded-full bg-white/15 text-[11px] font-semibold">Volver</button>
+      </div>
+
+      <div class="flex-1 p-4 space-y-3 overflow-y-auto no-scrollbar">
+        <div class="mx-auto w-fit bg-white/85 text-[#54656F] text-[10px] font-semibold px-3 py-1 rounded-lg shadow-sm">HOY</div>
+        <div class="max-w-[85%] bg-white rounded-2xl rounded-tl-sm px-3.5 py-2.5 shadow-sm text-[13px] text-[#111B21] leading-snug">
+          ¡Hola! 👋 Bienvenido a la demo de <strong>Go-Vex</strong>. Desde tu placa física los clientes abren tu chat directo sin tener que agregarte primero.
+          <span class="block text-right text-[10px] text-[#667781] mt-1">11:36</span>
+        </div>
+        <div class="max-w-[85%] ml-auto bg-[#D9FDD3] rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow-sm text-[13px] text-[#111B21] leading-snug">
+          Me interesa una placa personalizada con mi logo y página web 🔥
+          <span class="block text-right text-[10px] text-[#667781] mt-1">11:36 ✓✓</span>
+        </div>
+      </div>
+
+      <div class="bg-[#F0F2F5] px-3 py-2.5 flex items-center gap-2">
+        <div class="flex-1 bg-white rounded-full px-4 py-2 text-[13px] text-[#667781]">Mensaje...</div>
+        <button id="btn-wa-send" type="button" class="w-10 h-10 rounded-full bg-[#00A884] text-white flex items-center justify-center shadow-sm active:scale-[0.94] transition-transform" aria-label="Enviar">
+          <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- OVERLAY 3: INSTAGRAM SIMULADO                                       -->
+    <!-- =================================================================== -->
+    <div id="overlay-instagram" class="overlay-panel is-hidden fixed sm:absolute inset-0 z-50 bg-[#FFFFFF] flex flex-col">
+      <div class="px-3 py-3 border-b border-[#E5E7EB] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <button type="button" class="close-overlay-btn p-1.5 rounded-full hover:bg-gray-100" aria-label="Volver">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="text-[15px] font-bold text-[#111827]">go_vex.morelia</span>
+        </div>
+        <button type="button" class="close-overlay-btn px-3 py-1 rounded-full bg-[#F3F4F6] text-[11px] font-semibold text-[#111827]">Volver</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto no-scrollbar p-4">
+        <div class="flex items-center gap-5">
+          <div class="w-20 h-20 rounded-full p-[3px] shrink-0" style="background: linear-gradient(135deg, #F58529, #DD2A7B, #8134AF);">
+            <div class="w-full h-full rounded-full bg-white p-0.5">
+              <div class="w-full h-full rounded-full bg-[#18362E] text-white font-bold text-xl flex items-center justify-center">GV</div>
+            </div>
+          </div>
+          <div class="flex-1 grid grid-cols-3 text-center">
+            <div><p class="text-[16px] font-bold">48</p><p class="text-[11px] text-[#6B7280]">Posts</p></div>
+            <div><p class="text-[16px] font-bold">2.4k</p><p class="text-[11px] text-[#6B7280]">Seguidores</p></div>
+            <div><p class="text-[16px] font-bold">180</p><p class="text-[11px] text-[#6B7280]">Seguidos</p></div>
+          </div>
+        </div>
+
+        <div class="mt-3 text-[13px] leading-snug">
+          <p class="font-bold">Go-Vex · Morelia</p>
+          <p class="text-[#6B7280]">Placas NFC/QR + Página Web</p>
+          <p>Conecta tu negocio físico y digital en 1 toque 🚀</p>
+        </div>
+
+        <div class="mt-4 flex gap-2">
+          <button id="btn-ig-follow" type="button" class="flex-1 py-2 rounded-lg bg-[#0095F6] text-white text-[13px] font-semibold active:scale-[0.97] transition-all">Seguir</button>
+          <button type="button" class="close-overlay-btn flex-1 py-2 rounded-lg bg-[#EFEFEF] text-[#111827] text-[13px] font-semibold">Volver</button>
+        </div>
+
+        <div class="mt-5 grid grid-cols-3 gap-1">
+          <div class="aspect-square rounded-sm bg-gradient-to-br from-[#18362E] to-[#0D1F1A] flex items-center justify-center text-white text-[11px] font-bold p-2 text-center">Placa NFC</div>
+          <div class="aspect-square rounded-sm bg-gradient-to-br from-[#2563EB] to-[#1E3A8A] flex items-center justify-center text-white text-[11px] font-bold p-2 text-center">Demo Web</div>
+          <div class="aspect-square rounded-sm bg-gradient-to-br from-[#9D4452] to-[#6B2733] flex items-center justify-center text-white text-[11px] font-bold p-2 text-center">Bazar</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- OVERLAY 4: FACEBOOK SIMULADO                                        -->
+    <!-- =================================================================== -->
+    <div id="overlay-facebook" class="overlay-panel is-hidden fixed sm:absolute inset-0 z-50 bg-[#F0F2F5] flex flex-col">
+      <div class="bg-white px-3 py-3 border-b border-[#E5E7EB] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <button type="button" class="close-overlay-btn p-1.5 rounded-full hover:bg-gray-100" aria-label="Volver">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="text-[16px] font-bold text-[#1E4B7A]">facebook</span>
+        </div>
+        <button type="button" class="close-overlay-btn px-3 py-1 rounded-full bg-[#E4E6EB] text-[11px] font-semibold text-[#111827]">Volver</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto no-scrollbar">
+        <div class="h-28 bg-gradient-to-r from-[#18362E] to-[#1E4B7A]"></div>
+        <div class="bg-white px-4 pb-4 shadow-sm">
+          <div class="relative -mt-10 w-20 h-20 rounded-full bg-[#0F172A] border-4 border-white text-white font-bold text-xl flex items-center justify-center shadow-md">
+            GV
+          </div>
+          <h3 class="mt-2 text-[19px] font-bold text-[#111827]">Go-Vex Morelia</h3>
+          <p class="text-[12.5px] text-[#65676B]">Tecnología NFC &amp; Páginas Web · 1.2k seguidores</p>
+          <div class="mt-3 flex gap-2">
+            <button id="btn-fb-like" type="button" class="flex-1 py-2 rounded-lg bg-[#1E4B7A] text-white text-[13px] font-semibold active:scale-[0.97] transition-all">Me gusta</button>
+            <button type="button" class="close-overlay-btn flex-1 py-2 rounded-lg bg-[#E4E6EB] text-[#050505] text-[13px] font-semibold">Volver</button>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="bg-white rounded-xl p-4 shadow-sm text-[13px] text-[#111827]">
+            <p class="font-semibold mb-1">Información de la página</p>
+            <p class="text-[#65676B] text-[12.5px] leading-relaxed">
+              Creamos placas personalizadas con chip NFC y código QR conectadas a tu propia página web profesional en Morelia, Michoacán.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- OVERLAY 5: GOOGLE MAPS SIMULADO (CÓMO LLEGAR)                       -->
+    <!-- =================================================================== -->
+    <div id="overlay-maps" class="overlay-panel is-hidden fixed sm:absolute inset-0 z-50 bg-[#E5E7EB] flex flex-col">
+      <div class="bg-white px-3 py-3 border-b border-[#E5E7EB] flex items-center justify-between shadow-sm">
+        <div class="flex items-center gap-2">
+          <button type="button" class="close-overlay-btn p-1.5 rounded-full hover:bg-gray-100" aria-label="Volver">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="text-[15px] font-bold text-[#111827]">Google Maps</span>
+        </div>
+        <button type="button" class="close-overlay-btn px-3 py-1 rounded-full bg-[#F3F4F6] text-[11px] font-semibold text-[#111827]">Volver</button>
+      </div>
+
+      <div class="relative flex-1 overflow-hidden bg-[#D9E8D5] flex items-center justify-center">
+        <div class="absolute inset-0 opacity-65" style="background-image: linear-gradient(to right, #ffffff 4px, transparent 4px), linear-gradient(to bottom, #ffffff 4px, transparent 4px); background-size: 64px 64px;"></div>
+        <div class="absolute w-[140%] h-5 bg-[#FDE68A]/90 rotate-12 shadow-sm"></div>
+        <div class="absolute w-[140%] h-3 bg-white -rotate-6"></div>
+
+        <div class="relative z-10 flex flex-col items-center animate-bounce">
+          <div class="bg-[#EA4335] text-white px-3 py-1 rounded-full text-xs font-bold shadow-md mb-1">
+            Morelia, Michoacán
+          </div>
+          <svg class="w-10 h-10 text-[#EA4335] drop-shadow-md" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="bg-white p-5 rounded-t-[24px] shadow-sheet -mt-4 relative z-20">
+        <div class="w-10 h-1 rounded-full bg-gray-200 mx-auto mb-3"></div>
+        <h3 class="text-[17px] font-bold text-[#111827]">Morelia, Michoacán</h3>
+        <p class="text-[12.5px] text-[#6B7280] mt-1 leading-relaxed">
+          Así ven tus clientes la ubicación de tu local en 1 toque. Si solo vendes en bazar o a domicilio, este botón se puede omitir.
+        </p>
+        <button type="button" class="close-overlay-btn mt-4 w-full py-3 rounded-full bg-[#111827] hover:bg-[#1F2937] text-white text-[13px] font-semibold">
+          Volver a la tarjeta
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BACKDROP PARA BOTTOM SHEET DE HORARIOS -->
+  <div id="sheet-backdrop" class="hidden fixed inset-0 z-40 bg-[#111827]/45 backdrop-blur-[3px] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <!-- BOTTOM SHEET: HORARIOS -->
+  <div id="sheet-horarios" role="dialog" aria-modal="true" class="hidden fixed inset-x-0 bottom-0 z-50 mx-auto max-w-[430px] bg-white rounded-t-[28px] shadow-sheet px-5 pt-3 pb-8 translate-y-full transition-transform duration-300 ease-out">
+    <div class="w-10 h-1 rounded-full bg-stone-200 mx-auto mb-4"></div>
+    <div class="flex items-center justify-between pb-3.5">
+      <div>
+        <h3 class="text-base font-bold text-[#111827]">Horarios de Atención</h3>
+        <p id="hours-sheet-status" class="text-xs text-[#6B7280]">Morelia, Michoacán</p>
+      </div>
+      <button id="btn-close-hours" type="button" class="w-8 h-8 rounded-full bg-[#F8F9FA] hover:bg-stone-200/70 text-[#111827] flex items-center justify-center text-xs font-bold" aria-label="Cerrar">✕</button>
+    </div>
+    <ul id="schedule-list-container" class="mt-2 space-y-2"></ul>
+  </div>
+
+  <!-- TOAST FLOTANTE -->
+  <div id="toast-msg" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-full bg-[#111827] text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none translate-y-2 whitespace-nowrap">
+    Listo
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Entrada suave
+      setTimeout(() => {
+        requestAnimationFrame(() => {
+          document.body.classList.add("app-ready");
+        });
+      }, 60);
+
+      // 2. Datos bancarios y horarios
+      const BANK_DATA = {
+        bank: "BBVA México",
+        holder: "EZEQUIEL ARREOLA JAIMES",
+        clabe: "0124 7001 5512 3456 78",
+        account: "1551 2345 67",
+      };
+
+      const SCHEDULE = [
+        { dayIndex: 1, day: "Lunes", open: "09:00", close: "19:00", closed: false },
+        { dayIndex: 2, day: "Martes", open: "09:00", close: "19:00", closed: false },
+        { dayIndex: 3, day: "Miércoles", open: "09:00", close: "19:00", closed: false },
+        { dayIndex: 4, day: "Jueves", open: "09:00", close: "19:00", closed: false },
+        { dayIndex: 5, day: "Viernes", open: "09:00", close: "19:00", closed: false },
+        { dayIndex: 6, day: "Sábado", open: "10:00", close: "20:00", closed: false },
+        { dayIndex: 0, day: "Domingo", open: "10:00", close: "18:00", closed: false },
+      ];
+
+      // 3. Toast helper
+      const toast = document.getElementById("toast-msg");
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove("opacity-0", "translate-y-2");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add("opacity-0", "translate-y-2");
+        }, 2200);
+      }
+
+      // 4. Safe clipboard copy (execCommand fallback for iframes)
+      function copyText(text, msg) {
+        const fallback = () => {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            showToast(msg);
+          } catch (e) {
+            showToast("No se pudo copiar");
+          }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      // 5. Modal de tarjeta bancaria 3D
+      const bankBackdrop = document.getElementById("bank-modal-backdrop");
+      const bankCard = document.getElementById("bank-modal-card");
+      const flipInner = document.getElementById("flip-card-inner");
+      const flipBtnLabel = document.getElementById("flip-btn-label");
+      let isFlipped = false;
+
+      function setFlipped(next) {
+        isFlipped = next;
+        flipInner.classList.toggle("is-flipped", isFlipped);
+        flipBtnLabel.textContent = isFlipped
+          ? "Ver frente de la tarjeta"
+          : "Ver reverso y copiar CLABE";
+      }
+
+      function openBankModal() {
+        bankBackdrop.classList.remove("is-hidden");
+        bankCard.classList.remove("is-hidden");
+      }
+
+      function closeBankModal(scrollTop) {
+        bankBackdrop.classList.add("is-hidden");
+        bankCard.classList.add("is-hidden");
+        setTimeout(() => setFlipped(false), 260);
+        if (scrollTop) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      document.getElementById("btn-open-bank-modal").addEventListener("click", openBankModal);
+      document.getElementById("btn-close-bank-x").addEventListener("click", () => closeBankModal(false));
+      document.getElementById("btn-close-bank-top").addEventListener("click", () => closeBankModal(true));
+      bankBackdrop.addEventListener("click", (e) => {
+        if (e.target === bankBackdrop) closeBankModal(false);
+      });
+
+      document.getElementById("btn-flip-toggle").addEventListener("click", () => setFlipped(!isFlipped));
+      flipInner.addEventListener("click", (e) => {
+        if (e.target.closest("button")) return;
+        setFlipped(!isFlipped);
+      });
+
+      document.getElementById("btn-copy-clabe").addEventListener("click", (e) => {
+        e.stopPropagation();
+        copyText(BANK_DATA.clabe.replace(/\s+/g, ""), "¡CLABE copiada!");
+      });
+      document.getElementById("btn-copy-account").addEventListener("click", (e) => {
+        e.stopPropagation();
+        copyText(BANK_DATA.account.replace(/\s+/g, ""), "¡Cuenta copiada!");
+      });
+      document.getElementById("btn-copy-all").addEventListener("click", (e) => {
+        e.stopPropagation();
+        copyText(
+          `Banco: ${BANK_DATA.bank}\nTitular: ${BANK_DATA.holder}\nCLABE: ${BANK_DATA.clabe}\nCuenta: ${BANK_DATA.account}`,
+          "¡Todos los datos copiados!"
+        );
+      });
+
+      // 6. Overlays de simulación (Contacto, WhatsApp, Instagram, Facebook, Maps)
+      const allOverlays = document.querySelectorAll(".overlay-panel");
+
+      function openOverlay(id) {
+        allOverlays.forEach((o) => o.classList.add("is-hidden"));
+        const target = document.getElementById(id);
+        if (target) target.classList.remove("is-hidden");
+      }
+
+      function closeAllOverlays() {
+        allOverlays.forEach((o) => o.classList.add("is-hidden"));
+      }
+
+      document.getElementById("btn-save-contact").addEventListener("click", () => openOverlay("overlay-contact"));
+      document.querySelectorAll("[data-open-overlay]").forEach((btn) => {
+        btn.addEventListener("click", () => openOverlay(btn.getAttribute("data-open-overlay")));
+      });
+      document.querySelectorAll(".close-overlay-btn").forEach((btn) => {
+        btn.addEventListener("click", closeAllOverlays);
+      });
+
+      // Tabs iPhone / Android
+      const tabIos = document.getElementById("tab-ios");
+      const tabAndroid = document.getElementById("tab-android");
+      const viewIos = document.getElementById("view-ios");
+      const viewAndroid = document.getElementById("view-android");
+
+      tabIos.addEventListener("click", () => {
+        tabIos.className = "px-3.5 py-1 rounded-full text-xs font-semibold bg-white text-[#0F172A] transition-all";
+        tabAndroid.className = "px-3.5 py-1 rounded-full text-xs font-semibold text-white/80 hover:text-white transition-all";
+        viewIos.classList.remove("hidden");
+        viewAndroid.classList.add("hidden");
+      });
+
+      tabAndroid.addEventListener("click", () => {
+        tabAndroid.className = "px-3.5 py-1 rounded-full text-xs font-semibold bg-white text-[#0F172A] transition-all";
+        tabIos.className = "px-3.5 py-1 rounded-full text-xs font-semibold text-white/80 hover:text-white transition-all";
+        viewAndroid.classList.remove("hidden");
+        viewIos.classList.add("hidden");
+      });
+
+      document.getElementById("btn-ios-save").addEventListener("click", () => showToast("Simulación: Contacto guardado en iPhone ✓"));
+      document.getElementById("btn-ios-ok").addEventListener("click", () => showToast("Simulación: Ficha vCard lista ✓"));
+      document.getElementById("btn-android-call").addEventListener("click", () => showToast("Simulación: Marcando +52 443 000 0000..."));
+      document.getElementById("btn-wa-send").addEventListener("click", () => showToast("Simulación: Mensaje enviado ✓"));
+
+      document.getElementById("btn-ig-follow").addEventListener("click", function () {
+        const following = this.textContent.trim() === "Siguiendo";
+        this.textContent = following ? "Seguir" : "Siguiendo";
+        this.classList.toggle("bg-[#0095F6]", following);
+        this.classList.toggle("text-white", following);
+        this.classList.toggle("bg-[#EFEFEF]", !following);
+        this.classList.toggle("text-[#111827]", !following);
+      });
+
+      document.getElementById("btn-fb-like").addEventListener("click", function () {
+        this.textContent = this.textContent.trim() === "Me gusta" ? "Te gusta ✓" : "Me gusta";
+      });
+
+      // 7. Bottom Sheet de Horarios
+      const sheetBackdrop = document.getElementById("sheet-backdrop");
+      const sheetHorarios = document.getElementById("sheet-horarios");
+      let sheetCloseTimer = null;
+
+      function openHoursSheet() {
+        clearTimeout(sheetCloseTimer);
+        sheetBackdrop.classList.remove("hidden");
+        sheetHorarios.classList.remove("hidden");
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            sheetBackdrop.classList.remove("opacity-0", "pointer-events-none");
+            sheetHorarios.classList.remove("translate-y-full");
+          });
+        });
+      }
+
+      function closeHoursSheet() {
+        sheetBackdrop.classList.add("opacity-0", "pointer-events-none");
+        sheetHorarios.classList.add("translate-y-full");
+        clearTimeout(sheetCloseTimer);
+        sheetCloseTimer = setTimeout(() => {
+          sheetBackdrop.classList.add("hidden");
+          sheetHorarios.classList.add("hidden");
+        }, 300);
+      }
+
+      document.getElementById("btn-open-hours").addEventListener("click", openHoursSheet);
+      document.getElementById("btn-close-hours").addEventListener("click", closeHoursSheet);
+      sheetBackdrop.addEventListener("click", closeHoursSheet);
+
+      // Horarios en vivo (America/Mexico_City)
+      function toMinutes(hhmm) {
+        const [h, m] = (hhmm || "00:00").split(":").map(Number);
+        return h * 60 + (m || 0);
+      }
+      function format12Hour(hhmm) {
+        const [h24, m] = (hhmm || "00:00").split(":").map(Number);
+        const period = h24 >= 12 ? "PM" : "AM";
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        return `${h12}:${String(m).padStart(2, "0")} ${period}`;
+      }
+      function syncSchedule() {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Mexico_City",
+          weekday: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }).formatToParts(now);
+
+        const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+        let dayIndex = now.getDay();
+        let hour = now.getHours();
+        let minute = now.getMinutes();
+
+        parts.forEach((p) => {
+          if (p.type === "weekday" && dayMap[p.value] !== undefined) dayIndex = dayMap[p.value];
+          if (p.type === "hour") hour = parseInt(p.value, 10) % 24;
+          if (p.type === "minute") minute = parseInt(p.value, 10);
+        });
+
+        const minutesNow = hour * 60 + minute;
+        const today = SCHEDULE.find((s) => s.dayIndex === dayIndex);
+        const isOpen = today && !today.closed && minutesNow >= toMinutes(today.open) && minutesNow < toMinutes(today.close);
+
+        document.getElementById("hours-dot").className = isOpen
+          ? "w-1.5 h-1.5 rounded-full bg-[#10B981] shrink-0"
+          : "w-1.5 h-1.5 rounded-full bg-stone-400 shrink-0";
+        document.getElementById("hours-subtitle").textContent = isOpen ? "Abierto hoy" : "Cerrado hoy";
+        document.getElementById("hours-sheet-status").textContent = isOpen
+          ? `Abierto ahora · Cierra ${format12Hour(today.close)}`
+          : "Cerrado ahora · Morelia, Mich.";
+
+        document.getElementById("schedule-list-container").innerHTML = SCHEDULE.map((slot) => {
+          const isToday = slot.dayIndex === dayIndex;
+          return `
+            <li class="flex items-center justify-between px-4 py-2.5 rounded-xl text-xs ${
+              isToday ? "bg-[#EFF6FF] font-semibold text-[#111827]" : "bg-[#F8F9FA] text-[#6B7280]"
+            }">
+              <span class="flex items-center gap-2">
+                ${isToday ? '<span class="w-2 h-2 rounded-full bg-[#2563EB]"></span>' : ""}
+                <span>${slot.day}${isToday ? " (Hoy)" : ""}</span>
+              </span>
+              <span class="${isToday ? "text-[#2563EB] font-bold" : ""}">
+                ${format12Hour(slot.open)} – ${format12Hour(slot.close)}
+              </span>
+            </li>
+          `;
+        }).join("");
+      }
+
+      syncSchedule();
+      setInterval(syncSchedule, 60000);
+
+      // Escape key closes any open modal/overlay/sheet
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeBankModal(false);
+          closeAllOverlays();
+          closeHoursSheet();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

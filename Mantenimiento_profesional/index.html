@@ -44,8 +44,8 @@
             editorial: '-0.025em',
           },
           boxShadow: {
-            card: '0 12px 32px -8px rgba(17, 24, 39, 0.08), 0 2px 6px -1px rgba(17, 24, 39, 0.04)',
-            cardHover: '0 16px 38px -8px rgba(17, 24, 39, 0.12), 0 4px 10px -2px rgba(17, 24, 39, 0.05)',
+            card: '0 10px 28px -8px rgba(17, 24, 39, 0.08), 0 2px 6px -1px rgba(17, 24, 39, 0.04)',
+            cardHover: '0 14px 34px -8px rgba(17, 24, 39, 0.12), 0 4px 10px -2px rgba(17, 24, 39, 0.05)',
             walletPass: '0 14px 28px -10px rgba(17, 24, 39, 0.22), 0 2px 6px -1px rgba(17, 24, 39, 0.08)',
             bankAzteca: '0 22px 50px -12px rgba(0, 59, 32, 0.60), 0 6px 16px -4px rgba(17, 24, 39, 0.28)',
             bankCiti: '0 22px 50px -12px rgba(0, 27, 58, 0.60), 0 6px 16px -4px rgba(17, 24, 39, 0.28)',
@@ -82,10 +82,10 @@
     }
     .reveal-item {
       opacity: 0;
-      transform: translateY(18px);
+      transform: translateY(16px);
       transition:
-        opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .app-ready .reveal-item {
       opacity: 1;
@@ -206,31 +206,31 @@
     }
   </style>
 </head>
-<body class="bg-[#F8F9FA] sm:py-8 min-h-screen flex justify-center items-start font-sans text-[#111827] antialiased tracking-editorial selection:bg-[#0F172A] selection:text-white overflow-x-hidden">
+<body class="bg-[#F8F9FA] sm:py-6 min-h-screen min-h-[100dvh] flex justify-center items-start font-sans text-[#111827] antialiased tracking-editorial selection:bg-[#0F172A] selection:text-white overflow-x-hidden">
 
-  <!-- CONTENEDOR MÓVIL PRINCIPAL -->
-  <div id="app-shell" class="relative w-full max-w-[430px] min-h-screen sm:min-h-[820px] bg-[#F8F9FA] sm:border sm:border-[#E5E7EB] sm:rounded-[40px] sm:shadow-[0_28px_80px_-16px_rgba(17,24,39,0.20)] overflow-x-hidden flex flex-col justify-between">
+  <!-- CONTENEDOR MÓVIL PRINCIPAL (COMPACTO: TODO VISIBLE AL ABRIR) -->
+  <div id="app-shell" class="relative w-full max-w-[430px] min-h-screen min-h-[100dvh] sm:min-h-0 bg-[#F8F9FA] sm:border sm:border-[#E5E7EB] sm:rounded-[38px] sm:shadow-[0_28px_80px_-16px_rgba(17,24,39,0.20)] overflow-x-hidden flex flex-col justify-between">
 
     <!-- Cabecera Superior Azul Marino Profundo Mate -->
     <div
-      class="absolute top-0 inset-x-0 h-[195px] pointer-events-none overflow-hidden"
+      class="absolute top-0 inset-x-0 h-[138px] pointer-events-none overflow-hidden"
       style="background: linear-gradient(135deg, #16222F 0%, #0F172A 100%);"
     >
       <div
-        class="absolute -top-16 left-1/2 -translate-x-1/2 w-[360px] h-[230px] rounded-full"
-        style="background: radial-gradient(circle at 50% 30%, rgba(34, 164, 181, 0.18) 0%, rgba(34, 164, 181, 0) 70%);"
+        class="absolute -top-14 left-1/2 -translate-x-1/2 w-[320px] h-[190px] rounded-full"
+        style="background: radial-gradient(circle at 50% 30%, rgba(34, 164, 181, 0.20) 0%, rgba(34, 164, 181, 0) 70%);"
       ></div>
     </div>
 
-    <main class="relative z-10 px-5 pt-24 pb-6 flex-1 flex flex-col">
+    <main class="relative z-10 px-4 pt-[64px] pb-3 flex-1 flex flex-col">
 
       <!-- ================================================================= -->
       <!-- 1. PRIMERA PARTE (HERO CON LOGO CIRCULAR + GUARDAR CONTACTO)      -->
       <!-- ================================================================= -->
-      <section class="reveal-item relative bg-[#FFFFFF] border border-[#E5E7EB] rounded-[26px] shadow-card px-5 pt-14 pb-5 text-center" style="transition-delay: 100ms;">
+      <section class="reveal-item relative bg-[#FFFFFF] border border-[#E5E7EB] rounded-[24px] shadow-card px-5 pt-[48px] pb-4 text-center" style="transition-delay: 80ms;">
 
         <!-- Logo Circular -->
-        <div class="absolute -top-11 left-1/2 -translate-x-1/2 w-[88px] h-[88px] rounded-full bg-[#FFFFFF] ring-[5px] ring-[#E5E7EB] shadow-sm flex items-center justify-center overflow-hidden p-[12px]">
+        <div class="absolute -top-[39px] left-1/2 -translate-x-1/2 w-[78px] h-[78px] rounded-full bg-[#FFFFFF] ring-[4px] ring-[#E5E7EB] shadow-sm flex items-center justify-center overflow-hidden p-[10px]">
           <img
             src="papa.webp"
             alt="Logo Mantenimiento Profesional"
@@ -238,19 +238,19 @@
           />
         </div>
 
-        <h1 class="text-[22px] font-bold text-[#111827] leading-tight tracking-editorial">
+        <h1 class="text-[20.5px] font-bold text-[#111827] leading-tight tracking-editorial">
           Mantenimiento Profesional
         </h1>
-        <p class="text-[13px] font-normal text-[#6B7280] mt-1">
+        <p class="text-[12.5px] font-normal text-[#6B7280] mt-0.5">
           Servicio a tu Medida
         </p>
 
         <!-- Botón Principal Negro -->
-        <div class="mt-5">
+        <div class="mt-3.5">
           <button
             id="btn-save-contact-top"
             type="button"
-            class="btn-save-vcf group relative overflow-hidden w-full min-h-[46px] px-4 py-2.5 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-[#FFFFFF] text-[13.5px] font-semibold shadow-pill flex items-center justify-center gap-2.5 active:scale-[0.97] transition-all duration-150"
+            class="btn-save-vcf group relative overflow-hidden w-full min-h-[44px] px-4 py-2 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-[#FFFFFF] text-[13.5px] font-semibold shadow-pill flex items-center justify-center gap-2 active:scale-[0.97] transition-all duration-150"
           >
             <span class="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-sheen"></span>
             <svg class="w-4 h-4 text-[#FFFFFF] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -267,40 +267,40 @@
       <!-- ================================================================= -->
       <!-- 2. TARJETA 3D GIRATORIA (FRENTE BLANCO | REVERSO LIMPIO CON LOGO) -->
       <!-- ================================================================= -->
-      <section class="reveal-item mt-6" style="transition-delay: 220ms;">
+      <section class="reveal-item mt-3.5" style="transition-delay: 180ms;">
         <div id="flip-scene" class="flip-scene">
           <div id="flip-inner" class="flip-card-inner">
 
-            <!-- FRENTE -->
-            <div id="face-front" class="flip-face flip-face-front">
+            <!-- FRENTE (Sin enlaces activos: al tocar en cualquier lado gira y abre abajo) -->
+            <div id="face-front" class="flip-face flip-face-front select-none">
               <div class="h-full flex flex-col justify-between rounded-[18px] bg-[#FFFFFF] border border-[#16222F]/20 shadow-walletPass overflow-hidden">
 
-                <!-- Logo izquierda | Divisor vertical | Datos derecha (simétrico) -->
-                <div class="flex-1 grid grid-cols-[44%_1px_1fr] items-center gap-3 px-4 py-6 bg-[#FFFFFF]">
+                <!-- Logo izquierda | Divisor vertical | Datos derecha (solo vista previa) -->
+                <div class="flex-1 grid grid-cols-[42%_1px_1fr] items-center gap-3 px-4 py-4 bg-[#FFFFFF]">
                   <div class="flex items-center justify-center pr-1">
                     <img
                       src="papa.webp"
                       alt="Mantenimiento Profesional"
-                      class="w-full max-w-[126px] h-auto object-contain block"
+                      class="w-full max-w-[108px] h-auto object-contain block"
                     />
                   </div>
 
-                  <div class="card-vertical-divider self-stretch my-1"></div>
+                  <div class="card-vertical-divider self-stretch my-0.5"></div>
 
-                  <div class="space-y-3 pl-1 text-[#111827]">
-                    <a href="tel:4432382597" class="flex items-center gap-2 hover:text-[#1E98A8] transition-colors">
+                  <div class="space-y-2.5 pl-1 text-[#111827]">
+                    <div class="flex items-center gap-2">
                       <svg class="w-4 h-4 text-[#1E98A8] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/>
                       </svg>
                       <span class="text-[13px] min-[390px]:text-[13.5px] font-semibold tracking-tight">443 238 2597</span>
-                    </a>
+                    </div>
 
-                    <a href="https://wa.me/524432382597" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-[#15803D] transition-colors">
+                    <div class="flex items-center gap-2">
                       <svg class="w-4 h-4 text-[#15803D] shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M12.031 2C6.512 2 2.022 6.489 2.022 12.008c0 1.763.46 3.485 1.335 5.002L2 22l5.118-1.341a9.967 9.967 0 004.913 1.292h.004c5.518 0 10.008-4.489 10.008-10.008C22.043 6.489 17.55 2 12.031 2zm5.828 14.132c-.246.693-1.425 1.326-1.976 1.409-.506.076-1.163.108-1.878-.119-.435-.138-.993-.323-1.709-.632-3.008-1.298-4.972-4.337-5.122-4.537-.15-.2-1.224-1.629-1.224-3.108 0-1.479.774-2.206 1.049-2.506.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.515.25.6.85 2.077.925 2.227.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.778 1.284 1.671 2.08 1.148 1.024 2.116 1.341 2.416 1.491.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.418z"/>
                       </svg>
                       <span class="text-[12.5px] min-[390px]:text-[13px] font-medium">WhatsApp directo</span>
-                    </a>
+                    </div>
 
                     <div class="flex items-center gap-2 text-[#6B7280]">
                       <svg class="w-4 h-4 text-[#1E98A8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -313,8 +313,8 @@
                 </div>
 
                 <!-- Franja inferior gris claro con nombre -->
-                <div class="bg-[#F0F1F2] px-4 py-3 flex items-center justify-center border-t border-[#E5E7EB]/80">
-                  <p class="font-serifCard text-[17.5px] font-semibold text-[#16222F] tracking-tight">
+                <div class="bg-[#F0F1F2] px-4 py-2 flex items-center justify-center border-t border-[#E5E7EB]/80">
+                  <p class="font-serifCard text-[16.5px] font-semibold text-[#16222F] tracking-tight">
                     Mantenimiento Profesional
                   </p>
                 </div>
@@ -324,20 +324,20 @@
             <!-- REVERSO -->
             <div id="face-back" class="flip-face flip-face-back">
               <div
-                class="h-full flex flex-col items-center justify-center rounded-[18px] border border-[#22A4B5]/35 shadow-walletPass px-6 py-6 text-center"
+                class="h-full flex flex-col items-center justify-center rounded-[18px] border border-[#22A4B5]/35 shadow-walletPass px-5 py-4 text-center"
                 style="background: linear-gradient(145deg, #1A2735 0%, #101824 100%);"
               >
-                <div class="w-[104px] h-[104px] rounded-full bg-[#FFFFFF] p-[12px] shadow-md flex items-center justify-center">
+                <div class="w-[82px] h-[82px] rounded-full bg-[#FFFFFF] p-[10px] shadow-md flex items-center justify-center">
                   <img
                     src="papa.webp"
                     alt="Logo Mantenimiento Profesional"
                     class="w-full h-full object-contain block"
                   />
                 </div>
-                <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#22A4B5] mt-3.5">
+                <p class="text-[10.5px] uppercase tracking-[0.2em] font-semibold text-[#22A4B5] mt-2.5">
                   Servicio a tu Medida
                 </p>
-                <p class="text-[11.5px] text-[#94A3B8] mt-1">
+                <p class="text-[11px] text-[#94A3B8] mt-0.5">
                   Elige una opción abajo para conectar
                 </p>
               </div>
@@ -348,27 +348,27 @@
       </section>
 
       <!-- ================================================================= -->
-      <!-- 3. BOTÓN ABAJO DE LA TARJETA ("VER CONTACTO DIRECTO")             -->
+      <!-- 3. BOTÓN COMPACTO ABAJO DE LA TARJETA ("VER CONTACTO DIRECTO")    -->
       <!-- ================================================================= -->
-      <section class="reveal-item mt-3.5" style="transition-delay: 300ms;">
+      <section class="reveal-item mt-2.5" style="transition-delay: 250ms;">
         <button
           id="flip-cta-btn"
           type="button"
-          class="w-full rounded-[18px] bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#1E98A8]/40 px-4 py-3.5 shadow-card active:scale-[0.985] transition-all duration-200 flex items-center justify-between gap-3 text-left"
+          class="w-full rounded-[16px] bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#1E98A8]/40 px-3.5 py-2.5 shadow-card active:scale-[0.985] transition-all duration-200 flex items-center justify-between gap-3 text-left"
         >
-          <div>
-            <p id="cta-eyebrow" class="text-[10.5px] uppercase tracking-wider font-semibold text-[#6B7280]">
+          <div class="min-w-0">
+            <p id="cta-eyebrow" class="text-[10px] uppercase tracking-wider font-semibold text-[#6B7280] leading-tight">
               Reverso · Contacto directo
             </p>
-            <p id="cta-label" class="text-[14.5px] font-semibold text-[#111827] leading-snug mt-0.5">
+            <p id="cta-label" class="text-[13.5px] font-semibold text-[#111827] leading-snug mt-0.5 truncate">
               Ver WhatsApp y guardar contacto
             </p>
           </div>
           <span
             id="cta-icon-wrap"
-            class="shrink-0 w-9 h-9 rounded-full bg-[#0F172A] text-white flex items-center justify-center transition-transform duration-500"
+            class="shrink-0 w-8 h-8 rounded-full bg-[#0F172A] text-white flex items-center justify-center transition-transform duration-500"
           >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="23 4 23 10 17 10"></polyline>
               <polyline points="1 20 1 14 7 14"></polyline>
               <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
@@ -382,19 +382,19 @@
       <!-- ================================================================= -->
       <div id="actions-drawer" class="drawer-collapse">
         <div class="drawer-collapse-inner">
-          <div class="pt-3.5 grid grid-cols-2 gap-3">
+          <div class="pt-2.5 grid grid-cols-2 gap-3">
 
             <!-- 1. WhatsApp -->
             <a
               href="https://wa.me/524432382597"
               target="_blank"
               rel="noopener noreferrer"
-              class="bento-stagger group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[16px] shadow-card hover:shadow-cardHover active:scale-[0.97] flex flex-col justify-between min-h-[124px]"
+              class="bento-stagger group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[20px] p-3.5 shadow-card hover:shadow-cardHover active:scale-[0.97] flex flex-col justify-between min-h-[106px]"
               style="transition-delay: 80ms;"
             >
               <div class="w-full flex items-center justify-between">
-                <div class="w-[38px] h-[38px] rounded-full bg-[#EFF6E8] text-[#15803D] flex items-center justify-center shrink-0">
-                  <svg class="w-[18px] h-[18px] fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <div class="w-[36px] h-[36px] rounded-full bg-[#EFF6E8] text-[#15803D] flex items-center justify-center shrink-0">
+                  <svg class="w-[17px] h-[17px] fill-current" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12.031 2C6.512 2 2.022 6.489 2.022 12.008c0 1.763.46 3.485 1.335 5.002L2 22l5.118-1.341a9.967 9.967 0 004.913 1.292h.004c5.518 0 10.008-4.489 10.008-10.008C22.043 6.489 17.55 2 12.031 2zm5.828 14.132c-.246.693-1.425 1.326-1.976 1.409-.506.076-1.163.108-1.878-.119-.435-.138-.993-.323-1.709-.632-3.008-1.298-4.972-4.337-5.122-4.537-.15-.2-1.224-1.629-1.224-3.108 0-1.479.774-2.206 1.049-2.506.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.515.25.6.85 2.077.925 2.227.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.778 1.284 1.671 2.08 1.148 1.024 2.116 1.341 2.416 1.491.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.418z"/>
                   </svg>
                 </div>
@@ -402,21 +402,21 @@
                   <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
               </div>
-              <div class="mt-3">
-                <h2 class="text-[14.5px] font-semibold text-[#111827] leading-snug">WhatsApp</h2>
-                <p class="text-[11.5px] text-[#6B7280] mt-0.5">Enviar mensaje</p>
+              <div class="mt-2.5">
+                <h2 class="text-[14px] font-semibold text-[#111827] leading-snug">WhatsApp</h2>
+                <p class="text-[11px] text-[#6B7280]">Enviar mensaje</p>
               </div>
             </a>
 
             <!-- 2. Guardar contacto -->
             <button
               type="button"
-              class="btn-save-vcf bento-stagger group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[16px] shadow-card hover:shadow-cardHover active:scale-[0.97] flex flex-col justify-between min-h-[124px]"
+              class="btn-save-vcf bento-stagger group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[20px] p-3.5 shadow-card hover:shadow-cardHover active:scale-[0.97] flex flex-col justify-between min-h-[106px]"
               style="transition-delay: 140ms;"
             >
               <div class="w-full flex items-center justify-between">
-                <div class="w-[38px] h-[38px] rounded-full bg-[#E8F6F8] text-[#1E98A8] flex items-center justify-center shrink-0">
-                  <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <div class="w-[36px] h-[36px] rounded-full bg-[#E8F6F8] text-[#1E98A8] flex items-center justify-center shrink-0">
+                  <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                     <circle cx="8.5" cy="7" r="4"></circle>
                     <line x1="20" y1="8" x2="20" y2="14"></line>
@@ -427,9 +427,9 @@
                   <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
               </div>
-              <div class="mt-3">
-                <h2 class="text-[14.5px] font-semibold text-[#111827] leading-snug">Guardar</h2>
-                <p class="text-[11.5px] text-[#6B7280] mt-0.5">Añadir contacto</p>
+              <div class="mt-2.5">
+                <h2 class="text-[14px] font-semibold text-[#111827] leading-snug">Guardar</h2>
+                <p class="text-[11px] text-[#6B7280]">Añadir contacto</p>
               </div>
             </button>
 
@@ -438,37 +438,53 @@
       </div>
 
       <!-- ================================================================= -->
-      <!-- 5. TARJETA BENTO: "DATOS PARA TRANSFERIR"                         -->
-      <!--    Al seleccionarla se despliegan en pantalla las 2 opciones      -->
+      <!-- 5. BARRA HORIZONTAL: "DATOS PARA TRANSFERIR" (VISIBLE SIN SCROLL) -->
+      <!--    Al seleccionarla despliega en pantalla las 2 opciones          -->
       <!-- ================================================================= -->
-      <section class="reveal-item mt-3.5" style="transition-delay: 360ms;">
+      <section class="reveal-item mt-2.5" style="transition-delay: 320ms;">
         <button
           id="btn-open-bank-modal"
           type="button"
-          class="w-full group text-left bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#1E98A8]/40 rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[120px]"
+          class="w-full group text-left bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#1E98A8]/45 rounded-[18px] px-3.5 py-3 shadow-card hover:shadow-cardHover active:scale-[0.98] transition-all duration-150 flex items-center justify-between gap-3"
         >
-          <div class="w-full flex items-center justify-between">
-            <div class="w-[40px] h-[40px] rounded-full bg-[#E8F6F8] text-[#1E98A8] flex items-center justify-center shrink-0">
-              <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-[38px] h-[38px] rounded-full bg-[#E8F6F8] text-[#1E98A8] flex items-center justify-center shrink-0">
+              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect>
                 <line x1="2" y1="10" x2="22" y2="10"></line>
               </svg>
             </div>
+            <div class="min-w-0">
+              <h2 class="text-[14px] font-semibold text-[#111827] leading-tight">Datos para transferir</h2>
+              <div class="flex items-center gap-2 mt-0.5 text-[11px] text-[#6B7280] leading-tight whitespace-nowrap">
+                <span class="inline-flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#006B3F] shrink-0"></span>
+                  Azteca
+                </span>
+                <span class="text-[#D1D5DB]">·</span>
+                <span class="inline-flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#00447C] shrink-0"></span>
+                  Citibanamex
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="px-2 py-0.5 rounded-full bg-[#F3F4F6] text-[10px] font-bold text-[#374151]">
+              2 cuentas
+            </span>
             <svg class="w-4 h-4 text-[#6B7280] group-hover:text-[#1E98A8] group-hover:translate-x-0.5 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
-          </div>
-          <div class="mt-3.5">
-            <h2 class="text-[15.5px] font-semibold text-[#111827] leading-snug">Datos para transferir</h2>
-            <p class="text-xs text-[#6B7280] mt-0.5">Banco Azteca (sin factura) · Citibanamex (con factura)</p>
           </div>
         </button>
       </section>
 
     </main>
 
-    <!-- PIE DE PÁGINA -->
-    <footer class="reveal-item relative z-10 py-5 text-center" style="transition-delay: 420ms;">
+    <!-- PIE DE PÁGINA COMPACTO -->
+    <footer class="reveal-item relative z-10 py-3 text-center" style="transition-delay: 380ms;">
       <p class="text-[11px] font-medium text-[#6B7280]/85 tracking-wide">
         Mantenimiento Profesional · Morelia, Michoacán
       </p>
@@ -484,17 +500,17 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="bank-modal-title"
-    class="modal-backdrop is-hidden fixed inset-0 z-50 bg-[#0B1220]/78 backdrop-blur-md flex items-center justify-center p-3 overflow-y-auto"
+    class="modal-backdrop is-hidden fixed inset-0 z-50 bg-[#0B1220]/80 backdrop-blur-md flex items-center justify-center p-3 overflow-y-auto"
   >
     <div id="bank-modal-card" class="modal-card is-hidden w-[95%] max-w-[400px] my-auto flex flex-col items-center">
 
       <!-- =============================================================== -->
       <!-- VISTA A: SELECCIÓN DE LAS 2 OPCIONES EN PANTALLA                -->
       <!-- =============================================================== -->
-      <div id="bank-view-picker" class="bank-view w-full flex flex-col gap-3.5">
+      <div id="bank-view-picker" class="bank-view w-full flex flex-col gap-3">
         <div class="w-full flex items-center justify-between text-white px-1">
           <div>
-            <p id="bank-modal-title" class="text-[16px] font-bold tracking-tight">Datos para transferir</p>
+            <p id="bank-modal-title" class="text-[15.5px] font-bold tracking-tight">Datos para transferir</p>
             <p class="text-[11.5px] text-white/75">Elige una opción para ver la tarjeta y CLABE</p>
           </div>
           <button
@@ -510,7 +526,7 @@
         <button
           type="button"
           data-select-bank="azteca"
-          class="group relative overflow-hidden w-full min-h-[158px] rounded-[24px] p-5 text-left text-white shadow-bankAzteca border border-white/15 flex flex-col justify-between active:scale-[0.98] transition-transform duration-150"
+          class="group relative overflow-hidden w-full min-h-[144px] rounded-[22px] p-[18px] text-left text-white shadow-bankAzteca border border-white/15 flex flex-col justify-between active:scale-[0.98] transition-transform duration-150"
           style="background: linear-gradient(135deg, #007D46 0%, #005430 56%, #00351D 100%);"
         >
           <div class="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-white/10 blur-2xl"></div>
@@ -521,7 +537,6 @@
           <!-- Fila superior: Logo Banco Azteca + Badge -->
           <div class="relative z-10 flex items-start justify-between gap-2">
             <div class="inline-flex items-center gap-2 bg-white rounded-xl px-2.5 py-1.5 shadow-sm">
-              <!-- Emblema Banco Azteca -->
               <svg class="w-8 h-5 shrink-0" viewBox="0 0 120 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path d="M60 6C32 6 12 24 7 49C18 61 32 67 47 68C34 62 29 52 29 42C29 27 42 17 60 17C78 17 91 27 91 42C91 52 86 62 73 68C88 67 102 61 113 49C108 24 88 6 60 6Z" fill="#006B3F"/>
                 <circle cx="60" cy="45" r="18" fill="#B11830"/>
@@ -531,20 +546,20 @@
               </span>
             </div>
 
-            <span class="shrink-0 px-2.5 py-1 rounded-full bg-white/18 border border-white/25 text-[9.5px] font-extrabold uppercase tracking-wider text-white">
+            <span class="shrink-0 px-2.5 py-1 rounded-full bg-white/20 border border-white/25 text-[9.5px] font-extrabold uppercase tracking-wider text-white">
               Sin factura
             </span>
           </div>
 
           <!-- Fila inferior: Datos breves + CTA -->
-          <div class="relative z-10 mt-5 flex items-end justify-between gap-2">
+          <div class="relative z-10 mt-4 flex items-end justify-between gap-2">
             <div class="min-w-0">
               <p class="text-[10px] uppercase tracking-[0.16em] text-white/70 font-semibold">Cuenta personal · Débito</p>
               <p id="picker-azteca-sub" class="font-mono text-[14px] font-semibold tracking-[0.12em] text-white mt-0.5 whitespace-nowrap">
                 4027 •••• •••• 6743
               </p>
             </div>
-            <span class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/18 group-hover:bg-white/26 text-[11px] font-bold text-white transition-colors">
+            <span class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/20 group-hover:bg-white/30 text-[11px] font-bold text-white transition-colors">
               Ver tarjeta
               <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="9 18 15 12 9 6"></polyline>
@@ -557,33 +572,25 @@
         <button
           type="button"
           data-select-bank="banamex"
-          class="group relative overflow-hidden w-full min-h-[158px] rounded-[24px] p-5 text-left text-white shadow-bankCiti border border-white/15 flex flex-col justify-between active:scale-[0.98] transition-transform duration-150"
+          class="group relative overflow-hidden w-full min-h-[144px] rounded-[22px] p-[18px] text-left text-white shadow-bankCiti border border-white/15 flex flex-col justify-between active:scale-[0.98] transition-transform duration-150"
           style="background: linear-gradient(135deg, #004E92 0%, #003160 56%, #001B3A 100%);"
         >
           <div class="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-white/10 blur-2xl"></div>
-          <div class="pointer-events-none absolute -bottom-14 -right-8 w-44 h-44 rounded-full bg-[#E01E26]/28 blur-xl"></div>
+          <div class="pointer-events-none absolute -bottom-14 -right-8 w-44 h-44 rounded-full bg-[#E01E26]/30 blur-xl"></div>
           <div class="pointer-events-none absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#E01E26] via-[#E01E26]/80 to-transparent"></div>
           <div class="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-transparent via-white/15 to-transparent animate-sheen" style="animation-delay: 1.5s;"></div>
 
           <!-- Fila superior: Logo Citibanamex + Badge -->
           <div class="relative z-10 flex items-start justify-between gap-2">
             <div class="inline-flex items-center bg-white rounded-xl px-2.5 py-1.5 shadow-sm">
-              <!-- Logo Citibanamex (citi con arco rojo + banamex + roseta roja) -->
               <svg class="h-[22px] min-[390px]:h-[24px] w-auto block" viewBox="0 0 330 62" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Citibanamex">
-                <!-- c -->
                 <path d="M29 31.2C26.7 27.6 22.9 25.8 18.8 25.8C12 25.8 7.5 30.9 7.5 37.9C7.5 44.9 12 50 18.8 50C23.1 50 26.8 48.2 29 44.5" stroke="#00447C" stroke-width="5.2" stroke-linecap="butt"/>
-                <!-- i (sin punto) -->
                 <rect x="34.5" y="25.8" width="5.2" height="24.2" fill="#00447C"/>
-                <!-- t -->
                 <path d="M44.5 25.8H59.2V30.3H53.2V42.2C53.2 44.7 54.4 45.7 56.8 45.7H59.4V49.9C58.2 50.2 56.8 50.3 55.3 50.3C50.4 50.3 48 47.6 48 42.4V30.3H44.5V25.8Z" fill="#00447C"/>
                 <path d="M48 19.6L53.2 17.6V26H48V19.6Z" fill="#00447C"/>
-                <!-- i (sin punto) -->
                 <rect x="63.2" y="25.8" width="5.2" height="24.2" fill="#00447C"/>
-                <!-- arco rojo sobre iti -->
                 <path d="M32.8 21.6Q51.5 3.6 70.2 21.6" stroke="#E01E26" stroke-width="4.4" stroke-linecap="butt" fill="none"/>
-                <!-- banamex -->
                 <text x="76.5" y="49.8" fill="#00447C" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="43" font-weight="600" letter-spacing="-1.3">banamex</text>
-                <!-- roseta roja Banamex (5 pétalos) -->
                 <g transform="translate(297, 34)">
                   <g fill="none" stroke="#E01E26" stroke-width="4.5" stroke-linecap="round">
                     <path d="M0 -8.2C-5.5 -10.5 -5.8 -18.2 -0.5 -20.2C4.2 -22 8.5 -18.5 7.4 -14.6" transform="rotate(0)"/>
@@ -596,20 +603,20 @@
               </svg>
             </div>
 
-            <span class="shrink-0 px-2.5 py-1 rounded-full bg-white/18 border border-white/25 text-[9.5px] font-extrabold uppercase tracking-wider text-white">
+            <span class="shrink-0 px-2.5 py-1 rounded-full bg-white/20 border border-white/25 text-[9.5px] font-extrabold uppercase tracking-wider text-white">
               Con factura
             </span>
           </div>
 
           <!-- Fila inferior: Datos breves + CTA -->
-          <div class="relative z-10 mt-5 flex items-end justify-between gap-2">
+          <div class="relative z-10 mt-4 flex items-end justify-between gap-2">
             <div class="min-w-0">
               <p class="text-[10px] uppercase tracking-[0.16em] text-white/70 font-semibold">Cuenta fiscal · CFDI</p>
-              <p id="picker-banamex-sub" class="font-mono text-[13.5px] font-semibold tracking-[0.08em] text-white/95 mt-0.5 whitespace-nowrap">
-                Por capturar
+              <p id="picker-banamex-sub" class="font-mono text-[14px] font-semibold tracking-[0.12em] text-white mt-0.5 whitespace-nowrap">
+                5204 •••• •••• 1794
               </p>
             </div>
-            <span class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/18 group-hover:bg-white/26 text-[11px] font-bold text-white transition-colors">
+            <span class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/20 group-hover:bg-white/30 text-[11px] font-bold text-white transition-colors">
               Ver tarjeta
               <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="9 18 15 12 9 6"></polyline>
@@ -621,9 +628,9 @@
         <button
           type="button"
           data-close-bank
-          class="w-full mt-1 rounded-[16px] bg-white/15 hover:bg-white/25 text-white px-4 py-3 text-[13px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all"
+          class="w-full mt-0.5 rounded-[16px] bg-white hover:bg-[#F3F4F6] text-[#111827] px-4 py-2.5 text-[13px] font-bold shadow-lg flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all"
         >
-          <span>Cerrar y volver arriba ↑</span>
+          <span>Cerrar y volver ↑</span>
         </button>
       </div>
 
@@ -656,9 +663,9 @@
           </button>
         </div>
 
-        <!-- Escena 3D de la Tarjeta Bancaria (misma animación de Demo Bazar) -->
+        <!-- Escena 3D de la Tarjeta Bancaria -->
         <div class="flip-scene w-full">
-          <div id="bank-flip-inner" class="flip-card-inner" style="min-height: 266px;">
+          <div id="bank-flip-inner" class="flip-card-inner" style="min-height: 260px;">
 
             <!-- =================== FRENTE =================== -->
             <div class="flip-face flip-face-front">
@@ -666,13 +673,13 @@
               <!-- FRENTE 1: BANCO AZTECA -->
               <div
                 id="bank-front-azteca"
-                class="relative overflow-hidden min-h-[266px] rounded-[24px] p-6 text-white shadow-bankAzteca border border-white/15 flex flex-col justify-between"
+                class="relative overflow-hidden min-h-[260px] rounded-[24px] p-5 text-white shadow-bankAzteca border border-white/15 flex flex-col justify-between"
                 style="background: linear-gradient(135deg, #007D46 0%, #005430 56%, #00351D 100%);"
               >
                 <div class="pointer-events-none absolute -top-16 -right-14 w-56 h-56 rounded-full bg-white/10 blur-2xl"></div>
-                <div class="pointer-events-none absolute -bottom-20 -right-10 w-56 h-56 rounded-full bg-[#B11830]/28 blur-xl"></div>
+                <div class="pointer-events-none absolute -bottom-20 -right-10 w-56 h-56 rounded-full bg-[#B11830]/30 blur-xl"></div>
                 <div class="pointer-events-none absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#B11830] via-[#C8102E] to-transparent"></div>
-                <div class="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-white/14 to-transparent animate-sheen"></div>
+                <div class="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-white/15 to-transparent animate-sheen"></div>
 
                 <!-- Logo Banco Azteca + Contactless -->
                 <div class="relative z-10 flex items-start justify-between gap-2">
@@ -698,7 +705,7 @@
                 </div>
 
                 <!-- Chip EMV + Número enmascarado -->
-                <div class="relative z-10 my-5 flex items-center gap-3.5">
+                <div class="relative z-10 my-4 flex items-center gap-3.5">
                   <div class="w-12 h-9 rounded-[7px] bg-gradient-to-br from-[#FDE68A] via-[#F59E0B] to-[#D97706] border border-white/30 shadow-inner flex items-center justify-center shrink-0">
                     <div class="w-8 h-6 border border-[#92400E]/45 rounded-[3px] grid grid-cols-2">
                       <div class="border-r border-[#92400E]/45"></div>
@@ -727,13 +734,13 @@
               <!-- FRENTE 2: CITIBANAMEX -->
               <div
                 id="bank-front-banamex"
-                class="hidden relative overflow-hidden min-h-[266px] rounded-[24px] p-6 text-white shadow-bankCiti border border-white/15 flex flex-col justify-between"
+                class="hidden relative overflow-hidden min-h-[260px] rounded-[24px] p-5 text-white shadow-bankCiti border border-white/15 flex flex-col justify-between"
                 style="background: linear-gradient(135deg, #004E92 0%, #003160 56%, #001B3A 100%);"
               >
                 <div class="pointer-events-none absolute -top-16 -right-14 w-56 h-56 rounded-full bg-white/10 blur-2xl"></div>
-                <div class="pointer-events-none absolute -bottom-20 -right-10 w-56 h-56 rounded-full bg-[#E01E26]/28 blur-xl"></div>
+                <div class="pointer-events-none absolute -bottom-20 -right-10 w-56 h-56 rounded-full bg-[#E01E26]/30 blur-xl"></div>
                 <div class="pointer-events-none absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#E01E26] via-[#E01E26]/80 to-transparent"></div>
-                <div class="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-white/14 to-transparent animate-sheen"></div>
+                <div class="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-white/15 to-transparent animate-sheen"></div>
 
                 <!-- Logo Citibanamex + Contactless -->
                 <div class="relative z-10 flex items-start justify-between gap-2">
@@ -770,7 +777,7 @@
                 </div>
 
                 <!-- Chip EMV Plateado + Número enmascarado -->
-                <div class="relative z-10 my-5 flex items-center gap-3.5">
+                <div class="relative z-10 my-4 flex items-center gap-3.5">
                   <div class="w-12 h-9 rounded-[7px] bg-gradient-to-br from-[#F3F4F6] via-[#D1D5DB] to-[#9CA3AF] border border-white/50 shadow-inner flex items-center justify-center shrink-0">
                     <div class="w-8 h-6 border border-[#374151]/45 rounded-[3px] grid grid-cols-2">
                       <div class="border-r border-[#374151]/45"></div>
@@ -778,7 +785,7 @@
                     </div>
                   </div>
                   <p id="banamex-front-number" class="font-mono text-[15px] min-[390px]:text-[16.5px] tracking-[0.14em] text-white font-semibold whitespace-nowrap">
-                    •••• •••• •••• ••••
+                    5204 •••• •••• 1794
                   </p>
                 </div>
 
@@ -804,7 +811,7 @@
               <!-- REVERSO 1: BANCO AZTECA -->
               <div
                 id="bank-back-azteca"
-                class="min-h-[266px] h-full rounded-[24px] bg-[#FFFFFF] border border-[#E5E7EB] shadow-bankAzteca overflow-hidden flex flex-col justify-between"
+                class="min-h-[260px] h-full rounded-[24px] bg-[#FFFFFF] border border-[#E5E7EB] shadow-bankAzteca overflow-hidden flex flex-col justify-between"
               >
                 <div class="w-full h-10 bg-[#005430] border-b-[3px] border-[#B11830] flex items-center justify-between px-4 gap-2">
                   <span class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-white/95 shrink-0">Banco Azteca · Sin factura</span>
@@ -855,7 +862,7 @@
               <!-- REVERSO 2: CITIBANAMEX -->
               <div
                 id="bank-back-banamex"
-                class="hidden min-h-[266px] h-full rounded-[24px] bg-[#FFFFFF] border border-[#E5E7EB] shadow-bankCiti overflow-hidden flex flex-col justify-between"
+                class="hidden min-h-[260px] h-full rounded-[24px] bg-[#FFFFFF] border border-[#E5E7EB] shadow-bankCiti overflow-hidden flex flex-col justify-between"
               >
                 <div class="w-full h-10 bg-[#00447C] border-b-[3px] border-[#E01E26] flex items-center justify-between px-4 gap-2">
                   <span class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-white/95 shrink-0">Citibanamex · Fiscal</span>
@@ -871,20 +878,20 @@
                           Copiar
                         </button>
                       </div>
-                      <p id="banamex-clabe-display" class="text-[13px] min-[390px]:text-[14px] font-mono font-bold text-[#6B7280] tracking-wider leading-snug whitespace-nowrap">
-                        Por capturar
+                      <p id="banamex-clabe-display" class="text-[13px] min-[390px]:text-[14.2px] font-mono font-bold text-[#111827] tracking-wider leading-snug whitespace-nowrap">
+                        0024 7070 1774 9766 30
                       </p>
                     </div>
 
                     <div class="rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] px-3.5 py-2.5">
                       <div class="flex items-center justify-between gap-2 mb-0.5">
-                        <span id="banamex-secondary-label" class="text-[10px] uppercase tracking-wider font-bold text-[#6B7280]">Número de Cuenta / Tarjeta</span>
+                        <span id="banamex-secondary-label" class="text-[10px] uppercase tracking-wider font-bold text-[#6B7280]">Número de Tarjeta</span>
                         <button type="button" data-copy-field="banamex:secondaryValue" class="px-2.5 py-1 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[10.5px] font-bold text-[#00447C] active:scale-[0.95] transition-all">
                           Copiar
                         </button>
                       </div>
-                      <p id="banamex-secondary-display" class="text-[13px] min-[390px]:text-[14px] font-mono font-bold text-[#6B7280] tracking-wider leading-snug whitespace-nowrap">
-                        Por capturar
+                      <p id="banamex-secondary-display" class="text-[13px] min-[390px]:text-[14.2px] font-mono font-bold text-[#111827] tracking-wider leading-snug whitespace-nowrap">
+                        5204 1604 1882 1794
                       </p>
                     </div>
 
@@ -920,11 +927,11 @@
         </div>
 
         <!-- Botones inferiores de la tarjeta -->
-        <div class="w-full mt-4 space-y-2.5">
+        <div class="w-full mt-3.5 space-y-2">
           <button
             id="btn-bank-flip-toggle"
             type="button"
-            class="w-full rounded-[16px] bg-[#006B3F] hover:bg-[#005430] text-white px-4 py-3.5 text-[14px] font-bold shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all"
+            class="w-full rounded-[16px] bg-[#006B3F] hover:bg-[#005430] text-white px-4 py-3 text-[13.5px] font-bold shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all"
           >
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="23 4 23 10 17 10"></polyline>
@@ -937,7 +944,7 @@
           <button
             id="btn-change-account"
             type="button"
-            class="w-full rounded-[16px] bg-white/15 hover:bg-white/25 text-white px-4 py-3 text-[13px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all"
+            class="w-full rounded-[16px] bg-white hover:bg-[#F3F4F6] text-[#111827] px-4 py-2.5 text-[13px] font-bold shadow-lg flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all"
           >
             <span>← Ver las 2 cuentas</span>
           </button>
@@ -959,7 +966,7 @@
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       // =================================================================
-      // DATOS BANCARIOS (EDITA AQUÍ LA CUENTA FISCAL DE CITIBANAMEX)
+      // DATOS BANCARIOS
       // =================================================================
       const BANK_ACCOUNTS = {
         azteca: {
@@ -973,10 +980,10 @@
         banamex: {
           bank: "Citibanamex (Cuenta Fiscal)",
           holder: "EZEQUIEL ARREOLA GUZMÁN",
-          clabe: "",            // Pega aquí la CLABE de 18 dígitos
-          secondaryLabel: "Número de Cuenta / Tarjeta",
-          secondaryValue: "",   // Pega aquí el número de cuenta o tarjeta
-          rfc: "",              // Opcional: si lo llenas, aparece la fila de RFC en el reverso
+          clabe: "0024 7070 1774 9766 30",
+          secondaryLabel: "Número de Tarjeta",
+          secondaryValue: "5204 1604 1882 1794",
+          rfc: "",
         },
       };
 
@@ -995,8 +1002,8 @@
 
       function syncHeight() {
         flipInner.style.minHeight = "";
-        const frontH = faceFront.offsetHeight || 210;
-        flipInner.style.minHeight = `${Math.max(frontH, 210)}px`;
+        const frontH = faceFront.offsetHeight || 168;
+        flipInner.style.minHeight = `${Math.max(frontH, 168)}px`;
       }
 
       function toggleFlip() {
@@ -1010,8 +1017,8 @@
           ctaIconWrap.classList.add("rotate-180");
 
           setTimeout(() => {
-            actionsDrawer.scrollIntoView({ behavior: "smooth", block: "end" });
-          }, 320);
+            actionsDrawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }, 280);
         } else {
           ctaEyebrow.textContent = "Reverso · Contacto directo";
           ctaLabel.textContent = "Ver WhatsApp y guardar contacto";
@@ -1022,10 +1029,7 @@
       }
 
       ctaBtn.addEventListener("click", toggleFlip);
-      flipInner.addEventListener("click", (e) => {
-        if (e.target.closest("a, button")) return;
-        toggleFlip();
-      });
+      flipInner.addEventListener("click", toggleFlip);
 
       // =================================================================
       // 2. TOAST + COPIADO SEGURO (CON FALLBACK PARA IFRAMES/WEBVIEWS)
@@ -1088,7 +1092,6 @@
           document.getElementById(`${key}-front-number`).textContent = masked;
           document.getElementById(`${key}-secondary-label`).textContent = data.secondaryLabel;
 
-          // Subtítulo en la pantalla de las 2 opciones
           const pickerSub = document.getElementById(`picker-${key}-sub`);
           if (data.secondaryValue.trim()) {
             pickerSub.textContent = masked;
@@ -1154,9 +1157,9 @@
       function syncBankCardHeight() {
         const activeFront = currentBank === "azteca" ? frontAzteca : frontBanamex;
         const activeBack = currentBank === "azteca" ? backAzteca : backBanamex;
-        const frontH = activeFront.offsetHeight || 266;
-        const backH = activeBack.scrollHeight || 266;
-        bankFlipInner.style.minHeight = `${Math.max(frontH, backH, 266)}px`;
+        const frontH = activeFront.offsetHeight || 260;
+        const backH = activeBack.scrollHeight || 260;
+        bankFlipInner.style.minHeight = `${Math.max(frontH, backH, 260)}px`;
       }
 
       function setBankFlipped(next) {
@@ -1177,8 +1180,8 @@
         backBanamex.classList.toggle("hidden", isAzteca);
 
         bankFlipBtn.className = isAzteca
-          ? "w-full rounded-[16px] bg-[#006B3F] hover:bg-[#005430] text-white px-4 py-3.5 text-[14px] font-bold shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all"
-          : "w-full rounded-[16px] bg-[#00447C] hover:bg-[#003160] text-white px-4 py-3.5 text-[14px] font-bold shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all";
+          ? "w-full rounded-[16px] bg-[#006B3F] hover:bg-[#005430] text-white px-4 py-3 text-[13.5px] font-bold shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all"
+          : "w-full rounded-[16px] bg-[#00447C] hover:bg-[#003160] text-white px-4 py-3 text-[13.5px] font-bold shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all";
       }
 
       function openBankModal() {
@@ -1277,7 +1280,7 @@
           const cleanVal = field === "rfc" ? val : val.replace(/\s+/g, "");
           const labelMap = {
             clabe: "¡CLABE copiada!",
-            secondaryValue: bankKey === "azteca" ? "¡Número de tarjeta copiado!" : "¡Cuenta copiada!",
+            secondaryValue: "¡Número de tarjeta copiado!",
             rfc: "¡RFC copiado!",
           };
           copyText(cleanVal, labelMap[field] || "¡Dato copiado!");

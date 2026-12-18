@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Mantenimiento Profesional | Servicio a tu Medida</title>
-  <meta name="description" content="Tarjeta digital inteligente de Mantenimiento Profesional · Servicio a tu Medida. Guarda el contacto, llama o escribe por WhatsApp en un toque." />
+  <meta name="description" content="Tarjeta digital inteligente de Mantenimiento Profesional · Servicio a tu Medida. Guarda el contacto, llama, escribe por WhatsApp o consulta datos para transferir en un toque." />
   <meta name="theme-color" content="#16222F" />
 
-  <!-- Google Fonts: Inter + EB Garamond -->
+  <!-- Google Fonts: Inter + EB Garamond + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -28,10 +28,17 @@
             brandAccent: '#1E98A8',
             brandTeal: '#22A4B5',
             brandTint: '#E8F6F8',
+            aztecaGreen: '#006B3F',
+            aztecaDark: '#003B20',
+            aztecaRed: '#B11830',
+            citiBlue: '#00447C',
+            citiDark: '#001B3A',
+            citiRed: '#E01E26',
           },
           fontFamily: {
             sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
             serifCard: ['"EB Garamond"', 'Georgia', 'Cambria', '"Times New Roman"', 'serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
           },
           letterSpacing: {
             editorial: '-0.025em',
@@ -40,6 +47,8 @@
             card: '0 12px 32px -8px rgba(17, 24, 39, 0.08), 0 2px 6px -1px rgba(17, 24, 39, 0.04)',
             cardHover: '0 16px 38px -8px rgba(17, 24, 39, 0.12), 0 4px 10px -2px rgba(17, 24, 39, 0.05)',
             walletPass: '0 14px 28px -10px rgba(17, 24, 39, 0.22), 0 2px 6px -1px rgba(17, 24, 39, 0.08)',
+            bankAzteca: '0 22px 50px -12px rgba(0, 59, 32, 0.60), 0 6px 16px -4px rgba(17, 24, 39, 0.28)',
+            bankCiti: '0 22px 50px -12px rgba(0, 27, 58, 0.60), 0 6px 16px -4px rgba(17, 24, 39, 0.28)',
             pill: '0 8px 22px -6px rgba(15, 23, 42, 0.38)',
           },
           keyframes: {
@@ -165,6 +174,30 @@
     .drawer-collapse.is-open .bento-stagger {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* Modal bancario y transición entre vistas */
+    .modal-backdrop {
+      transition: opacity 0.26s ease;
+    }
+    .modal-backdrop.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .modal-card {
+      transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-card.is-hidden {
+      opacity: 0;
+      transform: scale(0.93) translateY(14px);
+    }
+    .bank-view {
+      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bank-view.view-hidden {
+      opacity: 0;
+      transform: scale(0.96) translateY(8px);
+      pointer-events: none;
     }
 
     /* Toast */
@@ -404,10 +437,38 @@
         </div>
       </div>
 
+      <!-- ================================================================= -->
+      <!-- 5. TARJETA BENTO: "DATOS PARA TRANSFERIR"                         -->
+      <!--    Al seleccionarla se despliegan en pantalla las 2 opciones      -->
+      <!-- ================================================================= -->
+      <section class="reveal-item mt-3.5" style="transition-delay: 360ms;">
+        <button
+          id="btn-open-bank-modal"
+          type="button"
+          class="w-full group text-left bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#1E98A8]/40 rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[120px]"
+        >
+          <div class="w-full flex items-center justify-between">
+            <div class="w-[40px] h-[40px] rounded-full bg-[#E8F6F8] text-[#1E98A8] flex items-center justify-center shrink-0">
+              <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+            </div>
+            <svg class="w-4 h-4 text-[#6B7280] group-hover:text-[#1E98A8] group-hover:translate-x-0.5 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+          <div class="mt-3.5">
+            <h2 class="text-[15.5px] font-semibold text-[#111827] leading-snug">Datos para transferir</h2>
+            <p class="text-xs text-[#6B7280] mt-0.5">Banco Azteca (sin factura) · Citibanamex (con factura)</p>
+          </div>
+        </button>
+      </section>
+
     </main>
 
     <!-- PIE DE PÁGINA -->
-    <footer class="reveal-item relative z-10 py-5 text-center" style="transition-delay: 400ms;">
+    <footer class="reveal-item relative z-10 py-5 text-center" style="transition-delay: 420ms;">
       <p class="text-[11px] font-medium text-[#6B7280]/85 tracking-wide">
         Mantenimiento Profesional · Morelia, Michoacán
       </p>
@@ -415,19 +476,515 @@
 
   </div>
 
+  <!-- =================================================================== -->
+  <!-- MODAL EN PANTALLA: 2 OPCIONES -> TARJETA 3D GIRATORIA               -->
+  <!-- =================================================================== -->
+  <div
+    id="bank-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="bank-modal-title"
+    class="modal-backdrop is-hidden fixed inset-0 z-50 bg-[#0B1220]/78 backdrop-blur-md flex items-center justify-center p-3 overflow-y-auto"
+  >
+    <div id="bank-modal-card" class="modal-card is-hidden w-[95%] max-w-[400px] my-auto flex flex-col items-center">
+
+      <!-- =============================================================== -->
+      <!-- VISTA A: SELECCIÓN DE LAS 2 OPCIONES EN PANTALLA                -->
+      <!-- =============================================================== -->
+      <div id="bank-view-picker" class="bank-view w-full flex flex-col gap-3.5">
+        <div class="w-full flex items-center justify-between text-white px-1">
+          <div>
+            <p id="bank-modal-title" class="text-[16px] font-bold tracking-tight">Datos para transferir</p>
+            <p class="text-[11.5px] text-white/75">Elige una opción para ver la tarjeta y CLABE</p>
+          </div>
+          <button
+            type="button"
+            data-close-bank
+            class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition-colors shrink-0"
+          >
+            Cerrar ✕
+          </button>
+        </div>
+
+        <!-- OPCIÓN 1: BANCO AZTECA · SIN FACTURA -->
+        <button
+          type="button"
+          data-select-bank="azteca"
+          class="group relative overflow-hidden w-full min-h-[158px] rounded-[24px] p-5 text-left text-white shadow-bankAzteca border border-white/15 flex flex-col justify-between active:scale-[0.98] transition-transform duration-150"
+          style="background: linear-gradient(135deg, #007D46 0%, #005430 56%, #00351D 100%);"
+        >
+          <div class="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-white/10 blur-2xl"></div>
+          <div class="pointer-events-none absolute -bottom-14 -right-8 w-44 h-44 rounded-full bg-[#B11830]/30 blur-xl"></div>
+          <div class="pointer-events-none absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#B11830] via-[#C8102E] to-transparent"></div>
+          <div class="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-transparent via-white/15 to-transparent animate-sheen"></div>
+
+          <!-- Fila superior: Logo Banco Azteca + Badge -->
+          <div class="relative z-10 flex items-start justify-between gap-2">
+            <div class="inline-flex items-center gap-2 bg-white rounded-xl px-2.5 py-1.5 shadow-sm">
+              <!-- Emblema Banco Azteca -->
+              <svg class="w-8 h-5 shrink-0" viewBox="0 0 120 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M60 6C32 6 12 24 7 49C18 61 32 67 47 68C34 62 29 52 29 42C29 27 42 17 60 17C78 17 91 27 91 42C91 52 86 62 73 68C88 67 102 61 113 49C108 24 88 6 60 6Z" fill="#006B3F"/>
+                <circle cx="60" cy="45" r="18" fill="#B11830"/>
+              </svg>
+              <span class="text-[13.5px] font-extrabold italic text-[#4B5563] tracking-tight leading-none pr-0.5">
+                Banco Azteca
+              </span>
+            </div>
+
+            <span class="shrink-0 px-2.5 py-1 rounded-full bg-white/18 border border-white/25 text-[9.5px] font-extrabold uppercase tracking-wider text-white">
+              Sin factura
+            </span>
+          </div>
+
+          <!-- Fila inferior: Datos breves + CTA -->
+          <div class="relative z-10 mt-5 flex items-end justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-[10px] uppercase tracking-[0.16em] text-white/70 font-semibold">Cuenta personal · Débito</p>
+              <p id="picker-azteca-sub" class="font-mono text-[14px] font-semibold tracking-[0.12em] text-white mt-0.5 whitespace-nowrap">
+                4027 •••• •••• 6743
+              </p>
+            </div>
+            <span class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/18 group-hover:bg-white/26 text-[11px] font-bold text-white transition-colors">
+              Ver tarjeta
+              <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </span>
+          </div>
+        </button>
+
+        <!-- OPCIÓN 2: CITIBANAMEX · CON FACTURA (CUENTA FISCAL) -->
+        <button
+          type="button"
+          data-select-bank="banamex"
+          class="group relative overflow-hidden w-full min-h-[158px] rounded-[24px] p-5 text-left text-white shadow-bankCiti border border-white/15 flex flex-col justify-between active:scale-[0.98] transition-transform duration-150"
+          style="background: linear-gradient(135deg, #004E92 0%, #003160 56%, #001B3A 100%);"
+        >
+          <div class="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-white/10 blur-2xl"></div>
+          <div class="pointer-events-none absolute -bottom-14 -right-8 w-44 h-44 rounded-full bg-[#E01E26]/28 blur-xl"></div>
+          <div class="pointer-events-none absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#E01E26] via-[#E01E26]/80 to-transparent"></div>
+          <div class="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-transparent via-white/15 to-transparent animate-sheen" style="animation-delay: 1.5s;"></div>
+
+          <!-- Fila superior: Logo Citibanamex + Badge -->
+          <div class="relative z-10 flex items-start justify-between gap-2">
+            <div class="inline-flex items-center bg-white rounded-xl px-2.5 py-1.5 shadow-sm">
+              <!-- Logo Citibanamex (citi con arco rojo + banamex + roseta roja) -->
+              <svg class="h-[22px] min-[390px]:h-[24px] w-auto block" viewBox="0 0 330 62" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Citibanamex">
+                <!-- c -->
+                <path d="M29 31.2C26.7 27.6 22.9 25.8 18.8 25.8C12 25.8 7.5 30.9 7.5 37.9C7.5 44.9 12 50 18.8 50C23.1 50 26.8 48.2 29 44.5" stroke="#00447C" stroke-width="5.2" stroke-linecap="butt"/>
+                <!-- i (sin punto) -->
+                <rect x="34.5" y="25.8" width="5.2" height="24.2" fill="#00447C"/>
+                <!-- t -->
+                <path d="M44.5 25.8H59.2V30.3H53.2V42.2C53.2 44.7 54.4 45.7 56.8 45.7H59.4V49.9C58.2 50.2 56.8 50.3 55.3 50.3C50.4 50.3 48 47.6 48 42.4V30.3H44.5V25.8Z" fill="#00447C"/>
+                <path d="M48 19.6L53.2 17.6V26H48V19.6Z" fill="#00447C"/>
+                <!-- i (sin punto) -->
+                <rect x="63.2" y="25.8" width="5.2" height="24.2" fill="#00447C"/>
+                <!-- arco rojo sobre iti -->
+                <path d="M32.8 21.6Q51.5 3.6 70.2 21.6" stroke="#E01E26" stroke-width="4.4" stroke-linecap="butt" fill="none"/>
+                <!-- banamex -->
+                <text x="76.5" y="49.8" fill="#00447C" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="43" font-weight="600" letter-spacing="-1.3">banamex</text>
+                <!-- roseta roja Banamex (5 pétalos) -->
+                <g transform="translate(297, 34)">
+                  <g fill="none" stroke="#E01E26" stroke-width="4.5" stroke-linecap="round">
+                    <path d="M0 -8.2C-5.5 -10.5 -5.8 -18.2 -0.5 -20.2C4.2 -22 8.5 -18.5 7.4 -14.6" transform="rotate(0)"/>
+                    <path d="M0 -8.2C-5.5 -10.5 -5.8 -18.2 -0.5 -20.2C4.2 -22 8.5 -18.5 7.4 -14.6" transform="rotate(72)"/>
+                    <path d="M0 -8.2C-5.5 -10.5 -5.8 -18.2 -0.5 -20.2C4.2 -22 8.5 -18.5 7.4 -14.6" transform="rotate(144)"/>
+                    <path d="M0 -8.2C-5.5 -10.5 -5.8 -18.2 -0.5 -20.2C4.2 -22 8.5 -18.5 7.4 -14.6" transform="rotate(216)"/>
+                    <path d="M0 -8.2C-5.5 -10.5 -5.8 -18.2 -0.5 -20.2C4.2 -22 8.5 -18.5 7.4 -14.6" transform="rotate(288)"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <span class="shrink-0 px-2.5 py-1 rounded-full bg-white/18 border border-white/25 text-[9.5px] font-extrabold uppercase tracking-wider text-white">
+              Con factura
+            </span>
+          </div>
+
+          <!-- Fila inferior: Datos breves + CTA -->
+          <div class="relative z-10 mt-5 flex items-end justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-[10px] uppercase tracking-[0.16em] text-white/70 font-semibold">Cuenta fiscal · CFDI</p>
+              <p id="picker-banamex-sub" class="font-mono text-[13.5px] font-semibold tracking-[0.08em] text-white/95 mt-0.5 whitespace-nowrap">
+                Por capturar
+              </p>
+            </div>
+            <span class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/18 group-hover:bg-white/26 text-[11px] font-bold text-white transition-colors">
+              Ver tarjeta
+              <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          data-close-bank
+          class="w-full mt-1 rounded-[16px] bg-white/15 hover:bg-white/25 text-white px-4 py-3 text-[13px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all"
+        >
+          <span>Cerrar y volver arriba ↑</span>
+        </button>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- VISTA B: TARJETA 3D GIRATORIA DEL BANCO ELEGIDO                 -->
+      <!-- =============================================================== -->
+      <div id="bank-view-card" class="bank-view view-hidden hidden w-full flex flex-col items-center">
+
+        <!-- Encabezado con botón para volver a las 2 opciones -->
+        <div class="w-full flex items-center justify-between text-white mb-3 px-0.5 gap-2">
+          <button
+            id="btn-back-to-picker"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition-colors shrink-0"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>2 cuentas</span>
+          </button>
+
+          <p class="text-[11.5px] text-white/75 truncate">Toca la tarjeta para girar</p>
+
+          <button
+            type="button"
+            data-close-bank
+            class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition-colors shrink-0"
+          >
+            Cerrar ✕
+          </button>
+        </div>
+
+        <!-- Escena 3D de la Tarjeta Bancaria (misma animación de Demo Bazar) -->
+        <div class="flip-scene w-full">
+          <div id="bank-flip-inner" class="flip-card-inner" style="min-height: 266px;">
+
+            <!-- =================== FRENTE =================== -->
+            <div class="flip-face flip-face-front">
+
+              <!-- FRENTE 1: BANCO AZTECA -->
+              <div
+                id="bank-front-azteca"
+                class="relative overflow-hidden min-h-[266px] rounded-[24px] p-6 text-white shadow-bankAzteca border border-white/15 flex flex-col justify-between"
+                style="background: linear-gradient(135deg, #007D46 0%, #005430 56%, #00351D 100%);"
+              >
+                <div class="pointer-events-none absolute -top-16 -right-14 w-56 h-56 rounded-full bg-white/10 blur-2xl"></div>
+                <div class="pointer-events-none absolute -bottom-20 -right-10 w-56 h-56 rounded-full bg-[#B11830]/28 blur-xl"></div>
+                <div class="pointer-events-none absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#B11830] via-[#C8102E] to-transparent"></div>
+                <div class="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-white/14 to-transparent animate-sheen"></div>
+
+                <!-- Logo Banco Azteca + Contactless -->
+                <div class="relative z-10 flex items-start justify-between gap-2">
+                  <div>
+                    <div class="inline-flex items-center gap-2 bg-white rounded-xl px-2.5 py-1.5 shadow-sm">
+                      <svg class="w-8 h-5 shrink-0" viewBox="0 0 120 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M60 6C32 6 12 24 7 49C18 61 32 67 47 68C34 62 29 52 29 42C29 27 42 17 60 17C78 17 91 27 91 42C91 52 86 62 73 68C88 67 102 61 113 49C108 24 88 6 60 6Z" fill="#006B3F"/>
+                        <circle cx="60" cy="45" r="18" fill="#B11830"/>
+                      </svg>
+                      <span class="text-[14px] font-extrabold italic text-[#4B5563] tracking-tight leading-none pr-0.5">
+                        Banco Azteca
+                      </span>
+                    </div>
+                    <span class="block mt-2 text-[10px] uppercase tracking-[0.18em] text-white/80 font-bold">
+                      Sin factura · Débito
+                    </span>
+                  </div>
+                  <svg class="w-7 h-7 text-white/85 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8.5 16.5a5 5 0 0 1 0-9"></path>
+                    <path d="M12 19a9 9 0 0 1 0-14"></path>
+                    <path d="M15.5 21.5a13 13 0 0 1 0-19"></path>
+                  </svg>
+                </div>
+
+                <!-- Chip EMV + Número enmascarado -->
+                <div class="relative z-10 my-5 flex items-center gap-3.5">
+                  <div class="w-12 h-9 rounded-[7px] bg-gradient-to-br from-[#FDE68A] via-[#F59E0B] to-[#D97706] border border-white/30 shadow-inner flex items-center justify-center shrink-0">
+                    <div class="w-8 h-6 border border-[#92400E]/45 rounded-[3px] grid grid-cols-2">
+                      <div class="border-r border-[#92400E]/45"></div>
+                      <div></div>
+                    </div>
+                  </div>
+                  <p id="azteca-front-number" class="font-mono text-[15px] min-[390px]:text-[16.5px] tracking-[0.14em] text-white font-semibold whitespace-nowrap">
+                    4027 •••• •••• 6743
+                  </p>
+                </div>
+
+                <!-- Titular + VISA -->
+                <div class="relative z-10 flex items-end justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-[9.5px] uppercase tracking-[0.18em] text-white/65 font-semibold">Titular de la cuenta</p>
+                    <p id="azteca-front-holder" class="text-[15.5px] min-[390px]:text-[16.5px] font-bold tracking-wide text-white mt-0.5 leading-tight truncate">
+                      EZEQUIEL ARREOLA GUZMÁN
+                    </p>
+                  </div>
+                  <span class="shrink-0 font-extrabold italic text-[19px] tracking-tighter text-white/95 leading-none">
+                    VISA
+                  </span>
+                </div>
+              </div>
+
+              <!-- FRENTE 2: CITIBANAMEX -->
+              <div
+                id="bank-front-banamex"
+                class="hidden relative overflow-hidden min-h-[266px] rounded-[24px] p-6 text-white shadow-bankCiti border border-white/15 flex flex-col justify-between"
+                style="background: linear-gradient(135deg, #004E92 0%, #003160 56%, #001B3A 100%);"
+              >
+                <div class="pointer-events-none absolute -top-16 -right-14 w-56 h-56 rounded-full bg-white/10 blur-2xl"></div>
+                <div class="pointer-events-none absolute -bottom-20 -right-10 w-56 h-56 rounded-full bg-[#E01E26]/28 blur-xl"></div>
+                <div class="pointer-events-none absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#E01E26] via-[#E01E26]/80 to-transparent"></div>
+                <div class="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-white/14 to-transparent animate-sheen"></div>
+
+                <!-- Logo Citibanamex + Contactless -->
+                <div class="relative z-10 flex items-start justify-between gap-2">
+                  <div>
+                    <div class="inline-flex items-center bg-white rounded-xl px-2.5 py-1.5 shadow-sm">
+                      <svg class="h-[24px] min-[390px]:h-[26px] w-auto block" viewBox="0 0 330 62" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Citibanamex">
+                        <path d="M29 31.2C26.7 27.6 22.9 25.8 18.8 25.8C12 25.8 7.5 30.9 7.5 37.9C7.5 44.9 12 50 18.8 50C23.1 50 26.8 48.2 29 44.5" stroke="#00447C" stroke-width="5.2" stroke-linecap="butt"/>
+                        <rect x="34.5" y="25.8" width="5.2" height="24.2" fill="#00447C"/>
+                        <path d="M44.5 25.8H59.2V30.3H53.2V42.2C53.2 44.7 54.4 45.7 56.8 45.7H59.4V49.9C58.2 50.2 56.8 50.3 55.3 50.3C50.4 50.3 48 47.6 48 42.4V30.3H44.5V25.8Z" fill="#00447C"/>
+                        <path d="M48 19.6L53.2 17.6V26H48V19.6Z" fill="#00447C"/>
+                        <rect x="63.2" y="25.8" width="5.2" height="24.2" fill="#00447C"/>
+                        <path d="M32.8 21.6Q51.5 3.6 70.2 21.6" stroke="#E01E26" stroke-width="4.4" stroke-linecap="butt" fill="none"/>
+                        <text x="76.5" y="49.8" fill="#00447C" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="43" font-weight="600" letter-spacing="-1.3">banamex</text>
+                        <g transform="translate(297, 34)">
+                          <g fill="none" stroke="#E01E26" stroke-width="4.5" stroke-linecap="round">
+                            <path d="M0 -8.2C-5.5 -10.5 -5.8 -18.2 -0.5 -20.2C4.2 -22 8.5 -18.5 7.4 -14.6" transform="rotate(0)"/>
+                            <path d="M0 -8.2C-5.5 -10.5 -5.8 -18.2 -0.5 -20.2C4.2 -22 8.5 -18.5 7.4 -14.6" transform="rotate(72)"/>
+                            <path d="M0 -8.2C-5.5 -10.5 -5.8 -18.2 -0.5 -20.2C4.2 -22 8.5 -18.5 7.4 -14.6" transform="rotate(144)"/>
+                            <path d="M0 -8.2C-5.5 -10.5 -5.8 -18.2 -0.5 -20.2C4.2 -22 8.5 -18.5 7.4 -14.6" transform="rotate(216)"/>
+                            <path d="M0 -8.2C-5.5 -10.5 -5.8 -18.2 -0.5 -20.2C4.2 -22 8.5 -18.5 7.4 -14.6" transform="rotate(288)"/>
+                          </g>
+                        </g>
+                      </svg>
+                    </div>
+                    <span class="block mt-2 text-[10px] uppercase tracking-[0.18em] text-white/80 font-bold">
+                      Con factura · Cuenta fiscal
+                    </span>
+                  </div>
+                  <svg class="w-7 h-7 text-white/85 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8.5 16.5a5 5 0 0 1 0-9"></path>
+                    <path d="M12 19a9 9 0 0 1 0-14"></path>
+                    <path d="M15.5 21.5a13 13 0 0 1 0-19"></path>
+                  </svg>
+                </div>
+
+                <!-- Chip EMV Plateado + Número enmascarado -->
+                <div class="relative z-10 my-5 flex items-center gap-3.5">
+                  <div class="w-12 h-9 rounded-[7px] bg-gradient-to-br from-[#F3F4F6] via-[#D1D5DB] to-[#9CA3AF] border border-white/50 shadow-inner flex items-center justify-center shrink-0">
+                    <div class="w-8 h-6 border border-[#374151]/45 rounded-[3px] grid grid-cols-2">
+                      <div class="border-r border-[#374151]/45"></div>
+                      <div></div>
+                    </div>
+                  </div>
+                  <p id="banamex-front-number" class="font-mono text-[15px] min-[390px]:text-[16.5px] tracking-[0.14em] text-white font-semibold whitespace-nowrap">
+                    •••• •••• •••• ••••
+                  </p>
+                </div>
+
+                <!-- Titular + CFDI -->
+                <div class="relative z-10 flex items-end justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-[9.5px] uppercase tracking-[0.18em] text-white/65 font-semibold">Titular de la cuenta</p>
+                    <p id="banamex-front-holder" class="text-[15.5px] min-[390px]:text-[16.5px] font-bold tracking-wide text-white mt-0.5 leading-tight truncate">
+                      EZEQUIEL ARREOLA GUZMÁN
+                    </p>
+                  </div>
+                  <span class="shrink-0 text-[10px] font-extrabold uppercase tracking-[0.16em] text-white/95 border border-white/35 px-2 py-0.5 rounded">
+                    CFDI
+                  </span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- =================== REVERSO =================== -->
+            <div class="flip-face flip-face-back">
+
+              <!-- REVERSO 1: BANCO AZTECA -->
+              <div
+                id="bank-back-azteca"
+                class="min-h-[266px] h-full rounded-[24px] bg-[#FFFFFF] border border-[#E5E7EB] shadow-bankAzteca overflow-hidden flex flex-col justify-between"
+              >
+                <div class="w-full h-10 bg-[#005430] border-b-[3px] border-[#B11830] flex items-center justify-between px-4 gap-2">
+                  <span class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-white/95 shrink-0">Banco Azteca · Sin factura</span>
+                  <span id="azteca-back-holder" class="text-[10.5px] font-semibold text-white truncate">Ezequiel Arreola Guzmán</span>
+                </div>
+
+                <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                  <div class="space-y-2.5">
+                    <div class="rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] px-3.5 py-2.5">
+                      <div class="flex items-center justify-between gap-2 mb-0.5">
+                        <span class="text-[10px] uppercase tracking-wider font-bold text-[#6B7280]">CLABE Interbancaria</span>
+                        <button type="button" data-copy-field="azteca:clabe" class="px-2.5 py-1 rounded-lg bg-[#ECFDF5] hover:bg-[#D1FAE5] text-[10.5px] font-bold text-[#006B3F] active:scale-[0.95] transition-all">
+                          Copiar
+                        </button>
+                      </div>
+                      <p id="azteca-clabe-display" class="text-[13px] min-[390px]:text-[14.2px] font-mono font-bold text-[#111827] tracking-wider leading-snug whitespace-nowrap">
+                        1274 7002 1383 7336 96
+                      </p>
+                    </div>
+
+                    <div class="rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] px-3.5 py-2.5">
+                      <div class="flex items-center justify-between gap-2 mb-0.5">
+                        <span id="azteca-secondary-label" class="text-[10px] uppercase tracking-wider font-bold text-[#6B7280]">Número de Tarjeta</span>
+                        <button type="button" data-copy-field="azteca:secondaryValue" class="px-2.5 py-1 rounded-lg bg-[#ECFDF5] hover:bg-[#D1FAE5] text-[10.5px] font-bold text-[#006B3F] active:scale-[0.95] transition-all">
+                          Copiar
+                        </button>
+                      </div>
+                      <p id="azteca-secondary-display" class="text-[13px] min-[390px]:text-[14.2px] font-mono font-bold text-[#111827] tracking-wider leading-snug whitespace-nowrap">
+                        4027 6600 5380 6743
+                      </p>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-copy-all="azteca"
+                    class="w-full min-h-[42px] rounded-full bg-[#005430] hover:bg-[#006B3F] text-white text-[13px] font-bold shadow-sm flex items-center justify-center gap-2 active:scale-[0.97] transition-all"
+                  >
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span>Copiar todo</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- REVERSO 2: CITIBANAMEX -->
+              <div
+                id="bank-back-banamex"
+                class="hidden min-h-[266px] h-full rounded-[24px] bg-[#FFFFFF] border border-[#E5E7EB] shadow-bankCiti overflow-hidden flex flex-col justify-between"
+              >
+                <div class="w-full h-10 bg-[#00447C] border-b-[3px] border-[#E01E26] flex items-center justify-between px-4 gap-2">
+                  <span class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-white/95 shrink-0">Citibanamex · Fiscal</span>
+                  <span id="banamex-back-holder" class="text-[10.5px] font-semibold text-white truncate">Ezequiel Arreola Guzmán</span>
+                </div>
+
+                <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                  <div class="space-y-2.5">
+                    <div class="rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] px-3.5 py-2.5">
+                      <div class="flex items-center justify-between gap-2 mb-0.5">
+                        <span class="text-[10px] uppercase tracking-wider font-bold text-[#6B7280]">CLABE Interbancaria</span>
+                        <button type="button" data-copy-field="banamex:clabe" class="px-2.5 py-1 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[10.5px] font-bold text-[#00447C] active:scale-[0.95] transition-all">
+                          Copiar
+                        </button>
+                      </div>
+                      <p id="banamex-clabe-display" class="text-[13px] min-[390px]:text-[14px] font-mono font-bold text-[#6B7280] tracking-wider leading-snug whitespace-nowrap">
+                        Por capturar
+                      </p>
+                    </div>
+
+                    <div class="rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] px-3.5 py-2.5">
+                      <div class="flex items-center justify-between gap-2 mb-0.5">
+                        <span id="banamex-secondary-label" class="text-[10px] uppercase tracking-wider font-bold text-[#6B7280]">Número de Cuenta / Tarjeta</span>
+                        <button type="button" data-copy-field="banamex:secondaryValue" class="px-2.5 py-1 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[10.5px] font-bold text-[#00447C] active:scale-[0.95] transition-all">
+                          Copiar
+                        </button>
+                      </div>
+                      <p id="banamex-secondary-display" class="text-[13px] min-[390px]:text-[14px] font-mono font-bold text-[#6B7280] tracking-wider leading-snug whitespace-nowrap">
+                        Por capturar
+                      </p>
+                    </div>
+
+                    <!-- RFC opcional (se muestra automáticamente si se agrega en JS) -->
+                    <div id="banamex-rfc-row" class="hidden flex items-center justify-between gap-2 rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] px-3.5 py-2">
+                      <div class="min-w-0">
+                        <span class="text-[9.5px] uppercase tracking-wider font-bold text-[#6B7280] block">RFC</span>
+                        <p id="banamex-rfc-display" class="text-[12.5px] font-mono font-bold text-[#111827] tracking-wider"></p>
+                      </div>
+                      <button type="button" data-copy-field="banamex:rfc" class="shrink-0 px-2.5 py-1 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[10.5px] font-bold text-[#00447C] active:scale-[0.95] transition-all">
+                        Copiar
+                      </button>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-copy-all="banamex"
+                    class="w-full min-h-[42px] rounded-full bg-[#00447C] hover:bg-[#003160] text-white text-[13px] font-bold shadow-sm flex items-center justify-center gap-2 active:scale-[0.97] transition-all"
+                  >
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span>Copiar todo</span>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Botones inferiores de la tarjeta -->
+        <div class="w-full mt-4 space-y-2.5">
+          <button
+            id="btn-bank-flip-toggle"
+            type="button"
+            class="w-full rounded-[16px] bg-[#006B3F] hover:bg-[#005430] text-white px-4 py-3.5 text-[14px] font-bold shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            <span id="bank-flip-btn-label">Ver reverso y copiar CLABE</span>
+          </button>
+
+          <button
+            id="btn-change-account"
+            type="button"
+            class="w-full rounded-[16px] bg-white/15 hover:bg-white/25 text-white px-4 py-3 text-[13px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all"
+          >
+            <span>← Ver las 2 cuentas</span>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div
     id="toast-saved"
-    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#111827] text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none translate-y-2"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-full bg-[#111827] text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none translate-y-2 whitespace-nowrap"
   >
     Contacto listo para guardar
   </div>
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      // =================================================================
+      // DATOS BANCARIOS (EDITA AQUÍ LA CUENTA FISCAL DE CITIBANAMEX)
+      // =================================================================
+      const BANK_ACCOUNTS = {
+        azteca: {
+          bank: "Banco Azteca (Sin factura)",
+          holder: "EZEQUIEL ARREOLA GUZMÁN",
+          clabe: "1274 7002 1383 7336 96",
+          secondaryLabel: "Número de Tarjeta",
+          secondaryValue: "4027 6600 5380 6743",
+          rfc: "",
+        },
+        banamex: {
+          bank: "Citibanamex (Cuenta Fiscal)",
+          holder: "EZEQUIEL ARREOLA GUZMÁN",
+          clabe: "",            // Pega aquí la CLABE de 18 dígitos
+          secondaryLabel: "Número de Cuenta / Tarjeta",
+          secondaryValue: "",   // Pega aquí el número de cuenta o tarjeta
+          rfc: "",              // Opcional: si lo llenas, aparece la fila de RFC en el reverso
+        },
+      };
+
+      // =================================================================
+      // 1. TARJETA DE PRESENTACIÓN 3D (FRENTE / REVERSO)
+      // =================================================================
       const flipInner = document.getElementById("flip-inner");
       const faceFront = document.getElementById("face-front");
-
       const ctaBtn = document.getElementById("flip-cta-btn");
       const ctaEyebrow = document.getElementById("cta-eyebrow");
       const ctaLabel = document.getElementById("cta-label");
@@ -470,7 +1027,9 @@
         toggleFlip();
       });
 
-      // Toast
+      // =================================================================
+      // 2. TOAST + COPIADO SEGURO (CON FALLBACK PARA IFRAMES/WEBVIEWS)
+      // =================================================================
       const toast = document.getElementById("toast-saved");
       let toastTimer = null;
       function showToast(msg) {
@@ -479,10 +1038,276 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
           toast.classList.add("opacity-0", "translate-y-2");
-        }, 2200);
+        }, 2300);
       }
 
-      // Detectar si es iPhone / iPad
+      function copyText(text, msg) {
+        const fallback = () => {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            showToast(msg);
+          } catch (err) {
+            showToast("No se pudo copiar");
+          }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      // =================================================================
+      // 3. MODAL: PANTALLA CON 2 OPCIONES -> TARJETA 3D GIRATORIA
+      // =================================================================
+      function formatMaskedCard(rawVal) {
+        const digits = (rawVal || "").replace(/\D/g, "");
+        if (digits.length === 16) {
+          return `${digits.slice(0, 4)} •••• •••• ${digits.slice(12)}`;
+        }
+        if (digits.length >= 4) {
+          return `•••• •••• •••• ${digits.slice(-4)}`;
+        }
+        return "•••• •••• •••• ••••";
+      }
+
+      function hydrateBankCards() {
+        ["azteca", "banamex"].forEach((key) => {
+          const data = BANK_ACCOUNTS[key];
+          const masked = formatMaskedCard(data.secondaryValue);
+
+          document.getElementById(`${key}-front-holder`).textContent = data.holder;
+          document.getElementById(`${key}-back-holder`).textContent = data.holder;
+          document.getElementById(`${key}-front-number`).textContent = masked;
+          document.getElementById(`${key}-secondary-label`).textContent = data.secondaryLabel;
+
+          // Subtítulo en la pantalla de las 2 opciones
+          const pickerSub = document.getElementById(`picker-${key}-sub`);
+          if (data.secondaryValue.trim()) {
+            pickerSub.textContent = masked;
+          } else if (data.clabe.trim()) {
+            pickerSub.textContent = `CLABE · •••• ${data.clabe.replace(/\s+/g, "").slice(-4)}`;
+          } else {
+            pickerSub.textContent = "Por capturar";
+          }
+
+          const clabeEl = document.getElementById(`${key}-clabe-display`);
+          const secEl = document.getElementById(`${key}-secondary-display`);
+
+          if (data.clabe.trim()) {
+            clabeEl.textContent = data.clabe;
+            clabeEl.classList.remove("text-[#6B7280]");
+            clabeEl.classList.add("text-[#111827]");
+          } else {
+            clabeEl.textContent = "Por capturar";
+            clabeEl.classList.remove("text-[#111827]");
+            clabeEl.classList.add("text-[#6B7280]");
+          }
+
+          if (data.secondaryValue.trim()) {
+            secEl.textContent = data.secondaryValue;
+            secEl.classList.remove("text-[#6B7280]");
+            secEl.classList.add("text-[#111827]");
+          } else {
+            secEl.textContent = "Por capturar";
+            secEl.classList.remove("text-[#111827]");
+            secEl.classList.add("text-[#6B7280]");
+          }
+
+          if (key === "banamex") {
+            const rfcRow = document.getElementById("banamex-rfc-row");
+            if (data.rfc && data.rfc.trim()) {
+              document.getElementById("banamex-rfc-display").textContent = data.rfc;
+              rfcRow.classList.remove("hidden");
+            } else {
+              rfcRow.classList.add("hidden");
+            }
+          }
+        });
+      }
+
+      const bankBackdrop = document.getElementById("bank-modal-backdrop");
+      const bankModalCard = document.getElementById("bank-modal-card");
+      const bankViewPicker = document.getElementById("bank-view-picker");
+      const bankViewCard = document.getElementById("bank-view-card");
+
+      const bankFlipInner = document.getElementById("bank-flip-inner");
+      const bankFlipBtn = document.getElementById("btn-bank-flip-toggle");
+      const bankFlipBtnLabel = document.getElementById("bank-flip-btn-label");
+
+      const frontAzteca = document.getElementById("bank-front-azteca");
+      const backAzteca = document.getElementById("bank-back-azteca");
+      const frontBanamex = document.getElementById("bank-front-banamex");
+      const backBanamex = document.getElementById("bank-back-banamex");
+
+      let currentBank = "azteca";
+      let isBankFlipped = false;
+      let viewTimer = null;
+
+      function syncBankCardHeight() {
+        const activeFront = currentBank === "azteca" ? frontAzteca : frontBanamex;
+        const activeBack = currentBank === "azteca" ? backAzteca : backBanamex;
+        const frontH = activeFront.offsetHeight || 266;
+        const backH = activeBack.scrollHeight || 266;
+        bankFlipInner.style.minHeight = `${Math.max(frontH, backH, 266)}px`;
+      }
+
+      function setBankFlipped(next) {
+        isBankFlipped = next;
+        bankFlipInner.classList.toggle("is-flipped", isBankFlipped);
+        bankFlipBtnLabel.textContent = isBankFlipped
+          ? "Ver frente de la tarjeta"
+          : "Ver reverso y copiar CLABE";
+      }
+
+      function applyBankTheme(bankKey) {
+        currentBank = bankKey;
+        const isAzteca = bankKey === "azteca";
+
+        frontAzteca.classList.toggle("hidden", !isAzteca);
+        backAzteca.classList.toggle("hidden", !isAzteca);
+        frontBanamex.classList.toggle("hidden", isAzteca);
+        backBanamex.classList.toggle("hidden", isAzteca);
+
+        bankFlipBtn.className = isAzteca
+          ? "w-full rounded-[16px] bg-[#006B3F] hover:bg-[#005430] text-white px-4 py-3.5 text-[14px] font-bold shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all"
+          : "w-full rounded-[16px] bg-[#00447C] hover:bg-[#003160] text-white px-4 py-3.5 text-[14px] font-bold shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all";
+      }
+
+      function openBankModal() {
+        clearTimeout(viewTimer);
+        setBankFlipped(false);
+        bankViewCard.classList.add("hidden", "view-hidden");
+        bankViewPicker.classList.remove("hidden", "view-hidden");
+
+        bankBackdrop.classList.remove("is-hidden");
+        bankModalCard.classList.remove("is-hidden");
+        document.body.style.overflow = "hidden";
+      }
+
+      function showBankCardView(bankKey) {
+        clearTimeout(viewTimer);
+        setBankFlipped(false);
+        applyBankTheme(bankKey);
+
+        bankViewPicker.classList.add("view-hidden");
+        viewTimer = setTimeout(() => {
+          bankViewPicker.classList.add("hidden");
+          bankViewCard.classList.remove("hidden");
+          syncBankCardHeight();
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              bankViewCard.classList.remove("view-hidden");
+              syncBankCardHeight();
+            });
+          });
+        }, 180);
+      }
+
+      function showPickerView() {
+        clearTimeout(viewTimer);
+        setBankFlipped(false);
+
+        bankViewCard.classList.add("view-hidden");
+        viewTimer = setTimeout(() => {
+          bankViewCard.classList.add("hidden");
+          bankViewPicker.classList.remove("hidden");
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              bankViewPicker.classList.remove("view-hidden");
+            });
+          });
+        }, 180);
+      }
+
+      function closeBankModal(scrollTop = false) {
+        clearTimeout(viewTimer);
+        bankBackdrop.classList.add("is-hidden");
+        bankModalCard.classList.add("is-hidden");
+        document.body.style.overflow = "";
+
+        viewTimer = setTimeout(() => {
+          setBankFlipped(false);
+          bankViewCard.classList.add("hidden", "view-hidden");
+          bankViewPicker.classList.remove("hidden", "view-hidden");
+        }, 260);
+
+        if (scrollTop) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      document.getElementById("btn-open-bank-modal").addEventListener("click", openBankModal);
+      document.querySelectorAll("[data-select-bank]").forEach((btn) => {
+        btn.addEventListener("click", () => showBankCardView(btn.getAttribute("data-select-bank")));
+      });
+      document.getElementById("btn-back-to-picker").addEventListener("click", showPickerView);
+      document.getElementById("btn-change-account").addEventListener("click", showPickerView);
+
+      document.querySelectorAll("[data-close-bank]").forEach((btn) => {
+        btn.addEventListener("click", () => closeBankModal(true));
+      });
+      bankBackdrop.addEventListener("click", (e) => {
+        if (e.target === bankBackdrop) closeBankModal(false);
+      });
+
+      bankFlipBtn.addEventListener("click", () => setBankFlipped(!isBankFlipped));
+      bankFlipInner.addEventListener("click", (e) => {
+        if (e.target.closest("button")) return;
+        setBankFlipped(!isBankFlipped);
+      });
+
+      // Copiar campos individuales
+      document.querySelectorAll("[data-copy-field]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const [bankKey, field] = btn.getAttribute("data-copy-field").split(":");
+          const val = (BANK_ACCOUNTS[bankKey][field] || "").trim();
+          if (!val) {
+            showToast(`Falta agregar ese dato de ${bankKey === "banamex" ? "Citibanamex" : "Banco Azteca"}`);
+            return;
+          }
+          const cleanVal = field === "rfc" ? val : val.replace(/\s+/g, "");
+          const labelMap = {
+            clabe: "¡CLABE copiada!",
+            secondaryValue: bankKey === "azteca" ? "¡Número de tarjeta copiado!" : "¡Cuenta copiada!",
+            rfc: "¡RFC copiado!",
+          };
+          copyText(cleanVal, labelMap[field] || "¡Dato copiado!");
+        });
+      });
+
+      // Copiar todos los datos
+      document.querySelectorAll("[data-copy-all]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const bankKey = btn.getAttribute("data-copy-all");
+          const data = BANK_ACCOUNTS[bankKey];
+          if (!data.clabe.trim() && !data.secondaryValue.trim()) {
+            showToast(`Falta agregar los datos de ${bankKey === "banamex" ? "Citibanamex" : "Banco Azteca"}`);
+            return;
+          }
+          const lines = [
+            `Banco: ${data.bank}`,
+            `Titular: ${data.holder}`,
+          ];
+          if (data.clabe.trim()) lines.push(`CLABE: ${data.clabe}`);
+          if (data.secondaryValue.trim()) lines.push(`${data.secondaryLabel}: ${data.secondaryValue}`);
+          if (data.rfc && data.rfc.trim()) lines.push(`RFC: ${data.rfc}`);
+          copyText(lines.join("\n"), "¡Todos los datos copiados!");
+        });
+      });
+
+      // =================================================================
+      // 4. GUARDAR CONTACTO (iOS vCard / Android Teclado)
+      // =================================================================
       const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 
       document.querySelectorAll(".btn-save-vcf").forEach((btn) => {
@@ -515,6 +1340,15 @@
         });
       });
 
+      // Cerrar modal con Escape
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !bankBackdrop.classList.contains("is-hidden")) {
+          closeBankModal(false);
+        }
+      });
+
+      // Inicialización
+      hydrateBankCards();
       setTimeout(() => {
         requestAnimationFrame(() => {
           document.body.classList.add("app-ready");
@@ -522,9 +1356,15 @@
         });
       }, 60);
 
-      window.addEventListener("resize", syncHeight);
+      window.addEventListener("resize", () => {
+        syncHeight();
+        if (!bankViewCard.classList.contains("hidden")) syncBankCardHeight();
+      });
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(syncHeight);
+        document.fonts.ready.then(() => {
+          syncHeight();
+          if (!bankViewCard.classList.contains("hidden")) syncBankCardHeight();
+        });
       }
     });
   </script>

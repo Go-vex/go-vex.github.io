@@ -1,37 +1,586 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Go-vex | Soluciones Digitales NFC & QR</title>
-  <!-- Redirección inmediata a tu demo -->
-  <meta http-equiv="refresh" content="0; url=https://go-vex.github.io/Demo/">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Monika Jaimes Vargas | JAVAK+ Asesoría Inmobiliaria</title>
+  <meta name="description" content="Tarjeta digital inteligente de Monika Jaimes Vargas · JAVAK+ Asesoría Inmobiliaria. Guarda el contacto, llama o escribe por WhatsApp en un toque." />
+  <meta name="theme-color" content="#23272A" />
+
+  <!-- Google Fonts: Inter + EB Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    window.location.replace("https://go-vex.github.io/Demo/");
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#F8F9FA',
+            obsidian: '#111827',
+            midnight: '#0F172A',
+            slateDark: '#1E293B',
+            muted: '#6B7280',
+            cardBorder: '#E5E7EB',
+            brandAmber: '#F5A623',
+            brandAmberDark: '#D99116',
+            brandAmberTint: '#FEF6E7',
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serifCard: ['"EB Garamond"', 'Georgia', 'Cambria', '"Times New Roman"', 'serif'],
+          },
+          letterSpacing: {
+            editorial: '-0.025em',
+          },
+          boxShadow: {
+            card: '0 12px 32px -8px rgba(17, 24, 39, 0.08), 0 2px 6px -1px rgba(17, 24, 39, 0.04)',
+            cardHover: '0 16px 38px -8px rgba(17, 24, 39, 0.12), 0 4px 10px -2px rgba(17, 24, 39, 0.05)',
+            walletPass: '0 14px 28px -10px rgba(17, 24, 39, 0.22), 0 2px 6px -1px rgba(17, 24, 39, 0.08)',
+            pill: '0 8px 22px -6px rgba(15, 23, 42, 0.38)',
+          },
+          keyframes: {
+            sheenSweep: {
+              '0%': { transform: 'translateX(-160%) skewX(-22deg)' },
+              '38%, 100%': { transform: 'translateX(360%) skewX(-22deg)' },
+            },
+          },
+          animation: {
+            sheen: 'sheenSweep 4.2s ease-in-out infinite',
+          },
+        },
+      },
+    };
   </script>
+
   <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 100vh;
-      margin: 0;
-      background-color: #ffffff;
-      color: #111315;
-      text-align: center;
-      padding: 20px;
+    #app-shell {
+      opacity: 0;
+      transform: scale(0.985);
+      filter: blur(6px);
+      transition:
+        opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    a {
-      color: #1E3A5F;
-      font-weight: 600;
-      margin-top: 10px;
+    .app-ready #app-shell {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .app-ready .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Divisor vertical desvanecido */
+    .card-vertical-divider {
+      width: 1px;
+      background: linear-gradient(to bottom, transparent 0%, #C9CDD2 18%, #C9CDD2 82%, transparent 100%);
+    }
+
+    /* Escena y giro 3D */
+    .flip-scene {
+      perspective: 1200px;
+      -webkit-perspective: 1200px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      cursor: pointer;
+    }
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform-style: preserve-3d;
+    }
+    .flip-face-front {
+      position: relative;
+      z-index: 2;
+      transform: rotateY(0deg) translateZ(0.1px);
+    }
+    .flip-face-back {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      transform: rotateY(180deg) translateZ(0.1px);
+      pointer-events: none;
+    }
+    .flip-card-inner.is-flipped .flip-face-front {
+      pointer-events: none;
+      z-index: 1;
+    }
+    .flip-card-inner.is-flipped .flip-face-back {
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    /* Despliegue suave de las 4 tarjetas Bento al girar */
+    .drawer-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition:
+        grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.35s ease,
+        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .drawer-collapse.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .drawer-collapse-inner {
+      overflow: hidden;
+    }
+
+    /* Entrada escalonada de cada tarjeta Bento */
+    .bento-stagger {
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 0.35s ease,
+        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.15s ease;
+    }
+    .drawer-collapse.is-open .bento-stagger {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Toast */
+    #toast-saved {
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
   </style>
 </head>
-<body>
-  <p>Cargando presentación de <strong>Go-vex</strong>...</p>
-  <a href="https://go-vex.github.io/Demo/">Haz clic aquí si no abre automáticamente</a>
+<body class="bg-[#F8F9FA] sm:py-8 min-h-screen flex justify-center items-start font-sans text-[#111827] antialiased tracking-editorial selection:bg-[#0F172A] selection:text-white overflow-x-hidden">
+
+  <!-- CONTENEDOR MÓVIL PRINCIPAL -->
+  <div id="app-shell" class="relative w-full max-w-[430px] min-h-screen sm:min-h-[820px] bg-[#F8F9FA] sm:border sm:border-[#E5E7EB] sm:rounded-[40px] sm:shadow-[0_28px_80px_-16px_rgba(17,24,39,0.20)] overflow-x-hidden flex flex-col justify-between">
+
+    <!-- Cabecera Superior Grafito Oscuro Mate -->
+    <div
+      class="absolute top-0 inset-x-0 h-[195px] pointer-events-none overflow-hidden"
+      style="background: linear-gradient(155deg, #23272A 0%, #111416 100%);"
+    >
+      <div
+        class="absolute -top-16 left-1/2 -translate-x-1/2 w-[360px] h-[230px] rounded-full"
+        style="background: radial-gradient(circle, rgba(217, 145, 22, 0.22) 0%, rgba(17, 20, 22, 0) 72%);"
+      ></div>
+    </div>
+
+    <main class="relative z-10 px-5 pt-24 pb-6 flex-1 flex flex-col">
+
+      <!-- ================================================================= -->
+      <!-- 1. PRIMERA PARTE (HERO CON LOGO CIRCULAR + GUARDAR CONTACTO)      -->
+      <!-- ================================================================= -->
+      <section class="reveal-item relative bg-[#FFFFFF] border border-[#E5E7EB] rounded-[26px] shadow-card px-5 pt-14 pb-5 text-center" style="transition-delay: 100ms;">
+
+        <!-- Logo Circular -->
+        <div class="absolute -top-11 left-1/2 -translate-x-1/2 w-[88px] h-[88px] rounded-full bg-[#FFFFFF] ring-[5px] ring-[#E5E7EB] shadow-md flex items-center justify-center overflow-hidden p-[10px]">
+          <img
+            src="javak.webp"
+            alt="Logo JAVAK+ Inmobiliaria"
+            class="w-full h-full object-contain block"
+          />
+        </div>
+
+        <h1 class="text-[22px] font-bold text-[#111827] leading-tight tracking-editorial">
+          Monika Jaimes Vargas
+        </h1>
+        <p class="text-[13px] font-normal text-[#6B7280] mt-1">
+          JAVAK+ · Asesoría Inmobiliaria
+        </p>
+
+        <!-- Botón Principal Negro -->
+        <div class="mt-5">
+          <button
+            id="btn-save-contact-top"
+            type="button"
+            class="btn-save-vcf group relative overflow-hidden w-full min-h-[46px] px-4 py-2.5 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-[#FFFFFF] text-[13.5px] font-semibold shadow-pill flex items-center justify-center gap-2.5 active:scale-[0.97] transition-all duration-150"
+          >
+            <span class="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-sheen"></span>
+            <svg class="w-4 h-4 text-[#FFFFFF] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="8.5" cy="7" r="4"></circle>
+              <line x1="20" y1="8" x2="20" y2="14"></line>
+              <line x1="23" y1="11" x2="17" y2="11"></line>
+            </svg>
+            <span>Guardar contacto</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 2. TARJETA 3D GIRATORIA (FRENTE BLANCO | REVERSO LIMPIO CON LOGO) -->
+      <!-- ================================================================= -->
+      <section class="reveal-item mt-6" style="transition-delay: 220ms;">
+        <div id="flip-scene" class="flip-scene">
+          <div id="flip-inner" class="flip-card-inner">
+
+            <!-- FRENTE -->
+            <div id="face-front" class="flip-face flip-face-front">
+              <div class="h-full flex flex-col justify-between rounded-[18px] bg-[#FFFFFF] border border-[#2B3034]/25 shadow-walletPass overflow-hidden">
+
+                <!-- Logo izquierda | Divisor vertical | Datos derecha -->
+                <div class="flex-1 grid grid-cols-[44%_1px_1fr] items-center gap-3 px-4 py-6 bg-[#FFFFFF]">
+                  <div class="flex items-center justify-center pr-1">
+                    <img
+                      src="javak.webp"
+                      alt="JAVAK+ Inmobiliaria"
+                      class="w-full max-w-[138px] h-auto object-contain block"
+                    />
+                  </div>
+
+                  <div class="card-vertical-divider self-stretch my-1"></div>
+
+                  <div class="space-y-3 pl-1 text-[#111827]">
+                    <a href="tel:4432572008" class="flex items-center gap-2 hover:text-[#D99116] transition-colors">
+                      <svg class="w-4 h-4 text-[#111827] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/>
+                      </svg>
+                      <span class="text-[13px] min-[390px]:text-[13.5px] font-semibold tracking-tight">443 257 2008</span>
+                    </a>
+
+                    <a href="https://www.instagram.com/jaimesmonika/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-[#D99116] transition-colors">
+                      <svg class="w-4 h-4 text-[#111827] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                      </svg>
+                      <span class="text-[12px] min-[390px]:text-[12.5px] font-medium truncate">@jaimesmonika</span>
+                    </a>
+
+                    <a href="https://www.facebook.com/profile.php?id=61556850397245" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-[#D99116] transition-colors">
+                      <svg class="w-4 h-4 text-[#111827] shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.05.29-1.73 1.76-1.73z"/>
+                      </svg>
+                      <span class="text-[12px] min-[390px]:text-[12.5px] font-medium">JAVAK+</span>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Franja inferior gris claro con nombre -->
+                <div class="bg-[#F0F1F2] px-4 py-3 flex items-center justify-center border-t border-[#E5E7EB]/80">
+                  <p class="font-serifCard text-[17.5px] font-semibold text-[#2B3034] tracking-tight">
+                    Monika Jaimes Vargas
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- REVERSO (Limpio y elegante con el logo JAVAK+) -->
+            <div id="face-back" class="flip-face flip-face-back">
+              <div
+                class="h-full flex flex-col items-center justify-center rounded-[18px] border border-[#2B3034]/50 shadow-walletPass px-6 py-6 text-center"
+                style="background: linear-gradient(135deg, #23272A 0%, #111416 100%);"
+              >
+                <div class="w-full max-w-[200px] rounded-2xl bg-white px-4 py-3 shadow-md flex items-center justify-center">
+                  <img
+                    src="javak.webp"
+                    alt="Logo JAVAK+ Inmobiliaria"
+                    class="w-full h-auto object-contain block"
+                  />
+                </div>
+                <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#F5A623] mt-3.5">
+                  Asesoría Inmobiliaria
+                </p>
+                <p class="text-[11.5px] text-white/70 mt-1">
+                  Elige una opción abajo para conectar
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 3. BOTÓN ABAJO DE LA TARJETA ("VER REDES Y LLAMAR AHORA")         -->
+      <!-- ================================================================= -->
+      <section class="reveal-item mt-3.5" style="transition-delay: 300ms;">
+        <button
+          id="flip-cta-btn"
+          type="button"
+          class="w-full rounded-[18px] bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#0F172A]/25 px-4 py-3.5 shadow-card active:scale-[0.985] transition-all duration-200 flex items-center justify-between gap-3 text-left"
+        >
+          <div>
+            <p id="cta-eyebrow" class="text-[10.5px] uppercase tracking-wider font-semibold text-[#6B7280]">
+              Reverso · Contacto directo
+            </p>
+            <p id="cta-label" class="text-[14.5px] font-semibold text-[#111827] leading-snug mt-0.5">
+              Ver redes y llamar ahora
+            </p>
+          </div>
+          <span
+            id="cta-icon-wrap"
+            class="shrink-0 w-9 h-9 rounded-full bg-[#0F172A] text-white flex items-center justify-center transition-transform duration-500"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+          </span>
+        </button>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 4. LOS 4 BOTONES ESTILO BENTO (SE DESPLIEGAN AL GIRAR AL REVERSO) -->
+      <!-- ================================================================= -->
+      <div id="actions-drawer" class="drawer-collapse">
+        <div class="drawer-collapse-inner">
+          <div class="pt-3.5 grid grid-cols-2 gap-3">
+
+            <!-- 1. Llamar ahora -->
+            <a
+              href="tel:4432572008"
+              class="bento-stagger group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[16px] shadow-card hover:shadow-cardHover active:scale-[0.97] flex flex-col justify-between min-h-[124px]"
+              style="transition-delay: 80ms;"
+            >
+              <div class="w-full flex items-center justify-between">
+                <div class="w-[38px] h-[38px] rounded-full bg-[#FEF6E7] text-[#D99116] flex items-center justify-center shrink-0">
+                  <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <svg class="w-4 h-4 text-[#6B7280] group-hover:text-[#D99116] group-hover:translate-x-0.5 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
+              <div class="mt-3">
+                <h2 class="text-[14.5px] font-semibold text-[#111827] leading-snug">Llamar ahora</h2>
+                <p class="text-[11.5px] text-[#6B7280] mt-0.5">443 257 2008</p>
+              </div>
+            </a>
+
+            <!-- 2. WhatsApp -->
+            <a
+              href="https://wa.me/524432572008"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bento-stagger group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[16px] shadow-card hover:shadow-cardHover active:scale-[0.97] flex flex-col justify-between min-h-[124px]"
+              style="transition-delay: 140ms;"
+            >
+              <div class="w-full flex items-center justify-between">
+                <div class="w-[38px] h-[38px] rounded-full bg-[#EFF6E8] text-[#15803D] flex items-center justify-center shrink-0">
+                  <svg class="w-[18px] h-[18px] fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12.031 2C6.512 2 2.022 6.489 2.022 12.008c0 1.763.46 3.485 1.335 5.002L2 22l5.118-1.341a9.967 9.967 0 004.913 1.292h.004c5.518 0 10.008-4.489 10.008-10.008C22.043 6.489 17.55 2 12.031 2zm5.828 14.132c-.246.693-1.425 1.326-1.976 1.409-.506.076-1.163.108-1.878-.119-.435-.138-.993-.323-1.709-.632-3.008-1.298-4.972-4.337-5.122-4.537-.15-.2-1.224-1.629-1.224-3.108 0-1.479.774-2.206 1.049-2.506.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.515.25.6.85 2.077.925 2.227.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.778 1.284 1.671 2.08 1.148 1.024 2.116 1.341 2.416 1.491.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.418z"/>
+                  </svg>
+                </div>
+                <svg class="w-4 h-4 text-[#6B7280] group-hover:text-[#15803D] group-hover:translate-x-0.5 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
+              <div class="mt-3">
+                <h2 class="text-[14.5px] font-semibold text-[#111827] leading-snug">WhatsApp</h2>
+                <p class="text-[11.5px] text-[#6B7280] mt-0.5">Enviar mensaje</p>
+              </div>
+            </a>
+
+            <!-- 3. Instagram -->
+            <a
+              href="https://www.instagram.com/jaimesmonika/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bento-stagger group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[16px] shadow-card hover:shadow-cardHover active:scale-[0.97] flex flex-col justify-between min-h-[124px]"
+              style="transition-delay: 200ms;"
+            >
+              <div class="w-full flex items-center justify-between">
+                <div class="w-[38px] h-[38px] rounded-full bg-[#F3F4F6] text-[#333A3E] flex items-center justify-center shrink-0">
+                  <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </div>
+                <svg class="w-4 h-4 text-[#6B7280] group-hover:text-[#111827] group-hover:translate-x-0.5 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
+              <div class="mt-3">
+                <h2 class="text-[14.5px] font-semibold text-[#111827] leading-snug">Instagram</h2>
+                <p class="text-[11.5px] text-[#6B7280] mt-0.5 truncate">@jaimesmonika</p>
+              </div>
+            </a>
+
+            <!-- 4. Facebook -->
+            <a
+              href="https://www.facebook.com/profile.php?id=61556850397245"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bento-stagger group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[16px] shadow-card hover:shadow-cardHover active:scale-[0.97] flex flex-col justify-between min-h-[124px]"
+              style="transition-delay: 260ms;"
+            >
+              <div class="w-full flex items-center justify-between">
+                <div class="w-[38px] h-[38px] rounded-full bg-[#EBF2FA] text-[#1E4B7A] flex items-center justify-center shrink-0">
+                  <svg class="w-[18px] h-[18px] fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.05.29-1.73 1.76-1.73z"/>
+                  </svg>
+                </div>
+                <svg class="w-4 h-4 text-[#6B7280] group-hover:text-[#1E4B7A] group-hover:translate-x-0.5 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
+              <div class="mt-3">
+                <h2 class="text-[14.5px] font-semibold text-[#111827] leading-snug">Facebook</h2>
+                <p class="text-[11.5px] text-[#6B7280] mt-0.5">JAVAK+</p>
+              </div>
+            </a>
+
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="reveal-item relative z-10 py-5 text-center" style="transition-delay: 400ms;">
+      <p class="text-[11px] font-medium text-[#6B7280]/85 tracking-wide">
+        JAVAK+ · Morelia, Michoacán
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- TOAST -->
+  <div
+    id="toast-saved"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#111827] text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none translate-y-2"
+  >
+    Contacto listo para guardar
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const flipInner = document.getElementById("flip-inner");
+      const faceFront = document.getElementById("face-front");
+
+      const ctaBtn = document.getElementById("flip-cta-btn");
+      const ctaEyebrow = document.getElementById("cta-eyebrow");
+      const ctaLabel = document.getElementById("cta-label");
+      const ctaIconWrap = document.getElementById("cta-icon-wrap");
+      const actionsDrawer = document.getElementById("actions-drawer");
+
+      let isFlipped = false;
+
+      function syncHeight() {
+        flipInner.style.minHeight = "";
+        const frontH = faceFront.offsetHeight || 210;
+        flipInner.style.minHeight = `${Math.max(frontH, 210)}px`;
+      }
+
+      function toggleFlip() {
+        isFlipped = !isFlipped;
+        flipInner.classList.toggle("is-flipped", isFlipped);
+        actionsDrawer.classList.toggle("is-open", isFlipped);
+
+        if (isFlipped) {
+          ctaEyebrow.textContent = "Frente · Tarjeta";
+          ctaLabel.textContent = "Ver frente · Datos principales";
+          ctaIconWrap.classList.add("rotate-180");
+
+          // Baja suavemente para mostrar los 4 botones completos
+          setTimeout(() => {
+            actionsDrawer.scrollIntoView({ behavior: "smooth", block: "end" });
+          }, 320);
+        } else {
+          ctaEyebrow.textContent = "Reverso · Contacto directo";
+          ctaLabel.textContent = "Ver redes y llamar ahora";
+          ctaIconWrap.classList.remove("rotate-180");
+
+          // Regresa suavemente arriba al volver al frente
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      ctaBtn.addEventListener("click", toggleFlip);
+      flipInner.addEventListener("click", (e) => {
+        if (e.target.closest("a, button")) return;
+        toggleFlip();
+      });
+
+      // Toast
+      const toast = document.getElementById("toast-saved");
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove("opacity-0", "translate-y-2");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add("opacity-0", "translate-y-2");
+        }, 2200);
+      }
+
+      // Detectar si es iPhone / iPad
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+      document.querySelectorAll(".btn-save-vcf").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (isIOS) {
+            // En iPhone/iPad: descarga el .vcf y Safari lo abre directo en Contactos
+            const vCard = [
+              "BEGIN:VCARD",
+              "VERSION:3.0",
+              "N:Jaimes Vargas;Monika;;;",
+              "FN:Monika Jaimes Vargas",
+              "ORG:JAVAK+ Asesoría Inmobiliaria",
+              "TITLE:Asesora Inmobiliaria",
+              "TEL;TYPE=CELL,VOICE:+524432572008",
+              "URL;TYPE=Instagram:https://www.instagram.com/jaimesmonika/",
+              "URL;TYPE=Facebook:https://www.facebook.com/profile.php?id=61556850397245",
+              "END:VCARD"
+            ].join("\r\n");
+
+            const blob = new Blob([vCard], { type: "text/vcard;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Monika_Jaimes_JAVAK.vcf";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast("Abriendo ficha de contacto...");
+          } else {
+            // En Android: abre directo el teclado con el número listo
+            window.location.href = "tel:4432572008";
+          }
+        });
+      });
+
+      setTimeout(() => {
+        requestAnimationFrame(() => {
+          document.body.classList.add("app-ready");
+          syncHeight();
+        });
+      }, 60);
+
+      window.addEventListener("resize", syncHeight);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncHeight);
+      }
+    });
+  </script>
 </body>
 </html>

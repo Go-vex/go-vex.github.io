@@ -62,7 +62,7 @@
             pill: '0 8px 22px -6px rgba(15, 23, 42, 0.38)',
             brandGlow: '0 10px 22px -5px rgba(21, 128, 61, 0.35)',
             sheet: '0 -16px 48px -12px rgba(17, 24, 39, 0.24)',
-            walletPass: '0 14px 30px -10px rgba(17, 24, 39, 0.22), 0 2px 6px -1px rgba(17, 24, 39, 0.08)',
+            walletPass: '0 14px 28px -10px rgba(17, 24, 39, 0.20), 0 2px 6px -1px rgba(17, 24, 39, 0.07)',
           },
           keyframes: {
             sheenSweep: {
@@ -111,7 +111,7 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Estilos específicos de la tarjeta estilo Wallet */
+    /* Tabs del selector Frente / Servicios */
     .wallet-tab-active {
       background-color: #FFFFFF;
       color: #111827;
@@ -122,6 +122,163 @@
     }
     .wallet-pass-enter {
       animation: walletSlideUp 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ================================================================= */
+    /* ANIMACIONES 3D DE TARJETA (ENTRADA Y GIRO FRENTE <-> REVERSO)     */
+    /* ================================================================= */
+    .flip-scene {
+      perspective: 1200px;
+      -webkit-perspective: 1200px;
+    }
+
+    @keyframes cardFrontEntrance {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.92) rotateX(12deg);
+      }
+      62% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.01) rotateX(-1.5deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotateX(0deg);
+      }
+    }
+    .card-scene-enter {
+      animation: cardFrontEntrance 0.52s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      cursor: pointer;
+    }
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
+
+    @keyframes flipToBack {
+      0% {
+        transform: rotateY(0deg) scale(1);
+        -webkit-transform: rotateY(0deg) scale(1);
+      }
+      45% {
+        transform: rotateY(88deg) scale(1.035);
+        -webkit-transform: rotateY(88deg) scale(1.035);
+      }
+      100% {
+        transform: rotateY(180deg) scale(1);
+        -webkit-transform: rotateY(180deg) scale(1);
+      }
+    }
+    @keyframes flipToFront {
+      0% {
+        transform: rotateY(180deg) scale(1);
+        -webkit-transform: rotateY(180deg) scale(1);
+      }
+      45% {
+        transform: rotateY(92deg) scale(1.035);
+        -webkit-transform: rotateY(92deg) scale(1.035);
+      }
+      100% {
+        transform: rotateY(0deg) scale(1);
+        -webkit-transform: rotateY(0deg) scale(1);
+      }
+    }
+    .flip-card-inner.anim-to-back {
+      animation: flipToBack 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .flip-card-inner.anim-to-front {
+      animation: flipToFront 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+    }
+    .flip-face-front {
+      position: relative;
+      z-index: 2;
+      transform: rotateY(0deg) translateZ(0.1px);
+      -webkit-transform: rotateY(0deg) translateZ(0.1px);
+      pointer-events: auto;
+    }
+    .flip-face-back {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      transform: rotateY(180deg) translateZ(0.1px);
+      -webkit-transform: rotateY(180deg) translateZ(0.1px);
+      pointer-events: none;
+    }
+    .flip-card-inner.is-flipped .flip-face-front {
+      pointer-events: none;
+      z-index: 1;
+    }
+    .flip-card-inner.is-flipped .flip-face-back {
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    /* Despliegue suave del menú de especialidades debajo de la tarjeta */
+    .drawer-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition:
+        grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.35s ease,
+        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .drawer-collapse.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .drawer-collapse-inner {
+      overflow: hidden;
+    }
+
+    /* Entrada escalonada de cada especialidad al desplegar */
+    .service-stagger-item {
+      opacity: 0;
+      transform: translateY(8px);
+      transition:
+        opacity 0.35s ease,
+        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.15s ease;
+    }
+    .drawer-collapse.is-open .service-stagger-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Botón dinámico Ver servicios / Ver frente */
+    .flip-cta-front {
+      background: linear-gradient(135deg, #77B92F 0%, #61A01F 100%);
+      color: #FFFFFF;
+      border-color: rgba(61, 106, 23, 0.45);
+    }
+    .flip-cta-back {
+      background: #FFFFFF;
+      color: #111827;
+      border-color: #E5E7EB;
+    }
+
+    /* Línea divisoria vertical con desvanecido (réplica fiel del diseño impreso) */
+    .card-vertical-divider {
+      width: 1px;
+      background: linear-gradient(to bottom, transparent 0%, #C9CDD2 18%, #C9CDD2 82%, transparent 100%);
     }
   </style>
 </head>
@@ -149,8 +306,11 @@
       <!-- 1. TARJETA HERO CON LOGO CENTRADO Y BOTÓN DE RESEÑA -->
       <section class="reveal-item relative bg-[#FFFFFF] border border-[#E5E7EB] rounded-[26px] shadow-card px-5 pt-14 pb-5 text-center" style="transition-delay: 120ms;">
 
-        <!-- Contenedor Circular del Logo (88px x 88px centrado mitad en banner y mitad en tarjeta, padding: 10px y object-fit: contain) -->
-        <div id="logo-wrapper" class="absolute -top-11 left-1/2 -translate-x-1/2 w-[88px] h-[88px] rounded-full bg-[#FFFFFF] ring-[5px] ring-[#E5E7EB] shadow-md flex items-center justify-center overflow-hidden p-[10px]">
+        <!-- Contenedor Circular del Logo (1er logo frontal sin fondo: dental.webp sobre blanco #FFFFFF) -->
+        <div
+          id="logo-wrapper"
+          class="absolute -top-11 left-1/2 -translate-x-1/2 w-[88px] h-[88px] rounded-full bg-[#FFFFFF] ring-[5px] ring-[#E5E7EB] shadow-md flex items-center justify-center overflow-hidden p-[10px]"
+        >
           <img
             id="biz-logo"
             src="dental.webp"
@@ -350,7 +510,7 @@
   ></div>
 
   <!-- ===================================================================== -->
-  <!-- BOTTOM SHEET 1: SELECTOR + TARJETA DIGITAL ESTILO WALLET              -->
+  <!-- BOTTOM SHEET 1: SELECTOR + TARJETA DIGITAL 3D ESTILO WALLET           -->
   <!-- ===================================================================== -->
   <div
     id="sheet-wallet"
@@ -395,11 +555,11 @@
       </div>
 
       <!-- ================================================================= -->
-      <!-- VISTA B: TARJETA SELECCIONADA (FRENTE / REVERSO ESTILO WALLET)    -->
+      <!-- VISTA B: TARJETA SELECCIONADA CON GIRO 3D (FRENTE <-> REVERSO)    -->
       <!-- ================================================================= -->
       <div id="wallet-view-detail" class="hidden">
 
-        <!-- Selector tipo Wallet (Frente / Servicios) -->
+        <!-- Selector superior (Frente / Servicios) -->
         <div class="mb-3">
           <div class="grid grid-cols-2 gap-1 p-1 rounded-full bg-[#E5E7EB]/75 text-xs font-semibold">
             <button
@@ -421,144 +581,150 @@
           </div>
         </div>
 
-        <!-- VISTA B1: FRENTE (Tarjeta Blanca + asomo del reverso verde estilo Apple Wallet) -->
-        <div id="wallet-view-front" class="wallet-pass-enter">
-          <!-- Tarjeta Frontal (Réplica fiel de las tarjetas impresas) -->
-          <div class="rounded-[18px] bg-[#FFFFFF] border border-[#23272A]/25 shadow-walletPass overflow-hidden">
-            <!-- Zona Principal Blanca -->
-            <div class="grid grid-cols-[40%_1px_1fr] items-center gap-3 px-4 py-5 bg-[#FFFFFF]">
-              <!-- Izquierda: Logotipo -->
-              <div class="flex items-center justify-center pr-1">
-                <img
-                  src="dental.webp"
-                  alt="DENTAL CM Odontología Integral"
-                  class="w-full max-w-[125px] h-auto object-contain mix-blend-multiply"
-                />
-              </div>
+        <!-- ESCENA 3D GIRATORIA -->
+        <div id="wallet-flip-scene" class="flip-scene">
+          <div id="wallet-flip-inner" class="flip-card-inner">
 
-              <!-- Divisor Vertical Fino -->
-              <div class="w-px self-stretch bg-[#D1D5DB] my-1"></div>
-
-              <!-- Derecha: Direcciones y Teléfonos -->
-              <div class="space-y-3 pl-1 font-serifCard text-[#2B3034]">
-                <!-- Sucursal 1 -->
-                <div class="space-y-0.5">
-                  <div class="flex items-start gap-1.5">
-                    <svg class="w-3.5 h-3.5 text-[#6CB132] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>
-                    </svg>
-                    <p class="text-[11px] leading-[1.3]">
-                      Blvd. Arriaga Rivera No. 977 Int. 1<br />
-                      Col. Nueva Chapultepec<br />
-                      Morelia, Michoacán.
-                    </p>
+            <!-- ================= CARA 1: FRENTE (DISEÑO BLANCO FIEL) ================= -->
+            <div id="wallet-face-front" class="flip-face flip-face-front">
+              <div class="h-full flex flex-col justify-between rounded-[16px] bg-[#FFFFFF] border border-[#2B3034]/35 shadow-walletPass overflow-hidden">
+                <!-- Zona Principal Blanca con Logo + Divisor Vertical Desvanecido + Direcciones -->
+                <div class="flex-1 grid grid-cols-[42%_1px_1fr] items-center gap-2.5 px-3.5 py-5 bg-[#FFFFFF]">
+                  <!-- Izquierda: 1er Logo sin fondo (dental.webp) directo sobre blanco -->
+                  <div class="flex items-center justify-center pr-1">
+                    <img
+                      id="card-front-logo"
+                      src="dental.webp"
+                      alt="DENTAL CM Odontología Integral"
+                      class="w-full max-w-[138px] h-auto object-contain block"
+                    />
                   </div>
-                  <a href="tel:4433046253" class="inline-flex items-center gap-1.5 hover:text-[#3F7316] transition-colors">
-                    <svg class="w-3 h-3 text-[#6CB132] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/>
-                    </svg>
-                    <span class="text-[11.5px] font-semibold tracking-tight">4433 04 62 53</span>
-                  </a>
+
+                  <!-- Divisor vertical sutil con desvanecido arriba y abajo -->
+                  <div class="card-vertical-divider self-stretch my-1"></div>
+
+                  <!-- Derecha: Direcciones y Teléfonos -->
+                  <div class="space-y-3 pl-1 font-serifCard text-[#2B3034]">
+                    <!-- Sucursal 1 -->
+                    <div class="space-y-0.5">
+                      <div class="flex items-start gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-[#6FB42C] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>
+                        </svg>
+                        <p class="text-[10.5px] min-[390px]:text-[11px] leading-[1.3]">
+                          Blvd. Arriaga Rivera No. 977 Int. 1<br />
+                          Col. Nueva Chapultepec<br />
+                          Morelia, Michoacán.
+                        </p>
+                      </div>
+                      <a href="tel:4433046253" class="inline-flex items-center gap-1.5 hover:text-[#3F7316] transition-colors">
+                        <svg class="w-3 h-3 text-[#6FB42C] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/>
+                        </svg>
+                        <span class="text-[11px] min-[390px]:text-[11.5px] font-semibold tracking-tight">4433 04 62 53</span>
+                      </a>
+                    </div>
+
+                    <!-- Sucursal 2 -->
+                    <div class="space-y-0.5">
+                      <div class="flex items-start gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-[#6FB42C] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>
+                        </svg>
+                        <p class="text-[10.5px] min-[390px]:text-[11px] leading-[1.3]">
+                          Francisco Márquez No. 694<br />
+                          Planta Alta. Col. Chapultepec Sur<br />
+                          Morelia, Michoacán.
+                        </p>
+                      </div>
+                      <a href="tel:4432750030" class="inline-flex items-center gap-1.5 hover:text-[#3F7316] transition-colors">
+                        <svg class="w-3 h-3 text-[#6FB42C] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/>
+                        </svg>
+                        <span class="text-[11px] min-[390px]:text-[11.5px] font-semibold tracking-tight">4432 75 00 30</span>
+                      </a>
+                    </div>
+                  </div>
                 </div>
 
-                <!-- Sucursal 2 -->
-                <div class="space-y-0.5">
-                  <div class="flex items-start gap-1.5">
-                    <svg class="w-3.5 h-3.5 text-[#6CB132] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>
-                    </svg>
-                    <p class="text-[11px] leading-[1.3]">
-                      Francisco Márquez No. 694<br />
-                      Planta Alta. Col. Chapultepec Sur<br />
-                      Morelia, Michoacán.
-                    </p>
-                  </div>
-                  <a href="tel:4432750030" class="inline-flex items-center gap-1.5 hover:text-[#3F7316] transition-colors">
-                    <svg class="w-3 h-3 text-[#6CB132] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/>
-                    </svg>
-                    <span class="text-[11.5px] font-semibold tracking-tight">4432 75 00 30</span>
-                  </a>
+                <!-- Franja inferior gris claro con escudo y nombre del especialista -->
+                <div class="bg-[#F0F1F2] px-4 py-3.5 flex items-center justify-center gap-3">
+                  <!-- Escudo decorativo minimalista (si deseas el escudo oficial UMSNH, reemplaza este SVG por un <img>) -->
+                  <svg class="w-8 h-9 text-[#333A3E] shrink-0 opacity-85" viewBox="0 0 40 46" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M20 3L5 8v15c0 10.5 6.8 17.5 15 20 8.2-2.5 15-9.5 15-20V8L20 3z" />
+                    <path d="M20 8L9 11.7V23c0 7.7 4.9 13 11 15 6.1-2 11-7.3 11-15V11.7L20 8z" stroke-width="1" />
+                    <line x1="20" y1="11" x2="20" y2="34" stroke-width="1" />
+                    <line x1="11" y1="21" x2="29" y2="21" stroke-width="1" />
+                    <circle cx="20" cy="21" r="4" fill="currentColor" opacity="0.18" />
+                  </svg>
+                  <p id="wallet-doctor-name" class="font-serifCard text-[15px] min-[390px]:text-[16px] font-medium text-[#2B3034] tracking-tight leading-snug text-center">
+                    C.D. Edgar Gerardo Castro Herrera
+                  </p>
                 </div>
               </div>
             </div>
 
-            <!-- Franja inferior gris claro con nombre del Doctor seleccionado -->
-            <div class="bg-[#F2F3F4] border-t border-[#E5E7EB]/80 px-5 py-3 flex items-center justify-center gap-3">
-              <!-- Escudo decorativo minimalista (si deseas el oficial de la UMSNH, reemplaza este SVG por un <img>) -->
-              <svg class="w-8 h-9 text-[#333A3E] shrink-0 opacity-85" viewBox="0 0 40 46" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                <path d="M20 3L5 8v15c0 10.5 6.8 17.5 15 20 8.2-2.5 15-9.5 15-20V8L20 3z" />
-                <path d="M20 8L9 11.7V23c0 7.7 4.9 13 11 15 6.1-2 11-7.3 11-15V11.7L20 8z" stroke-width="1" />
-                <line x1="20" y1="11" x2="20" y2="34" stroke-width="1" />
-                <line x1="11" y1="21" x2="29" y2="21" stroke-width="1" />
-                <circle cx="20" cy="21" r="4" fill="currentColor" opacity="0.18" />
-              </svg>
-              <p id="wallet-doctor-name" class="font-serifCard text-[15.5px] font-medium text-[#2B3034] tracking-tight leading-snug text-center">
-                C.D. Edgar Gerardo Castro Herrera
-              </p>
+            <!-- ================= CARA 2: REVERSO (DISEÑO VERDE FIEL) ================= -->
+            <div id="wallet-face-back" class="flip-face flip-face-back">
+              <div
+                class="h-full flex items-center rounded-[16px] border border-[#3D6A17]/55 shadow-walletPass overflow-hidden"
+                style="background: linear-gradient(135deg, #77B92F 0%, #68A824 55%, #61A01F 100%);"
+              >
+                <div id="back-face-content" class="w-full px-4 py-5 grid grid-cols-[56%_1fr] items-center gap-2.5">
+                  <!-- Izquierda: Lista alineada a la derecha con punto lima claro -->
+                  <div id="card-back-services" class="flex flex-col items-end space-y-2 font-serifCard"></div>
+
+                  <!-- Derecha: 2do Logo sin fondo (dental2.webp) directo sobre el verde -->
+                  <div class="flex flex-col items-center justify-center pl-1">
+                    <img
+                      id="card-back-logo"
+                      src="dental2.webp"
+                      alt="Logo DENTAL CM"
+                      class="w-full max-w-[146px] h-auto object-contain block"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
+
           </div>
-
-          <!-- Asomo de la segunda tarjeta (estilo Apple Wallet: clic para subirla) -->
-          <button
-            type="button"
-            data-wallet-tab="back"
-            class="w-full -mt-3 relative z-10 text-left rounded-[18px] px-4 pt-5 pb-4 text-white border border-[#4E8320]/40 shadow-walletPass active:scale-[0.985] transition-all flex items-center justify-between gap-3"
-            style="background: linear-gradient(145deg, #74B835 0%, #5F9D27 100%);"
-          >
-            <div>
-              <p class="text-[10.5px] uppercase tracking-wider text-white/85 font-semibold">Reverso · Especialidades</p>
-              <p class="font-serifCard text-[16.5px] font-semibold leading-snug mt-0.5">Ver servicios y cotizar por WhatsApp</p>
-            </div>
-            <span class="shrink-0 w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white text-sm font-bold">
-              ↑
-            </span>
-          </button>
         </div>
 
-        <!-- VISTA B2: REVERSO (Asomo superior del frente + Tarjeta Verde completa + lista para cotizar) -->
-        <div id="wallet-view-back" class="hidden wallet-pass-enter">
-          <!-- Asomo superior del frente (clic para volver al contacto) -->
-          <button
-            type="button"
-            data-wallet-tab="front"
-            class="w-full text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-t-[18px] px-4 pt-3 pb-5 -mb-3 flex items-center justify-between shadow-sm hover:bg-stone-50 active:scale-[0.99] transition-all"
-          >
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="w-2 h-2 rounded-full bg-[#3F7316] shrink-0"></span>
-              <p id="wallet-peek-name" class="font-serifCard text-[13.5px] font-semibold text-[#2B3034] truncate">
-                C.D. Edgar Gerardo Castro Herrera · Direcciones y teléfonos
-              </p>
-            </div>
-            <span class="text-[11px] font-semibold text-[#6B7280] shrink-0 ml-2">Ver frente</span>
-          </button>
-
-          <!-- Tarjeta Verde Trasera (Réplica fiel con cada especialidad tocable) -->
-          <div
-            class="relative z-10 rounded-[18px] border border-[#4E8320]/45 shadow-walletPass px-4 py-5 grid grid-cols-[57%_1fr] items-center gap-3"
-            style="background: linear-gradient(145deg, #74B835 0%, #5F9D27 100%);"
-          >
-            <!-- Izquierda: Lista alineada a la derecha con punto, idéntica a la tarjeta impresa -->
-            <div id="card-back-services" class="flex flex-col items-end space-y-1.5 font-serifCard"></div>
-
-            <!-- Derecha: Mismo logo dental.webp en cápsula blanca limpia -->
-            <div class="flex flex-col items-center justify-center pl-1">
-              <div class="w-full max-w-[130px] bg-white/95 rounded-2xl px-2.5 py-3 shadow-sm flex items-center justify-center">
-                <img
-                  src="dental.webp"
-                  alt="Logo DENTAL CM"
-                  class="w-full h-auto object-contain"
-                />
-              </div>
-            </div>
-          </div>
-
-          <!-- Lista interactiva clara debajo de la tarjeta para cotizar en un toque -->
-          <div class="mt-4">
-            <p class="text-[11px] font-semibold text-[#6B7280] uppercase tracking-wider px-1 mb-2">
-              Cotizar especialidad por WhatsApp
+        <!-- Botón táctil para girar tarjeta (cambia entre Ver servicios y Ver frente) -->
+        <button
+          id="wallet-flip-cta"
+          type="button"
+          class="flip-cta-front w-full mt-3.5 rounded-[18px] border px-4 py-3.5 shadow-sm active:scale-[0.985] transition-all duration-300 flex items-center justify-between gap-3 text-left"
+        >
+          <div>
+            <p id="flip-cta-eyebrow" class="text-[10.5px] uppercase tracking-wider font-semibold text-white/85 transition-colors">
+              Reverso · Especialidades
             </p>
-            <div id="services-list-container" class="space-y-2"></div>
+            <p id="flip-cta-label" class="font-serifCard text-[16.5px] font-semibold leading-snug mt-0.5 transition-colors">
+              Ver servicios y cotizar por WhatsApp
+            </p>
+          </div>
+          <span
+            id="flip-cta-icon-wrap"
+            class="shrink-0 w-9 h-9 rounded-full bg-white/20 text-white flex items-center justify-center transition-all duration-500"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+          </span>
+        </button>
+
+        <!-- Menú de especialidades desplegable (se abre con animación al girar a la parte trasera) -->
+        <div id="services-drawer" class="drawer-collapse">
+          <div class="drawer-collapse-inner">
+            <div class="pt-4">
+              <p class="text-[11px] font-semibold text-[#6B7280] uppercase tracking-wider px-1 mb-2">
+                Cotizar especialidad por WhatsApp
+              </p>
+              <div id="services-list-container" class="space-y-2"></div>
+            </div>
           </div>
         </div>
 
@@ -611,8 +777,9 @@
       tagline: "Odontología Integral · Morelia, Michoacán",
       footerText: "DENTAL CM · Morelia, Michoacán",
 
-      /* LOGO: Caso B (contain) sobre fondo blanco #FFFFFF con borde #E5E7EB y padding: 10px */
+      /* LOGOS SIN FONDO: dental.webp (inicio + frente blanco) y dental2.webp (reverso verde) */
       logoFile: "dental.webp",
+      logoBackFile: "dental2.webp",
       logoCircleBg: "#FFFFFF",
       logoFullBleed: false,
 
@@ -640,14 +807,14 @@
         subtitle: "Seleccionar especialista · Cotizar especialidades"
       },
 
-      /* TARJETAS DE ESPECIALISTAS (ORDEN: PRINCIPAL PRIMERO, SECUNDARIA DESPUÉS) */
+      /* TARJETAS DE ESPECIALISTAS (1: Edgar, 2: Gabriela, sin etiqueta "Principal") */
       doctors: [
         {
           id: "edgar",
           name: "C.D. Edgar Gerardo Castro Herrera",
           initials: "EC",
           isPrimary: true,
-          badge: "Principal",
+          badge: "",
           subtitle: "Ver tarjeta y especialidades"
         },
         {
@@ -660,9 +827,9 @@
         }
       ],
 
-      /* ESPECIALIDADES EXACTAS DE LA TARJETA IMPRESA (REVERSO VERDE) */
+      /* ESPECIALIDADES (REVERSO VERDE) */
       services: [
-        "Odontopediatría",
+        "Atención a Niños",
         "Ortodoncia",
         "Ortopedia Maxilar",
         "Endodoncia",
@@ -691,12 +858,15 @@
         }, 60);
       };
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(reveal);
+        document.fonts.ready.then(() => {
+          reveal();
+          syncFlipCardHeight();
+        });
       } else {
         reveal();
       }
 
-      // 2. Aplicar textos, colores y logo
+      // 2. Aplicar textos, colores y logos
       document.title = `${BUSINESS_CONFIG.businessName} | Odontología Integral`;
       document.getElementById("biz-name").textContent = BUSINESS_CONFIG.businessName;
       document.getElementById("biz-tagline").textContent = BUSINESS_CONFIG.tagline;
@@ -708,9 +878,15 @@
 
       const logoWrapper = document.getElementById("logo-wrapper");
       const logoImg = document.getElementById("biz-logo");
-      logoWrapper.style.backgroundColor = BUSINESS_CONFIG.logoCircleBg;
+      const cardFrontLogo = document.getElementById("card-front-logo");
+      const cardBackLogo = document.getElementById("card-back-logo");
+
+      logoWrapper.style.background = BUSINESS_CONFIG.logoCircleBg;
       logoImg.src = BUSINESS_CONFIG.logoFile;
       logoImg.alt = `Logo ${BUSINESS_CONFIG.businessName}`;
+      cardFrontLogo.src = BUSINESS_CONFIG.logoFile;
+      cardBackLogo.src = BUSINESS_CONFIG.logoBackFile;
+
       if (BUSINESS_CONFIG.logoFullBleed) {
         logoWrapper.classList.remove("p-[10px]");
         logoWrapper.classList.add("p-0");
@@ -770,7 +946,7 @@
       document.getElementById("wallet-card-title").textContent = BUSINESS_CONFIG.walletCard.title;
       document.getElementById("wallet-card-subtitle").textContent = BUSINESS_CONFIG.walletCard.subtitle;
 
-      // 5. Elementos del Selector y Detalle Wallet
+      // 5. Elementos del Selector y Tarjeta 3D Wallet
       const walletScrollBody = document.getElementById("wallet-scroll-body");
       const walletBackBtn = document.getElementById("wallet-back-to-select");
       const walletTitle = document.getElementById("title-wallet");
@@ -778,25 +954,45 @@
 
       const viewSelect = document.getElementById("wallet-view-select");
       const viewDetail = document.getElementById("wallet-view-detail");
-      const viewFront = document.getElementById("wallet-view-front");
-      const viewBack = document.getElementById("wallet-view-back");
+      const flipScene = document.getElementById("wallet-flip-scene");
+      const flipCardInner = document.getElementById("wallet-flip-inner");
+      const flipFaceFront = document.getElementById("wallet-face-front");
+      const backFaceContent = document.getElementById("back-face-content");
+
       const tabFront = document.getElementById("tab-wallet-front");
       const tabBack = document.getElementById("tab-wallet-back");
+      const flipCtaBtn = document.getElementById("wallet-flip-cta");
+      const flipCtaEyebrow = document.getElementById("flip-cta-eyebrow");
+      const flipCtaLabel = document.getElementById("flip-cta-label");
+      const flipCtaIconWrap = document.getElementById("flip-cta-icon-wrap");
+      const servicesDrawer = document.getElementById("services-drawer");
 
       const walletDoctorName = document.getElementById("wallet-doctor-name");
-      const walletPeekName = document.getElementById("wallet-peek-name");
       const cardBackServices = document.getElementById("card-back-services");
       const servicesListContainer = document.getElementById("services-list-container");
       const selectorList = document.getElementById("doctor-selector-list");
       const sheetWaCta = document.getElementById("sheet-wa-cta");
 
       let selectedDoctor = BUSINESS_CONFIG.doctors[0];
+      let currentWalletSide = "front";
 
-      function replayEnter(el) {
-        el.classList.remove("wallet-pass-enter");
+      function replayClass(el, className) {
+        el.classList.remove(className);
         void el.offsetWidth;
-        el.classList.add("wallet-pass-enter");
+        el.classList.add(className);
       }
+
+      function syncFlipCardHeight() {
+        if (viewDetail.classList.contains("hidden")) return;
+        flipCardInner.style.minHeight = "";
+        const frontH = flipFaceFront.offsetHeight || 228;
+        const backH = backFaceContent ? backFaceContent.scrollHeight : 210;
+        flipCardInner.style.minHeight = `${Math.max(frontH, backH, 228)}px`;
+      }
+
+      cardFrontLogo.addEventListener("load", syncFlipCardHeight);
+      cardBackLogo.addEventListener("load", syncFlipCardHeight);
+      window.addEventListener("resize", syncFlipCardHeight);
 
       function renderDoctorServices(doctor) {
         const docTag = doctor ? ` con ${doctor.name}` : "";
@@ -809,25 +1005,27 @@
                 href="${itemWaUrl}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center justify-end gap-1.5 text-white hover:text-[#EFF6E8] active:opacity-75 text-[13px] font-semibold leading-tight tracking-tight transition-opacity"
+                class="inline-flex items-center justify-end gap-1.5 text-right whitespace-nowrap text-white hover:text-[#EFF6E8] active:opacity-75 text-[11.5px] min-[380px]:text-[13px] font-semibold leading-[1.2] tracking-tight transition-opacity"
               >
                 <span>${serviceName}</span>
-                <span class="w-1 h-1 rounded-full bg-[#D9F0B8] shrink-0"></span>
+                <span class="w-1 h-1 rounded-full bg-[#C8E464] shrink-0"></span>
               </a>
             `;
           })
           .join("");
 
         servicesListContainer.innerHTML = BUSINESS_CONFIG.services
-          .map((serviceName) => {
+          .map((serviceName, idx) => {
             const itemMsg = `Hola 👋, quiero cotizar ${serviceName}${docTag} en DENTAL CM`;
             const itemWaUrl = `https://wa.me/${BUSINESS_CONFIG.links.whatsappPhone}?text=${encodeURIComponent(itemMsg)}`;
+            const delayMs = 160 + idx * 45;
             return `
               <a
                 href="${itemWaUrl}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group w-full text-left flex items-center justify-between gap-3 rounded-2xl bg-[#FFFFFF] hover:bg-[#EFF6E8] border border-[#E5E7EB] px-4 py-3 transition-colors"
+                class="service-stagger-item group w-full text-left flex items-center justify-between gap-3 rounded-2xl bg-[#FFFFFF] hover:bg-[#EFF6E8] border border-[#E5E7EB] px-4 py-3"
+                style="transition-delay: ${delayMs}ms;"
               >
                 <span class="text-xs font-semibold text-[#111827] group-hover:text-[#3F7316] leading-snug transition-colors">
                   ${serviceName}
@@ -846,11 +1044,11 @@
         sheetWaCta.href = `https://wa.me/${BUSINESS_CONFIG.links.whatsappPhone}?text=${encodeURIComponent(ctaMsg)}`;
       }
 
-      // Renderizar lista limpia de selección (solo muestra los nombres, NO las 2 tarjetas juntas)
+      // Renderizar lista limpia de selección (1: Edgar, 2: Gabriela, sin insignia "Principal")
       selectorList.innerHTML = BUSINESS_CONFIG.doctors
         .map((doc) => {
           const cardClasses = doc.isPrimary
-            ? "bg-[#FFFFFF] border border-[#3F7316]/35 hover:border-[#3F7316] shadow-card hover:shadow-cardHover"
+            ? "bg-[#FFFFFF] border border-[#3F7316]/30 hover:border-[#3F7316] shadow-card hover:shadow-cardHover"
             : "bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#3F7316]/45 shadow-sm hover:shadow-card";
           const avatarClasses = doc.isPrimary
             ? "bg-[#EFF6E8] text-[#3F7316] ring-1 ring-[#3F7316]/15"
@@ -886,33 +1084,77 @@
         })
         .join("");
 
-      function setWalletSide(side) {
+      function updateFlipUI(side) {
         if (side === "back") {
-          viewFront.classList.add("hidden");
-          viewBack.classList.remove("hidden");
-          replayEnter(viewBack);
-
           tabBack.classList.add("wallet-tab-active");
           tabBack.classList.remove("wallet-tab-inactive");
           tabFront.classList.remove("wallet-tab-active");
           tabFront.classList.add("wallet-tab-inactive");
-        } else {
-          viewBack.classList.add("hidden");
-          viewFront.classList.remove("hidden");
-          replayEnter(viewFront);
 
+          flipCtaBtn.classList.remove("flip-cta-front");
+          flipCtaBtn.classList.add("flip-cta-back");
+          flipCtaEyebrow.textContent = "Frente · Contacto";
+          flipCtaEyebrow.className = "text-[10.5px] uppercase tracking-wider font-semibold text-[#6B7280] transition-colors";
+          flipCtaLabel.textContent = "Ver frente · Direcciones y teléfonos";
+          flipCtaIconWrap.className = "shrink-0 w-9 h-9 rounded-full bg-[#EFF6E8] text-[#3F7316] flex items-center justify-center transition-all duration-500 rotate-180";
+
+          servicesDrawer.classList.add("is-open");
+        } else {
           tabFront.classList.add("wallet-tab-active");
           tabFront.classList.remove("wallet-tab-inactive");
           tabBack.classList.remove("wallet-tab-active");
           tabBack.classList.add("wallet-tab-inactive");
+
+          flipCtaBtn.classList.remove("flip-cta-back");
+          flipCtaBtn.classList.add("flip-cta-front");
+          flipCtaEyebrow.textContent = "Reverso · Especialidades";
+          flipCtaEyebrow.className = "text-[10.5px] uppercase tracking-wider font-semibold text-white/85 transition-colors";
+          flipCtaLabel.textContent = "Ver servicios y cotizar por WhatsApp";
+          flipCtaIconWrap.className = "shrink-0 w-9 h-9 rounded-full bg-white/20 text-white flex items-center justify-center transition-all duration-500 rotate-0";
+
+          servicesDrawer.classList.remove("is-open");
         }
-        walletScrollBody.scrollTop = 0;
+      }
+
+      function setWalletSide(side, { immediate = false } = {}) {
+        if (!immediate && side === currentWalletSide) return;
+        currentWalletSide = side;
+
+        if (immediate) {
+          flipCardInner.classList.remove("anim-to-back", "anim-to-front");
+          if (side === "back") {
+            flipCardInner.classList.add("is-flipped");
+          } else {
+            flipCardInner.classList.remove("is-flipped");
+          }
+          updateFlipUI(side);
+          walletScrollBody.scrollTop = 0;
+          return;
+        }
+
+        if (side === "back") {
+          flipCardInner.classList.remove("anim-to-front");
+          flipCardInner.classList.add("is-flipped");
+          replayClass(flipCardInner, "anim-to-back");
+        } else {
+          flipCardInner.classList.remove("anim-to-back");
+          flipCardInner.classList.remove("is-flipped");
+          replayClass(flipCardInner, "anim-to-front");
+        }
+
+        updateFlipUI(side);
+        if (side === "front") {
+          walletScrollBody.scrollTop = 0;
+        }
       }
 
       function showDoctorSelector() {
         viewDetail.classList.add("hidden");
         viewSelect.classList.remove("hidden");
-        replayEnter(viewSelect);
+        replayClass(viewSelect, "wallet-pass-enter");
+
+        // Dejar la tarjeta reiniciada en el frente sin animación para el próximo ingreso
+        setWalletSide("front", { immediate: true });
 
         walletBackBtn.classList.add("hidden");
         walletTitle.textContent = "Tarjetas Digitales";
@@ -929,7 +1171,6 @@
         selectedDoctor = doc;
 
         walletDoctorName.textContent = doc.name;
-        walletPeekName.textContent = `${doc.name} · Direcciones y teléfonos`;
         renderDoctorServices(doc);
 
         viewSelect.classList.add("hidden");
@@ -940,7 +1181,10 @@
         walletSubtitle.classList.remove("text-[#6B7280]");
         walletSubtitle.classList.add("text-[#3F7316]", "font-medium");
 
-        setWalletSide("front");
+        // Empieza en el frente con animación de entrada de la tarjeta principal
+        setWalletSide("front", { immediate: true });
+        syncFlipCardHeight();
+        replayClass(flipScene, "card-scene-enter");
       }
 
       document.querySelectorAll("[data-select-doctor]").forEach((btn) => {
@@ -953,7 +1197,17 @@
         el.addEventListener("click", () => setWalletSide(el.getAttribute("data-wallet-tab")));
       });
 
-      // Inicializar servicios por defecto con el doctor principal
+      flipCtaBtn.addEventListener("click", () => {
+        setWalletSide(currentWalletSide === "front" ? "back" : "front");
+      });
+
+      // Permitir girar también tocando el área libre de la tarjeta (sin interferir con teléfonos o cotizaciones)
+      flipCardInner.addEventListener("click", (e) => {
+        if (e.target.closest("a, button")) return;
+        setWalletSide(currentWalletSide === "front" ? "back" : "front");
+      });
+
+      // Inicializar servicios por defecto con el doctor 1
       renderDoctorServices(selectedDoctor);
 
       // 6. Control de Bottom Sheets (Wallet y Horarios)

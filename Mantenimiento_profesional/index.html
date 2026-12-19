@@ -101,7 +101,7 @@
     }
     .app-ready .reveal-item {
       opacity: 1;
-      transform: translateY(0);
+      transform: none;
     }
 
     /* Divisor vertical desvanecido */
@@ -122,27 +122,36 @@
       -webkit-transform-style: preserve-3d;
       transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
+    }
+    #flip-inner {
       cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #bank-flip-inner {
+      cursor: default;
     }
     .flip-card-inner.is-flipped {
       transform: rotateY(180deg);
       -webkit-transform: rotateY(180deg);
     }
     .flip-face {
+      width: 100%;
+      height: 100%;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      transform-style: preserve-3d;
     }
     .flip-face-front {
       position: relative;
       z-index: 2;
-      transform: rotateY(0deg) translateZ(0.1px);
+      transform: rotateY(0deg) translateZ(1px);
+      -webkit-transform: rotateY(0deg) translateZ(1px);
     }
     .flip-face-back {
       position: absolute;
       inset: 0;
       z-index: 1;
-      transform: rotateY(180deg) translateZ(0.1px);
+      transform: rotateY(180deg) translateZ(1px);
+      -webkit-transform: rotateY(180deg) translateZ(1px);
       pointer-events: none;
     }
     .flip-card-inner.is-flipped .flip-face-front {
@@ -152,6 +161,28 @@
     .flip-card-inner.is-flipped .flip-face-back {
       pointer-events: auto;
       z-index: 2;
+    }
+
+    /* Una vez terminado el giro bancario, se aplana a 2D para que los toques al copiar sean exactos */
+    .flip-card-inner.flip-settled {
+      transform: none !important;
+      -webkit-transform: none !important;
+      transform-style: flat;
+      -webkit-transform-style: flat;
+      transition: none;
+      will-change: auto;
+    }
+    .flip-card-inner.flip-settled .flip-face-front {
+      display: none;
+    }
+    .flip-card-inner.flip-settled .flip-face-back {
+      position: relative;
+      inset: auto;
+      transform: none;
+      -webkit-transform: none;
+      backface-visibility: visible;
+      -webkit-backface-visibility: visible;
+      pointer-events: auto;
     }
 
     /* Despliegue y cierre suave (evita recorte brusco del scroll al subir) */
@@ -202,7 +233,12 @@
       transition-delay: 140ms;
     }
 
-    /* Modal bancario y transición entre vistas */
+    /* Modal bancario con fondo oscuro blindado */
+    #bank-modal-backdrop {
+      background-color: rgba(11, 18, 32, 0.86);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
     .modal-backdrop {
       transition: opacity 0.26s ease;
     }
@@ -224,6 +260,39 @@
       opacity: 0;
       transform: scale(0.96) translateY(8px);
       pointer-events: none;
+    }
+
+    /* Botones completos copiables (tocar cualquier parte del recuadro) */
+    .copy-field-btn {
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+    }
+    .copy-field-btn:active {
+      transform: scale(0.985);
+    }
+    .copy-pill {
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .copy-field-btn.is-copied-azteca {
+      background-color: #ECFDF5 !important;
+      border-color: rgba(0, 107, 63, 0.55) !important;
+      box-shadow: 0 0 0 2px rgba(0, 107, 63, 0.15);
+    }
+    .copy-field-btn.is-copied-azteca .copy-pill {
+      background-color: #006B3F !important;
+      color: #FFFFFF !important;
+    }
+    .copy-field-btn.is-copied-banamex {
+      background-color: #EFF6FF !important;
+      border-color: rgba(0, 68, 124, 0.55) !important;
+      box-shadow: 0 0 0 2px rgba(0, 68, 124, 0.15);
+    }
+    .copy-field-btn.is-copied-banamex .copy-pill {
+      background-color: #00447C !important;
+      color: #FFFFFF !important;
     }
 
     /* Toast */
@@ -348,7 +417,7 @@
             </div>
 
             <!-- REVERSO -->
-            <div id="face-back" class="flip-face flip-face-back">
+            <div id="face-back" class="flip-face flip-face-back select-none">
               <div
                 class="h-full flex flex-col items-center justify-center rounded-[20px] border border-[#22A4B5]/35 shadow-walletPass px-6 py-5 text-center"
                 style="background: linear-gradient(145deg, #1A2735 0%, #101824 100%);"
@@ -526,14 +595,14 @@
   </div>
 
   <!-- =================================================================== -->
-  <!-- MODAL EN PANTALLA: 2 OPCIONES -> TARJETA 3D GIRATORIA               -->
+  <!-- MODAL EN PANTALLA: 2 OPCIONES -> GIRO ÚNICO A DATOS COPIABLES       -->
   <!-- =================================================================== -->
   <div
     id="bank-modal-backdrop"
     role="dialog"
     aria-modal="true"
     aria-labelledby="bank-modal-title"
-    class="modal-backdrop is-hidden fixed inset-0 z-50 bg-[#0B1220]/80 backdrop-blur-md flex items-center justify-center p-3 overflow-y-auto"
+    class="modal-backdrop is-hidden fixed inset-0 z-50 flex items-center justify-center p-3 overflow-y-auto"
   >
     <div id="bank-modal-card" class="modal-card is-hidden w-[95%] max-w-[400px] my-auto flex flex-col items-center">
 
@@ -541,15 +610,15 @@
       <!-- VISTA A: SELECCIÓN DE LAS 2 OPCIONES EN PANTALLA                -->
       <!-- =============================================================== -->
       <div id="bank-view-picker" class="bank-view w-full flex flex-col gap-3">
-        <div class="w-full flex items-center justify-between text-white px-1">
+        <div class="w-full flex items-center justify-between text-white px-1 gap-2">
           <div>
             <p id="bank-modal-title" class="text-[15.5px] font-bold tracking-tight">Datos para transferir</p>
-            <p class="text-[11.5px] text-white/75">Elige una opción para ver la tarjeta y CLABE</p>
+            <p class="text-[11.5px] text-white/80">Elige una opción para ver y copiar datos</p>
           </div>
           <button
             type="button"
             data-close-bank
-            class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition-colors shrink-0"
+            class="px-3 py-1.5 rounded-full bg-white hover:bg-[#F3F4F6] text-[#111827] text-xs font-bold shadow-md transition-colors shrink-0"
           >
             Cerrar ✕
           </button>
@@ -593,7 +662,7 @@
               </p>
             </div>
             <span class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/20 group-hover:bg-white/30 text-[11px] font-bold text-white transition-colors">
-              Ver tarjeta
+              Ver datos
               <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="9 18 15 12 9 6"></polyline>
               </svg>
@@ -650,7 +719,7 @@
               </p>
             </div>
             <span class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/20 group-hover:bg-white/30 text-[11px] font-bold text-white transition-colors">
-              Ver tarjeta
+              Ver datos
               <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="9 18 15 12 9 6"></polyline>
               </svg>
@@ -668,45 +737,45 @@
       </div>
 
       <!-- =============================================================== -->
-      <!-- VISTA B: TARJETA 3D GIRATORIA DEL BANCO ELEGIDO                 -->
+      <!-- VISTA B: SE ABRE -> GIRA UNA SOLA VEZ -> QUEDA FIJA EN DATOS    -->
       <!-- =============================================================== -->
       <div id="bank-view-card" class="bank-view view-hidden hidden w-full flex flex-col items-center">
 
-        <!-- Encabezado con botón para volver a las 2 opciones -->
+        <!-- Encabezado con botones blancos de alto contraste -->
         <div class="w-full flex items-center justify-between text-white mb-3 px-0.5 gap-2">
           <button
             id="btn-back-to-picker"
             type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition-colors shrink-0"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white hover:bg-[#F3F4F6] text-[#111827] text-xs font-bold shadow-md transition-colors shrink-0"
           >
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="15 18 9 12 15 6"></polyline>
             </svg>
             <span>2 cuentas</span>
           </button>
 
-          <p class="text-[11.5px] text-white/75 truncate">Toca la tarjeta para girar</p>
+          <p class="text-[11.5px] text-white/85 truncate">Toca un dato para copiar</p>
 
           <button
             type="button"
             data-close-bank
-            class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition-colors shrink-0"
+            class="px-3 py-1.5 rounded-full bg-white hover:bg-[#F3F4F6] text-[#111827] text-xs font-bold shadow-md transition-colors shrink-0"
           >
             Cerrar ✕
           </button>
         </div>
 
-        <!-- Escena 3D de la Tarjeta Bancaria -->
+        <!-- Escena 3D de la Tarjeta Bancaria (gira una vez y se fija en el reverso) -->
         <div class="flip-scene w-full">
-          <div id="bank-flip-inner" class="flip-card-inner" style="min-height: 260px;">
+          <div id="bank-flip-inner" class="flip-card-inner" style="min-height: 292px;">
 
-            <!-- =================== FRENTE =================== -->
-            <div class="flip-face flip-face-front">
+            <!-- =================== FRENTE (SOLO ANIMACIÓN DE ENTRADA) =================== -->
+            <div class="flip-face flip-face-front select-none">
 
               <!-- FRENTE 1: BANCO AZTECA -->
               <div
                 id="bank-front-azteca"
-                class="relative overflow-hidden min-h-[260px] rounded-[24px] p-5 text-white shadow-bankAzteca border border-white/15 flex flex-col justify-between"
+                class="relative overflow-hidden min-h-[292px] h-full rounded-[24px] p-5 text-white shadow-bankAzteca border border-white/15 flex flex-col justify-between"
                 style="background: linear-gradient(135deg, #007D46 0%, #005430 56%, #00351D 100%);"
               >
                 <div class="pointer-events-none absolute -top-16 -right-14 w-56 h-56 rounded-full bg-white/10 blur-2xl"></div>
@@ -767,7 +836,7 @@
               <!-- FRENTE 2: CITIBANAMEX -->
               <div
                 id="bank-front-banamex"
-                class="hidden relative overflow-hidden min-h-[260px] rounded-[24px] p-5 text-white shadow-bankCiti border border-white/15 flex flex-col justify-between"
+                class="hidden relative overflow-hidden min-h-[292px] h-full rounded-[24px] p-5 text-white shadow-bankCiti border border-white/15 flex flex-col justify-between"
                 style="background: linear-gradient(135deg, #004E92 0%, #003160 56%, #001B3A 100%);"
               >
                 <div class="pointer-events-none absolute -top-16 -right-14 w-56 h-56 rounded-full bg-white/10 blur-2xl"></div>
@@ -838,119 +907,166 @@
 
             </div>
 
-            <!-- =================== REVERSO =================== -->
+            <!-- =================== REVERSO (FIJO · CADA RECUADRO COMPLETO COPIA) =================== -->
             <div class="flip-face flip-face-back">
 
               <!-- REVERSO 1: BANCO AZTECA -->
               <div
                 id="bank-back-azteca"
-                class="min-h-[260px] h-full rounded-[24px] bg-[#FFFFFF] border border-[#E5E7EB] shadow-bankAzteca overflow-hidden flex flex-col justify-between"
+                class="min-h-[292px] h-full w-full rounded-[24px] bg-[#FFFFFF] border border-[#E5E7EB] shadow-bankAzteca overflow-hidden flex flex-col justify-between"
               >
-                <div class="w-full h-10 bg-[#005430] border-b-[3px] border-[#B11830] flex items-center justify-between px-4 gap-2">
-                  <span class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-white/95 shrink-0">Banco Azteca · Sin factura</span>
-                  <span id="azteca-back-holder" class="text-[10.5px] font-semibold text-white truncate">Ezequiel Arreola Guzmán</span>
+                <div class="w-full h-10 bg-[#005430] border-b-[3px] border-[#B11830] flex items-center justify-between px-4 gap-2 shrink-0">
+                  <span class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-white/95 shrink-0">Banco Azteca</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-white/90 shrink-0">Sin factura</span>
                 </div>
 
-                <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                <div class="p-3.5 flex-1 flex flex-col justify-between">
                   <div class="space-y-2.5">
-                    <div class="rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] px-3.5 py-2.5">
+
+                    <!-- Titular (botón completo copiable) -->
+                    <button
+                      type="button"
+                      data-copy-field="azteca:holder"
+                      class="copy-field-btn rounded-2xl bg-[#F8F9FA] hover:bg-[#F1F5F9] border border-[#E5E7EB] px-3.5 py-2.5 block"
+                    >
+                      <div class="flex items-center justify-between gap-2 mb-0.5">
+                        <span class="text-[10px] uppercase tracking-wider font-bold text-[#6B7280]">Titular de la cuenta</span>
+                        <span class="copy-pill px-2.5 py-0.5 rounded-lg bg-[#ECFDF5] text-[10.5px] font-bold text-[#006B3F] shrink-0">
+                          Copiar
+                        </span>
+                      </div>
+                      <p id="azteca-holder-display" class="text-[13px] min-[390px]:text-[13.8px] font-bold text-[#111827] tracking-tight leading-snug">
+                        EZEQUIEL ARREOLA GUZMÁN
+                      </p>
+                    </button>
+
+                    <!-- CLABE (botón completo copiable) -->
+                    <button
+                      type="button"
+                      data-copy-field="azteca:clabe"
+                      class="copy-field-btn rounded-2xl bg-[#F8F9FA] hover:bg-[#F1F5F9] border border-[#E5E7EB] px-3.5 py-2.5 block"
+                    >
                       <div class="flex items-center justify-between gap-2 mb-0.5">
                         <span class="text-[10px] uppercase tracking-wider font-bold text-[#6B7280]">CLABE Interbancaria</span>
-                        <button type="button" data-copy-field="azteca:clabe" class="px-2.5 py-1 rounded-lg bg-[#ECFDF5] hover:bg-[#D1FAE5] text-[10.5px] font-bold text-[#006B3F] active:scale-[0.95] transition-all">
+                        <span class="copy-pill px-2.5 py-0.5 rounded-lg bg-[#ECFDF5] text-[10.5px] font-bold text-[#006B3F] shrink-0">
                           Copiar
-                        </button>
+                        </span>
                       </div>
                       <p id="azteca-clabe-display" class="text-[13px] min-[390px]:text-[14.2px] font-mono font-bold text-[#111827] tracking-wider leading-snug whitespace-nowrap">
                         1274 7002 1383 7336 96
                       </p>
-                    </div>
+                    </button>
 
-                    <div class="rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] px-3.5 py-2.5">
+                    <!-- Número de Tarjeta (botón completo copiable) -->
+                    <button
+                      type="button"
+                      data-copy-field="azteca:secondaryValue"
+                      class="copy-field-btn rounded-2xl bg-[#F8F9FA] hover:bg-[#F1F5F9] border border-[#E5E7EB] px-3.5 py-2.5 block"
+                    >
                       <div class="flex items-center justify-between gap-2 mb-0.5">
                         <span id="azteca-secondary-label" class="text-[10px] uppercase tracking-wider font-bold text-[#6B7280]">Número de Tarjeta</span>
-                        <button type="button" data-copy-field="azteca:secondaryValue" class="px-2.5 py-1 rounded-lg bg-[#ECFDF5] hover:bg-[#D1FAE5] text-[10.5px] font-bold text-[#006B3F] active:scale-[0.95] transition-all">
+                        <span class="copy-pill px-2.5 py-0.5 rounded-lg bg-[#ECFDF5] text-[10.5px] font-bold text-[#006B3F] shrink-0">
                           Copiar
-                        </button>
+                        </span>
                       </div>
                       <p id="azteca-secondary-display" class="text-[13px] min-[390px]:text-[14.2px] font-mono font-bold text-[#111827] tracking-wider leading-snug whitespace-nowrap">
                         4027 6600 5380 6743
                       </p>
-                    </div>
+                    </button>
+
                   </div>
 
-                  <button
-                    type="button"
-                    data-copy-all="azteca"
-                    class="w-full min-h-[42px] rounded-full bg-[#005430] hover:bg-[#006B3F] text-white text-[13px] font-bold shadow-sm flex items-center justify-center gap-2 active:scale-[0.97] transition-all"
-                  >
-                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
-                    <span>Copiar todo</span>
-                  </button>
+                  <p class="mt-2.5 text-center text-[10.5px] font-medium text-[#6B7280]">
+                    Toca cualquier recuadro para copiarlo
+                  </p>
                 </div>
               </div>
 
               <!-- REVERSO 2: CITIBANAMEX -->
               <div
                 id="bank-back-banamex"
-                class="hidden min-h-[260px] h-full rounded-[24px] bg-[#FFFFFF] border border-[#E5E7EB] shadow-bankCiti overflow-hidden flex flex-col justify-between"
+                class="hidden min-h-[292px] h-full w-full rounded-[24px] bg-[#FFFFFF] border border-[#E5E7EB] shadow-bankCiti overflow-hidden flex flex-col justify-between"
               >
-                <div class="w-full h-10 bg-[#00447C] border-b-[3px] border-[#E01E26] flex items-center justify-between px-4 gap-2">
+                <div class="w-full h-10 bg-[#00447C] border-b-[3px] border-[#E01E26] flex items-center justify-between px-4 gap-2 shrink-0">
                   <span class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-white/95 shrink-0">Citibanamex · Fiscal</span>
-                  <span id="banamex-back-holder" class="text-[10.5px] font-semibold text-white truncate">Ezequiel Arreola Guzmán</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-white/90 shrink-0">Con factura</span>
                 </div>
 
-                <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                <div class="p-3.5 flex-1 flex flex-col justify-between">
                   <div class="space-y-2.5">
-                    <div class="rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] px-3.5 py-2.5">
+
+                    <!-- Titular (botón completo copiable) -->
+                    <button
+                      type="button"
+                      data-copy-field="banamex:holder"
+                      class="copy-field-btn rounded-2xl bg-[#F8F9FA] hover:bg-[#F1F5F9] border border-[#E5E7EB] px-3.5 py-2.5 block"
+                    >
+                      <div class="flex items-center justify-between gap-2 mb-0.5">
+                        <span class="text-[10px] uppercase tracking-wider font-bold text-[#6B7280]">Titular de la cuenta</span>
+                        <span class="copy-pill px-2.5 py-0.5 rounded-lg bg-[#EFF6FF] text-[10.5px] font-bold text-[#00447C] shrink-0">
+                          Copiar
+                        </span>
+                      </div>
+                      <p id="banamex-holder-display" class="text-[13px] min-[390px]:text-[13.8px] font-bold text-[#111827] tracking-tight leading-snug">
+                        EZEQUIEL ARREOLA GUZMÁN
+                      </p>
+                    </button>
+
+                    <!-- CLABE (botón completo copiable) -->
+                    <button
+                      type="button"
+                      data-copy-field="banamex:clabe"
+                      class="copy-field-btn rounded-2xl bg-[#F8F9FA] hover:bg-[#F1F5F9] border border-[#E5E7EB] px-3.5 py-2.5 block"
+                    >
                       <div class="flex items-center justify-between gap-2 mb-0.5">
                         <span class="text-[10px] uppercase tracking-wider font-bold text-[#6B7280]">CLABE Interbancaria</span>
-                        <button type="button" data-copy-field="banamex:clabe" class="px-2.5 py-1 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[10.5px] font-bold text-[#00447C] active:scale-[0.95] transition-all">
+                        <span class="copy-pill px-2.5 py-0.5 rounded-lg bg-[#EFF6FF] text-[10.5px] font-bold text-[#00447C] shrink-0">
                           Copiar
-                        </button>
+                        </span>
                       </div>
                       <p id="banamex-clabe-display" class="text-[13px] min-[390px]:text-[14.2px] font-mono font-bold text-[#111827] tracking-wider leading-snug whitespace-nowrap">
                         0024 7070 1774 9766 30
                       </p>
-                    </div>
+                    </button>
 
-                    <div class="rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] px-3.5 py-2.5">
+                    <!-- Número de Tarjeta (botón completo copiable) -->
+                    <button
+                      type="button"
+                      data-copy-field="banamex:secondaryValue"
+                      class="copy-field-btn rounded-2xl bg-[#F8F9FA] hover:bg-[#F1F5F9] border border-[#E5E7EB] px-3.5 py-2.5 block"
+                    >
                       <div class="flex items-center justify-between gap-2 mb-0.5">
                         <span id="banamex-secondary-label" class="text-[10px] uppercase tracking-wider font-bold text-[#6B7280]">Número de Tarjeta</span>
-                        <button type="button" data-copy-field="banamex:secondaryValue" class="px-2.5 py-1 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[10.5px] font-bold text-[#00447C] active:scale-[0.95] transition-all">
+                        <span class="copy-pill px-2.5 py-0.5 rounded-lg bg-[#EFF6FF] text-[10.5px] font-bold text-[#00447C] shrink-0">
                           Copiar
-                        </button>
+                        </span>
                       </div>
                       <p id="banamex-secondary-display" class="text-[13px] min-[390px]:text-[14.2px] font-mono font-bold text-[#111827] tracking-wider leading-snug whitespace-nowrap">
                         5204 1604 1882 1794
                       </p>
-                    </div>
+                    </button>
 
                     <!-- RFC opcional (se muestra automáticamente si se agrega en JS) -->
-                    <div id="banamex-rfc-row" class="hidden flex items-center justify-between gap-2 rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] px-3.5 py-2">
-                      <div class="min-w-0">
-                        <span class="text-[9.5px] uppercase tracking-wider font-bold text-[#6B7280] block">RFC</span>
-                        <p id="banamex-rfc-display" class="text-[12.5px] font-mono font-bold text-[#111827] tracking-wider"></p>
+                    <button
+                      type="button"
+                      id="banamex-rfc-row"
+                      data-copy-field="banamex:rfc"
+                      class="hidden copy-field-btn rounded-2xl bg-[#F8F9FA] hover:bg-[#F1F5F9] border border-[#E5E7EB] px-3.5 py-2 block"
+                    >
+                      <div class="flex items-center justify-between gap-2 mb-0.5">
+                        <span class="text-[9.5px] uppercase tracking-wider font-bold text-[#6B7280]">RFC</span>
+                        <span class="copy-pill px-2.5 py-0.5 rounded-lg bg-[#EFF6FF] text-[10.5px] font-bold text-[#00447C] shrink-0">
+                          Copiar
+                        </span>
                       </div>
-                      <button type="button" data-copy-field="banamex:rfc" class="shrink-0 px-2.5 py-1 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[10.5px] font-bold text-[#00447C] active:scale-[0.95] transition-all">
-                        Copiar
-                      </button>
-                    </div>
+                      <p id="banamex-rfc-display" class="text-[12.5px] font-mono font-bold text-[#111827] tracking-wider"></p>
+                    </button>
+
                   </div>
 
-                  <button
-                    type="button"
-                    data-copy-all="banamex"
-                    class="w-full min-h-[42px] rounded-full bg-[#00447C] hover:bg-[#003160] text-white text-[13px] font-bold shadow-sm flex items-center justify-center gap-2 active:scale-[0.97] transition-all"
-                  >
-                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
-                    <span>Copiar todo</span>
-                  </button>
+                  <p class="mt-2.5 text-center text-[10.5px] font-medium text-[#6B7280]">
+                    Toca cualquier recuadro para copiarlo
+                  </p>
                 </div>
               </div>
 
@@ -959,25 +1075,12 @@
           </div>
         </div>
 
-        <!-- Botones inferiores de la tarjeta -->
-        <div class="w-full mt-3.5 space-y-2">
-          <button
-            id="btn-bank-flip-toggle"
-            type="button"
-            class="w-full rounded-[16px] bg-[#006B3F] hover:bg-[#005430] text-white px-4 py-3 text-[13.5px] font-bold shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all"
-          >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="23 4 23 10 17 10"></polyline>
-              <polyline points="1 20 1 14 7 14"></polyline>
-              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-            </svg>
-            <span id="bank-flip-btn-label">Ver reverso y copiar CLABE</span>
-          </button>
-
+        <!-- Único botón inferior: volver a elegir entre las 2 cuentas -->
+        <div class="w-full mt-3.5">
           <button
             id="btn-change-account"
             type="button"
-            class="w-full rounded-[16px] bg-white hover:bg-[#F3F4F6] text-[#111827] px-4 py-2.5 text-[13px] font-bold shadow-lg flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all"
+            class="w-full rounded-[16px] bg-white hover:bg-[#F3F4F6] text-[#111827] px-4 py-3 text-[13.5px] font-bold shadow-lg flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all"
           >
             <span>← Ver las 2 cuentas</span>
           </button>
@@ -1024,12 +1127,18 @@
       // HELPER DE AUTO-SCROLL SIMÉTRICO (MISMA SUAVIDAD AL BAJAR Y SUBIR)
       // =================================================================
       let scrollRafId = null;
+      let userInteracted = false;
 
       function cancelSmoothScroll() {
         if (scrollRafId !== null) {
           cancelAnimationFrame(scrollRafId);
           scrollRafId = null;
         }
+      }
+
+      function markUserInteraction() {
+        userInteracted = true;
+        cancelSmoothScroll();
       }
 
       function smoothScrollTo(targetY, duration = 560) {
@@ -1060,8 +1169,36 @@
         scrollRafId = requestAnimationFrame(step);
       }
 
-      window.addEventListener("touchstart", cancelSmoothScroll, { passive: true });
-      window.addEventListener("wheel", cancelSmoothScroll, { passive: true });
+      window.addEventListener("touchstart", markUserInteraction, { passive: true });
+      window.addEventListener("wheel", markUserInteraction, { passive: true });
+      window.addEventListener("pointerdown", markUserInteraction, { passive: true });
+
+      // Detección automática: si la parte de transferencia queda tapada en el navegador, baja un poco
+      let nudgeTimer = null;
+      function checkTransferVisibilityAndNudge() {
+        if (userInteracted || isFlipped || !bankBackdrop.classList.contains("is-hidden")) return;
+        const transferBtn = document.getElementById("btn-open-bank-modal");
+        if (!transferBtn) return;
+
+        const vh = Math.min(
+          window.innerHeight || 0,
+          window.visualViewport ? window.visualViewport.height : (window.innerHeight || 9999)
+        );
+        const rect = transferBtn.getBoundingClientRect();
+        const bottomMargin = 18;
+        const overflowBottom = rect.bottom - (vh - bottomMargin);
+
+        if (overflowBottom > 8) {
+          const currentY = window.scrollY || window.pageYOffset || 0;
+          const scroller = document.scrollingElement || document.documentElement;
+          const maxScroll = Math.max(0, scroller.scrollHeight - vh);
+          const targetY = Math.min(currentY + overflowBottom, maxScroll);
+
+          if (targetY - currentY > 6) {
+            smoothScrollTo(targetY, 640);
+          }
+        }
+      }
 
       // =================================================================
       // 1. TARJETA DE PRESENTACIÓN 3D (FRENTE / REVERSO) + AUTO-SCROLL
@@ -1084,6 +1221,8 @@
       }
 
       function toggleFlip() {
+        userInteracted = true;
+        clearTimeout(nudgeTimer);
         clearTimeout(scrollTimer);
         cancelSmoothScroll();
         isFlipped = !isFlipped;
@@ -1095,10 +1234,10 @@
           ctaLabel.textContent = "Ver frente · Datos principales";
           ctaIconWrap.classList.add("rotate-180");
 
-          // Espera a que termine de abrir el drawer y baja suavemente hasta el final
           scrollTimer = setTimeout(() => {
             const scroller = document.scrollingElement || document.documentElement;
-            const maxScroll = scroller.scrollHeight - window.innerHeight;
+            const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+            const maxScroll = scroller.scrollHeight - vh;
             if (maxScroll > 0) {
               smoothScrollTo(maxScroll, 560);
             }
@@ -1108,7 +1247,6 @@
           ctaLabel.textContent = "Ver WhatsApp y guardar contacto";
           ctaIconWrap.classList.remove("rotate-180");
 
-          // Sube con la misma duración y suavidad (el cierre de altura espera 140ms en CSS)
           smoothScrollTo(0, 560);
         }
       }
@@ -1117,7 +1255,7 @@
       flipInner.addEventListener("click", toggleFlip);
 
       // =================================================================
-      // 2. TOAST + COPIADO SEGURO (CON FALLBACK PARA IFRAMES/WEBVIEWS)
+      // 2. TOAST + COPIADO SEGURO (SÍNCRONO PRIMERO + CLIPBOARD API)
       // =================================================================
       const toast = document.getElementById("toast-saved");
       let toastTimer = null;
@@ -1130,31 +1268,88 @@
         }, 2300);
       }
 
-      function copyText(text, msg) {
-        const fallback = () => {
-          try {
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand("copy");
-            document.body.removeChild(ta);
-            showToast(msg);
-          } catch (err) {
-            showToast("No se pudo copiar");
+      function copyText(text, onSuccess, onError) {
+        // 1. Intento síncrono: preserva el gesto de usuario en iOS Safari, Android Chrome y WebViews
+        let copiedSync = false;
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.cssText =
+            "position:fixed;top:0;left:0;width:2em;height:2em;padding:0;border:none;outline:none;box-shadow:none;background:transparent;opacity:0.01;font-size:16px;pointer-events:none;z-index:-1;";
+          document.body.appendChild(ta);
+
+          const sel = window.getSelection ? window.getSelection() : null;
+          const prevRange = sel && sel.rangeCount > 0 ? sel.getRangeAt(0) : null;
+
+          ta.focus({ preventScroll: true });
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+
+          copiedSync = document.execCommand("copy");
+
+          if (sel) {
+            sel.removeAllRanges();
+            if (prevRange) sel.addRange(prevRange);
           }
-        };
+          document.body.removeChild(ta);
+        } catch (err) {
+          copiedSync = false;
+        }
+
+        if (copiedSync) {
+          if (onSuccess) onSuccess();
+          return;
+        }
+
+        // 2. Respaldo con API moderna de portapapeles
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(fallback);
-        } else {
-          fallback();
+          navigator.clipboard.writeText(text).then(
+            () => { if (onSuccess) onSuccess(); },
+            () => { if (onError) onError(); }
+          );
+        } else if (onError) {
+          onError();
         }
       }
 
+      // Retroalimentación visual en el mismo recuadro copiado
+      const copiedTimers = new WeakMap();
+      function flashCopiedState(btnEl, bankKey) {
+        const pill = btnEl.querySelector(".copy-pill");
+        const copiedClass = bankKey === "azteca" ? "is-copied-azteca" : "is-copied-banamex";
+
+        // Limpiar cualquier otro botón marcado en el mismo grupo
+        document.querySelectorAll(".copy-field-btn").forEach((el) => {
+          if (el !== btnEl) {
+            el.classList.remove("is-copied-azteca", "is-copied-banamex");
+            const otherPill = el.querySelector(".copy-pill");
+            if (otherPill) otherPill.textContent = "Copiar";
+          }
+        });
+
+        btnEl.classList.add(copiedClass);
+        if (pill) pill.textContent = "✓ Copiado";
+
+        clearTimeout(copiedTimers.get(btnEl));
+        const t = setTimeout(() => {
+          btnEl.classList.remove(copiedClass);
+          if (pill) pill.textContent = "Copiar";
+        }, 1600);
+        copiedTimers.set(btnEl, t);
+      }
+
+      function clearAllCopiedStates() {
+        document.querySelectorAll(".copy-field-btn").forEach((el) => {
+          el.classList.remove("is-copied-azteca", "is-copied-banamex");
+          const pill = el.querySelector(".copy-pill");
+          if (pill) pill.textContent = "Copiar";
+          clearTimeout(copiedTimers.get(el));
+        });
+      }
+
       // =================================================================
-      // 3. MODAL: PANTALLA CON 2 OPCIONES -> TARJETA 3D GIRATORIA
+      // 3. MODAL: 2 OPCIONES -> GIRO ÚNICO A DATOS COPIABLES
       // =================================================================
       function formatMaskedCard(rawVal) {
         const digits = (rawVal || "").replace(/\D/g, "");
@@ -1173,7 +1368,7 @@
           const masked = formatMaskedCard(data.secondaryValue);
 
           document.getElementById(`${key}-front-holder`).textContent = data.holder;
-          document.getElementById(`${key}-back-holder`).textContent = data.holder;
+          document.getElementById(`${key}-holder-display`).textContent = data.holder;
           document.getElementById(`${key}-front-number`).textContent = masked;
           document.getElementById(`${key}-secondary-label`).textContent = data.secondaryLabel;
 
@@ -1227,32 +1422,44 @@
       const bankViewCard = document.getElementById("bank-view-card");
 
       const bankFlipInner = document.getElementById("bank-flip-inner");
-      const bankFlipBtn = document.getElementById("btn-bank-flip-toggle");
-      const bankFlipBtnLabel = document.getElementById("bank-flip-btn-label");
-
       const frontAzteca = document.getElementById("bank-front-azteca");
       const backAzteca = document.getElementById("bank-back-azteca");
       const frontBanamex = document.getElementById("bank-front-banamex");
       const backBanamex = document.getElementById("bank-back-banamex");
 
       let currentBank = "azteca";
-      let isBankFlipped = false;
       let viewTimer = null;
+      let autoFlipTimer = null;
+      let settleTimer = null;
+
+      function clearBankTimers() {
+        clearTimeout(viewTimer);
+        clearTimeout(autoFlipTimer);
+        clearTimeout(settleTimer);
+      }
+
+      function resetBankCardState() {
+        bankFlipInner.classList.remove("is-flipped", "flip-settled");
+        bankFlipInner.style.transition = "none";
+        void bankFlipInner.offsetWidth;
+        bankFlipInner.style.transition = "";
+        clearAllCopiedStates();
+      }
 
       function syncBankCardHeight() {
         const activeFront = currentBank === "azteca" ? frontAzteca : frontBanamex;
         const activeBack = currentBank === "azteca" ? backAzteca : backBanamex;
-        const frontH = activeFront.offsetHeight || 260;
-        const backH = activeBack.scrollHeight || 260;
-        bankFlipInner.style.minHeight = `${Math.max(frontH, backH, 260)}px`;
-      }
-
-      function setBankFlipped(next) {
-        isBankFlipped = next;
-        bankFlipInner.classList.toggle("is-flipped", isBankFlipped);
-        bankFlipBtnLabel.textContent = isBankFlipped
-          ? "Ver frente de la tarjeta"
-          : "Ver reverso y copiar CLABE";
+        if (bankFlipInner.classList.contains("flip-settled")) {
+          bankFlipInner.style.minHeight = "";
+          return;
+        }
+        bankFlipInner.style.minHeight = "0px";
+        const prevBackHeight = activeBack.style.height;
+        activeBack.style.height = "auto";
+        const frontH = Math.ceil(activeFront.getBoundingClientRect().height) || 292;
+        const backH = Math.ceil(activeBack.scrollHeight) || 292;
+        activeBack.style.height = prevBackHeight;
+        bankFlipInner.style.minHeight = `${Math.max(frontH, backH, 292)}px`;
       }
 
       function applyBankTheme(bankKey) {
@@ -1263,16 +1470,15 @@
         backAzteca.classList.toggle("hidden", !isAzteca);
         frontBanamex.classList.toggle("hidden", isAzteca);
         backBanamex.classList.toggle("hidden", isAzteca);
-
-        bankFlipBtn.className = isAzteca
-          ? "w-full rounded-[16px] bg-[#006B3F] hover:bg-[#005430] text-white px-4 py-3 text-[13.5px] font-bold shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all"
-          : "w-full rounded-[16px] bg-[#00447C] hover:bg-[#003160] text-white px-4 py-3 text-[13.5px] font-bold shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all";
       }
 
       function openBankModal() {
-        clearTimeout(viewTimer);
+        userInteracted = true;
+        clearTimeout(nudgeTimer);
+        clearBankTimers();
         cancelSmoothScroll();
-        setBankFlipped(false);
+        resetBankCardState();
+
         bankViewCard.classList.add("hidden", "view-hidden");
         bankViewPicker.classList.remove("hidden", "view-hidden");
 
@@ -1282,8 +1488,8 @@
       }
 
       function showBankCardView(bankKey) {
-        clearTimeout(viewTimer);
-        setBankFlipped(false);
+        clearBankTimers();
+        resetBankCardState();
         applyBankTheme(bankKey);
 
         bankViewPicker.classList.add("view-hidden");
@@ -1291,22 +1497,35 @@
           bankViewPicker.classList.add("hidden");
           bankViewCard.classList.remove("hidden");
           syncBankCardHeight();
+
           requestAnimationFrame(() => {
             requestAnimationFrame(() => {
               bankViewCard.classList.remove("view-hidden");
               syncBankCardHeight();
+
+              // Muestra brevemente el frente y gira automáticamente una sola vez a los datos
+              autoFlipTimer = setTimeout(() => {
+                bankFlipInner.classList.add("is-flipped");
+
+                // Al terminar el giro, se aplana a 2D para que copiar funcione perfecto y no se vuelva a voltear
+                settleTimer = setTimeout(() => {
+                  bankFlipInner.classList.add("flip-settled");
+                  bankFlipInner.style.minHeight = "";
+                }, 780);
+              }, 480);
             });
           });
         }, 180);
       }
 
       function showPickerView() {
-        clearTimeout(viewTimer);
-        setBankFlipped(false);
+        clearBankTimers();
+        clearAllCopiedStates();
 
         bankViewCard.classList.add("view-hidden");
         viewTimer = setTimeout(() => {
           bankViewCard.classList.add("hidden");
+          resetBankCardState();
           bankViewPicker.classList.remove("hidden");
           requestAnimationFrame(() => {
             requestAnimationFrame(() => {
@@ -1317,13 +1536,13 @@
       }
 
       function closeBankModal(scrollTop = false) {
-        clearTimeout(viewTimer);
+        clearBankTimers();
         bankBackdrop.classList.add("is-hidden");
         bankModalCard.classList.add("is-hidden");
         document.body.style.overflow = "";
 
         viewTimer = setTimeout(() => {
-          setBankFlipped(false);
+          resetBankCardState();
           bankViewCard.classList.add("hidden", "view-hidden");
           bankViewPicker.classList.remove("hidden", "view-hidden");
         }, 260);
@@ -1347,13 +1566,7 @@
         if (e.target === bankBackdrop) closeBankModal(false);
       });
 
-      bankFlipBtn.addEventListener("click", () => setBankFlipped(!isBankFlipped));
-      bankFlipInner.addEventListener("click", (e) => {
-        if (e.target.closest("button")) return;
-        setBankFlipped(!isBankFlipped);
-      });
-
-      // Copiar campos individuales
+      // Tocar cualquier parte del recuadro (Titular, CLABE, Número de Tarjeta o RFC) copia el dato
       document.querySelectorAll("[data-copy-field]").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -1363,34 +1576,25 @@
             showToast(`Falta agregar ese dato de ${bankKey === "banamex" ? "Citibanamex" : "Banco Azteca"}`);
             return;
           }
-          const cleanVal = field === "rfc" ? val : val.replace(/\s+/g, "");
+          const cleanVal = (field === "clabe" || field === "secondaryValue")
+            ? val.replace(/\s+/g, "")
+            : val;
           const labelMap = {
+            holder: "¡Titular copiado!",
             clabe: "¡CLABE copiada!",
             secondaryValue: "¡Número de tarjeta copiado!",
             rfc: "¡RFC copiado!",
           };
-          copyText(cleanVal, labelMap[field] || "¡Dato copiado!");
-        });
-      });
-
-      // Copiar todos los datos
-      document.querySelectorAll("[data-copy-all]").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const bankKey = btn.getAttribute("data-copy-all");
-          const data = BANK_ACCOUNTS[bankKey];
-          if (!data.clabe.trim() && !data.secondaryValue.trim()) {
-            showToast(`Falta agregar los datos de ${bankKey === "banamex" ? "Citibanamex" : "Banco Azteca"}`);
-            return;
-          }
-          const lines = [
-            `Banco: ${data.bank}`,
-            `Titular: ${data.holder}`,
-          ];
-          if (data.clabe.trim()) lines.push(`CLABE: ${data.clabe}`);
-          if (data.secondaryValue.trim()) lines.push(`${data.secondaryLabel}: ${data.secondaryValue}`);
-          if (data.rfc && data.rfc.trim()) lines.push(`RFC: ${data.rfc}`);
-          copyText(lines.join("\n"), "¡Todos los datos copiados!");
+          copyText(
+            cleanVal,
+            () => {
+              flashCopiedState(btn, bankKey);
+              showToast(labelMap[field] || "¡Dato copiado!");
+            },
+            () => {
+              showToast("Mantén presionado el dato para copiarlo");
+            }
+          );
         });
       });
 
@@ -1401,6 +1605,8 @@
 
       document.querySelectorAll(".btn-save-vcf").forEach((btn) => {
         btn.addEventListener("click", () => {
+          userInteracted = true;
+          clearTimeout(nudgeTimer);
           if (isIOS) {
             const vCard = [
               "BEGIN:VCARD",
@@ -1442,6 +1648,9 @@
         requestAnimationFrame(() => {
           document.body.classList.add("app-ready");
           syncHeight();
+
+          // Espera a que termine la animación de entrada y verifica si Transferencia quedó tapada
+          nudgeTimer = setTimeout(checkTransferVisibilityAndNudge, 1200);
         });
       }, 60);
 

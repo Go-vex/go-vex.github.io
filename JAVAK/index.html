@@ -118,8 +118,13 @@
       -webkit-transform-style: preserve-3d;
       transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
+    }
+    #flip-inner {
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
+    }
+    #bank-flip-inner {
+      cursor: default;
     }
     .flip-card-inner.is-flipped {
       transform: rotateY(180deg);
@@ -155,6 +160,28 @@
     .flip-card-inner.is-flipped .flip-face-back {
       pointer-events: auto;
       z-index: 2;
+    }
+
+    /* Una vez terminado el giro bancario, se aplana a 2D para que los toques al copiar sean exactos */
+    .flip-card-inner.flip-settled {
+      transform: none !important;
+      -webkit-transform: none !important;
+      transform-style: flat;
+      -webkit-transform-style: flat;
+      transition: none;
+      will-change: auto;
+    }
+    .flip-card-inner.flip-settled .flip-face-front {
+      display: none;
+    }
+    .flip-card-inner.flip-settled .flip-face-back {
+      position: relative;
+      inset: auto;
+      transform: none;
+      -webkit-transform: none;
+      backface-visibility: visible;
+      -webkit-backface-visibility: visible;
+      pointer-events: auto;
     }
 
     /* Despliegue y cierre suave (evita recorte brusco del scroll al subir) */
@@ -213,7 +240,7 @@
 
     /* Modal bancario con fondo oscuro blindado */
     #bank-modal-backdrop {
-      background-color: rgba(11, 18, 32, 0.85);
+      background-color: rgba(11, 18, 32, 0.86);
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
     }
@@ -230,6 +257,30 @@
     .modal-card.is-hidden {
       opacity: 0;
       transform: scale(0.93) translateY(14px);
+    }
+
+    /* Botones completos copiables (tocar cualquier parte del recuadro) */
+    .copy-field-btn {
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+    }
+    .copy-field-btn:active {
+      transform: scale(0.985);
+    }
+    .copy-pill {
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .copy-field-btn.is-copied-citi {
+      background-color: #EFF6FF !important;
+      border-color: rgba(0, 68, 124, 0.55) !important;
+      box-shadow: 0 0 0 2px rgba(0, 68, 124, 0.15);
+    }
+    .copy-field-btn.is-copied-citi .copy-pill {
+      background-color: #00447C !important;
+      color: #FFFFFF !important;
     }
 
     /* Toast */
@@ -516,7 +567,7 @@
 
       <!-- ================================================================= -->
       <!-- 5. TARJETA BENTO MEDIANA: "DATOS PARA TRANSFERIR" (~118px)        -->
-      <!--    Abre directo la tarjeta 3D de Citibanamex                      -->
+      <!--    Abre directo la tarjeta de Citibanamex con giro único          -->
       <!-- ================================================================= -->
       <section class="reveal-item mt-3" style="transition-delay: 300ms;">
         <button
@@ -574,7 +625,7 @@
   </div>
 
   <!-- =================================================================== -->
-  <!-- MODAL EN PANTALLA: TARJETA 3D GIRATORIA DE CITIBANAMEX              -->
+  <!-- MODAL EN PANTALLA: GIRO ÚNICO A DATOS COPIABLES DE CITIBANAMEX      -->
   <!-- =================================================================== -->
   <div
     id="bank-modal-backdrop"
@@ -589,7 +640,7 @@
       <div class="w-full flex items-center justify-between text-white mb-3 px-1 gap-2">
         <div>
           <p id="bank-modal-title" class="text-[15.5px] font-bold tracking-tight">Datos para transferir</p>
-          <p class="text-[11.5px] text-white/75">Toca la tarjeta para ver CLABE y copiar</p>
+          <p class="text-[11.5px] text-white/80">Toca un dato para copiar</p>
         </div>
         <button
           type="button"
@@ -600,15 +651,15 @@
         </button>
       </div>
 
-      <!-- Escena 3D de la Tarjeta Citibanamex -->
+      <!-- Escena 3D de la Tarjeta Citibanamex (gira una sola vez y se queda fija en los datos) -->
       <div class="flip-scene w-full">
-        <div id="bank-flip-inner" class="flip-card-inner" style="height: 298px;">
+        <div id="bank-flip-inner" class="flip-card-inner" style="min-height: 336px;">
 
-          <!-- =================== FRENTE CITIBANAMEX =================== -->
+          <!-- =================== FRENTE CITIBANAMEX (SOLO ANIMACIÓN DE ENTRADA) =================== -->
           <div class="flip-face flip-face-front select-none">
             <div
               id="bank-front-citi"
-              class="relative overflow-hidden h-full w-full rounded-[24px] p-5 text-white shadow-bankCiti border border-white/15 flex flex-col justify-between"
+              class="relative overflow-hidden min-h-[336px] h-full w-full rounded-[24px] p-5 text-white shadow-bankCiti border border-white/15 flex flex-col justify-between"
               style="background: linear-gradient(135deg, #004E92 0%, #003160 56%, #001B3A 100%);"
             >
               <div class="pointer-events-none absolute -top-16 -right-14 w-56 h-56 rounded-full bg-white/10 blur-2xl"></div>
@@ -678,71 +729,93 @@
             </div>
           </div>
 
-          <!-- =================== REVERSO CITIBANAMEX =================== -->
+          <!-- =================== REVERSO CITIBANAMEX (FIJO · CADA RECUADRO COMPLETO COPIA) =================== -->
           <div class="flip-face flip-face-back">
             <div
               id="bank-back-citi"
-              class="h-full w-full rounded-[24px] bg-[#FFFFFF] border border-[#E5E7EB] shadow-bankCiti overflow-hidden flex flex-col justify-between"
+              class="min-h-[336px] h-full w-full rounded-[24px] bg-[#FFFFFF] border border-[#E5E7EB] shadow-bankCiti overflow-hidden flex flex-col justify-between"
             >
               <div class="w-full h-10 bg-[#00447C] border-b-[3px] border-[#E01E26] flex items-center justify-between px-4 gap-2 shrink-0">
                 <span class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-white/95 shrink-0">Citibanamex</span>
-                <span id="citi-back-holder-top" class="text-[10.5px] font-semibold text-white truncate">Monika Jaimes</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-white/90 shrink-0">Débito · SPEI</span>
               </div>
 
-              <div class="p-3.5 flex-1 flex flex-col justify-between gap-2.5">
+              <div class="p-3.5 flex-1 flex flex-col justify-between">
                 <div class="space-y-2">
-                  <!-- CLABE -->
-                  <div class="rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] px-3.5 py-2">
+
+                  <!-- Titular (botón completo copiable) -->
+                  <button
+                    type="button"
+                    data-copy-field="holder"
+                    class="copy-field-btn rounded-2xl bg-[#F8F9FA] hover:bg-[#F1F5F9] border border-[#E5E7EB] px-3.5 py-2 block"
+                  >
+                    <div class="flex items-center justify-between gap-2 mb-0.5">
+                      <span class="text-[10px] uppercase tracking-wider font-bold text-[#6B7280]">Titular de la cuenta</span>
+                      <span class="copy-pill px-2.5 py-0.5 rounded-lg bg-[#EFF6FF] text-[10.5px] font-bold text-[#00447C] shrink-0">
+                        Copiar
+                      </span>
+                    </div>
+                    <p id="citi-holder-display" class="text-[13px] min-[390px]:text-[13.8px] font-bold text-[#111827] tracking-tight leading-snug">
+                      Monika Jaimes
+                    </p>
+                  </button>
+
+                  <!-- CLABE (botón completo copiable) -->
+                  <button
+                    type="button"
+                    data-copy-field="clabe"
+                    class="copy-field-btn rounded-2xl bg-[#F8F9FA] hover:bg-[#F1F5F9] border border-[#E5E7EB] px-3.5 py-2 block"
+                  >
                     <div class="flex items-center justify-between gap-2 mb-0.5">
                       <span class="text-[10px] uppercase tracking-wider font-bold text-[#6B7280]">CLABE Interbancaria</span>
-                      <button type="button" id="btn-copy-clabe" class="px-2.5 py-1 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[10.5px] font-bold text-[#00447C] active:scale-[0.95] transition-all">
+                      <span class="copy-pill px-2.5 py-0.5 rounded-lg bg-[#EFF6FF] text-[10.5px] font-bold text-[#00447C] shrink-0">
                         Copiar
-                      </button>
+                      </span>
                     </div>
-                    <p id="citi-clabe-display" class="text-[13px] min-[390px]:text-[14px] font-mono font-bold text-[#111827] tracking-wider leading-snug whitespace-nowrap">
+                    <p id="citi-clabe-display" class="text-[13px] min-[390px]:text-[14.2px] font-mono font-bold text-[#111827] tracking-wider leading-snug whitespace-nowrap">
                       0024 7070 1951 8688 88
                     </p>
-                  </div>
+                  </button>
 
-                  <!-- No. de Tarjeta -->
-                  <div class="rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] px-3.5 py-2">
+                  <!-- No. de Tarjeta (botón completo copiable) -->
+                  <button
+                    type="button"
+                    data-copy-field="cardNumber"
+                    class="copy-field-btn rounded-2xl bg-[#F8F9FA] hover:bg-[#F1F5F9] border border-[#E5E7EB] px-3.5 py-2 block"
+                  >
                     <div class="flex items-center justify-between gap-2 mb-0.5">
                       <span class="text-[10px] uppercase tracking-wider font-bold text-[#6B7280]">Número de Tarjeta</span>
-                      <button type="button" id="btn-copy-card" class="px-2.5 py-1 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[10.5px] font-bold text-[#00447C] active:scale-[0.95] transition-all">
+                      <span class="copy-pill px-2.5 py-0.5 rounded-lg bg-[#EFF6FF] text-[10.5px] font-bold text-[#00447C] shrink-0">
                         Copiar
-                      </button>
+                      </span>
                     </div>
-                    <p id="citi-card-display" class="text-[13px] min-[390px]:text-[14px] font-mono font-bold text-[#111827] tracking-wider leading-snug whitespace-nowrap">
+                    <p id="citi-card-display" class="text-[13px] min-[390px]:text-[14.2px] font-mono font-bold text-[#111827] tracking-wider leading-snug whitespace-nowrap">
                       5204 1659 8974 3699
                     </p>
-                  </div>
+                  </button>
 
-                  <!-- No. de Cuenta -->
-                  <div class="flex items-center justify-between gap-2 rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] px-3.5 py-2">
-                    <div class="min-w-0">
-                      <span class="text-[10px] uppercase tracking-wider font-bold text-[#6B7280] block">Número de Cuenta</span>
-                      <p id="citi-account-display" class="text-[13.5px] min-[390px]:text-[14.5px] font-mono font-bold text-[#111827] tracking-wider leading-snug whitespace-nowrap">
-                        5186888
-                      </p>
+                  <!-- No. de Cuenta (botón completo copiable) -->
+                  <button
+                    type="button"
+                    data-copy-field="account"
+                    class="copy-field-btn rounded-2xl bg-[#F8F9FA] hover:bg-[#F1F5F9] border border-[#E5E7EB] px-3.5 py-2 block"
+                  >
+                    <div class="flex items-center justify-between gap-2 mb-0.5">
+                      <span class="text-[10px] uppercase tracking-wider font-bold text-[#6B7280]">Número de Cuenta</span>
+                      <span class="copy-pill px-2.5 py-0.5 rounded-lg bg-[#EFF6FF] text-[10.5px] font-bold text-[#00447C] shrink-0">
+                        Copiar
+                      </span>
                     </div>
-                    <button type="button" id="btn-copy-account" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[10.5px] font-bold text-[#00447C] active:scale-[0.95] transition-all">
-                      Copiar
-                    </button>
-                  </div>
+                    <p id="citi-account-display" class="text-[13px] min-[390px]:text-[14.2px] font-mono font-bold text-[#111827] tracking-wider leading-snug whitespace-nowrap">
+                      5186888
+                    </p>
+                  </button>
+
                 </div>
 
-                <!-- Copiar todo -->
-                <button
-                  type="button"
-                  id="btn-copy-all"
-                  class="w-full min-h-[42px] rounded-full bg-[#00447C] hover:bg-[#003160] text-white text-[13px] font-bold shadow-sm flex items-center justify-center gap-2 active:scale-[0.97] transition-all shrink-0"
-                >
-                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                  </svg>
-                  <span>Copiar todo</span>
-                </button>
+                <p class="mt-2.5 text-center text-[10.5px] font-medium text-[#6B7280]">
+                  Toca cualquier recuadro para copiarlo
+                </p>
               </div>
             </div>
           </div>
@@ -750,25 +823,12 @@
         </div>
       </div>
 
-      <!-- Botones inferiores del modal -->
-      <div class="w-full mt-3.5 space-y-2">
-        <button
-          id="btn-bank-flip-toggle"
-          type="button"
-          class="w-full rounded-[16px] bg-[#00447C] hover:bg-[#003160] text-white px-4 py-3 text-[13.5px] font-bold shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="23 4 23 10 17 10"></polyline>
-            <polyline points="1 20 1 14 7 14"></polyline>
-            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-          </svg>
-          <span id="bank-flip-btn-label">Ver reverso y copiar CLABE</span>
-        </button>
-
+      <!-- Único botón inferior -->
+      <div class="w-full mt-3.5">
         <button
           type="button"
           data-close-bank
-          class="w-full rounded-[16px] bg-white hover:bg-[#F3F4F6] text-[#111827] px-4 py-2.5 text-[13px] font-bold shadow-lg flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all"
+          class="w-full rounded-[16px] bg-white hover:bg-[#F3F4F6] text-[#111827] px-4 py-3 text-[13.5px] font-bold shadow-lg flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all"
         >
           <span>Cerrar y volver ↑</span>
         </button>
@@ -802,12 +862,18 @@
       // HELPER DE AUTO-SCROLL SIMÉTRICO (MISMA SUAVIDAD AL BAJAR Y SUBIR)
       // =================================================================
       let scrollRafId = null;
+      let userInteracted = false;
 
       function cancelSmoothScroll() {
         if (scrollRafId !== null) {
           cancelAnimationFrame(scrollRafId);
           scrollRafId = null;
         }
+      }
+
+      function markUserInteraction() {
+        userInteracted = true;
+        cancelSmoothScroll();
       }
 
       function smoothScrollTo(targetY, duration = 560) {
@@ -838,8 +904,36 @@
         scrollRafId = requestAnimationFrame(step);
       }
 
-      window.addEventListener("touchstart", cancelSmoothScroll, { passive: true });
-      window.addEventListener("wheel", cancelSmoothScroll, { passive: true });
+      window.addEventListener("touchstart", markUserInteraction, { passive: true });
+      window.addEventListener("wheel", markUserInteraction, { passive: true });
+      window.addEventListener("pointerdown", markUserInteraction, { passive: true });
+
+      // Detección automática: si la parte de transferencia queda tapada en el navegador, baja un poco
+      let nudgeTimer = null;
+      function checkTransferVisibilityAndNudge() {
+        if (userInteracted || isFlipped || !bankBackdrop.classList.contains("is-hidden")) return;
+        const transferBtn = document.getElementById("btn-open-bank-modal");
+        if (!transferBtn) return;
+
+        const vh = Math.min(
+          window.innerHeight || 0,
+          window.visualViewport ? window.visualViewport.height : (window.innerHeight || 9999)
+        );
+        const rect = transferBtn.getBoundingClientRect();
+        const bottomMargin = 18;
+        const overflowBottom = rect.bottom - (vh - bottomMargin);
+
+        if (overflowBottom > 8) {
+          const currentY = window.scrollY || window.pageYOffset || 0;
+          const scroller = document.scrollingElement || document.documentElement;
+          const maxScroll = Math.max(0, scroller.scrollHeight - vh);
+          const targetY = Math.min(currentY + overflowBottom, maxScroll);
+
+          if (targetY - currentY > 6) {
+            smoothScrollTo(targetY, 640);
+          }
+        }
+      }
 
       // =================================================================
       // 1. TARJETA DE PRESENTACIÓN 3D (FRENTE / REVERSO) + AUTO-SCROLL
@@ -870,6 +964,8 @@
       }
 
       function toggleFlip() {
+        userInteracted = true;
+        clearTimeout(nudgeTimer);
         clearTimeout(scrollTimer);
         cancelSmoothScroll();
         isFlipped = !isFlipped;
@@ -883,7 +979,8 @@
 
           scrollTimer = setTimeout(() => {
             const scroller = document.scrollingElement || document.documentElement;
-            const maxScroll = scroller.scrollHeight - window.innerHeight;
+            const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+            const maxScroll = scroller.scrollHeight - vh;
             if (maxScroll > 0) {
               smoothScrollTo(maxScroll, 560);
             }
@@ -908,7 +1005,7 @@
       });
 
       // =================================================================
-      // 2. TOAST + COPIADO SEGURO (CON FALLBACK PARA IFRAMES/WEBVIEWS)
+      // 2. TOAST + COPIADO SEGURO (SÍNCRONO PRIMERO + CLIPBOARD API)
       // =================================================================
       const toast = document.getElementById("toast-saved");
       let toastTimer = null;
@@ -921,41 +1018,110 @@
         }, 2300);
       }
 
-      function copyText(text, msg) {
-        const fallback = () => {
-          try {
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand("copy");
-            document.body.removeChild(ta);
-            showToast(msg);
-          } catch (err) {
-            showToast("No se pudo copiar");
+      function copyText(text, onSuccess, onError) {
+        // 1. Intento síncrono: preserva el gesto de usuario en iOS Safari, Android Chrome y WebViews
+        let copiedSync = false;
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.cssText =
+            "position:fixed;top:0;left:0;width:2em;height:2em;padding:0;border:none;outline:none;box-shadow:none;background:transparent;opacity:0.01;font-size:16px;pointer-events:none;z-index:-1;";
+          document.body.appendChild(ta);
+
+          const sel = window.getSelection ? window.getSelection() : null;
+          const prevRange = sel && sel.rangeCount > 0 ? sel.getRangeAt(0) : null;
+
+          ta.focus({ preventScroll: true });
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+
+          copiedSync = document.execCommand("copy");
+
+          if (sel) {
+            sel.removeAllRanges();
+            if (prevRange) sel.addRange(prevRange);
           }
-        };
+          document.body.removeChild(ta);
+        } catch (err) {
+          copiedSync = false;
+        }
+
+        if (copiedSync) {
+          if (onSuccess) onSuccess();
+          return;
+        }
+
+        // 2. Respaldo con API moderna de portapapeles
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(fallback);
-        } else {
-          fallback();
+          navigator.clipboard.writeText(text).then(
+            () => { if (onSuccess) onSuccess(); },
+            () => { if (onError) onError(); }
+          );
+        } else if (onError) {
+          onError();
         }
       }
 
+      // Retroalimentación visual en el mismo recuadro copiado
+      const copiedTimers = new WeakMap();
+      function flashCopiedState(btnEl) {
+        const pill = btnEl.querySelector(".copy-pill");
+
+        document.querySelectorAll(".copy-field-btn").forEach((el) => {
+          if (el !== btnEl) {
+            el.classList.remove("is-copied-citi");
+            const otherPill = el.querySelector(".copy-pill");
+            if (otherPill) otherPill.textContent = "Copiar";
+          }
+        });
+
+        btnEl.classList.add("is-copied-citi");
+        if (pill) pill.textContent = "✓ Copiado";
+
+        clearTimeout(copiedTimers.get(btnEl));
+        const t = setTimeout(() => {
+          btnEl.classList.remove("is-copied-citi");
+          if (pill) pill.textContent = "Copiar";
+        }, 1600);
+        copiedTimers.set(btnEl, t);
+      }
+
+      function clearAllCopiedStates() {
+        document.querySelectorAll(".copy-field-btn").forEach((el) => {
+          el.classList.remove("is-copied-citi");
+          const pill = el.querySelector(".copy-pill");
+          if (pill) pill.textContent = "Copiar";
+          clearTimeout(copiedTimers.get(el));
+        });
+      }
+
       // =================================================================
-      // 3. MODAL: TARJETA 3D GIRATORIA DE CITIBANAMEX
+      // 3. MODAL: GIRO ÚNICO A DATOS COPIABLES DE CITIBANAMEX
       // =================================================================
       const bankBackdrop = document.getElementById("bank-modal-backdrop");
       const bankModalCard = document.getElementById("bank-modal-card");
       const bankFlipInner = document.getElementById("bank-flip-inner");
       const bankFrontCiti = document.getElementById("bank-front-citi");
       const bankBackCiti = document.getElementById("bank-back-citi");
-      const bankFlipBtn = document.getElementById("btn-bank-flip-toggle");
-      const bankFlipBtnLabel = document.getElementById("bank-flip-btn-label");
 
-      let isBankFlipped = false;
+      let resetTimer = null;
+      let autoFlipTimer = null;
+      let settleTimer = null;
+
+      function clearBankTimers() {
+        clearTimeout(resetTimer);
+        clearTimeout(autoFlipTimer);
+        clearTimeout(settleTimer);
+      }
+
+      function resetBankCardState() {
+        bankFlipInner.classList.remove("is-flipped", "flip-settled");
+        bankFlipInner.style.transition = "none";
+        void bankFlipInner.offsetWidth;
+        bankFlipInner.style.transition = "";
+        clearAllCopiedStates();
+      }
 
       function hydrateBankCard() {
         const digits = BANK_DATA.cardNumber.replace(/\D/g, "");
@@ -965,43 +1131,68 @@
         document.getElementById("citi-front-number").textContent = masked;
         document.getElementById("preview-citi-card").textContent = `Tarjeta •••• ${digits.slice(-4)}`;
         document.getElementById("citi-front-holder").textContent = BANK_DATA.holder.toUpperCase();
-        document.getElementById("citi-back-holder-top").textContent = BANK_DATA.holder;
+        document.getElementById("citi-holder-display").textContent = BANK_DATA.holder;
         document.getElementById("citi-clabe-display").textContent = BANK_DATA.clabe;
         document.getElementById("citi-card-display").textContent = BANK_DATA.cardNumber;
         document.getElementById("citi-account-display").textContent = BANK_DATA.account;
       }
 
       function syncBankCardHeight() {
-        bankFlipInner.style.height = "auto";
-        const frontH = Math.ceil(bankFrontCiti.scrollHeight) || 298;
-        const backH = Math.ceil(bankBackCiti.scrollHeight) || 298;
-        bankFlipInner.style.height = `${Math.max(frontH, backH, 298)}px`;
-      }
-
-      function setBankFlipped(next) {
-        isBankFlipped = next;
-        bankFlipInner.classList.toggle("is-flipped", isBankFlipped);
-        bankFlipBtnLabel.textContent = isBankFlipped
-          ? "Ver frente de la tarjeta"
-          : "Ver reverso y copiar CLABE";
+        if (bankFlipInner.classList.contains("flip-settled")) {
+          bankFlipInner.style.minHeight = "";
+          return;
+        }
+        bankFlipInner.style.minHeight = "0px";
+        const prevFrontHeight = bankFrontCiti.style.height;
+        const prevBackHeight = bankBackCiti.style.height;
+        bankFrontCiti.style.height = "auto";
+        bankBackCiti.style.height = "auto";
+        const frontH = Math.ceil(bankFrontCiti.offsetHeight) || 336;
+        const backH = Math.ceil(bankBackCiti.scrollHeight) || 336;
+        bankFrontCiti.style.height = prevFrontHeight;
+        bankBackCiti.style.height = prevBackHeight;
+        bankFlipInner.style.minHeight = `${Math.max(frontH, backH, 336)}px`;
       }
 
       function openBankModal() {
+        userInteracted = true;
+        clearTimeout(nudgeTimer);
+        clearBankTimers();
         cancelSmoothScroll();
-        setBankFlipped(false);
+        resetBankCardState();
+
         bankBackdrop.classList.remove("is-hidden");
         bankModalCard.classList.remove("is-hidden");
         document.body.style.overflow = "hidden";
+
         requestAnimationFrame(() => {
-          requestAnimationFrame(syncBankCardHeight);
+          requestAnimationFrame(() => {
+            syncBankCardHeight();
+
+            // Muestra brevemente el frente y gira automáticamente una sola vez a los datos
+            autoFlipTimer = setTimeout(() => {
+              bankFlipInner.classList.add("is-flipped");
+
+              // Al terminar el giro, se aplana a 2D para que copiar funcione bien y no se vuelva a voltear
+              settleTimer = setTimeout(() => {
+                bankFlipInner.classList.add("flip-settled");
+                bankFlipInner.style.minHeight = "";
+              }, 780);
+            }, 480);
+          });
         });
       }
 
       function closeBankModal(scrollTop = false) {
+        clearBankTimers();
         bankBackdrop.classList.add("is-hidden");
         bankModalCard.classList.add("is-hidden");
         document.body.style.overflow = "";
-        setTimeout(() => setBankFlipped(false), 260);
+
+        resetTimer = setTimeout(() => {
+          resetBankCardState();
+        }, 260);
+
         if (scrollTop) {
           smoothScrollTo(0, 560);
         }
@@ -1015,30 +1206,33 @@
         if (e.target === bankBackdrop) closeBankModal(false);
       });
 
-      bankFlipBtn.addEventListener("click", () => setBankFlipped(!isBankFlipped));
-      bankFlipInner.addEventListener("click", (e) => {
-        if (e.target.closest("button")) return;
-        setBankFlipped(!isBankFlipped);
-      });
-
-      document.getElementById("btn-copy-clabe").addEventListener("click", (e) => {
-        e.stopPropagation();
-        copyText(BANK_DATA.clabe.replace(/\s+/g, ""), "¡CLABE copiada!");
-      });
-      document.getElementById("btn-copy-card").addEventListener("click", (e) => {
-        e.stopPropagation();
-        copyText(BANK_DATA.cardNumber.replace(/\s+/g, ""), "¡Número de tarjeta copiado!");
-      });
-      document.getElementById("btn-copy-account").addEventListener("click", (e) => {
-        e.stopPropagation();
-        copyText(BANK_DATA.account.replace(/\s+/g, ""), "¡Número de cuenta copiado!");
-      });
-      document.getElementById("btn-copy-all").addEventListener("click", (e) => {
-        e.stopPropagation();
-        copyText(
-          `Banco: ${BANK_DATA.bank}\nTitular: ${BANK_DATA.holder}\nNo. Tarjeta: ${BANK_DATA.cardNumber}\nCLABE: ${BANK_DATA.clabe}\nCuenta: ${BANK_DATA.account}`,
-          "¡Todos los datos copiados!"
-        );
+      // Tocar cualquier parte del recuadro (Titular, CLABE, Tarjeta o Cuenta) copia el dato
+      document.querySelectorAll("[data-copy-field]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const field = btn.getAttribute("data-copy-field");
+          const val = (BANK_DATA[field] || "").trim();
+          if (!val) return;
+          const cleanVal = (field === "clabe" || field === "cardNumber" || field === "account")
+            ? val.replace(/\s+/g, "")
+            : val;
+          const labelMap = {
+            holder: "¡Titular copiado!",
+            clabe: "¡CLABE copiada!",
+            cardNumber: "¡Número de tarjeta copiado!",
+            account: "¡Número de cuenta copiado!",
+          };
+          copyText(
+            cleanVal,
+            () => {
+              flashCopiedState(btn);
+              showToast(labelMap[field] || "¡Dato copiado!");
+            },
+            () => {
+              showToast("Mantén presionado el dato para copiarlo");
+            }
+          );
+        });
       });
 
       // =================================================================
@@ -1048,6 +1242,8 @@
 
       document.querySelectorAll(".btn-save-vcf").forEach((btn) => {
         btn.addEventListener("click", () => {
+          userInteracted = true;
+          clearTimeout(nudgeTimer);
           if (isIOS) {
             const vCard = [
               "BEGIN:VCARD",
@@ -1092,6 +1288,9 @@
           document.body.classList.add("app-ready");
           syncHeight();
           syncBankCardHeight();
+
+          // Espera a que termine la animación de entrada y verifica si Transferencia quedó tapada
+          nudgeTimer = setTimeout(checkTransferVisibilityAndNudge, 1200);
         });
       }, 60);
 

@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Barra del Pacífico | Perfil Digital NFC & QR</title>
+  <meta name="description" content="Barra del Pacífico en Morelia, Michoacán. Consulta nuestro menú, ubicación, horarios, Instagram, WhatsApp y déjanos tu reseña en Google en un toque." />
+  <meta name="theme-color" content="#121A24" />
+
+  <!-- ===================================================================== -->
+  <!-- VISTA PREVIA GRANDE EN WHATSAPP / REDES (Imagen 1200x630px < 300KB)   -->
+  <!-- ===================================================================== -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Barra del Pacífico · Perfil Digital" />
+  <meta property="og:description" content="Menú digital, ubicación, horarios, contacto por WhatsApp, Instagram y reseñas en Google en un toque." />
+  <meta property="og:url" content="https://go-vex.github.io/barra-del-pacifico/" />
+  <meta property="og:image" content="https://go-vex.github.io/barra-del-pacifico/preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Barra del Pacífico · Perfil Digital" />
+  <meta name="twitter:description" content="Menú digital, ubicación, horarios, contacto por WhatsApp, Instagram y reseñas en Google en un toque." />
+  <meta name="twitter:image" content="https://go-vex.github.io/barra-del-pacifico/preview.jpg" />
+
+  <!-- Google Fonts: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            outerBg: '#F8F9FA',
+            canvas: '#F8F9FA',
+            obsidian: '#111827',
+            midnight: '#0F172A',
+            slateDark: '#1E293B',
+            muted: '#6B7280',
+            inkSoft: '#4B5563',
+            cardBorder: '#E5E7EB',
+            brandPrimary: '#9E741E',
+            brandHover: '#825F18',
+            brandLight: '#FAF3E4',
+            iconTint: '#FAF3E4',
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          letterSpacing: {
+            editorial: '-0.025em',
+          },
+          boxShadow: {
+            card: '0 12px 32px -8px rgba(17, 24, 39, 0.08), 0 2px 6px -1px rgba(17, 24, 39, 0.04)',
+            cardHover: '0 16px 38px -8px rgba(17, 24, 39, 0.12), 0 4px 10px -2px rgba(17, 24, 39, 0.05)',
+            pill: '0 8px 22px -6px rgba(15, 23, 42, 0.38)',
+            brandGlow: '0 10px 22px -5px rgba(21, 128, 61, 0.35)',
+            igGlow: '0 10px 22px -5px rgba(166, 124, 36, 0.35)',
+            sheet: '0 -16px 48px -12px rgba(17, 24, 39, 0.24)',
+          },
+          keyframes: {
+            sheenSweep: {
+              '0%': { transform: 'translateX(-160%) skewX(-22deg)' },
+              '38%, 100%': { transform: 'translateX(360%) skewX(-22deg)' },
+            },
+          },
+          animation: {
+            sheen: 'sheenSweep 4.2s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    #app-shell {
+      opacity: 0;
+      transform: scale(0.985);
+      filter: blur(6px);
+      transition:
+        opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .app-ready #app-shell {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .app-ready .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ===================================================================== */
+    /* VISOR DE MENÚ NATIVO DE ALTA GAMA                                     */
+    /* ===================================================================== */
+    #menu-viewer-modal {
+      background: #06080C;
+      overscroll-behavior: contain;
+      opacity: 0;
+      transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #menu-viewer-modal.is-open {
+      opacity: 1;
+    }
+
+    /* Fondo ambiental dinámico (Ambient Glow) */
+    #menu-ambient-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      background: #06080C;
+    }
+    .menu-ambient-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.24) translateZ(0);
+      filter: blur(55px) saturate(1.25);
+      -webkit-filter: blur(55px) saturate(1.25);
+      opacity: 0;
+      visibility: hidden;
+      will-change: opacity;
+      transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .menu-ambient-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(6, 8, 12, 0.14) 0%, rgba(6, 8, 12, 0.62) 100%),
+        linear-gradient(180deg, rgba(6, 8, 12, 0.68) 0%, rgba(6, 8, 12, 0.36) 38%, rgba(6, 8, 12, 0.42) 70%, rgba(6, 8, 12, 0.78) 100%);
+    }
+
+    /* Animación elástica (spring) al abrir y cerrar el escenario */
+    #menu-viewer-stage {
+      transform: scale(0.92) translateY(22px);
+      opacity: 0;
+      transition:
+        transform 0.32s cubic-bezier(0.32, 0.72, 0, 1),
+        opacity 0.24s ease-out;
+      will-change: transform, opacity;
+    }
+    #menu-viewer-modal.is-open #menu-viewer-stage {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+      transition:
+        transform 0.5s cubic-bezier(0.22, 1.24, 0.36, 1),
+        opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Controles cristal (Glassmorphism) */
+    .menu-glass-ctrl {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.65);
+    }
+    .menu-glass-ctrl:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .menu-counter-pill {
+      background: rgba(200, 160, 69, 0.18);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border: 1px solid rgba(200, 160, 69, 0.45);
+      color: #F6E2A4;
+      box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Ocultamiento suave de UI al hacer un solo toque (Tap to hide UI) */
+    .menu-ui-chrome {
+      transition:
+        opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    #menu-viewer-modal.ui-hidden .menu-ui-top {
+      opacity: 0 !important;
+      transform: translateY(-10px);
+      pointer-events: none !important;
+    }
+    #menu-viewer-modal.ui-hidden .menu-ui-bottom {
+      opacity: 0 !important;
+      transform: translateY(12px);
+      pointer-events: none !important;
+    }
+    #menu-viewer-modal.ui-hidden .menu-ui-side,
+    #menu-viewer-modal.is-zoomed .menu-ui-side {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+    #menu-viewer-modal.ui-hidden .menu-ui-top *,
+    #menu-viewer-modal.ui-hidden .menu-ui-bottom * {
+      pointer-events: none !important;
+    }
+
+    /* Carrusel con profundidad cinematográfica y parallax */
+    #menu-carousel {
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x pinch-zoom;
+      perspective: 1400px;
+      -webkit-perspective: 1400px;
+    }
+    .menu-slide {
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+      perspective: 1400px;
+      -webkit-perspective: 1400px;
+    }
+    .menu-slide-card {
+      transform-origin: center center;
+      will-change: transform, filter, opacity;
+      position: relative;
+    }
+    .menu-slide-spring {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+    }
+    @keyframes cardSpringSettle {
+      0% { transform: scale(0.985); }
+      42% { transform: scale(1.012); }
+      74% { transform: scale(0.997); }
+      100% { transform: scale(1); }
+    }
+    .menu-slide-spring.spring-settle {
+      animation: cardSpringSettle 0.44s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+    /* Tarjeta física del menú con borde fino interior y sombra profunda */
+    .menu-zoom-img {
+      transform-origin: center center;
+      will-change: transform;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: pan-x pinch-zoom;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 34px 85px -18px rgba(0, 0, 0, 0.88),
+        0 14px 32px -10px rgba(0, 0, 0, 0.68),
+        0 0 0 0.5px rgba(255, 255, 255, 0.06);
+    }
+
+    /* Pulso del contador al cambiar página */
+    @keyframes counterPop {
+      0% { transform: scale(1); }
+      42% { transform: scale(1.09); }
+      100% { transform: scale(1); }
+    }
+    .counter-pop {
+      animation: counterPop 0.28s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+    /* Tira ultra delgada de miniaturas */
+    .menu-thumb {
+      opacity: 0.38;
+      transform: scale(0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition:
+        opacity 0.26s ease,
+        transform 0.3s cubic-bezier(0.22, 1.28, 0.36, 1),
+        border-color 0.26s ease,
+        box-shadow 0.26s ease;
+    }
+    .menu-thumb:hover {
+      opacity: 0.78;
+    }
+    .menu-thumb.is-active {
+      opacity: 1;
+      transform: scale(1.08);
+      border-color: #C8A045;
+      box-shadow: 0 0 0 1px rgba(200, 160, 69, 0.5), 0 6px 14px -4px rgba(0, 0, 0, 0.72);
+    }
+
+    /* Toast discreto de "Enlace copiado" */
+    #menu-share-toast {
+      opacity: 0;
+      transform: translate(-50%, -8px) scale(0.96);
+      pointer-events: none;
+      transition:
+        opacity 0.26s ease,
+        transform 0.32s cubic-bezier(0.22, 1.28, 0.36, 1);
+    }
+    #menu-share-toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+  </style>
+</head>
+<body class="bg-[#F8F9FA] sm:py-8 min-h-screen flex justify-center items-start font-sans text-[#111827] antialiased tracking-editorial selection:bg-[#9E741E] selection:text-white overflow-x-hidden">
+
+  <!-- CONTENEDOR MÓVIL PRINCIPAL -->
+  <div id="app-shell" class="relative w-full max-w-[430px] min-h-screen sm:min-h-[840px] bg-[#F8F9FA] sm:border sm:border-[#E5E7EB] sm:rounded-[40px] sm:shadow-[0_28px_80px_-16px_rgba(17,24,39,0.20)] overflow-x-hidden flex flex-col justify-between">
+
+    <!-- Cabecera Superior Azul Medianoche Abisal -->
+    <div
+      id="hero-banner"
+      class="absolute top-0 inset-x-0 h-[195px] pointer-events-none overflow-hidden"
+      style="background: linear-gradient(155deg, #121A24 0%, #070A0E 100%);"
+    >
+      <div
+        id="hero-glow"
+        class="absolute -top-16 left-1/2 -translate-x-1/2 w-[360px] h-[230px] rounded-full"
+        style="background: radial-gradient(circle, rgba(200, 160, 69, 0.22) 0%, rgba(7, 10, 14, 0) 72%);"
+      ></div>
+    </div>
+
+    <!-- PANTALLA PRINCIPAL -->
+    <main class="relative z-10 px-5 pt-24 pb-6 flex-1 flex flex-col">
+
+      <!-- 1. TARJETA HERO CON LOGO CENTRADO Y BOTÓN DE RESEÑA -->
+      <section class="reveal-item relative bg-[#FFFFFF] border border-[#E5E7EB] rounded-[26px] shadow-card px-5 pt-14 pb-5 text-center" style="transition-delay: 120ms;">
+
+        <!-- Contenedor Circular del Logo (88px x 88px centrado mitad en banner y mitad en tarjeta, fondo #070707 con borde dorado #C8A045) -->
+        <div
+          id="logo-wrapper"
+          class="absolute -top-11 left-1/2 -translate-x-1/2 w-[88px] h-[88px] rounded-full bg-[#070707] ring-[3px] ring-[#C8A045] shadow-md flex items-center justify-center overflow-hidden"
+        >
+          <img
+            id="biz-logo"
+            src="barra.webp"
+            alt="Logo Barra del Pacífico"
+            class="w-[78%] h-[78%] object-contain block"
+          />
+        </div>
+
+        <h1 id="biz-name" class="text-[22px] font-bold text-[#111827] leading-tight tracking-editorial">
+          Barra del Pacífico
+        </h1>
+        <p id="biz-tagline" class="text-[13px] font-normal text-[#6B7280] mt-1">
+          Morelia, Michoacán
+        </p>
+
+        <!-- Botón Principal Único -> Abre directo Google Maps Reseñas -->
+        <div class="mt-5">
+          <a
+            id="link-reviews"
+            href="https://www.google.com/maps/place//@19.6595925,-101.1578628,17z/data=!3m1!4b1!4m3!3m2!1s0x842d1300263a25a9:0x686d8b9e79936ae7!12e1?entry=ttu"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group relative overflow-hidden w-full min-h-[46px] px-4 py-2.5 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-[#FFFFFF] text-[13.5px] font-semibold shadow-pill flex items-center justify-center gap-2.5 active:scale-[0.97] transition-all duration-150"
+          >
+            <span class="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-sheen"></span>
+            <svg class="w-4 h-4 text-[#FFFFFF] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.345-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z"/>
+            </svg>
+            <span>Déjanos una reseña</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. FILA DE BOTONES EN FORMA DE PASTILLA (50/50: WHATSAPP E INSTAGRAM) -->
+      <section aria-label="Redes y contacto directo" class="reveal-item mt-5" style="transition-delay: 240ms;">
+        <div id="social-grid" class="grid grid-cols-2 gap-3">
+
+          <!-- WhatsApp -->
+          <a
+            id="link-whatsapp"
+            href="https://wa.me/523511252087"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full h-[48px] px-4 py-3 rounded-full bg-[#15803D] hover:bg-[#166534] text-white text-[13.5px] font-semibold shadow-brandGlow ring-2 ring-[#15803D]/15 flex items-center justify-center gap-2.5 active:scale-[0.96] transition-all duration-150"
+          >
+            <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.031 2C6.512 2 2.022 6.489 2.022 12.008c0 1.763.46 3.485 1.335 5.002L2 22l5.118-1.341a9.967 9.967 0 004.913 1.292h.004c5.518 0 10.008-4.489 10.008-10.008C22.043 6.489 17.55 2 12.031 2zm5.828 14.132c-.246.693-1.425 1.326-1.976 1.409-.506.076-1.163.108-1.878-.119-.435-.138-.993-.323-1.709-.632-3.008-1.298-4.972-4.337-5.122-4.537-.15-.2-1.224-1.629-1.224-3.108 0-1.479.774-2.206 1.049-2.506.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.515.25.6.85 2.077.925 2.227.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.778 1.284 1.671 2.08 1.148 1.024 2.116 1.341 2.416 1.491.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.418z"/>
+            </svg>
+            <span id="wa-label">WhatsApp</span>
+          </a>
+
+          <!-- Instagram (Dorado antiguo #A67C24 / hover #8C681E) -->
+          <a
+            id="link-instagram"
+            href="https://www.instagram.com/barradelpacifico/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full h-[48px] px-4 py-3 rounded-full bg-[#A67C24] hover:bg-[#8C681E] text-white text-[13.5px] font-semibold shadow-igGlow ring-2 ring-[#A67C24]/15 flex items-center justify-center gap-2.5 active:scale-[0.96] transition-all duration-150"
+          >
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>Instagram</span>
+          </a>
+
+          <!-- Facebook (Oculto automáticamente porque no se proporcionó enlace) -->
+          <a
+            id="link-facebook"
+            href=""
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden w-full h-[48px] px-4 py-3 rounded-full bg-[#1E3A5F] hover:bg-[#162C49] text-white text-[13.5px] font-semibold shadow-card flex items-center justify-center gap-2.5 active:scale-[0.96] transition-all duration-150"
+          >
+            <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.05.29-1.73 1.76-1.73z"/>
+            </svg>
+            <span>Facebook</span>
+          </a>
+
+          <!-- TikTok (Oculto automáticamente porque no se proporcionó enlace) -->
+          <a
+            id="link-tiktok"
+            href=""
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden w-full h-[48px] px-4 py-3 rounded-full bg-[#18181B] hover:bg-[#27272A] text-white text-[13.5px] font-semibold shadow-pill flex items-center justify-center gap-2.5 active:scale-[0.96] transition-all duration-150"
+          >
+            <svg class="w-[19px] h-[19px] fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+            <span>TikTok</span>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- 3. CUADRÍCULA BENTO (VER MENÚ A ANCHO COMPLETO ARRIBA + UBICACIÓN Y HORARIOS ABAJO) -->
+      <section aria-label="Accesos principales" class="reveal-item mt-5 grid grid-cols-2 gap-3.5" style="transition-delay: 360ms;">
+
+        <!-- Tarjeta 1 (Ancho completo): Ver menú -> Visor modal pantalla completa con carrusel 6 páginas -->
+        <button
+          id="card-menu"
+          type="button"
+          class="col-span-2 group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[130px]"
+        >
+          <div class="w-full flex items-center justify-between">
+            <div class="w-[38px] h-[38px] rounded-full bg-[#FAF3E4] text-[#9E741E] flex items-center justify-center">
+              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+            </div>
+            <svg class="w-4 h-4 text-[#6B7280] group-hover:text-[#9E741E] group-hover:translate-x-0.5 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+          <div class="mt-4">
+            <h2 class="text-[15px] font-semibold text-[#111827] leading-snug">Ver menú</h2>
+            <p class="text-xs text-[#6B7280] mt-0.5">Desliza para ver las 6 páginas</p>
+          </div>
+        </button>
+
+        <!-- Tarjeta 2: Ubicación -> Enlace real directo a Google Maps -->
+        <a
+          id="link-maps"
+          href="https://maps.app.goo.gl/3vBMhX2YBqYTj4SU6"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[130px]"
+        >
+          <div class="w-[38px] h-[38px] rounded-full bg-[#FAF3E4] text-[#9E741E] flex items-center justify-center">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </div>
+          <div class="mt-4">
+            <h2 class="text-[15px] font-semibold text-[#111827] leading-snug">Ubicación</h2>
+            <p class="text-xs text-[#6B7280] mt-0.5">Cómo llegar</p>
+          </div>
+        </a>
+
+        <!-- Tarjeta 3: Horarios -> Abre exclusivamente el panel de Horarios -->
+        <button
+          id="card-hours"
+          type="button"
+          data-open-sheet="sheet-horarios"
+          class="group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[130px]"
+        >
+          <div class="w-[38px] h-[38px] rounded-full bg-[#FAF3E4] text-[#9E741E] flex items-center justify-center">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </div>
+          <div class="mt-4">
+            <h2 class="text-[15px] font-semibold text-[#111827] leading-snug">Horarios</h2>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span id="hours-dot" class="w-1.5 h-1.5 rounded-full bg-[#10B981] shrink-0"></span>
+              <p id="hours-subtitle" class="text-xs text-[#6B7280]">Abierto hoy</p>
+            </div>
+          </div>
+        </button>
+
+      </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="reveal-item relative z-10 py-5 text-center" style="transition-delay: 480ms;">
+      <p id="footer-text" class="text-[11px] font-medium text-[#6B7280]/85 tracking-wide">
+        Barra del Pacífico · Morelia, Michoacán
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- BACKDROP PARA BOTTOM SHEETS -->
+  <div
+    id="sheet-backdrop"
+    class="hidden fixed inset-0 z-40 bg-[#111827]/45 backdrop-blur-[3px] opacity-0 pointer-events-none transition-opacity duration-300"
+  ></div>
+
+  <!-- BOTTOM SHEET: HORARIOS -->
+  <div
+    id="sheet-horarios"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="title-horarios"
+    class="bottom-sheet hidden fixed inset-x-0 bottom-0 z-50 mx-auto max-w-[430px] bg-white rounded-t-[28px] shadow-sheet px-5 pt-3 pb-8 translate-y-full transition-transform duration-300 ease-out"
+  >
+    <div class="w-10 h-1 rounded-full bg-stone-200 mx-auto mb-4"></div>
+    <div class="flex items-center justify-between pb-3.5">
+      <div>
+        <h3 id="title-horarios" class="text-base font-bold text-[#111827]">Horarios de Atención</h3>
+        <p id="hours-sheet-status" class="text-xs text-[#6B7280]">Morelia, Michoacán</p>
+      </div>
+      <button type="button" class="close-sheet-btn w-8 h-8 rounded-full bg-[#F8F9FA] hover:bg-stone-200/70 text-[#111827] flex items-center justify-center text-xs font-bold transition-colors" aria-label="Cerrar">
+        ✕
+      </button>
+    </div>
+
+    <ul id="schedule-list-container" class="mt-2 space-y-2"></ul>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VISOR MODAL DE MENÚ · ESTÉTICA DE APP NATIVA DE LUJO                  -->
+  <!-- ===================================================================== -->
+  <div
+    id="menu-viewer-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menú Barra del Pacífico"
+    class="hidden fixed inset-0 z-[60] text-white"
+  >
+    <!-- 1. Capa de fondo ambiental dinámico (blur 55px, opacidad 0.35, crossfade) -->
+    <div id="menu-ambient-bg" aria-hidden="true">
+      <div id="menu-ambient-layers" class="absolute inset-0"></div>
+      <div class="menu-ambient-overlay"></div>
+    </div>
+
+    <!-- Escenario principal con animación elástica (spring) al abrir y cerrar -->
+    <div id="menu-viewer-stage" class="relative z-10 w-full h-full flex flex-col">
+
+      <!-- 2. Barra superior flotante minimalista (nombre, contador dorado/cristal, compartir y cerrar) -->
+      <div
+        id="menu-top-bar"
+        class="menu-ui-chrome menu-ui-top pointer-events-none absolute top-0 inset-x-0 z-30 grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3.5 sm:px-5 pb-5 pt-[max(0.75rem,env(safe-area-inset-top))]"
+        style="background: linear-gradient(to bottom, rgba(6,8,12,0.72) 0%, rgba(6,8,12,0) 100%);"
+      >
+        <!-- Nombre pequeño -->
+        <div class="flex items-center min-w-0">
+          <span class="text-[12px] sm:text-[13px] font-semibold tracking-tight text-white/90 truncate drop-shadow-sm">
+            Barra del Pacífico
+          </span>
+        </div>
+
+        <!-- Contador en pastilla dorada / cristal -->
+        <div class="flex justify-center">
+          <span
+            id="menu-page-counter"
+            class="menu-counter-pill font-mono text-[11.5px] font-semibold tracking-wider px-3 py-1 rounded-full whitespace-nowrap"
+          >
+            1 / 6
+          </span>
+        </div>
+
+        <!-- Reset zoom (solo visible con zoom) + Compartir + Cerrar -->
+        <div class="flex items-center justify-end gap-1.5">
+          <button
+            id="menu-reset-zoom"
+            type="button"
+            aria-label="Restablecer zoom"
+            class="pointer-events-auto hidden menu-glass-ctrl text-[11px] font-semibold h-8 px-2.5 rounded-full text-white/95 active:scale-90 transition-all"
+          >
+            1×
+          </button>
+
+          <button
+            id="menu-share-btn"
+            type="button"
+            aria-label="Compartir menú"
+            class="pointer-events-auto menu-glass-ctrl w-8 h-8 sm:w-9 sm:h-9 rounded-full text-white/95 flex items-center justify-center active:scale-90 transition-all"
+          >
+            <svg class="w-[15px] h-[15px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"></path>
+              <polyline points="16 6 12 2 8 6"></polyline>
+              <line x1="12" y1="2" x2="12" y2="15"></line>
+            </svg>
+          </button>
+
+          <button
+            id="menu-close-btn"
+            type="button"
+            aria-label="Cerrar menú"
+            class="pointer-events-auto menu-glass-ctrl w-8 h-8 sm:w-9 sm:h-9 rounded-full text-white flex items-center justify-center text-[13px] font-semibold active:scale-90 transition-all"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Toast discreto "Enlace copiado" -->
+      <div
+        id="menu-share-toast"
+        role="status"
+        aria-live="polite"
+        class="fixed left-1/2 top-[max(3.75rem,calc(env(safe-area-inset-top)+3.25rem))] z-40 px-3.5 py-1.5 rounded-full bg-[#0F141C]/88 border border-[#C8A045]/40 backdrop-blur-md text-[12px] font-medium text-[#F6E2A4] shadow-xl whitespace-nowrap"
+      >
+        Enlace copiado
+      </div>
+
+      <!-- Botones flotantes laterales (< >) semitransparentes -->
+      <button
+        id="menu-prev-btn"
+        type="button"
+        aria-label="Página anterior"
+        class="menu-ui-chrome menu-ui-side menu-glass-ctrl absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 z-25 w-9 h-9 sm:w-11 sm:h-11 rounded-full text-white flex items-center justify-center active:scale-90 transition-all duration-200 disabled:opacity-20 disabled:pointer-events-none"
+      >
+        <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <button
+        id="menu-next-btn"
+        type="button"
+        aria-label="Página siguiente"
+        class="menu-ui-chrome menu-ui-side menu-glass-ctrl absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 z-25 w-9 h-9 sm:w-11 sm:h-11 rounded-full text-white flex items-center justify-center active:scale-90 transition-all duration-200 disabled:opacity-20 disabled:pointer-events-none"
+      >
+        <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+
+      <!-- Carrusel horizontal deslizable con máximo espacio real de pantalla -->
+      <div
+        id="menu-carousel"
+        class="flex-1 w-full overflow-x-auto overflow-y-hidden flex no-scrollbar pt-[max(3.4rem,calc(env(safe-area-inset-top)+2.95rem))] pb-[max(4.6rem,calc(env(safe-area-inset-bottom)+4.2rem))]"
+      ></div>
+
+      <!-- 3. Dock inferior ultra delgado con miniaturas + línea dorada al borde inferior -->
+      <div
+        id="menu-bottom-dock"
+        class="menu-ui-chrome menu-ui-bottom pointer-events-none absolute bottom-0 inset-x-0 z-30 flex flex-col items-center pt-5 pb-[max(0.65rem,env(safe-area-inset-bottom))]"
+        style="background: linear-gradient(to top, rgba(6,8,12,0.82) 0%, rgba(6,8,12,0.42) 55%, rgba(6,8,12,0) 100%);"
+      >
+        <div
+          id="menu-thumbs-strip"
+          class="pointer-events-auto flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-2xl bg-black/35 backdrop-blur-xl border border-white/12 shadow-2xl max-w-[calc(100%-1.5rem)] overflow-x-auto no-scrollbar"
+        ></div>
+
+        <!-- Línea de progreso dorada pegada al borde inferior -->
+        <div class="w-full h-[2.5px] bg-white/12 absolute bottom-0 inset-x-0 overflow-hidden">
+          <div
+            id="menu-progress-fill"
+            class="h-full"
+            style="width: 16.6667%; background: linear-gradient(90deg, #A67C24 0%, #C8A045 65%, #E7C978 100%); box-shadow: 0 0 10px rgba(200, 160, 69, 0.65); transition: width 0.14s ease-out;"
+          ></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONFIGURACIÓN ÚNICA DEL CLIENTE                                       -->
+  <!-- ===================================================================== -->
+  <script>
+    const BUSINESS_CONFIG = {
+      businessName: "Barra del Pacífico",
+      tagline: "Morelia, Michoacán",
+      footerText: "Barra del Pacífico · Morelia, Michoacán",
+
+      /* LOGO: Caso B (contain) sobre #070707 con borde dorado #C8A045 */
+      logoFile: "barra.webp",
+      logoCircleBg: "#070707",
+      logoFullBleed: false,
+
+      /* COLORES DEL BANNER SUPERIOR */
+      heroGradient: "linear-gradient(155deg, #121A24 0%, #070A0E 100%)",
+      heroGlow: "radial-gradient(circle, rgba(200, 160, 69, 0.22) 0%, rgba(7, 10, 14, 0) 72%)",
+
+      /* PÁGINAS DEL MENÚ (Conservan el diseño exacto del PDF original) */
+      menuPages: [
+        "menu-1.webp",
+        "menu-2.webp",
+        "menu-3.webp",
+        "menu-4.webp",
+        "menu-5.webp",
+        "menu-6.webp"
+      ],
+
+      /* ENLACES REALES DEL CLIENTE */
+      links: {
+        googleReviews: "https://www.google.com/maps/place//@19.6595925,-101.1578628,17z/data=!3m1!4b1!4m3!3m2!1s0x842d1300263a25a9:0x686d8b9e79936ae7!12e1?entry=ttu",
+        googleMaps: "https://maps.app.goo.gl/3vBMhX2YBqYTj4SU6",
+        whatsappPhone: "523511252087",
+        whatsappLabel: "WhatsApp",
+        whatsappDefaultMsg: "",
+        instagram: "https://www.instagram.com/barradelpacifico/",
+        facebook: "",
+        tiktok: ""
+      },
+
+      /* HORARIOS EN VIVO (ESPAÑOL) */
+      schedule: [
+        { dayIndex: 1, day: "Lunes", open: "12:00", close: "17:30", closed: false },
+        { dayIndex: 2, day: "Martes", open: "12:00", close: "17:30", closed: true },
+        { dayIndex: 3, day: "Miércoles", open: "11:00", close: "17:00", closed: false },
+        { dayIndex: 4, day: "Jueves", open: "12:00", close: "17:30", closed: false },
+        { dayIndex: 5, day: "Viernes", open: "10:00", close: "18:00", closed: false },
+        { dayIndex: 6, day: "Sábado", open: "10:00", close: "18:00", closed: false },
+        { dayIndex: 0, day: "Domingo", open: "10:00", close: "18:00", closed: false }
+      ]
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Entrada suave
+      const reveal = () => {
+        setTimeout(() => {
+          requestAnimationFrame(() => document.body.classList.add("app-ready"));
+        }, 60);
+      };
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(reveal);
+      } else {
+        reveal();
+      }
+
+      // 2. Aplicar textos, colores y logo
+      document.title = `${BUSINESS_CONFIG.businessName} | Perfil Digital NFC & QR`;
+      document.getElementById("biz-name").textContent = BUSINESS_CONFIG.businessName;
+      document.getElementById("biz-tagline").textContent = BUSINESS_CONFIG.tagline;
+      document.getElementById("footer-text").textContent = BUSINESS_CONFIG.footerText;
+
+      document.getElementById("hero-banner").style.background = BUSINESS_CONFIG.heroGradient;
+      document.getElementById("hero-glow").style.background = BUSINESS_CONFIG.heroGlow;
+
+      const logoWrapper = document.getElementById("logo-wrapper");
+      const logoImg = document.getElementById("biz-logo");
+      logoWrapper.style.backgroundColor = BUSINESS_CONFIG.logoCircleBg;
+      logoImg.src = BUSINESS_CONFIG.logoFile;
+      logoImg.alt = `Logo ${BUSINESS_CONFIG.businessName}`;
+      if (BUSINESS_CONFIG.logoFullBleed) {
+        logoWrapper.classList.add("p-0");
+        logoImg.className = "w-full h-full object-cover rounded-full block";
+      } else {
+        logoWrapper.classList.remove("p-0");
+        logoImg.className = "w-[78%] h-[78%] object-contain block";
+      }
+
+      // 3. Inyectar enlaces reales (WhatsApp directo sin mensaje predeterminado)
+      const waBaseUrl = BUSINESS_CONFIG.links.whatsappDefaultMsg
+        ? `https://wa.me/${BUSINESS_CONFIG.links.whatsappPhone}?text=${encodeURIComponent(BUSINESS_CONFIG.links.whatsappDefaultMsg)}`
+        : `https://wa.me/${BUSINESS_CONFIG.links.whatsappPhone}`;
+
+      document.getElementById("link-reviews").href = BUSINESS_CONFIG.links.googleReviews;
+      document.getElementById("link-maps").href = BUSINESS_CONFIG.links.googleMaps;
+      document.getElementById("link-whatsapp").href = waBaseUrl;
+      document.getElementById("wa-label").textContent = BUSINESS_CONFIG.links.whatsappLabel;
+
+      // Ocultar redes vacías y ajustar cuadrícula 50/50 simétrica en pastillas
+      const igLink = document.getElementById("link-instagram");
+      const fbLink = document.getElementById("link-facebook");
+      const ttLink = document.getElementById("link-tiktok");
+      const socialGrid = document.getElementById("social-grid");
+      let visibleSocials = 1;
+
+      if (BUSINESS_CONFIG.links.instagram) {
+        igLink.href = BUSINESS_CONFIG.links.instagram;
+        igLink.classList.remove("hidden");
+        visibleSocials++;
+      } else {
+        igLink.classList.add("hidden");
+      }
+
+      if (BUSINESS_CONFIG.links.facebook) {
+        fbLink.href = BUSINESS_CONFIG.links.facebook;
+        fbLink.classList.remove("hidden");
+        visibleSocials++;
+      } else {
+        fbLink.classList.add("hidden");
+      }
+
+      if (BUSINESS_CONFIG.links.tiktok) {
+        ttLink.href = BUSINESS_CONFIG.links.tiktok;
+        ttLink.classList.remove("hidden");
+        visibleSocials++;
+      } else {
+        ttLink.classList.add("hidden");
+      }
+
+      socialGrid.style.gridTemplateColumns = `repeat(${Math.min(visibleSocials, 2)}, minmax(0, 1fr))`;
+
+      // 4. Control de Bottom Sheet (Horarios)
+      const backdrop = document.getElementById("sheet-backdrop");
+      const sheets = document.querySelectorAll(".bottom-sheet");
+      let closeTimer = null;
+
+      function openSheet(sheetId) {
+        const target = document.getElementById(sheetId);
+        if (!target) return;
+        clearTimeout(closeTimer);
+
+        sheets.forEach((s) => {
+          if (s !== target) {
+            s.classList.add("translate-y-full", "hidden");
+          }
+        });
+
+        backdrop.classList.remove("hidden");
+        target.classList.remove("hidden");
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            backdrop.classList.remove("opacity-0", "pointer-events-none");
+            target.classList.remove("translate-y-full");
+          });
+        });
+      }
+
+      function closeAllSheets() {
+        backdrop.classList.add("opacity-0", "pointer-events-none");
+        sheets.forEach((s) => s.classList.add("translate-y-full"));
+        clearTimeout(closeTimer);
+        closeTimer = setTimeout(() => {
+          backdrop.classList.add("hidden");
+          sheets.forEach((s) => s.classList.add("hidden"));
+        }, 300);
+      }
+
+      document.querySelectorAll("[data-open-sheet]").forEach((btn) => {
+        btn.addEventListener("click", () => openSheet(btn.getAttribute("data-open-sheet")));
+      });
+      document.querySelectorAll(".close-sheet-btn").forEach((btn) => btn.addEventListener("click", closeAllSheets));
+      backdrop.addEventListener("click", closeAllSheets);
+
+      // 5. VISOR MODAL DE MENÚ · AMBIENT GLOW + PARALLAX + SPRING + TAP-TO-HIDE + SHARE
+      const menuBtn = document.getElementById("card-menu");
+      const menuModal = document.getElementById("menu-viewer-modal");
+      const menuAmbientLayers = document.getElementById("menu-ambient-layers");
+      const menuCarousel = document.getElementById("menu-carousel");
+      const menuCounter = document.getElementById("menu-page-counter");
+      const menuCloseBtn = document.getElementById("menu-close-btn");
+      const menuShareBtn = document.getElementById("menu-share-btn");
+      const menuShareToast = document.getElementById("menu-share-toast");
+      const menuResetZoomBtn = document.getElementById("menu-reset-zoom");
+      const menuPrevBtn = document.getElementById("menu-prev-btn");
+      const menuNextBtn = document.getElementById("menu-next-btn");
+      const menuThumbsStrip = document.getElementById("menu-thumbs-strip");
+      const menuProgressFill = document.getElementById("menu-progress-fill");
+
+      const totalPages = BUSINESS_CONFIG.menuPages.length;
+      const ambientImgs = [];
+      const slideCards = [];
+      const slideSprings = [];
+      const slideStates = [];
+      let currentPageIndex = 0;
+      let lastSettledPage = 0;
+      let isCarouselTouching = false;
+      let menuCloseTimer = null;
+      let scrollRafId = null;
+      let scrollEndTimer = null;
+      let toastTimer = null;
+      let singleTapTimer = null;
+      let lastTouchEndTime = 0;
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function getTouchDistance(t1, t2) {
+        return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+      }
+
+      function applyImgTransform(img, state, animate) {
+        img.style.transition = animate ? "transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
+        img.style.transform = `translate3d(${state.x}px, ${state.y}px, 0) scale(${state.scale})`;
+      }
+
+      function clampTranslate(state, slide, img) {
+        const baseW = img.offsetWidth || slide.clientWidth;
+        const baseH = img.offsetHeight || slide.clientHeight;
+        const maxX = Math.max(0, (baseW * state.scale - slide.clientWidth) / 2);
+        const maxY = Math.max(0, (baseH * state.scale - slide.clientHeight) / 2);
+        state.x = clamp(state.x, -maxX, maxX);
+        state.y = clamp(state.y, -maxY, maxY);
+      }
+
+      function syncZoomLockUI(index) {
+        const st = slideStates[index];
+        const zoomed = Boolean(st && st.scale > 1.05);
+        menuCarousel.style.overflowX = zoomed ? "hidden" : "auto";
+        menuResetZoomBtn.classList.toggle("hidden", !zoomed);
+        menuModal.classList.toggle("is-zoomed", zoomed);
+      }
+
+      function resetSlideZoom(index, animate = true) {
+        const st = slideStates[index];
+        if (!st) return;
+        st.scale = 1;
+        st.x = 0;
+        st.y = 0;
+        applyImgTransform(st.img, st, animate);
+        if (index === currentPageIndex) {
+          syncZoomLockUI(index);
+        }
+      }
+
+      function setUIVisible(visible) {
+        menuModal.classList.toggle("ui-hidden", !visible);
+      }
+
+      function toggleUI() {
+        menuModal.classList.toggle("ui-hidden");
+      }
+
+      function showToast(message) {
+        menuShareToast.textContent = message;
+        menuShareToast.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          menuShareToast.classList.remove("is-visible");
+        }, 2100);
+      }
+
+      function copyShareUrl(url) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url)
+            .then(() => showToast("Enlace copiado"))
+            .catch(() => fallbackCopyUrl(url));
+        } else {
+          fallbackCopyUrl(url);
+        }
+      }
+
+      function fallbackCopyUrl(url) {
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Enlace copiado");
+        } catch (err) {
+          showToast("No se pudo copiar");
+        }
+        document.body.removeChild(ta);
+      }
+
+      async function shareMenu() {
+        const shareUrl = `${window.location.origin}${window.location.pathname}#menu`;
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: "Menú · Barra del Pacífico",
+              text: "Consulta el menú digital de Barra del Pacífico",
+              url: shareUrl,
+            });
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+        copyShareUrl(shareUrl);
+      }
+
+      function pulseCounter() {
+        menuCounter.classList.remove("counter-pop");
+        void menuCounter.offsetWidth;
+        menuCounter.classList.add("counter-pop");
+      }
+
+      function triggerSpringSettle(index) {
+        const el = slideSprings[index];
+        if (!el) return;
+        const st = slideStates[index];
+        if (st && st.scale > 1.05) return;
+        el.classList.remove("spring-settle");
+        void el.offsetWidth;
+        el.classList.add("spring-settle");
+      }
+
+      function syncPageControls(index, animateCounter = false) {
+        menuCounter.textContent = `${index + 1} / ${totalPages}`;
+        if (animateCounter) pulseCounter();
+
+        menuPrevBtn.disabled = index <= 0;
+        menuNextBtn.disabled = index >= totalPages - 1;
+
+        menuThumbsStrip.querySelectorAll(".menu-thumb").forEach((thumb, i) => {
+          const isActive = i === index;
+          thumb.classList.toggle("is-active", isActive);
+          if (isActive) {
+            thumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          }
+        });
+      }
+
+      // Profundidad cinematográfica, brightness, parallax y crossfade ambiental
+      function updateDepthAndProgress() {
+        const width = menuCarousel.clientWidth;
+        if (!width) return;
+
+        const rawPage = clamp(menuCarousel.scrollLeft / width, 0, totalPages - 1);
+        const progressPct = ((rawPage + 1) / totalPages) * 100;
+        menuProgressFill.style.width = `${progressPct}%`;
+
+        slideCards.forEach((card, idx) => {
+          const dist = rawPage - idx;
+          const absDist = Math.min(1, Math.abs(dist));
+          const scale = 1 - absDist * 0.10;         // 1.00 -> 0.90
+          const brightness = 1 - absDist * 0.35;    // 1.00 -> 0.65
+          const opacity = 1 - absDist * 0.24;       // 1.00 -> 0.76
+          const parallaxX = dist * 34;              // Parallax sutil al pasar la hoja
+          const rotateY = clamp(dist * 6, -6, 6);
+
+          card.style.zIndex = String(Math.round((1 - absDist) * 10));
+          card.style.transform = `translate3d(${parallaxX.toFixed(1)}px, 0, 0) scale(${scale.toFixed(4)}) rotateY(${rotateY.toFixed(2)}deg)`;
+          card.style.filter = `brightness(${brightness.toFixed(3)})`;
+          card.style.opacity = opacity.toFixed(3);
+        });
+
+        // Crossfade dinámico del fondo ambiental (opacidad máx. 0.35)
+        ambientImgs.forEach((ambImg, idx) => {
+          const dist = Math.abs(rawPage - idx);
+          if (dist < 1.25) {
+            ambImg.style.visibility = "visible";
+            ambImg.style.opacity = (Math.max(0, 1 - dist) * 0.35).toFixed(3);
+          } else {
+            ambImg.style.opacity = "0";
+            ambImg.style.visibility = "hidden";
+          }
+        });
+
+        const newIndex = clamp(Math.round(rawPage), 0, totalPages - 1);
+        if (newIndex !== currentPageIndex) {
+          resetSlideZoom(currentPageIndex, false);
+          currentPageIndex = newIndex;
+          syncZoomLockUI(currentPageIndex);
+          syncPageControls(currentPageIndex, true);
+        }
+      }
+
+      function handleScrollSettled() {
+        if (isCarouselTouching) return;
+        const width = menuCarousel.clientWidth;
+        if (!width) return;
+        const settledIndex = clamp(Math.round(menuCarousel.scrollLeft / width), 0, totalPages - 1);
+        if (settledIndex !== lastSettledPage) {
+          lastSettledPage = settledIndex;
+          triggerSpringSettle(settledIndex);
+        }
+      }
+
+      function goToMenuPage(index) {
+        const target = clamp(index, 0, totalPages - 1);
+        const width = menuCarousel.clientWidth;
+        if (!width) return;
+        if (slideStates[currentPageIndex] && slideStates[currentPageIndex].scale > 1.05) {
+          resetSlideZoom(currentPageIndex, false);
+        }
+        menuCarousel.scrollTo({ left: target * width, behavior: "smooth" });
+      }
+
+      // Renderizar capas de fondo ambiental (blur 55px, opacidad 0.35 al estar activa)
+      menuAmbientLayers.innerHTML = BUSINESS_CONFIG.menuPages
+        .map((src, idx) => `
+          <img
+            src="${src}"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            aria-hidden="true"
+            class="menu-ambient-img"
+            style="${idx === 0 ? "visibility: visible; opacity: 0.35;" : ""}"
+          />
+        `)
+        .join("");
+
+      menuAmbientLayers.querySelectorAll(".menu-ambient-img").forEach((img, idx) => {
+        ambientImgs[idx] = img;
+      });
+
+      // Renderizar slides con triple capa aislada: card (depth/parallax) > spring > img (zoom/border)
+      menuCarousel.innerHTML = BUSINESS_CONFIG.menuPages
+        .map((src, idx) => `
+          <div class="menu-slide w-full h-full shrink-0 flex items-center justify-center px-3 sm:px-14 py-1 overflow-hidden relative" data-slide-index="${idx}">
+            <div class="menu-slide-card w-full h-full flex items-center justify-center">
+              <div class="menu-slide-spring">
+                <img
+                  src="${src}"
+                  alt="Menú Barra del Pacífico - Página ${idx + 1}"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                  class="menu-zoom-img max-w-full max-h-full w-auto h-auto object-contain rounded-xl"
+                />
+              </div>
+            </div>
+          </div>
+        `)
+        .join("");
+
+      // Renderizar tira ultra delgada de miniaturas
+      menuThumbsStrip.innerHTML = BUSINESS_CONFIG.menuPages
+        .map((src, idx) => `
+          <button
+            type="button"
+            data-menu-jump="${idx}"
+            aria-label="Ir a la página ${idx + 1}"
+            class="menu-thumb${idx === 0 ? " is-active" : ""} shrink-0 w-[26px] h-[36px] sm:w-[30px] sm:h-[42px] rounded-md overflow-hidden bg-white/10 focus:outline-none"
+          >
+            <img
+              src="${src}"
+              alt="Miniatura página ${idx + 1}"
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+              class="w-full h-full object-cover"
+            />
+          </button>
+        `)
+        .join("");
+
+      document.querySelectorAll("[data-menu-jump]").forEach((el) => {
+        el.addEventListener("click", () => {
+          goToMenuPage(parseInt(el.getAttribute("data-menu-jump"), 10));
+        });
+      });
+
+      menuPrevBtn.addEventListener("click", () => goToMenuPage(currentPageIndex - 1));
+      menuNextBtn.addEventListener("click", () => goToMenuPage(currentPageIndex + 1));
+      menuShareBtn.addEventListener("click", shareMenu);
+
+      // Eventos táctiles + Tap to hide UI + doble toque + pinch-zoom
+      menuCarousel.querySelectorAll(".menu-slide").forEach((slide, idx) => {
+        const card = slide.querySelector(".menu-slide-card");
+        const springWrap = slide.querySelector(".menu-slide-spring");
+        const img = slide.querySelector(".menu-zoom-img");
+        const state = { scale: 1, x: 0, y: 0, img };
+        slideCards[idx] = card;
+        slideSprings[idx] = springWrap;
+        slideStates[idx] = state;
+
+        let isPinching = false;
+        let isPanning = false;
+        let pinchStartDist = 0;
+        let pinchStartScale = 1;
+        let pinchStartX = 0;
+        let pinchStartY = 0;
+        let pinchStartMidX = 0;
+        let pinchStartMidY = 0;
+        let panStartX = 0;
+        let panStartY = 0;
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let singleTouchMoved = false;
+        let lastTapTime = 0;
+        let lastTapX = 0;
+        let lastTapY = 0;
+
+        slide.addEventListener("touchstart", (e) => {
+          isCarouselTouching = true;
+          if (e.touches.length === 2) {
+            clearTimeout(singleTapTimer);
+            singleTapTimer = null;
+            const t1 = e.touches[0];
+            const t2 = e.touches[1];
+            const rect = slide.getBoundingClientRect();
+            isPinching = true;
+            isPanning = false;
+            singleTouchMoved = true;
+            pinchStartDist = getTouchDistance(t1, t2);
+            pinchStartScale = state.scale;
+            pinchStartX = state.x;
+            pinchStartY = state.y;
+            pinchStartMidX = (t1.clientX + t2.clientX) / 2 - (rect.left + rect.width / 2);
+            pinchStartMidY = (t1.clientY + t2.clientY) / 2 - (rect.top + rect.height / 2);
+            menuCarousel.style.overflowX = "hidden";
+          } else if (e.touches.length === 1) {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            singleTouchMoved = false;
+            if (state.scale > 1.05) {
+              isPanning = true;
+              panStartX = touchStartX - state.x;
+              panStartY = touchStartY - state.y;
+              menuCarousel.style.overflowX = "hidden";
+            }
+          }
+        }, { passive: true });
+
+        slide.addEventListener("touchmove", (e) => {
+          if (isPinching && e.touches.length === 2 && pinchStartDist > 0) {
+            e.preventDefault();
+            const t1 = e.touches[0];
+            const t2 = e.touches[1];
+            const dist = getTouchDistance(t1, t2);
+            const newScale = clamp(pinchStartScale * (dist / pinchStartDist), 1, 3.5);
+            const scaleRatio = newScale / pinchStartScale;
+            const rect = slide.getBoundingClientRect();
+            const currMidX = (t1.clientX + t2.clientX) / 2 - (rect.left + rect.width / 2);
+            const currMidY = (t1.clientY + t2.clientY) / 2 - (rect.top + rect.height / 2);
+            state.scale = newScale;
+            state.x = currMidX - (pinchStartMidX - pinchStartX) * scaleRatio;
+            state.y = currMidY - (pinchStartMidY - pinchStartY) * scaleRatio;
+            clampTranslate(state, slide, img);
+            applyImgTransform(img, state, false);
+          } else if (isPanning && e.touches.length === 1 && state.scale > 1.05) {
+            e.preventDefault();
+            const moveDist = Math.hypot(e.touches[0].clientX - touchStartX, e.touches[0].clientY - touchStartY);
+            if (moveDist > 8) singleTouchMoved = true;
+            state.x = e.touches[0].clientX - panStartX;
+            state.y = e.touches[0].clientY - panStartY;
+            clampTranslate(state, slide, img);
+            applyImgTransform(img, state, false);
+          } else if (e.touches.length === 1) {
+            const moveDist = Math.hypot(e.touches[0].clientX - touchStartX, e.touches[0].clientY - touchStartY);
+            if (moveDist > 10) singleTouchMoved = true;
+          }
+        }, { passive: false });
+
+        slide.addEventListener("touchend", (e) => {
+          if (e.touches.length < 2) {
+            isPinching = false;
+          }
+          if (e.touches.length === 0) {
+            isCarouselTouching = false;
+            lastTouchEndTime = Date.now();
+            const wasPanning = isPanning;
+            isPanning = false;
+
+            if (state.scale <= 1.05) {
+              resetSlideZoom(idx, true);
+            } else {
+              syncZoomLockUI(idx);
+            }
+
+            if (!singleTouchMoved && e.changedTouches.length === 1) {
+              const now = Date.now();
+              const touch = e.changedTouches[0];
+              const tapDist = Math.hypot(touch.clientX - lastTapX, touch.clientY - lastTapY);
+
+              if (now - lastTapTime < 280 && tapDist < 34) {
+                // Doble toque: cancelar tap simple y alternar zoom
+                clearTimeout(singleTapTimer);
+                singleTapTimer = null;
+                if (state.scale > 1.05) {
+                  resetSlideZoom(idx, true);
+                } else {
+                  const rect = slide.getBoundingClientRect();
+                  const offsetX = touch.clientX - (rect.left + rect.width / 2);
+                  const offsetY = touch.clientY - (rect.top + rect.height / 2);
+                  state.scale = 2.2;
+                  state.x = -offsetX * (state.scale - 1);
+                  state.y = -offsetY * (state.scale - 1);
+                  clampTranslate(state, slide, img);
+                  applyImgTransform(img, state, true);
+                  syncZoomLockUI(idx);
+                }
+                lastTapTime = 0;
+              } else {
+                // Un solo toque (espera breve para descartar doble toque) -> Ocultar/mostrar UI
+                lastTapTime = now;
+                lastTapX = touch.clientX;
+                lastTapY = touch.clientY;
+                clearTimeout(singleTapTimer);
+                singleTapTimer = setTimeout(() => {
+                  toggleUI();
+                  singleTapTimer = null;
+                }, 280);
+              }
+            } else if (wasPanning) {
+              lastTapTime = 0;
+            }
+
+            // Disparar spring settle al soltar el dedo una vez asentado el scroll
+            clearTimeout(scrollEndTimer);
+            scrollEndTimer = setTimeout(handleScrollSettled, 130);
+          }
+        }, { passive: true });
+
+        slide.addEventListener("touchcancel", () => {
+          isCarouselTouching = false;
+          isPinching = false;
+          isPanning = false;
+          clearTimeout(singleTapTimer);
+          singleTapTimer = null;
+          if (state.scale <= 1.05) {
+            resetSlideZoom(idx, true);
+          } else {
+            syncZoomLockUI(idx);
+          }
+        }, { passive: true });
+
+        // Soporte clic en PC (ignora clic sintético después de touch)
+        slide.addEventListener("click", () => {
+          if (Date.now() - lastTouchEndTime < 480) return;
+          toggleUI();
+        });
+      });
+
+      menuCarousel.addEventListener("scroll", () => {
+        if (!scrollRafId) {
+          scrollRafId = requestAnimationFrame(() => {
+            scrollRafId = null;
+            updateDepthAndProgress();
+          });
+        }
+        clearTimeout(scrollEndTimer);
+        scrollEndTimer = setTimeout(handleScrollSettled, 130);
+      }, { passive: true });
+
+      if ("onscrollend" in menuCarousel) {
+        menuCarousel.addEventListener("scrollend", handleScrollSettled, { passive: true });
+      }
+
+      window.addEventListener("resize", () => {
+        if (menuModal.classList.contains("hidden")) return;
+        const w = menuCarousel.clientWidth;
+        if (w) {
+          menuCarousel.scrollLeft = currentPageIndex * w;
+          updateDepthAndProgress();
+        }
+      });
+
+      menuResetZoomBtn.addEventListener("click", () => {
+        resetSlideZoom(currentPageIndex, true);
+      });
+
+      function openMenuViewer() {
+        clearTimeout(menuCloseTimer);
+        clearTimeout(singleTapTimer);
+        singleTapTimer = null;
+        closeAllSheets();
+
+        // Bloquear scroll de fondo
+        document.documentElement.style.overflow = "hidden";
+        document.body.style.overflow = "hidden";
+
+        menuModal.classList.remove("hidden");
+        setUIVisible(true);
+        currentPageIndex = 0;
+        lastSettledPage = 0;
+        slideStates.forEach((_, i) => resetSlideZoom(i, false));
+        menuCarousel.scrollLeft = 0;
+        syncPageControls(0, false);
+        syncZoomLockUI(0);
+
+        requestAnimationFrame(() => {
+          updateDepthAndProgress();
+          requestAnimationFrame(() => {
+            menuModal.classList.add("is-open");
+          });
+        });
+      }
+
+      function closeMenuViewer() {
+        if (menuModal.classList.contains("hidden")) return;
+        clearTimeout(singleTapTimer);
+        singleTapTimer = null;
+        menuModal.classList.remove("is-open");
+        menuShareToast.classList.remove("is-visible");
+
+        // Limpiar #menu de la URL sin recargar la página
+        if (window.location.hash === "#menu") {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+
+        // Reactivar scroll de la página principal
+        document.documentElement.style.overflow = "";
+        document.body.style.overflow = "";
+
+        clearTimeout(menuCloseTimer);
+        menuCloseTimer = setTimeout(() => {
+          menuModal.classList.add("hidden");
+          setUIVisible(true);
+          resetSlideZoom(currentPageIndex, false);
+        }, 340);
+      }
+
+      menuBtn.addEventListener("click", openMenuViewer);
+      menuCloseBtn.addEventListener("click", closeMenuViewer);
+
+      document.addEventListener("keydown", (e) => {
+        if (!menuModal.classList.contains("hidden")) {
+          if (e.key === "Escape") {
+            closeMenuViewer();
+          } else if (e.key === "ArrowRight") {
+            goToMenuPage(currentPageIndex + 1);
+          } else if (e.key === "ArrowLeft") {
+            goToMenuPage(currentPageIndex - 1);
+          }
+          return;
+        }
+        if (e.key === "Escape") {
+          closeAllSheets();
+        }
+      });
+
+      // 6. Horarios en Tiempo Real (Morelia / America/Mexico_City)
+      function toMinutes(hhmm) {
+        const [h, m] = (hhmm || "00:00").split(":").map(Number);
+        return h * 60 + (m || 0);
+      }
+
+      function format12Hour(hhmm) {
+        const [h24, m] = (hhmm || "00:00").split(":").map(Number);
+        const period = h24 >= 12 ? "PM" : "AM";
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        const minPart = m === 0 ? ":00" : `:${String(m).padStart(2, "0")}`;
+        return `${h12}${minPart} ${period}`;
+      }
+
+      function getMoreliaTime() {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Mexico_City",
+          weekday: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }).formatToParts(now);
+
+        const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+        let dayIndex = now.getDay();
+        let hour = now.getHours();
+        let minute = now.getMinutes();
+
+        parts.forEach((p) => {
+          if (p.type === "weekday" && dayMap[p.value] !== undefined) dayIndex = dayMap[p.value];
+          if (p.type === "hour") hour = parseInt(p.value, 10) % 24;
+          if (p.type === "minute") minute = parseInt(p.value, 10);
+        });
+
+        return { dayIndex, minutesNow: hour * 60 + minute };
+      }
+
+      function syncSchedule() {
+        const { dayIndex, minutesNow } = getMoreliaTime();
+        const byDay = {};
+        BUSINESS_CONFIG.schedule.forEach((item) => { byDay[item.dayIndex] = item; });
+
+        const today = byDay[dayIndex];
+        let isOpen = false;
+        if (today && !today.closed) {
+          isOpen = minutesNow >= toMinutes(today.open) && minutesNow < toMinutes(today.close);
+        }
+
+        const hoursDot = document.getElementById("hours-dot");
+        const hoursSubtitle = document.getElementById("hours-subtitle");
+        const hoursSheetStatus = document.getElementById("hours-sheet-status");
+
+        if (isOpen) {
+          hoursDot.className = "w-1.5 h-1.5 rounded-full bg-[#10B981] shrink-0";
+          hoursSubtitle.textContent = "Abierto hoy";
+          hoursSheetStatus.textContent = `Abierto ahora · Cierra ${format12Hour(today.close)}`;
+        } else {
+          hoursDot.className = "w-1.5 h-1.5 rounded-full bg-stone-400 shrink-0";
+          hoursSubtitle.textContent = "Cerrado hoy";
+          hoursSheetStatus.textContent = "Cerrado ahora · Morelia, Mich.";
+        }
+
+        const scheduleContainer = document.getElementById("schedule-list-container");
+        scheduleContainer.innerHTML = BUSINESS_CONFIG.schedule
+          .map((slot) => {
+            const isToday = slot.dayIndex === dayIndex;
+            const timeLabel = slot.closed ? "Cerrado" : `${format12Hour(slot.open)} – ${format12Hour(slot.close)}`;
+            return `
+              <li class="flex items-center justify-between px-4 py-2.5 rounded-xl text-xs ${
+                isToday ? "bg-[#FAF3E4] font-semibold text-[#111827]" : "bg-[#F8F9FA] text-[#6B7280]"
+              }">
+                <span class="flex items-center gap-2">
+                  ${isToday ? '<span class="w-2 h-2 rounded-full bg-[#9E741E]"></span>' : ""}
+                  <span>${slot.day}${isToday ? " (Hoy)" : ""}</span>
+                </span>
+                <span class="${isToday ? "text-[#9E741E] font-bold" : ""}">${timeLabel}</span>
+              </li>
+            `;
+          })
+          .join("");
+      }
+
+      syncSchedule();
+      setInterval(syncSchedule, 60000);
+
+      // Abrir visor del menú automáticamente si la URL incluye #menu
+      if (window.location.hash === "#menu") {
+        openMenuViewer();
+      }
+    });
+  </script>
+</body>
+</html>

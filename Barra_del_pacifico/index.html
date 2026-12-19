@@ -9,19 +9,21 @@
 
   <!-- ===================================================================== -->
   <!-- VISTA PREVIA GRANDE EN WHATSAPP / REDES (Imagen 1200x630px < 300KB)   -->
+  <!-- IMPORTANTE: respeta mayúsculas y guiones bajos del repo en GitHub     -->
   <!-- ===================================================================== -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Barra del Pacífico · Perfil Digital" />
   <meta property="og:description" content="Menú digital, ubicación, horarios, contacto por WhatsApp, Instagram y reseñas en Google en un toque." />
-  <meta property="og:url" content="https://go-vex.github.io/barra-del-pacifico/" />
-  <meta property="og:image" content="https://go-vex.github.io/barra-del-pacifico/preview.jpg" />
+  <meta property="og:url" content="https://go-vex.github.io/Barra_del_pacifico/" />
+  <meta property="og:image" content="https://go-vex.github.io/Barra_del_pacifico/preview.jpg" />
+  <meta property="og:image:secure_url" content="https://go-vex.github.io/Barra_del_pacifico/preview.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Barra del Pacífico · Perfil Digital" />
   <meta name="twitter:description" content="Menú digital, ubicación, horarios, contacto por WhatsApp, Instagram y reseñas en Google en un toque." />
-  <meta name="twitter:image" content="https://go-vex.github.io/barra-del-pacifico/preview.jpg" />
+  <meta name="twitter:image" content="https://go-vex.github.io/Barra_del_pacifico/preview.jpg" />
 
   <!-- Google Fonts: Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -106,103 +108,50 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     /* ===================================================================== */
-    /* VISOR DE MENÚ NATIVO DE ALTA GAMA                                     */
+    /* VISOR DE MENÚ LIGERO Y FLUIDO (SOLO DESLIZAMIENTO NATIVO)             */
     /* ===================================================================== */
     #menu-viewer-modal {
-      background: #06080C;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(200, 160, 69, 0.1) 0%, rgba(18, 26, 36, 0.45) 48%, rgba(6, 8, 12, 1) 100%),
+        #06080C;
       overscroll-behavior: contain;
       opacity: 0;
-      transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.24s ease;
     }
     #menu-viewer-modal.is-open {
       opacity: 1;
     }
 
-    /* Fondo ambiental dinámico (Ambient Glow) */
-    #menu-ambient-bg {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 0;
-      background: #06080C;
-    }
-    .menu-ambient-img {
-      position: absolute;
-      inset: 0;
+    #menu-viewer-stage {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      transform: scale(1.24) translateZ(0);
-      filter: blur(55px) saturate(1.25);
-      -webkit-filter: blur(55px) saturate(1.25);
-      opacity: 0;
-      visibility: hidden;
-      will-change: opacity;
-      transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .menu-ambient-overlay {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 50% 42%, rgba(6, 8, 12, 0.14) 0%, rgba(6, 8, 12, 0.62) 100%),
-        linear-gradient(180deg, rgba(6, 8, 12, 0.68) 0%, rgba(6, 8, 12, 0.36) 38%, rgba(6, 8, 12, 0.42) 70%, rgba(6, 8, 12, 0.78) 100%);
-    }
-
-    /* Animación elástica (spring) al abrir y cerrar el escenario */
-    #menu-viewer-stage {
-      transform: scale(0.92) translateY(22px);
-      opacity: 0;
-      transition:
-        transform 0.32s cubic-bezier(0.32, 0.72, 0, 1),
-        opacity 0.24s ease-out;
-      will-change: transform, opacity;
-    }
-    #menu-viewer-modal.is-open #menu-viewer-stage {
-      transform: scale(1) translateY(0);
-      opacity: 1;
-      transition:
-        transform 0.5s cubic-bezier(0.22, 1.24, 0.36, 1),
-        opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     /* Controles cristal (Glassmorphism) */
     .menu-glass-ctrl {
       background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(16px) saturate(140%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.6);
     }
     .menu-glass-ctrl:hover {
       background: rgba(255, 255, 255, 0.18);
     }
     .menu-counter-pill {
       background: rgba(200, 160, 69, 0.18);
-      backdrop-filter: blur(16px) saturate(140%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(200, 160, 69, 0.45);
       color: #F6E2A4;
-      box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
     /* Ocultamiento suave de UI al hacer un solo toque (Tap to hide UI) */
     .menu-ui-chrome {
-      transition:
-        opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
+      transition: opacity 0.24s ease;
     }
-    #menu-viewer-modal.ui-hidden .menu-ui-top {
-      opacity: 0 !important;
-      transform: translateY(-10px);
-      pointer-events: none !important;
-    }
-    #menu-viewer-modal.ui-hidden .menu-ui-bottom {
-      opacity: 0 !important;
-      transform: translateY(12px);
-      pointer-events: none !important;
-    }
+    #menu-viewer-modal.ui-hidden .menu-ui-top,
+    #menu-viewer-modal.ui-hidden .menu-ui-bottom,
     #menu-viewer-modal.ui-hidden .menu-ui-side,
     #menu-viewer-modal.is-zoomed .menu-ui-side {
       opacity: 0 !important;
@@ -213,102 +162,53 @@
       pointer-events: none !important;
     }
 
-    /* Carrusel con profundidad cinematográfica y parallax */
+    /* Carrusel nativo limpio sin efectos pesados por frame */
     #menu-carousel {
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-x: contain;
       touch-action: pan-x pinch-zoom;
-      perspective: 1400px;
-      -webkit-perspective: 1400px;
     }
     .menu-slide {
       scroll-snap-align: center;
       scroll-snap-stop: always;
-      perspective: 1400px;
-      -webkit-perspective: 1400px;
-    }
-    .menu-slide-card {
-      transform-origin: center center;
-      will-change: transform, filter, opacity;
-      position: relative;
-    }
-    .menu-slide-spring {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-      will-change: transform;
-    }
-    @keyframes cardSpringSettle {
-      0% { transform: scale(0.985); }
-      42% { transform: scale(1.012); }
-      74% { transform: scale(0.997); }
-      100% { transform: scale(1); }
-    }
-    .menu-slide-spring.spring-settle {
-      animation: cardSpringSettle 0.44s cubic-bezier(0.22, 1.35, 0.36, 1);
     }
 
-    /* Tarjeta física del menú con borde fino interior y sombra profunda */
+    /* Hoja del menú con borde fino interior */
     .menu-zoom-img {
       transform-origin: center center;
-      will-change: transform;
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
       touch-action: pan-x pinch-zoom;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow:
-        0 34px 85px -18px rgba(0, 0, 0, 0.88),
-        0 14px 32px -10px rgba(0, 0, 0, 0.68),
-        0 0 0 0.5px rgba(255, 255, 255, 0.06);
-    }
-
-    /* Pulso del contador al cambiar página */
-    @keyframes counterPop {
-      0% { transform: scale(1); }
-      42% { transform: scale(1.09); }
-      100% { transform: scale(1); }
-    }
-    .counter-pop {
-      animation: counterPop 0.28s cubic-bezier(0.22, 1.35, 0.36, 1);
+      box-shadow: 0 22px 54px -16px rgba(0, 0, 0, 0.8);
     }
 
     /* Tira ultra delgada de miniaturas */
     .menu-thumb {
-      opacity: 0.38;
-      transform: scale(0.92);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      transition:
-        opacity 0.26s ease,
-        transform 0.3s cubic-bezier(0.22, 1.28, 0.36, 1),
-        border-color 0.26s ease,
-        box-shadow 0.26s ease;
+      opacity: 0.42;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      transition: opacity 0.2s ease, border-color 0.2s ease;
     }
     .menu-thumb:hover {
-      opacity: 0.78;
+      opacity: 0.82;
     }
     .menu-thumb.is-active {
       opacity: 1;
-      transform: scale(1.08);
       border-color: #C8A045;
-      box-shadow: 0 0 0 1px rgba(200, 160, 69, 0.5), 0 6px 14px -4px rgba(0, 0, 0, 0.72);
     }
 
     /* Toast discreto de "Enlace copiado" */
     #menu-share-toast {
       opacity: 0;
-      transform: translate(-50%, -8px) scale(0.96);
+      transform: translate(-50%, -6px);
       pointer-events: none;
-      transition:
-        opacity 0.26s ease,
-        transform 0.32s cubic-bezier(0.22, 1.28, 0.36, 1);
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
     #menu-share-toast.is-visible {
       opacity: 1;
-      transform: translate(-50%, 0) scale(1);
+      transform: translate(-50%, 0);
     }
   </style>
 </head>
@@ -548,7 +448,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- VISOR MODAL DE MENÚ · ESTÉTICA DE APP NATIVA DE LUJO                  -->
+  <!-- VISOR MODAL DE MENÚ · DESLIZAMIENTO PURO Y FLUIDO                     -->
   <!-- ===================================================================== -->
   <div
     id="menu-viewer-modal"
@@ -557,29 +457,20 @@
     aria-label="Menú Barra del Pacífico"
     class="hidden fixed inset-0 z-[60] text-white"
   >
-    <!-- 1. Capa de fondo ambiental dinámico (blur 55px, opacidad 0.35, crossfade) -->
-    <div id="menu-ambient-bg" aria-hidden="true">
-      <div id="menu-ambient-layers" class="absolute inset-0"></div>
-      <div class="menu-ambient-overlay"></div>
-    </div>
+    <div id="menu-viewer-stage" class="relative z-10 flex flex-col">
 
-    <!-- Escenario principal con animación elástica (spring) al abrir y cerrar -->
-    <div id="menu-viewer-stage" class="relative z-10 w-full h-full flex flex-col">
-
-      <!-- 2. Barra superior flotante minimalista (nombre, contador dorado/cristal, compartir y cerrar) -->
+      <!-- Barra superior flotante minimalista -->
       <div
         id="menu-top-bar"
         class="menu-ui-chrome menu-ui-top pointer-events-none absolute top-0 inset-x-0 z-30 grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3.5 sm:px-5 pb-5 pt-[max(0.75rem,env(safe-area-inset-top))]"
         style="background: linear-gradient(to bottom, rgba(6,8,12,0.72) 0%, rgba(6,8,12,0) 100%);"
       >
-        <!-- Nombre pequeño -->
         <div class="flex items-center min-w-0">
           <span class="text-[12px] sm:text-[13px] font-semibold tracking-tight text-white/90 truncate drop-shadow-sm">
             Barra del Pacífico
           </span>
         </div>
 
-        <!-- Contador en pastilla dorada / cristal -->
         <div class="flex justify-center">
           <span
             id="menu-page-counter"
@@ -589,7 +480,6 @@
           </span>
         </div>
 
-        <!-- Reset zoom (solo visible con zoom) + Compartir + Cerrar -->
         <div class="flex items-center justify-end gap-1.5">
           <button
             id="menu-reset-zoom"
@@ -629,7 +519,7 @@
         id="menu-share-toast"
         role="status"
         aria-live="polite"
-        class="fixed left-1/2 top-[max(3.75rem,calc(env(safe-area-inset-top)+3.25rem))] z-40 px-3.5 py-1.5 rounded-full bg-[#0F141C]/88 border border-[#C8A045]/40 backdrop-blur-md text-[12px] font-medium text-[#F6E2A4] shadow-xl whitespace-nowrap"
+        class="fixed left-1/2 top-[max(3.75rem,calc(env(safe-area-inset-top)+3.25rem))] z-40 px-3.5 py-1.5 rounded-full bg-[#0F141C]/90 border border-[#C8A045]/40 backdrop-blur-md text-[12px] font-medium text-[#F6E2A4] shadow-xl whitespace-nowrap"
       >
         Enlace copiado
       </div>
@@ -639,7 +529,7 @@
         id="menu-prev-btn"
         type="button"
         aria-label="Página anterior"
-        class="menu-ui-chrome menu-ui-side menu-glass-ctrl absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 z-25 w-9 h-9 sm:w-11 sm:h-11 rounded-full text-white flex items-center justify-center active:scale-90 transition-all duration-200 disabled:opacity-20 disabled:pointer-events-none"
+        class="menu-ui-chrome menu-ui-side menu-glass-ctrl absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full text-white flex items-center justify-center active:scale-90 transition-all disabled:opacity-20 disabled:pointer-events-none"
       >
         <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="15 18 9 12 15 6"></polyline>
@@ -650,20 +540,20 @@
         id="menu-next-btn"
         type="button"
         aria-label="Página siguiente"
-        class="menu-ui-chrome menu-ui-side menu-glass-ctrl absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 z-25 w-9 h-9 sm:w-11 sm:h-11 rounded-full text-white flex items-center justify-center active:scale-90 transition-all duration-200 disabled:opacity-20 disabled:pointer-events-none"
+        class="menu-ui-chrome menu-ui-side menu-glass-ctrl absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full text-white flex items-center justify-center active:scale-90 transition-all disabled:opacity-20 disabled:pointer-events-none"
       >
         <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="9 18 15 12 9 6"></polyline>
         </svg>
       </button>
 
-      <!-- Carrusel horizontal deslizable con máximo espacio real de pantalla -->
+      <!-- Carrusel horizontal deslizable nativo -->
       <div
         id="menu-carousel"
-        class="flex-1 w-full overflow-x-auto overflow-y-hidden flex no-scrollbar pt-[max(3.4rem,calc(env(safe-area-inset-top)+2.95rem))] pb-[max(4.6rem,calc(env(safe-area-inset-bottom)+4.2rem))]"
+        class="relative z-10 flex-1 w-full overflow-x-auto overflow-y-hidden flex no-scrollbar pt-[max(3.4rem,calc(env(safe-area-inset-top)+2.95rem))] pb-[max(4.6rem,calc(env(safe-area-inset-bottom)+4.2rem))]"
       ></div>
 
-      <!-- 3. Dock inferior ultra delgado con miniaturas + línea dorada al borde inferior -->
+      <!-- Dock inferior ultra delgado con miniaturas + línea dorada -->
       <div
         id="menu-bottom-dock"
         class="menu-ui-chrome menu-ui-bottom pointer-events-none absolute bottom-0 inset-x-0 z-30 flex flex-col items-center pt-5 pb-[max(0.65rem,env(safe-area-inset-bottom))]"
@@ -671,15 +561,15 @@
       >
         <div
           id="menu-thumbs-strip"
-          class="pointer-events-auto flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-2xl bg-black/35 backdrop-blur-xl border border-white/12 shadow-2xl max-w-[calc(100%-1.5rem)] overflow-x-auto no-scrollbar"
+          class="pointer-events-auto flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-2xl bg-black/35 backdrop-blur-md border border-white/[0.12] shadow-2xl max-w-[calc(100%-1.5rem)] overflow-x-auto no-scrollbar"
         ></div>
 
-        <!-- Línea de progreso dorada pegada al borde inferior -->
-        <div class="w-full h-[2.5px] bg-white/12 absolute bottom-0 inset-x-0 overflow-hidden">
+        <!-- Línea de progreso dorada pegada al borde inferior (usa scaleX para 0 reflow) -->
+        <div class="w-full h-[2.5px] bg-white/[0.12] absolute bottom-0 inset-x-0 overflow-hidden">
           <div
             id="menu-progress-fill"
-            class="h-full"
-            style="width: 16.6667%; background: linear-gradient(90deg, #A67C24 0%, #C8A045 65%, #E7C978 100%); box-shadow: 0 0 10px rgba(200, 160, 69, 0.65); transition: width 0.14s ease-out;"
+            class="h-full w-full"
+            style="transform-origin: left center; transform: scaleX(0.1667); background: linear-gradient(90deg, #A67C24 0%, #C8A045 65%, #E7C978 100%);"
           ></div>
         </div>
       </div>
@@ -860,10 +750,9 @@
       document.querySelectorAll(".close-sheet-btn").forEach((btn) => btn.addEventListener("click", closeAllSheets));
       backdrop.addEventListener("click", closeAllSheets);
 
-      // 5. VISOR MODAL DE MENÚ · AMBIENT GLOW + PARALLAX + SPRING + TAP-TO-HIDE + SHARE
+      // 5. VISOR MODAL DE MENÚ · DESLIZAMIENTO PURO + TAP-TO-HIDE + ZOOM + SHARE
       const menuBtn = document.getElementById("card-menu");
       const menuModal = document.getElementById("menu-viewer-modal");
-      const menuAmbientLayers = document.getElementById("menu-ambient-layers");
       const menuCarousel = document.getElementById("menu-carousel");
       const menuCounter = document.getElementById("menu-page-counter");
       const menuCloseBtn = document.getElementById("menu-close-btn");
@@ -876,16 +765,10 @@
       const menuProgressFill = document.getElementById("menu-progress-fill");
 
       const totalPages = BUSINESS_CONFIG.menuPages.length;
-      const ambientImgs = [];
-      const slideCards = [];
-      const slideSprings = [];
       const slideStates = [];
       let currentPageIndex = 0;
-      let lastSettledPage = 0;
-      let isCarouselTouching = false;
       let menuCloseTimer = null;
       let scrollRafId = null;
-      let scrollEndTimer = null;
       let toastTimer = null;
       let singleTapTimer = null;
       let lastTouchEndTime = 0;
@@ -899,7 +782,7 @@
       }
 
       function applyImgTransform(img, state, animate) {
-        img.style.transition = animate ? "transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
+        img.style.transition = animate ? "transform 0.24s ease-out" : "none";
         img.style.transform = `translate3d(${state.x}px, ${state.y}px, 0) scale(${state.scale})`;
       }
 
@@ -993,91 +876,36 @@
         copyShareUrl(shareUrl);
       }
 
-      function pulseCounter() {
-        menuCounter.classList.remove("counter-pop");
-        void menuCounter.offsetWidth;
-        menuCounter.classList.add("counter-pop");
-      }
-
-      function triggerSpringSettle(index) {
-        const el = slideSprings[index];
-        if (!el) return;
-        const st = slideStates[index];
-        if (st && st.scale > 1.05) return;
-        el.classList.remove("spring-settle");
-        void el.offsetWidth;
-        el.classList.add("spring-settle");
-      }
-
-      function syncPageControls(index, animateCounter = false) {
+      function syncPageControls(index) {
         menuCounter.textContent = `${index + 1} / ${totalPages}`;
-        if (animateCounter) pulseCounter();
-
         menuPrevBtn.disabled = index <= 0;
         menuNextBtn.disabled = index >= totalPages - 1;
 
         menuThumbsStrip.querySelectorAll(".menu-thumb").forEach((thumb, i) => {
           const isActive = i === index;
           thumb.classList.toggle("is-active", isActive);
-          if (isActive) {
-            thumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          if (isActive && menuThumbsStrip.scrollWidth > menuThumbsStrip.clientWidth) {
+            const targetLeft = thumb.offsetLeft - menuThumbsStrip.clientWidth / 2 + thumb.offsetWidth / 2;
+            menuThumbsStrip.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
           }
         });
       }
 
-      // Profundidad cinematográfica, brightness, parallax y crossfade ambiental
-      function updateDepthAndProgress() {
+      // Actualización ultraligera de barra de progreso (scaleX) y página activa
+      function updateScrollUI() {
         const width = menuCarousel.clientWidth;
         if (!width) return;
 
         const rawPage = clamp(menuCarousel.scrollLeft / width, 0, totalPages - 1);
-        const progressPct = ((rawPage + 1) / totalPages) * 100;
-        menuProgressFill.style.width = `${progressPct}%`;
-
-        slideCards.forEach((card, idx) => {
-          const dist = rawPage - idx;
-          const absDist = Math.min(1, Math.abs(dist));
-          const scale = 1 - absDist * 0.10;         // 1.00 -> 0.90
-          const brightness = 1 - absDist * 0.35;    // 1.00 -> 0.65
-          const opacity = 1 - absDist * 0.24;       // 1.00 -> 0.76
-          const parallaxX = dist * 34;              // Parallax sutil al pasar la hoja
-          const rotateY = clamp(dist * 6, -6, 6);
-
-          card.style.zIndex = String(Math.round((1 - absDist) * 10));
-          card.style.transform = `translate3d(${parallaxX.toFixed(1)}px, 0, 0) scale(${scale.toFixed(4)}) rotateY(${rotateY.toFixed(2)}deg)`;
-          card.style.filter = `brightness(${brightness.toFixed(3)})`;
-          card.style.opacity = opacity.toFixed(3);
-        });
-
-        // Crossfade dinámico del fondo ambiental (opacidad máx. 0.35)
-        ambientImgs.forEach((ambImg, idx) => {
-          const dist = Math.abs(rawPage - idx);
-          if (dist < 1.25) {
-            ambImg.style.visibility = "visible";
-            ambImg.style.opacity = (Math.max(0, 1 - dist) * 0.35).toFixed(3);
-          } else {
-            ambImg.style.opacity = "0";
-            ambImg.style.visibility = "hidden";
-          }
-        });
+        const progressScale = (rawPage + 1) / totalPages;
+        menuProgressFill.style.transform = `scaleX(${progressScale.toFixed(4)})`;
 
         const newIndex = clamp(Math.round(rawPage), 0, totalPages - 1);
         if (newIndex !== currentPageIndex) {
           resetSlideZoom(currentPageIndex, false);
           currentPageIndex = newIndex;
           syncZoomLockUI(currentPageIndex);
-          syncPageControls(currentPageIndex, true);
-        }
-      }
-
-      function handleScrollSettled() {
-        if (isCarouselTouching) return;
-        const width = menuCarousel.clientWidth;
-        if (!width) return;
-        const settledIndex = clamp(Math.round(menuCarousel.scrollLeft / width), 0, totalPages - 1);
-        if (settledIndex !== lastSettledPage) {
-          lastSettledPage = settledIndex;
-          triggerSpringSettle(settledIndex);
+          syncPageControls(currentPageIndex);
         }
       }
 
@@ -1091,41 +919,18 @@
         menuCarousel.scrollTo({ left: target * width, behavior: "smooth" });
       }
 
-      // Renderizar capas de fondo ambiental (blur 55px, opacidad 0.35 al estar activa)
-      menuAmbientLayers.innerHTML = BUSINESS_CONFIG.menuPages
-        .map((src, idx) => `
-          <img
-            src="${src}"
-            alt=""
-            loading="lazy"
-            decoding="async"
-            aria-hidden="true"
-            class="menu-ambient-img"
-            style="${idx === 0 ? "visibility: visible; opacity: 0.35;" : ""}"
-          />
-        `)
-        .join("");
-
-      menuAmbientLayers.querySelectorAll(".menu-ambient-img").forEach((img, idx) => {
-        ambientImgs[idx] = img;
-      });
-
-      // Renderizar slides con triple capa aislada: card (depth/parallax) > spring > img (zoom/border)
+      // Renderizar slides limpios (sin capas de blur ni efectos 3D pesados)
       menuCarousel.innerHTML = BUSINESS_CONFIG.menuPages
         .map((src, idx) => `
           <div class="menu-slide w-full h-full shrink-0 flex items-center justify-center px-3 sm:px-14 py-1 overflow-hidden relative" data-slide-index="${idx}">
-            <div class="menu-slide-card w-full h-full flex items-center justify-center">
-              <div class="menu-slide-spring">
-                <img
-                  src="${src}"
-                  alt="Menú Barra del Pacífico - Página ${idx + 1}"
-                  loading="lazy"
-                  decoding="async"
-                  draggable="false"
-                  class="menu-zoom-img max-w-full max-h-full w-auto h-auto object-contain rounded-xl"
-                />
-              </div>
-            </div>
+            <img
+              src="${src}"
+              alt="Menú Barra del Pacífico - Página ${idx + 1}"
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+              class="menu-zoom-img max-w-full max-h-full w-auto h-auto object-contain rounded-xl"
+            />
           </div>
         `)
         .join("");
@@ -1163,12 +968,8 @@
 
       // Eventos táctiles + Tap to hide UI + doble toque + pinch-zoom
       menuCarousel.querySelectorAll(".menu-slide").forEach((slide, idx) => {
-        const card = slide.querySelector(".menu-slide-card");
-        const springWrap = slide.querySelector(".menu-slide-spring");
         const img = slide.querySelector(".menu-zoom-img");
         const state = { scale: 1, x: 0, y: 0, img };
-        slideCards[idx] = card;
-        slideSprings[idx] = springWrap;
         slideStates[idx] = state;
 
         let isPinching = false;
@@ -1189,7 +990,6 @@
         let lastTapY = 0;
 
         slide.addEventListener("touchstart", (e) => {
-          isCarouselTouching = true;
           if (e.touches.length === 2) {
             clearTimeout(singleTapTimer);
             singleTapTimer = null;
@@ -1254,7 +1054,6 @@
             isPinching = false;
           }
           if (e.touches.length === 0) {
-            isCarouselTouching = false;
             lastTouchEndTime = Date.now();
             const wasPanning = isPanning;
             isPanning = false;
@@ -1271,7 +1070,6 @@
               const tapDist = Math.hypot(touch.clientX - lastTapX, touch.clientY - lastTapY);
 
               if (now - lastTapTime < 280 && tapDist < 34) {
-                // Doble toque: cancelar tap simple y alternar zoom
                 clearTimeout(singleTapTimer);
                 singleTapTimer = null;
                 if (state.scale > 1.05) {
@@ -1289,7 +1087,6 @@
                 }
                 lastTapTime = 0;
               } else {
-                // Un solo toque (espera breve para descartar doble toque) -> Ocultar/mostrar UI
                 lastTapTime = now;
                 lastTapX = touch.clientX;
                 lastTapY = touch.clientY;
@@ -1302,15 +1099,10 @@
             } else if (wasPanning) {
               lastTapTime = 0;
             }
-
-            // Disparar spring settle al soltar el dedo una vez asentado el scroll
-            clearTimeout(scrollEndTimer);
-            scrollEndTimer = setTimeout(handleScrollSettled, 130);
           }
         }, { passive: true });
 
         slide.addEventListener("touchcancel", () => {
-          isCarouselTouching = false;
           isPinching = false;
           isPanning = false;
           clearTimeout(singleTapTimer);
@@ -1330,26 +1122,19 @@
       });
 
       menuCarousel.addEventListener("scroll", () => {
-        if (!scrollRafId) {
-          scrollRafId = requestAnimationFrame(() => {
-            scrollRafId = null;
-            updateDepthAndProgress();
-          });
-        }
-        clearTimeout(scrollEndTimer);
-        scrollEndTimer = setTimeout(handleScrollSettled, 130);
+        if (scrollRafId) return;
+        scrollRafId = requestAnimationFrame(() => {
+          scrollRafId = null;
+          updateScrollUI();
+        });
       }, { passive: true });
-
-      if ("onscrollend" in menuCarousel) {
-        menuCarousel.addEventListener("scrollend", handleScrollSettled, { passive: true });
-      }
 
       window.addEventListener("resize", () => {
         if (menuModal.classList.contains("hidden")) return;
         const w = menuCarousel.clientWidth;
         if (w) {
           menuCarousel.scrollLeft = currentPageIndex * w;
-          updateDepthAndProgress();
+          updateScrollUI();
         }
       });
 
@@ -1363,21 +1148,19 @@
         singleTapTimer = null;
         closeAllSheets();
 
-        // Bloquear scroll de fondo
         document.documentElement.style.overflow = "hidden";
         document.body.style.overflow = "hidden";
 
         menuModal.classList.remove("hidden");
         setUIVisible(true);
         currentPageIndex = 0;
-        lastSettledPage = 0;
         slideStates.forEach((_, i) => resetSlideZoom(i, false));
         menuCarousel.scrollLeft = 0;
-        syncPageControls(0, false);
+        syncPageControls(0);
         syncZoomLockUI(0);
+        menuProgressFill.style.transform = `scaleX(${(1 / totalPages).toFixed(4)})`;
 
         requestAnimationFrame(() => {
-          updateDepthAndProgress();
           requestAnimationFrame(() => {
             menuModal.classList.add("is-open");
           });
@@ -1391,12 +1174,10 @@
         menuModal.classList.remove("is-open");
         menuShareToast.classList.remove("is-visible");
 
-        // Limpiar #menu de la URL sin recargar la página
         if (window.location.hash === "#menu") {
           history.replaceState(null, "", window.location.pathname + window.location.search);
         }
 
-        // Reactivar scroll de la página principal
         document.documentElement.style.overflow = "";
         document.body.style.overflow = "";
 
@@ -1405,7 +1186,7 @@
           menuModal.classList.add("hidden");
           setUIVisible(true);
           resetSlideZoom(currentPageIndex, false);
-        }, 340);
+        }, 240);
       }
 
       menuBtn.addEventListener("click", openMenuViewer);

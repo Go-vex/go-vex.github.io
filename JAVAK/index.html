@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Monika Jaimes Vargas | JAVAK+ Asesoría Inmobiliaria</title>
-  <meta name="description" content="Tarjeta digital inteligente de Monika Jaimes Vargas · JAVAK+ Asesoría Inmobiliaria. Guarda el contacto, llama o escribe por WhatsApp en un toque." />
+  <meta name="description" content="Tarjeta digital inteligente de Monika Jaimes Vargas · JAVAK+ Asesoría Inmobiliaria. Guarda el contacto, llama, escribe por WhatsApp o consulta datos para transferir en un toque." />
   <meta name="theme-color" content="#23272A" />
 
-  <!-- Google Fonts: Inter + EB Garamond -->
+  <!-- Google Fonts: Inter + EB Garamond + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -28,18 +28,23 @@
             brandAmber: '#F5A623',
             brandAmberDark: '#D99116',
             brandAmberTint: '#FEF6E7',
+            citiBlue: '#00447C',
+            citiDark: '#001B3A',
+            citiRed: '#E01E26',
           },
           fontFamily: {
             sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
             serifCard: ['"EB Garamond"', 'Georgia', 'Cambria', '"Times New Roman"', 'serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
           },
           letterSpacing: {
             editorial: '-0.025em',
           },
           boxShadow: {
-            card: '0 12px 32px -8px rgba(17, 24, 39, 0.08), 0 2px 6px -1px rgba(17, 24, 39, 0.04)',
-            cardHover: '0 16px 38px -8px rgba(17, 24, 39, 0.12), 0 4px 10px -2px rgba(17, 24, 39, 0.05)',
-            walletPass: '0 14px 28px -10px rgba(17, 24, 39, 0.22), 0 2px 6px -1px rgba(17, 24, 39, 0.08)',
+            card: '0 10px 28px -8px rgba(17, 24, 39, 0.08), 0 2px 6px -1px rgba(17, 24, 39, 0.04)',
+            cardHover: '0 14px 34px -8px rgba(17, 24, 39, 0.12), 0 4px 10px -2px rgba(17, 24, 39, 0.05)',
+            walletPass: '0 16px 32px -10px rgba(17, 24, 39, 0.22), 0 3px 8px -2px rgba(17, 24, 39, 0.08)',
+            bankCiti: '0 22px 50px -12px rgba(0, 27, 58, 0.60), 0 6px 16px -4px rgba(17, 24, 39, 0.28)',
             pill: '0 8px 22px -6px rgba(15, 23, 42, 0.38)',
           },
           keyframes: {
@@ -57,6 +62,18 @@
   </script>
 
   <style>
+    /* Altura visible exacta en móvil (respaldo 100vh -> 100dvh) */
+    .app-vh {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    /* Recorte horizontal sin crear contenedor de scroll interno */
+    .clip-x {
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
     #app-shell {
       opacity: 0;
       transform: scale(0.985);
@@ -73,23 +90,23 @@
     }
     .reveal-item {
       opacity: 0;
-      transform: translateY(18px);
+      transform: translateY(16px);
       transition:
-        opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .app-ready .reveal-item {
       opacity: 1;
-      transform: translateY(0);
+      transform: none;
     }
 
     /* Divisor vertical desvanecido */
     .card-vertical-divider {
       width: 1px;
-      background: linear-gradient(to bottom, transparent 0%, #C9CDD2 18%, #C9CDD2 82%, transparent 100%);
+      background: linear-gradient(to bottom, transparent 0%, #C9CDD2 16%, #C9CDD2 84%, transparent 100%);
     }
 
-    /* Escena y giro 3D */
+    /* Escena y giro 3D limpio (sin parpadeos ni traspaso en WebKit/Android) */
     .flip-scene {
       perspective: 1200px;
       -webkit-perspective: 1200px;
@@ -102,26 +119,33 @@
       transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
       cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
     .flip-card-inner.is-flipped {
       transform: rotateY(180deg);
       -webkit-transform: rotateY(180deg);
     }
     .flip-face {
+      width: 100%;
+      height: 100%;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      transform-style: preserve-3d;
     }
     .flip-face-front {
       position: relative;
       z-index: 2;
-      transform: rotateY(0deg) translateZ(0.1px);
+      transform: rotateY(0deg) translateZ(1px);
+      -webkit-transform: rotateY(0deg) translateZ(1px);
     }
     .flip-face-back {
       position: absolute;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
       z-index: 1;
-      transform: rotateY(180deg) translateZ(0.1px);
+      transform: rotateY(180deg) translateZ(1px);
+      -webkit-transform: rotateY(180deg) translateZ(1px);
       pointer-events: none;
     }
     .flip-card-inner.is-flipped .flip-face-front {
@@ -133,38 +157,79 @@
       z-index: 2;
     }
 
-    /* Despliegue suave de las 4 tarjetas Bento al girar */
+    /* Despliegue y cierre suave (evita recorte brusco del scroll al subir) */
     .drawer-collapse {
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
       transform: translateY(-6px);
       transition:
-        grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.35s ease,
-        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        grid-template-rows 0.52s cubic-bezier(0.45, 0, 0.55, 1) 0.14s,
+        opacity 0.3s ease,
+        transform 0.45s cubic-bezier(0.45, 0, 0.55, 1) 0.08s;
     }
     .drawer-collapse.is-open {
       grid-template-rows: 1fr;
       opacity: 1;
       transform: translateY(0);
+      transition:
+        grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.35s ease,
+        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .drawer-collapse-inner {
       overflow: hidden;
     }
 
-    /* Entrada escalonada de cada tarjeta Bento */
+    /* Entrada escalonada solo al abrir; salida pareja al cerrar */
     .bento-stagger {
       opacity: 0;
       transform: translateY(10px);
       transition:
-        opacity 0.35s ease,
-        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.25s ease,
+        transform 0.32s cubic-bezier(0.45, 0, 0.55, 1),
         box-shadow 0.15s ease;
     }
     .drawer-collapse.is-open .bento-stagger {
       opacity: 1;
       transform: translateY(0);
+      transition:
+        opacity 0.35s ease,
+        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.15s ease;
+    }
+    .drawer-collapse.is-open .bento-stagger:nth-child(1) {
+      transition-delay: 80ms;
+    }
+    .drawer-collapse.is-open .bento-stagger:nth-child(2) {
+      transition-delay: 140ms;
+    }
+    .drawer-collapse.is-open .bento-stagger:nth-child(3) {
+      transition-delay: 200ms;
+    }
+    .drawer-collapse.is-open .bento-stagger:nth-child(4) {
+      transition-delay: 260ms;
+    }
+
+    /* Modal bancario con fondo oscuro blindado */
+    #bank-modal-backdrop {
+      background-color: rgba(11, 18, 32, 0.85);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+    .modal-backdrop {
+      transition: opacity 0.26s ease;
+    }
+    .modal-backdrop.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .modal-card {
+      transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-card.is-hidden {
+      opacity: 0;
+      transform: scale(0.93) translateY(14px);
     }
 
     /* Toast */
@@ -173,31 +238,31 @@
     }
   </style>
 </head>
-<body class="bg-[#F8F9FA] sm:py-8 min-h-screen flex justify-center items-start font-sans text-[#111827] antialiased tracking-editorial selection:bg-[#0F172A] selection:text-white overflow-x-hidden">
+<body class="app-vh clip-x bg-[#F8F9FA] sm:py-6 flex justify-center items-start font-sans text-[#111827] antialiased tracking-editorial selection:bg-[#0F172A] selection:text-white">
 
-  <!-- CONTENEDOR MÓVIL PRINCIPAL -->
-  <div id="app-shell" class="relative w-full max-w-[430px] min-h-screen sm:min-h-[820px] bg-[#F8F9FA] sm:border sm:border-[#E5E7EB] sm:rounded-[40px] sm:shadow-[0_28px_80px_-16px_rgba(17,24,39,0.20)] overflow-x-hidden flex flex-col justify-between">
+  <!-- CONTENEDOR MÓVIL PRINCIPAL (PROPORCIONES EQUILIBRADAS: ~730px TOTAL) -->
+  <div id="app-shell" class="app-vh clip-x relative w-full max-w-[430px] sm:min-h-0 bg-[#F8F9FA] sm:border sm:border-[#E5E7EB] sm:rounded-[38px] sm:shadow-[0_28px_80px_-16px_rgba(17,24,39,0.20)] flex flex-col justify-between">
 
     <!-- Cabecera Superior Grafito Oscuro Mate -->
     <div
-      class="absolute top-0 inset-x-0 h-[195px] pointer-events-none overflow-hidden"
+      class="absolute top-0 inset-x-0 h-[144px] pointer-events-none overflow-hidden"
       style="background: linear-gradient(155deg, #23272A 0%, #111416 100%);"
     >
       <div
-        class="absolute -top-16 left-1/2 -translate-x-1/2 w-[360px] h-[230px] rounded-full"
-        style="background: radial-gradient(circle, rgba(217, 145, 22, 0.22) 0%, rgba(17, 20, 22, 0) 72%);"
+        class="absolute -top-14 left-1/2 -translate-x-1/2 w-[330px] h-[196px] rounded-full"
+        style="background: radial-gradient(circle at 50% 30%, rgba(217, 145, 22, 0.22) 0%, rgba(17, 20, 22, 0) 72%);"
       ></div>
     </div>
 
-    <main class="relative z-10 px-5 pt-24 pb-6 flex-1 flex flex-col">
+    <main class="relative z-10 px-4 pt-[66px] pb-2 flex-1 flex flex-col">
 
       <!-- ================================================================= -->
       <!-- 1. PRIMERA PARTE (HERO CON LOGO CIRCULAR + GUARDAR CONTACTO)      -->
       <!-- ================================================================= -->
-      <section class="reveal-item relative bg-[#FFFFFF] border border-[#E5E7EB] rounded-[26px] shadow-card px-5 pt-14 pb-5 text-center" style="transition-delay: 100ms;">
+      <section class="reveal-item relative bg-[#FFFFFF] border border-[#E5E7EB] rounded-[24px] shadow-card px-5 pt-[49px] pb-4 text-center" style="transition-delay: 80ms;">
 
         <!-- Logo Circular -->
-        <div class="absolute -top-11 left-1/2 -translate-x-1/2 w-[88px] h-[88px] rounded-full bg-[#FFFFFF] ring-[5px] ring-[#E5E7EB] shadow-md flex items-center justify-center overflow-hidden p-[10px]">
+        <div class="absolute -top-[41px] left-1/2 -translate-x-1/2 w-[82px] h-[82px] rounded-full bg-[#FFFFFF] ring-[4px] ring-[#E5E7EB] shadow-md flex items-center justify-center overflow-hidden p-[10px]">
           <img
             src="javak.webp"
             alt="Logo JAVAK+ Inmobiliaria"
@@ -205,19 +270,19 @@
           />
         </div>
 
-        <h1 class="text-[22px] font-bold text-[#111827] leading-tight tracking-editorial">
+        <h1 class="text-[21px] font-bold text-[#111827] leading-tight tracking-editorial">
           Monika Jaimes Vargas
         </h1>
-        <p class="text-[13px] font-normal text-[#6B7280] mt-1">
+        <p class="text-[13px] font-normal text-[#6B7280] mt-0.5">
           JAVAK+ · Asesoría Inmobiliaria
         </p>
 
         <!-- Botón Principal Negro -->
-        <div class="mt-5">
+        <div class="mt-3.5">
           <button
             id="btn-save-contact-top"
             type="button"
-            class="btn-save-vcf group relative overflow-hidden w-full min-h-[46px] px-4 py-2.5 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-[#FFFFFF] text-[13.5px] font-semibold shadow-pill flex items-center justify-center gap-2.5 active:scale-[0.97] transition-all duration-150"
+            class="btn-save-vcf group relative overflow-hidden w-full min-h-[45px] px-4 py-2 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-[#FFFFFF] text-[13.5px] font-semibold shadow-pill flex items-center justify-center gap-2 active:scale-[0.97] transition-all duration-150"
           >
             <span class="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-sheen"></span>
             <svg class="w-4 h-4 text-[#FFFFFF] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -232,56 +297,56 @@
       </section>
 
       <!-- ================================================================= -->
-      <!-- 2. TARJETA 3D GIRATORIA (FRENTE BLANCO | REVERSO LIMPIO CON LOGO) -->
+      <!-- 2. TARJETA 3D GIRATORIA (TAMAÑO PROPORCIONAL ~226px)              -->
       <!-- ================================================================= -->
-      <section class="reveal-item mt-6" style="transition-delay: 220ms;">
+      <section class="reveal-item mt-3.5" style="transition-delay: 180ms;">
         <div id="flip-scene" class="flip-scene">
-          <div id="flip-inner" class="flip-card-inner">
+          <div id="flip-inner" class="flip-card-inner" style="height: 226px;">
 
-            <!-- FRENTE -->
-            <div id="face-front" class="flip-face flip-face-front">
-              <div class="h-full flex flex-col justify-between rounded-[18px] bg-[#FFFFFF] border border-[#2B3034]/25 shadow-walletPass overflow-hidden">
+            <!-- FRENTE (Sin enlaces activos: al tocar en cualquier lado gira y abre abajo) -->
+            <div id="face-front" class="flip-face flip-face-front select-none">
+              <div id="face-front-inner" class="h-full flex flex-col justify-between rounded-[20px] bg-[#FFFFFF] border border-[#2B3034]/25 shadow-walletPass overflow-hidden">
 
-                <!-- Logo izquierda | Divisor vertical | Datos derecha -->
-                <div class="flex-1 grid grid-cols-[44%_1px_1fr] items-center gap-3 px-4 py-6 bg-[#FFFFFF]">
+                <!-- Logo izquierda | Divisor vertical | Datos derecha (solo vista previa) -->
+                <div class="flex-1 min-h-[178px] grid grid-cols-[43%_1px_1fr] items-center gap-3 px-4 py-5 bg-[#FFFFFF]">
                   <div class="flex items-center justify-center pr-1">
                     <img
                       src="javak.webp"
                       alt="JAVAK+ Inmobiliaria"
-                      class="w-full max-w-[138px] h-auto object-contain block"
+                      class="w-full max-w-[126px] max-h-[112px] h-auto object-contain block"
                     />
                   </div>
 
                   <div class="card-vertical-divider self-stretch my-1"></div>
 
-                  <div class="space-y-3 pl-1 text-[#111827]">
-                    <a href="tel:4432572008" class="flex items-center gap-2 hover:text-[#D99116] transition-colors">
-                      <svg class="w-4 h-4 text-[#111827] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <div class="space-y-3.5 pl-1.5 text-[#111827]">
+                    <div class="flex items-center gap-2.5">
+                      <svg class="w-[17px] h-[17px] text-[#111827] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/>
                       </svg>
-                      <span class="text-[13px] min-[390px]:text-[13.5px] font-semibold tracking-tight">443 257 2008</span>
-                    </a>
+                      <span class="text-[13px] min-[390px]:text-[14px] font-semibold tracking-tight whitespace-nowrap">443 257 2008</span>
+                    </div>
 
-                    <a href="https://www.instagram.com/jaimesmonika/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-[#D99116] transition-colors">
-                      <svg class="w-4 h-4 text-[#111827] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <div class="flex items-center gap-2.5">
+                      <svg class="w-[17px] h-[17px] text-[#111827] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                         <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                         <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
                       </svg>
-                      <span class="text-[12px] min-[390px]:text-[12.5px] font-medium truncate">@jaimesmonika</span>
-                    </a>
+                      <span class="text-[12.5px] min-[390px]:text-[13px] font-medium truncate">@jaimesmonika</span>
+                    </div>
 
-                    <a href="https://www.facebook.com/profile.php?id=61556850397245" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-[#D99116] transition-colors">
-                      <svg class="w-4 h-4 text-[#111827] shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <div class="flex items-center gap-2.5">
+                      <svg class="w-[17px] h-[17px] text-[#111827] shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.05.29-1.73 1.76-1.73z"/>
                       </svg>
-                      <span class="text-[12px] min-[390px]:text-[12.5px] font-medium">JAVAK+</span>
-                    </a>
+                      <span class="text-[12.5px] min-[390px]:text-[13px] font-medium">JAVAK+</span>
+                    </div>
                   </div>
                 </div>
 
                 <!-- Franja inferior gris claro con nombre -->
-                <div class="bg-[#F0F1F2] px-4 py-3 flex items-center justify-center border-t border-[#E5E7EB]/80">
+                <div class="bg-[#F0F1F2] px-4 py-2.5 flex items-center justify-center border-t border-[#E5E7EB]/80">
                   <p class="font-serifCard text-[17.5px] font-semibold text-[#2B3034] tracking-tight">
                     Monika Jaimes Vargas
                   </p>
@@ -289,23 +354,24 @@
               </div>
             </div>
 
-            <!-- REVERSO (Limpio y elegante con el logo JAVAK+) -->
-            <div id="face-back" class="flip-face flip-face-back">
+            <!-- REVERSO (Logo acotado y centrado: sin desbordes al girar) -->
+            <div id="face-back" class="flip-face flip-face-back select-none">
               <div
-                class="h-full flex flex-col items-center justify-center rounded-[18px] border border-[#2B3034]/50 shadow-walletPass px-6 py-6 text-center"
+                id="face-back-inner"
+                class="h-full w-full flex flex-col items-center justify-center rounded-[20px] border border-[#2B3034]/50 shadow-walletPass px-6 py-5 text-center overflow-hidden"
                 style="background: linear-gradient(135deg, #23272A 0%, #111416 100%);"
               >
-                <div class="w-full max-w-[200px] rounded-2xl bg-white px-4 py-3 shadow-md flex items-center justify-center">
+                <div class="w-[144px] h-[96px] rounded-2xl bg-white p-2.5 shadow-md flex items-center justify-center overflow-hidden shrink-0">
                   <img
                     src="javak.webp"
                     alt="Logo JAVAK+ Inmobiliaria"
-                    class="w-full h-auto object-contain block"
+                    class="max-w-full max-h-full w-auto h-auto object-contain block"
                   />
                 </div>
-                <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#F5A623] mt-3.5">
+                <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#F5A623] mt-3 leading-tight">
                   Asesoría Inmobiliaria
                 </p>
-                <p class="text-[11.5px] text-white/70 mt-1">
+                <p class="text-[11.5px] text-white/70 mt-1 leading-tight">
                   Elige una opción abajo para conectar
                 </p>
               </div>
@@ -318,17 +384,17 @@
       <!-- ================================================================= -->
       <!-- 3. BOTÓN ABAJO DE LA TARJETA ("VER REDES Y LLAMAR AHORA")         -->
       <!-- ================================================================= -->
-      <section class="reveal-item mt-3.5" style="transition-delay: 300ms;">
+      <section class="reveal-item mt-3" style="transition-delay: 240ms;">
         <button
           id="flip-cta-btn"
           type="button"
-          class="w-full rounded-[18px] bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#0F172A]/25 px-4 py-3.5 shadow-card active:scale-[0.985] transition-all duration-200 flex items-center justify-between gap-3 text-left"
+          class="w-full rounded-[17px] bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#0F172A]/25 px-4 py-3 shadow-card active:scale-[0.985] transition-all duration-200 flex items-center justify-between gap-3 text-left"
         >
-          <div>
-            <p id="cta-eyebrow" class="text-[10.5px] uppercase tracking-wider font-semibold text-[#6B7280]">
+          <div class="min-w-0">
+            <p id="cta-eyebrow" class="text-[10px] uppercase tracking-wider font-semibold text-[#6B7280] leading-tight">
               Reverso · Contacto directo
             </p>
-            <p id="cta-label" class="text-[14.5px] font-semibold text-[#111827] leading-snug mt-0.5">
+            <p id="cta-label" class="text-[14px] font-semibold text-[#111827] leading-snug mt-0.5 truncate">
               Ver redes y llamar ahora
             </p>
           </div>
@@ -350,13 +416,12 @@
       <!-- ================================================================= -->
       <div id="actions-drawer" class="drawer-collapse">
         <div class="drawer-collapse-inner">
-          <div class="pt-3.5 grid grid-cols-2 gap-3">
+          <div class="pt-3 grid grid-cols-2 gap-3">
 
             <!-- 1. Llamar ahora -->
             <a
               href="tel:4432572008"
-              class="bento-stagger group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[16px] shadow-card hover:shadow-cardHover active:scale-[0.97] flex flex-col justify-between min-h-[124px]"
-              style="transition-delay: 80ms;"
+              class="bento-stagger group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[20px] p-4 shadow-card hover:shadow-cardHover active:scale-[0.97] flex flex-col justify-between min-h-[112px]"
             >
               <div class="w-full flex items-center justify-between">
                 <div class="w-[38px] h-[38px] rounded-full bg-[#FEF6E7] text-[#D99116] flex items-center justify-center shrink-0">
@@ -368,9 +433,9 @@
                   <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
               </div>
-              <div class="mt-3">
+              <div class="mt-2.5">
                 <h2 class="text-[14.5px] font-semibold text-[#111827] leading-snug">Llamar ahora</h2>
-                <p class="text-[11.5px] text-[#6B7280] mt-0.5">443 257 2008</p>
+                <p class="text-[11.5px] text-[#6B7280]">443 257 2008</p>
               </div>
             </a>
 
@@ -379,8 +444,7 @@
               href="https://wa.me/524432572008"
               target="_blank"
               rel="noopener noreferrer"
-              class="bento-stagger group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[16px] shadow-card hover:shadow-cardHover active:scale-[0.97] flex flex-col justify-between min-h-[124px]"
-              style="transition-delay: 140ms;"
+              class="bento-stagger group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[20px] p-4 shadow-card hover:shadow-cardHover active:scale-[0.97] flex flex-col justify-between min-h-[112px]"
             >
               <div class="w-full flex items-center justify-between">
                 <div class="w-[38px] h-[38px] rounded-full bg-[#EFF6E8] text-[#15803D] flex items-center justify-center shrink-0">
@@ -392,9 +456,9 @@
                   <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
               </div>
-              <div class="mt-3">
+              <div class="mt-2.5">
                 <h2 class="text-[14.5px] font-semibold text-[#111827] leading-snug">WhatsApp</h2>
-                <p class="text-[11.5px] text-[#6B7280] mt-0.5">Enviar mensaje</p>
+                <p class="text-[11.5px] text-[#6B7280]">Enviar mensaje</p>
               </div>
             </a>
 
@@ -403,8 +467,7 @@
               href="https://www.instagram.com/jaimesmonika/"
               target="_blank"
               rel="noopener noreferrer"
-              class="bento-stagger group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[16px] shadow-card hover:shadow-cardHover active:scale-[0.97] flex flex-col justify-between min-h-[124px]"
-              style="transition-delay: 200ms;"
+              class="bento-stagger group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[20px] p-4 shadow-card hover:shadow-cardHover active:scale-[0.97] flex flex-col justify-between min-h-[112px]"
             >
               <div class="w-full flex items-center justify-between">
                 <div class="w-[38px] h-[38px] rounded-full bg-[#F3F4F6] text-[#333A3E] flex items-center justify-center shrink-0">
@@ -418,9 +481,9 @@
                   <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
               </div>
-              <div class="mt-3">
+              <div class="mt-2.5">
                 <h2 class="text-[14.5px] font-semibold text-[#111827] leading-snug">Instagram</h2>
-                <p class="text-[11.5px] text-[#6B7280] mt-0.5 truncate">@jaimesmonika</p>
+                <p class="text-[11.5px] text-[#6B7280] truncate">@jaimesmonika</p>
               </div>
             </a>
 
@@ -429,8 +492,7 @@
               href="https://www.facebook.com/profile.php?id=61556850397245"
               target="_blank"
               rel="noopener noreferrer"
-              class="bento-stagger group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[16px] shadow-card hover:shadow-cardHover active:scale-[0.97] flex flex-col justify-between min-h-[124px]"
-              style="transition-delay: 260ms;"
+              class="bento-stagger group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[20px] p-4 shadow-card hover:shadow-cardHover active:scale-[0.97] flex flex-col justify-between min-h-[112px]"
             >
               <div class="w-full flex items-center justify-between">
                 <div class="w-[38px] h-[38px] rounded-full bg-[#EBF2FA] text-[#1E4B7A] flex items-center justify-center shrink-0">
@@ -442,9 +504,9 @@
                   <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
               </div>
-              <div class="mt-3">
+              <div class="mt-2.5">
                 <h2 class="text-[14.5px] font-semibold text-[#111827] leading-snug">Facebook</h2>
-                <p class="text-[11.5px] text-[#6B7280] mt-0.5">JAVAK+</p>
+                <p class="text-[11.5px] text-[#6B7280]">JAVAK+</p>
               </div>
             </a>
 
@@ -452,10 +514,58 @@
         </div>
       </div>
 
+      <!-- ================================================================= -->
+      <!-- 5. TARJETA BENTO MEDIANA: "DATOS PARA TRANSFERIR" (~118px)        -->
+      <!--    Abre directo la tarjeta 3D de Citibanamex                      -->
+      <!-- ================================================================= -->
+      <section class="reveal-item mt-3" style="transition-delay: 300ms;">
+        <button
+          id="btn-open-bank-modal"
+          type="button"
+          class="w-full group text-left bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#00447C]/45 rounded-[22px] p-3.5 shadow-card hover:shadow-cardHover active:scale-[0.98] transition-all duration-150"
+        >
+          <!-- Encabezado de la tarjeta -->
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-[40px] h-[40px] rounded-full bg-[#FEF6E7] text-[#D99116] flex items-center justify-center shrink-0">
+                <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="2" y1="10" x2="22" y2="10"></line>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <h2 class="text-[15px] font-semibold text-[#111827] leading-tight">Datos para transferir</h2>
+                <p class="text-[11.5px] text-[#6B7280] mt-0.5 leading-tight truncate">Citibanamex · Ver CLABE y cuenta</p>
+              </div>
+            </div>
+
+            <span class="shrink-0 w-7 h-7 rounded-full bg-[#F3F4F6] group-hover:bg-[#EFF6FF] text-[#6B7280] group-hover:text-[#00447C] flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </span>
+          </div>
+
+          <!-- Vista rápida de la cuenta Citibanamex -->
+          <div class="mt-2.5 rounded-[12px] bg-[#EFF6FF] border border-[#00447C]/15 px-3 py-2 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2 h-2 rounded-full bg-[#00447C] shrink-0"></span>
+              <div class="min-w-0 leading-tight">
+                <span class="block text-[11.5px] font-bold text-[#00447C] truncate">Citibanamex</span>
+                <span id="preview-citi-card" class="block font-mono text-[10px] font-medium text-[#00447C]/80">Tarjeta •••• 3699</span>
+              </div>
+            </div>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-full bg-white text-[10px] font-bold text-[#00447C] border border-[#00447C]/20">
+              Ver datos
+            </span>
+          </div>
+        </button>
+      </section>
+
     </main>
 
-    <!-- PIE DE PÁGINA -->
-    <footer class="reveal-item relative z-10 py-5 text-center" style="transition-delay: 400ms;">
+    <!-- PIE DE PÁGINA COMPACTO -->
+    <footer class="reveal-item relative z-10 py-3.5 text-center" style="transition-delay: 340ms;">
       <p class="text-[11px] font-medium text-[#6B7280]/85 tracking-wide">
         JAVAK+ · Morelia, Michoacán
       </p>
@@ -463,19 +573,281 @@
 
   </div>
 
+  <!-- =================================================================== -->
+  <!-- MODAL EN PANTALLA: TARJETA 3D GIRATORIA DE CITIBANAMEX              -->
+  <!-- =================================================================== -->
+  <div
+    id="bank-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="bank-modal-title"
+    class="modal-backdrop is-hidden fixed inset-0 z-50 flex items-center justify-center p-3 overflow-y-auto"
+  >
+    <div id="bank-modal-card" class="modal-card is-hidden w-[95%] max-w-[400px] my-auto flex flex-col items-center">
+
+      <!-- Encabezado del modal -->
+      <div class="w-full flex items-center justify-between text-white mb-3 px-1 gap-2">
+        <div>
+          <p id="bank-modal-title" class="text-[15.5px] font-bold tracking-tight">Datos para transferir</p>
+          <p class="text-[11.5px] text-white/75">Toca la tarjeta para ver CLABE y copiar</p>
+        </div>
+        <button
+          type="button"
+          data-close-bank
+          class="px-3 py-1.5 rounded-full bg-white hover:bg-[#F3F4F6] text-[#111827] text-xs font-bold shadow-md transition-colors shrink-0"
+        >
+          Cerrar ✕
+        </button>
+      </div>
+
+      <!-- Escena 3D de la Tarjeta Citibanamex -->
+      <div class="flip-scene w-full">
+        <div id="bank-flip-inner" class="flip-card-inner" style="height: 298px;">
+
+          <!-- =================== FRENTE CITIBANAMEX =================== -->
+          <div class="flip-face flip-face-front select-none">
+            <div
+              id="bank-front-citi"
+              class="relative overflow-hidden h-full w-full rounded-[24px] p-5 text-white shadow-bankCiti border border-white/15 flex flex-col justify-between"
+              style="background: linear-gradient(135deg, #004E92 0%, #003160 56%, #001B3A 100%);"
+            >
+              <div class="pointer-events-none absolute -top-16 -right-14 w-56 h-56 rounded-full bg-white/10 blur-2xl"></div>
+              <div class="pointer-events-none absolute -bottom-20 -right-10 w-56 h-56 rounded-full bg-[#E01E26]/30 blur-xl"></div>
+              <div class="pointer-events-none absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#E01E26] via-[#E01E26]/80 to-transparent"></div>
+              <div class="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-white/15 to-transparent animate-sheen"></div>
+
+              <!-- Logo Citibanamex + Contactless -->
+              <div class="relative z-10 flex items-start justify-between gap-2">
+                <div>
+                  <div class="inline-flex items-center bg-white rounded-xl px-2.5 py-1.5 shadow-sm">
+                    <svg class="h-[24px] min-[390px]:h-[26px] w-auto block" viewBox="0 0 330 62" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Citibanamex">
+                      <path d="M29 31.2C26.7 27.6 22.9 25.8 18.8 25.8C12 25.8 7.5 30.9 7.5 37.9C7.5 44.9 12 50 18.8 50C23.1 50 26.8 48.2 29 44.5" stroke="#00447C" stroke-width="5.2" stroke-linecap="butt"/>
+                      <rect x="34.5" y="25.8" width="5.2" height="24.2" fill="#00447C"/>
+                      <path d="M44.5 25.8H59.2V30.3H53.2V42.2C53.2 44.7 54.4 45.7 56.8 45.7H59.4V49.9C58.2 50.2 56.8 50.3 55.3 50.3C50.4 50.3 48 47.6 48 42.4V30.3H44.5V25.8Z" fill="#00447C"/>
+                      <path d="M48 19.6L53.2 17.6V26H48V19.6Z" fill="#00447C"/>
+                      <rect x="63.2" y="25.8" width="5.2" height="24.2" fill="#00447C"/>
+                      <path d="M32.8 21.6Q51.5 3.6 70.2 21.6" stroke="#E01E26" stroke-width="4.4" stroke-linecap="butt" fill="none"/>
+                      <text x="76.5" y="49.8" fill="#00447C" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="43" font-weight="600" letter-spacing="-1.3">banamex</text>
+                      <g transform="translate(297, 34)">
+                        <g fill="none" stroke="#E01E26" stroke-width="4.5" stroke-linecap="round">
+                          <path d="M0 -8.2C-5.5 -10.5 -5.8 -18.2 -0.5 -20.2C4.2 -22 8.5 -18.5 7.4 -14.6" transform="rotate(0)"/>
+                          <path d="M0 -8.2C-5.5 -10.5 -5.8 -18.2 -0.5 -20.2C4.2 -22 8.5 -18.5 7.4 -14.6" transform="rotate(72)"/>
+                          <path d="M0 -8.2C-5.5 -10.5 -5.8 -18.2 -0.5 -20.2C4.2 -22 8.5 -18.5 7.4 -14.6" transform="rotate(144)"/>
+                          <path d="M0 -8.2C-5.5 -10.5 -5.8 -18.2 -0.5 -20.2C4.2 -22 8.5 -18.5 7.4 -14.6" transform="rotate(216)"/>
+                          <path d="M0 -8.2C-5.5 -10.5 -5.8 -18.2 -0.5 -20.2C4.2 -22 8.5 -18.5 7.4 -14.6" transform="rotate(288)"/>
+                        </g>
+                      </g>
+                    </svg>
+                  </div>
+                  <span class="block mt-2 text-[10px] uppercase tracking-[0.18em] text-white/80 font-bold">
+                    Transferencia · Débito
+                  </span>
+                </div>
+                <svg class="w-7 h-7 text-white/85 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8.5 16.5a5 5 0 0 1 0-9"></path>
+                  <path d="M12 19a9 9 0 0 1 0-14"></path>
+                  <path d="M15.5 21.5a13 13 0 0 1 0-19"></path>
+                </svg>
+              </div>
+
+              <!-- Chip EMV Plateado + Número enmascarado -->
+              <div class="relative z-10 my-4 flex items-center gap-3.5">
+                <div class="w-12 h-9 rounded-[7px] bg-gradient-to-br from-[#F3F4F6] via-[#D1D5DB] to-[#9CA3AF] border border-white/50 shadow-inner flex items-center justify-center shrink-0">
+                  <div class="w-8 h-6 border border-[#374151]/45 rounded-[3px] grid grid-cols-2">
+                    <div class="border-r border-[#374151]/45"></div>
+                    <div></div>
+                  </div>
+                </div>
+                <p id="citi-front-number" class="font-mono text-[15px] min-[390px]:text-[16.5px] tracking-[0.14em] text-white font-semibold whitespace-nowrap">
+                  5204 •••• •••• 3699
+                </p>
+              </div>
+
+              <!-- Titular + SPEI -->
+              <div class="relative z-10 flex items-end justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-[9.5px] uppercase tracking-[0.18em] text-white/65 font-semibold">Titular de la cuenta</p>
+                  <p id="citi-front-holder" class="text-[16.5px] min-[390px]:text-[17.5px] font-bold tracking-wide text-white mt-0.5 leading-tight truncate">
+                    MONIKA JAIMES
+                  </p>
+                </div>
+                <span class="shrink-0 text-[10px] font-extrabold uppercase tracking-[0.16em] text-white/95 border border-white/35 px-2 py-0.5 rounded">
+                  SPEI
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- =================== REVERSO CITIBANAMEX =================== -->
+          <div class="flip-face flip-face-back">
+            <div
+              id="bank-back-citi"
+              class="h-full w-full rounded-[24px] bg-[#FFFFFF] border border-[#E5E7EB] shadow-bankCiti overflow-hidden flex flex-col justify-between"
+            >
+              <div class="w-full h-10 bg-[#00447C] border-b-[3px] border-[#E01E26] flex items-center justify-between px-4 gap-2 shrink-0">
+                <span class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-white/95 shrink-0">Citibanamex</span>
+                <span id="citi-back-holder-top" class="text-[10.5px] font-semibold text-white truncate">Monika Jaimes</span>
+              </div>
+
+              <div class="p-3.5 flex-1 flex flex-col justify-between gap-2.5">
+                <div class="space-y-2">
+                  <!-- CLABE -->
+                  <div class="rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] px-3.5 py-2">
+                    <div class="flex items-center justify-between gap-2 mb-0.5">
+                      <span class="text-[10px] uppercase tracking-wider font-bold text-[#6B7280]">CLABE Interbancaria</span>
+                      <button type="button" id="btn-copy-clabe" class="px-2.5 py-1 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[10.5px] font-bold text-[#00447C] active:scale-[0.95] transition-all">
+                        Copiar
+                      </button>
+                    </div>
+                    <p id="citi-clabe-display" class="text-[13px] min-[390px]:text-[14px] font-mono font-bold text-[#111827] tracking-wider leading-snug whitespace-nowrap">
+                      0024 7070 1951 8688 88
+                    </p>
+                  </div>
+
+                  <!-- No. de Tarjeta -->
+                  <div class="rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] px-3.5 py-2">
+                    <div class="flex items-center justify-between gap-2 mb-0.5">
+                      <span class="text-[10px] uppercase tracking-wider font-bold text-[#6B7280]">Número de Tarjeta</span>
+                      <button type="button" id="btn-copy-card" class="px-2.5 py-1 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[10.5px] font-bold text-[#00447C] active:scale-[0.95] transition-all">
+                        Copiar
+                      </button>
+                    </div>
+                    <p id="citi-card-display" class="text-[13px] min-[390px]:text-[14px] font-mono font-bold text-[#111827] tracking-wider leading-snug whitespace-nowrap">
+                      5204 1659 8974 3699
+                    </p>
+                  </div>
+
+                  <!-- No. de Cuenta -->
+                  <div class="flex items-center justify-between gap-2 rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] px-3.5 py-2">
+                    <div class="min-w-0">
+                      <span class="text-[10px] uppercase tracking-wider font-bold text-[#6B7280] block">Número de Cuenta</span>
+                      <p id="citi-account-display" class="text-[13.5px] min-[390px]:text-[14.5px] font-mono font-bold text-[#111827] tracking-wider leading-snug whitespace-nowrap">
+                        5186888
+                      </p>
+                    </div>
+                    <button type="button" id="btn-copy-account" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[10.5px] font-bold text-[#00447C] active:scale-[0.95] transition-all">
+                      Copiar
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Copiar todo -->
+                <button
+                  type="button"
+                  id="btn-copy-all"
+                  class="w-full min-h-[42px] rounded-full bg-[#00447C] hover:bg-[#003160] text-white text-[13px] font-bold shadow-sm flex items-center justify-center gap-2 active:scale-[0.97] transition-all shrink-0"
+                >
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>Copiar todo</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Botones inferiores del modal -->
+      <div class="w-full mt-3.5 space-y-2">
+        <button
+          id="btn-bank-flip-toggle"
+          type="button"
+          class="w-full rounded-[16px] bg-[#00447C] hover:bg-[#003160] text-white px-4 py-3 text-[13.5px] font-bold shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+          <span id="bank-flip-btn-label">Ver reverso y copiar CLABE</span>
+        </button>
+
+        <button
+          type="button"
+          data-close-bank
+          class="w-full rounded-[16px] bg-white hover:bg-[#F3F4F6] text-[#111827] px-4 py-2.5 text-[13px] font-bold shadow-lg flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all"
+        >
+          <span>Cerrar y volver ↑</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div
     id="toast-saved"
-    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#111827] text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none translate-y-2"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-full bg-[#111827] text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none translate-y-2 whitespace-nowrap"
   >
     Contacto listo para guardar
   </div>
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      // =================================================================
+      // DATOS BANCARIOS (CITIBANAMEX)
+      // =================================================================
+      const BANK_DATA = {
+        bank: "Citibanamex",
+        holder: "Monika Jaimes",
+        cardNumber: "5204 1659 8974 3699",
+        clabe: "0024 7070 1951 8688 88",
+        account: "5186888",
+      };
+
+      // =================================================================
+      // HELPER DE AUTO-SCROLL SIMÉTRICO (MISMA SUAVIDAD AL BAJAR Y SUBIR)
+      // =================================================================
+      let scrollRafId = null;
+
+      function cancelSmoothScroll() {
+        if (scrollRafId !== null) {
+          cancelAnimationFrame(scrollRafId);
+          scrollRafId = null;
+        }
+      }
+
+      function smoothScrollTo(targetY, duration = 560) {
+        cancelSmoothScroll();
+        const startY = window.scrollY || window.pageYOffset || 0;
+        const goalY = Math.max(0, Math.round(targetY));
+        const distance = goalY - startY;
+        if (Math.abs(distance) < 2) return;
+
+        let startTime = null;
+
+        function step(now) {
+          if (startTime === null) startTime = now;
+          const t = Math.min((now - startTime) / duration, 1);
+          const ease = t < 0.5
+            ? 4 * t * t * t
+            : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+          window.scrollTo(0, startY + distance * ease);
+
+          if (t < 1) {
+            scrollRafId = requestAnimationFrame(step);
+          } else {
+            scrollRafId = null;
+          }
+        }
+
+        scrollRafId = requestAnimationFrame(step);
+      }
+
+      window.addEventListener("touchstart", cancelSmoothScroll, { passive: true });
+      window.addEventListener("wheel", cancelSmoothScroll, { passive: true });
+
+      // =================================================================
+      // 1. TARJETA DE PRESENTACIÓN 3D (FRENTE / REVERSO) + AUTO-SCROLL
+      // =================================================================
       const flipInner = document.getElementById("flip-inner");
       const faceFront = document.getElementById("face-front");
-
+      const faceFrontInner = document.getElementById("face-front-inner");
+      const faceBackInner = document.getElementById("face-back-inner");
       const ctaBtn = document.getElementById("flip-cta-btn");
       const ctaEyebrow = document.getElementById("cta-eyebrow");
       const ctaLabel = document.getElementById("cta-label");
@@ -483,14 +855,23 @@
       const actionsDrawer = document.getElementById("actions-drawer");
 
       let isFlipped = false;
+      let scrollTimer = null;
 
       function syncHeight() {
-        flipInner.style.minHeight = "";
-        const frontH = faceFront.offsetHeight || 210;
-        flipInner.style.minHeight = `${Math.max(frontH, 210)}px`;
+        flipInner.style.height = "";
+        faceFront.style.height = "auto";
+        faceFrontInner.style.height = "auto";
+        const frontH = Math.ceil(faceFrontInner.getBoundingClientRect().height) || 226;
+        const backH = Math.ceil(faceBackInner.scrollHeight) || 226;
+        const targetH = Math.max(frontH, backH, 226);
+        faceFront.style.height = "";
+        faceFrontInner.style.height = "";
+        flipInner.style.height = `${targetH}px`;
       }
 
       function toggleFlip() {
+        clearTimeout(scrollTimer);
+        cancelSmoothScroll();
         isFlipped = !isFlipped;
         flipInner.classList.toggle("is-flipped", isFlipped);
         actionsDrawer.classList.toggle("is-open", isFlipped);
@@ -500,27 +881,35 @@
           ctaLabel.textContent = "Ver frente · Datos principales";
           ctaIconWrap.classList.add("rotate-180");
 
-          // Baja suavemente para mostrar los 4 botones completos
-          setTimeout(() => {
-            actionsDrawer.scrollIntoView({ behavior: "smooth", block: "end" });
-          }, 320);
+          scrollTimer = setTimeout(() => {
+            const scroller = document.scrollingElement || document.documentElement;
+            const maxScroll = scroller.scrollHeight - window.innerHeight;
+            if (maxScroll > 0) {
+              smoothScrollTo(maxScroll, 560);
+            }
+          }, 420);
         } else {
           ctaEyebrow.textContent = "Reverso · Contacto directo";
           ctaLabel.textContent = "Ver redes y llamar ahora";
           ctaIconWrap.classList.remove("rotate-180");
 
-          // Regresa suavemente arriba al volver al frente
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          smoothScrollTo(0, 560);
         }
       }
 
       ctaBtn.addEventListener("click", toggleFlip);
-      flipInner.addEventListener("click", (e) => {
-        if (e.target.closest("a, button")) return;
-        toggleFlip();
+      flipInner.addEventListener("click", toggleFlip);
+
+      // Re-sincronizar altura si las imágenes terminan de cargar después
+      flipInner.querySelectorAll("img").forEach((img) => {
+        if (!img.complete) {
+          img.addEventListener("load", syncHeight, { once: true });
+        }
       });
 
-      // Toast
+      // =================================================================
+      // 2. TOAST + COPIADO SEGURO (CON FALLBACK PARA IFRAMES/WEBVIEWS)
+      // =================================================================
       const toast = document.getElementById("toast-saved");
       let toastTimer = null;
       function showToast(msg) {
@@ -529,16 +918,137 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
           toast.classList.add("opacity-0", "translate-y-2");
-        }, 2200);
+        }, 2300);
       }
 
-      // Detectar si es iPhone / iPad
+      function copyText(text, msg) {
+        const fallback = () => {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            showToast(msg);
+          } catch (err) {
+            showToast("No se pudo copiar");
+          }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      // =================================================================
+      // 3. MODAL: TARJETA 3D GIRATORIA DE CITIBANAMEX
+      // =================================================================
+      const bankBackdrop = document.getElementById("bank-modal-backdrop");
+      const bankModalCard = document.getElementById("bank-modal-card");
+      const bankFlipInner = document.getElementById("bank-flip-inner");
+      const bankFrontCiti = document.getElementById("bank-front-citi");
+      const bankBackCiti = document.getElementById("bank-back-citi");
+      const bankFlipBtn = document.getElementById("btn-bank-flip-toggle");
+      const bankFlipBtnLabel = document.getElementById("bank-flip-btn-label");
+
+      let isBankFlipped = false;
+
+      function hydrateBankCard() {
+        const digits = BANK_DATA.cardNumber.replace(/\D/g, "");
+        const masked = digits.length === 16
+          ? `${digits.slice(0, 4)} •••• •••• ${digits.slice(12)}`
+          : `•••• ${digits.slice(-4)}`;
+        document.getElementById("citi-front-number").textContent = masked;
+        document.getElementById("preview-citi-card").textContent = `Tarjeta •••• ${digits.slice(-4)}`;
+        document.getElementById("citi-front-holder").textContent = BANK_DATA.holder.toUpperCase();
+        document.getElementById("citi-back-holder-top").textContent = BANK_DATA.holder;
+        document.getElementById("citi-clabe-display").textContent = BANK_DATA.clabe;
+        document.getElementById("citi-card-display").textContent = BANK_DATA.cardNumber;
+        document.getElementById("citi-account-display").textContent = BANK_DATA.account;
+      }
+
+      function syncBankCardHeight() {
+        bankFlipInner.style.height = "auto";
+        const frontH = Math.ceil(bankFrontCiti.scrollHeight) || 298;
+        const backH = Math.ceil(bankBackCiti.scrollHeight) || 298;
+        bankFlipInner.style.height = `${Math.max(frontH, backH, 298)}px`;
+      }
+
+      function setBankFlipped(next) {
+        isBankFlipped = next;
+        bankFlipInner.classList.toggle("is-flipped", isBankFlipped);
+        bankFlipBtnLabel.textContent = isBankFlipped
+          ? "Ver frente de la tarjeta"
+          : "Ver reverso y copiar CLABE";
+      }
+
+      function openBankModal() {
+        cancelSmoothScroll();
+        setBankFlipped(false);
+        bankBackdrop.classList.remove("is-hidden");
+        bankModalCard.classList.remove("is-hidden");
+        document.body.style.overflow = "hidden";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(syncBankCardHeight);
+        });
+      }
+
+      function closeBankModal(scrollTop = false) {
+        bankBackdrop.classList.add("is-hidden");
+        bankModalCard.classList.add("is-hidden");
+        document.body.style.overflow = "";
+        setTimeout(() => setBankFlipped(false), 260);
+        if (scrollTop) {
+          smoothScrollTo(0, 560);
+        }
+      }
+
+      document.getElementById("btn-open-bank-modal").addEventListener("click", openBankModal);
+      document.querySelectorAll("[data-close-bank]").forEach((btn) => {
+        btn.addEventListener("click", () => closeBankModal(true));
+      });
+      bankBackdrop.addEventListener("click", (e) => {
+        if (e.target === bankBackdrop) closeBankModal(false);
+      });
+
+      bankFlipBtn.addEventListener("click", () => setBankFlipped(!isBankFlipped));
+      bankFlipInner.addEventListener("click", (e) => {
+        if (e.target.closest("button")) return;
+        setBankFlipped(!isBankFlipped);
+      });
+
+      document.getElementById("btn-copy-clabe").addEventListener("click", (e) => {
+        e.stopPropagation();
+        copyText(BANK_DATA.clabe.replace(/\s+/g, ""), "¡CLABE copiada!");
+      });
+      document.getElementById("btn-copy-card").addEventListener("click", (e) => {
+        e.stopPropagation();
+        copyText(BANK_DATA.cardNumber.replace(/\s+/g, ""), "¡Número de tarjeta copiado!");
+      });
+      document.getElementById("btn-copy-account").addEventListener("click", (e) => {
+        e.stopPropagation();
+        copyText(BANK_DATA.account.replace(/\s+/g, ""), "¡Número de cuenta copiado!");
+      });
+      document.getElementById("btn-copy-all").addEventListener("click", (e) => {
+        e.stopPropagation();
+        copyText(
+          `Banco: ${BANK_DATA.bank}\nTitular: ${BANK_DATA.holder}\nNo. Tarjeta: ${BANK_DATA.cardNumber}\nCLABE: ${BANK_DATA.clabe}\nCuenta: ${BANK_DATA.account}`,
+          "¡Todos los datos copiados!"
+        );
+      });
+
+      // =================================================================
+      // 4. GUARDAR CONTACTO (iOS vCard / Android Teclado)
+      // =================================================================
       const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 
       document.querySelectorAll(".btn-save-vcf").forEach((btn) => {
         btn.addEventListener("click", () => {
           if (isIOS) {
-            // En iPhone/iPad: descarga el .vcf y Safari lo abre directo en Contactos
             const vCard = [
               "BEGIN:VCARD",
               "VERSION:3.0",
@@ -563,22 +1073,41 @@
             setTimeout(() => URL.revokeObjectURL(url), 1000);
             showToast("Abriendo ficha de contacto...");
           } else {
-            // En Android: abre directo el teclado con el número listo
             window.location.href = "tel:4432572008";
           }
         });
       });
 
+      // Cerrar modal con Escape
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !bankBackdrop.classList.contains("is-hidden")) {
+          closeBankModal(false);
+        }
+      });
+
+      // Inicialización
+      hydrateBankCard();
       setTimeout(() => {
         requestAnimationFrame(() => {
           document.body.classList.add("app-ready");
           syncHeight();
+          syncBankCardHeight();
         });
       }, 60);
 
-      window.addEventListener("resize", syncHeight);
+      window.addEventListener("load", () => {
+        syncHeight();
+        syncBankCardHeight();
+      });
+      window.addEventListener("resize", () => {
+        syncHeight();
+        syncBankCardHeight();
+      });
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(syncHeight);
+        document.fonts.ready.then(() => {
+          syncHeight();
+          syncBankCardHeight();
+        });
       }
     });
   </script>

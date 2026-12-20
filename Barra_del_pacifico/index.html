@@ -339,14 +339,14 @@
         </div>
       </section>
 
-      <!-- 3. CUADRÍCULA BENTO (VER MENÚ A ANCHO COMPLETO ARRIBA + UBICACIÓN Y HORARIOS ABAJO) -->
+      <!-- 3. CUADRÍCULA BENTO (MENÚ Y WI-FI ARRIBA + UBICACIÓN Y HORARIOS ABAJO) -->
       <section aria-label="Accesos principales" class="reveal-item mt-5 grid grid-cols-2 gap-3.5" style="transition-delay: 360ms;">
 
-        <!-- Tarjeta 1 (Ancho completo): Ver menú -> Visor modal pantalla completa con carrusel 6 páginas -->
+        <!-- Tarjeta 1 (Izquierda): Menú -> Visor modal pantalla completa con carrusel 6 páginas -->
         <button
           id="card-menu"
           type="button"
-          class="col-span-2 group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[130px]"
+          class="group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[130px]"
         >
           <div class="w-full flex items-center justify-between">
             <div class="w-[38px] h-[38px] rounded-full bg-[#FAF3E4] text-[#9E741E] flex items-center justify-center">
@@ -360,12 +360,38 @@
             </svg>
           </div>
           <div class="mt-4">
-            <h2 class="text-[15px] font-semibold text-[#111827] leading-snug">Ver menú</h2>
-            <p class="text-xs text-[#6B7280] mt-0.5">Desliza para ver las 6 páginas</p>
+            <h2 class="text-[15px] font-semibold text-[#111827] leading-snug">Menú</h2>
+            <p class="text-xs text-[#6B7280] mt-0.5">Ver 6 páginas</p>
           </div>
         </button>
 
-        <!-- Tarjeta 2: Ubicación -> Enlace real directo a Google Maps -->
+        <!-- Tarjeta 2 (Derecha): Wi-Fi -> Abre el panel de red y contraseña -->
+        <button
+          id="card-wifi"
+          type="button"
+          data-open-sheet="sheet-wifi"
+          class="group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[130px]"
+        >
+          <div class="w-full flex items-center justify-between">
+            <div class="w-[38px] h-[38px] rounded-full bg-[#FAF3E4] text-[#9E741E] flex items-center justify-center">
+              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                <line x1="12" y1="20" x2="12.01" y2="20" />
+              </svg>
+            </div>
+            <svg class="w-4 h-4 text-[#6B7280] group-hover:text-[#9E741E] group-hover:translate-x-0.5 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+          <div class="mt-4">
+            <h2 class="text-[15px] font-semibold text-[#111827] leading-snug">Wi-Fi</h2>
+            <p class="text-xs text-[#6B7280] mt-0.5">Red y contraseña</p>
+          </div>
+        </button>
+
+        <!-- Tarjeta 3: Ubicación -> Enlace real directo a Google Maps -->
         <a
           id="link-maps"
           href="https://maps.app.goo.gl/3vBMhX2YBqYTj4SU6"
@@ -385,7 +411,7 @@
           </div>
         </a>
 
-        <!-- Tarjeta 3: Horarios -> Abre exclusivamente el panel de Horarios -->
+        <!-- Tarjeta 4: Horarios -> Abre exclusivamente el panel de Horarios -->
         <button
           id="card-hours"
           type="button"
@@ -425,7 +451,7 @@
     class="hidden fixed inset-0 z-40 bg-[#111827]/45 backdrop-blur-[3px] opacity-0 pointer-events-none transition-opacity duration-300"
   ></div>
 
-  <!-- BOTTOM SHEET: HORARIOS -->
+  <!-- BOTTOM SHEET 1: HORARIOS -->
   <div
     id="sheet-horarios"
     role="dialog"
@@ -445,6 +471,55 @@
     </div>
 
     <ul id="schedule-list-container" class="mt-2 space-y-2"></ul>
+  </div>
+
+  <!-- BOTTOM SHEET 2: WI-FI PARA CLIENTES -->
+  <div
+    id="sheet-wifi"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="title-wifi"
+    class="bottom-sheet hidden fixed inset-x-0 bottom-0 z-50 mx-auto max-w-[430px] bg-white rounded-t-[28px] shadow-sheet px-5 pt-3 pb-8 translate-y-full transition-transform duration-300 ease-out"
+  >
+    <div class="w-10 h-1 rounded-full bg-stone-200 mx-auto mb-4"></div>
+    <div class="flex items-center justify-between pb-3.5">
+      <div>
+        <h3 id="title-wifi" class="text-base font-bold text-[#111827]">Wi-Fi para Clientes</h3>
+        <p class="text-xs text-[#6B7280]">Conéctate rápido copiando la contraseña</p>
+      </div>
+      <button type="button" class="close-sheet-btn w-8 h-8 rounded-full bg-[#F8F9FA] hover:bg-stone-200/70 text-[#111827] flex items-center justify-center text-xs font-bold transition-colors" aria-label="Cerrar">
+        ✕
+      </button>
+    </div>
+
+    <div class="mt-2 space-y-2.5">
+      <!-- Red Wi-Fi -->
+      <div class="rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB]/80 px-4 py-3.5">
+        <p class="text-[11px] font-medium text-[#6B7280] uppercase tracking-wider">Red</p>
+        <p id="wifi-network-name" class="font-mono text-sm font-semibold text-[#111827] mt-0.5 truncate">INFINITUM72A0</p>
+      </div>
+
+      <!-- Contraseña Wi-Fi -->
+      <div class="rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB]/80 px-4 py-3.5">
+        <p class="text-[11px] font-medium text-[#6B7280] uppercase tracking-wider">Contraseña</p>
+        <p id="wifi-password-value" class="font-mono text-sm font-semibold text-[#111827] mt-0.5 truncate">LaLx3FDgYA</p>
+      </div>
+    </div>
+
+    <!-- Botón Principal Copiar Contraseña -->
+    <div class="mt-5">
+      <button
+        id="btn-copy-wifi-pass"
+        type="button"
+        class="w-full min-h-[46px] rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-semibold shadow-pill flex items-center justify-center gap-2 active:scale-[0.98] transition-all"
+      >
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span id="btn-copy-wifi-pass-label">Copiar contraseña</span>
+      </button>
+    </div>
   </div>
 
   <!-- ===================================================================== -->
@@ -595,6 +670,12 @@
       heroGradient: "linear-gradient(155deg, #121A24 0%, #070A0E 100%)",
       heroGlow: "radial-gradient(circle, rgba(200, 160, 69, 0.22) 0%, rgba(7, 10, 14, 0) 72%)",
 
+      /* CREDENCIALES WI-FI */
+      wifi: {
+        network: "INFINITUM72A0",
+        password: "LaLx3FDgYA"
+      },
+
       /* PÁGINAS DEL MENÚ (Conservan el diseño exacto del PDF original) */
       menuPages: [
         "menu-1.webp",
@@ -707,7 +788,7 @@
 
       socialGrid.style.gridTemplateColumns = `repeat(${Math.min(visibleSocials, 2)}, minmax(0, 1fr))`;
 
-      // 4. Control de Bottom Sheet (Horarios)
+      // 4. Control de Bottom Sheets (Horarios y Wi-Fi)
       const backdrop = document.getElementById("sheet-backdrop");
       const sheets = document.querySelectorAll(".bottom-sheet");
       let closeTimer = null;
@@ -749,6 +830,55 @@
       });
       document.querySelectorAll(".close-sheet-btn").forEach((btn) => btn.addEventListener("click", closeAllSheets));
       backdrop.addEventListener("click", closeAllSheets);
+
+      // 4b. Configurar Wi-Fi y botón de copiar contraseña
+      const wifiNetworkEl = document.getElementById("wifi-network-name");
+      const wifiPasswordEl = document.getElementById("wifi-password-value");
+      const btnCopyWifiPass = document.getElementById("btn-copy-wifi-pass");
+      const btnCopyWifiPassLabel = document.getElementById("btn-copy-wifi-pass-label");
+      let wifiCopyTimer = null;
+
+      wifiNetworkEl.textContent = BUSINESS_CONFIG.wifi.network;
+      wifiPasswordEl.textContent = BUSINESS_CONFIG.wifi.password;
+
+      function fallbackCopyText(text, onDone) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        try {
+          document.execCommand("copy");
+          onDone();
+        } catch (err) {
+          // Sin soporte de portapapeles automático
+        }
+        document.body.removeChild(ta);
+      }
+
+      btnCopyWifiPass.addEventListener("click", () => {
+        const pass = BUSINESS_CONFIG.wifi.password;
+        const onCopied = () => {
+          clearTimeout(wifiCopyTimer);
+          btnCopyWifiPassLabel.textContent = "¡Contraseña copiada!";
+          btnCopyWifiPass.classList.remove("bg-[#0F172A]", "hover:bg-[#1E293B]");
+          btnCopyWifiPass.classList.add("bg-[#10B981]");
+          wifiCopyTimer = setTimeout(() => {
+            btnCopyWifiPassLabel.textContent = "Copiar contraseña";
+            btnCopyWifiPass.classList.remove("bg-[#10B981]");
+            btnCopyWifiPass.classList.add("bg-[#0F172A]", "hover:bg-[#1E293B]");
+          }, 2200);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(pass).then(onCopied).catch(() => fallbackCopyText(pass, onCopied));
+        } else {
+          fallbackCopyText(pass, onCopied);
+        }
+      });
 
       // 5. VISOR MODAL DE MENÚ · DESLIZAMIENTO PURO + TAP-TO-HIDE + ZOOM + SHARE
       const menuBtn = document.getElementById("card-menu");

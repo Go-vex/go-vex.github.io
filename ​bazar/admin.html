@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Go-vex · Administrar Bazar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #0f172a; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 1rem; }
+    .inp {
+      width: 100%; background: #0f172a; border: 1px solid #334155;
+      border-radius: 0.65rem; padding: 0.65rem 0.85rem; color: #f8fafc; font-size: 0.95rem;
+    }
+    .inp:focus { outline: none; border-color: #38bdf8; }
+    .btn-primary {
+      background: #0284c7; color: #fff; font-weight: 600;
+      border-radius: 0.65rem; padding: 0.7rem 1.1rem; transition: opacity .15s;
+    }
+    .btn-primary:hover { opacity: .92; }
+    .btn-primary:disabled { opacity: .5; cursor: not-allowed; }
+    .btn-ghost {
+      background: transparent; border: 1px solid #475569; color: #e2e8f0;
+      border-radius: 0.65rem; padding: 0.6rem 1rem; font-size: 0.9rem;
+    }
+    label.lbl { display: block; font-size: 0.82rem; color: #94a3b8; margin-bottom: 0.3rem; }
+  </style>
+</head>
+<body class="min-h-screen p-4 pb-16">
+  <main class="max-w-xl mx-auto space-y-4">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between py-2">
+      <div>
+        <h1 class="text-xl font-bold tracking-tight">Go-vex <span class="text-sky-400">Panel</span></h1>
+        <p class="text-xs text-slate-400">Administración de bazar</p>
+      </div>
+      <button id="btnLogout" class="btn-ghost hidden" type="button">Cerrar sesión</button>
+    </header>
+
+    <!-- Mensajes -->
+    <div id="toast" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></div>
+
+    <!-- Vista Login -->
+    <section id="loginView" class="card p-6 space-y-4">
+      <div>
+        <h2 class="text-lg font-semibold">Iniciar sesión</h2>
+        <p class="text-sm text-slate-400">Entra con el correo y contraseña de tu bazar.</p>
+      </div>
+      <form id="loginForm" class="space-y-3">
+        <div>
+          <label class="lbl" for="loginEmail">Correo electrónico</label>
+          <input id="loginEmail" class="inp" type="email" required placeholder="tu@correo.com" autocomplete="email" />
+        </div>
+        <div>
+          <label class="lbl" for="loginPassword">Contraseña</label>
+          <input id="loginPassword" class="inp" type="password" required placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <button id="btnLogin" class="btn-primary w-full" type="submit">Entrar al panel</button>
+      </form>
+      <div class="text-center">
+        <button id="btnForgot" class="text-sm text-sky-400 hover:underline" type="button">
+          ¿Olvidaste tu contraseña?
+        </button>
+      </div>
+    </section>
+
+    <!-- Vista Editor -->
+    <section id="editorView" class="hidden space-y-4">
+
+      <!-- Selección de documento -->
+      <div class="card p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-xs text-slate-400">Sesión activa</p>
+            <p id="userEmailLabel" class="text-sm font-medium"></p>
+          </div>
+          <span id="roleBadge" class="text-xs px-2.5 py-1 rounded-full bg-slate-800 border border-slate-600"></span>
+        </div>
+        <div class="flex gap-2">
+          <div class="flex-1">
+            <label class="lbl" for="bazarIdInput">ID del bazar (slug)</label>
+            <input id="bazarIdInput" class="inp" type="text" placeholder="bazar-ejemplo" />
+          </div>
+          <div class="flex items-end">
+            <button id="btnLoadBazar" class="btn-ghost h-[44px]" type="button">Cargar</button>
+          </div>
+        </div>
+      </div>
+
+      <form id="bazarForm" class="space-y-4">
+
+        <!-- 1. Próximo evento (prioridad #1) -->
+        <div class="card p-5 space-y-3">
+          <h2 class="font-semibold text-sky-400">1. Próximo evento / Bazar</h2>
+          <div class="flex items-center gap-2">
+            <input id="eventoActivo" type="checkbox" class="h-4 w-4 accent-sky-500" />
+            <label for="eventoActivo" class="text-sm">Mostrar evento como activo en la página</label>
+          </div>
+          <div>
+            <label class="lbl" for="eventoTitulo">Nombre del evento o edición</label>
+            <input id="eventoTitulo" class="inp" type="text" placeholder="Ej. Bazar de Navidad · Morelia" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="lbl" for="eventoFecha">Fecha(s)</label>
+              <input id="eventoFecha" class="inp" type="text" placeholder="Ej. 20 y 21 de diciembre" />
+            </div>
+            <div>
+              <label class="lbl" for="eventoHorario">Horario</label>
+              <input id="eventoHorario" class="inp" type="text" placeholder="Ej. 11:00 AM a 8:00 PM" />
+            </div>
+          </div>
+          <div>
+            <label class="lbl" for="eventoLugar">Lugar / Dirección</label>
+            <input id="eventoLugar" class="inp" type="text" placeholder="Ej. Salón X, Col. Centro" />
+          </div>
+          <div>
+            <label class="lbl" for="eventoMaps">Link de Google Maps (opcional)</label>
+            <input id="eventoMaps" class="inp" type="url" placeholder="https://maps.app.goo.gl/..." />
+          </div>
+          <div>
+            <label class="lbl" for="eventoNota">Nota extra (opcional)</label>
+            <textarea id="eventoNota" class="inp" rows="2" placeholder="Entrada libre, aceptamos transferencia..."></textarea>
+          </div>
+        </div>
+
+        <!-- 2. Perfil y fotos (con compresor automático WebP) -->
+        <div class="card p-5 space-y-3">
+          <h2 class="font-semibold text-sky-400">2. Perfil y fotos</h2>
+          <div>
+            <label class="lbl" for="bazarNombre">Nombre del bazar</label>
+            <input id="bazarNombre" class="inp" type="text" placeholder="Ej. Bazar Estelar" />
+          </div>
+          <div>
+            <label class="lbl" for="bazarDescripcion">Descripción corta / eslogan</label>
+            <input id="bazarDescripcion" class="inp" type="text" placeholder="Ropa, accesorios y marcas locales" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <!-- Logo -->
+            <div class="space-y-2">
+              <label class="lbl" for="logoFile">Logo (máx. 400px · WebP)</label>
+              <input id="logoFile" type="file" accept="image/*" class="text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-sky-600 file:text-white" />
+              <div class="flex items-center gap-2">
+                <img id="logoPreview" alt="Vista previa del logo" class="hidden w-14 h-14 rounded-xl object-cover border border-slate-600" />
+                <span id="logoInfo" class="text-xs text-slate-400"></span>
+              </div>
+              <button id="btnClearLogo" type="button" class="text-xs text-rose-400 hover:underline hidden">Quitar logo</button>
+            </div>
+
+            <!-- Portada / Foto bazar -->
+            <div class="space-y-2">
+              <label class="lbl" for="fotoFile">Foto del bazar (máx. 800px · WebP)</label>
+              <input id="fotoFile" type="file" accept="image/*" class="text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-sky-600 file:text-white" />
+              <div class="flex items-center gap-2">
+                <img id="fotoPreview" alt="Vista previa de la foto" class="hidden w-20 h-14 rounded-xl object-cover border border-slate-600" />
+                <span id="fotoInfo" class="text-xs text-slate-400"></span>
+              </div>
+              <button id="btnClearFoto" type="button" class="text-xs text-rose-400 hover:underline hidden">Quitar foto</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Redes y contacto -->
+        <div class="card p-5 space-y-3">
+          <h2 class="font-semibold text-sky-400">3. Redes y contacto</h2>
+          <div>
+            <label class="lbl" for="redWhatsapp">WhatsApp (solo números con lada, ej. 524431234567)</label>
+            <input id="redWhatsapp" class="inp" type="tel" placeholder="524431234567" />
+          </div>
+          <div>
+            <label class="lbl" for="redInstagram">Instagram (URL o @usuario)</label>
+            <input id="redInstagram" class="inp" type="text" placeholder="https://instagram.com/tubazar" />
+          </div>
+          <div>
+            <label class="lbl" for="redFacebook">Facebook (URL)</label>
+            <input id="redFacebook" class="inp" type="url" placeholder="https://facebook.com/tubazar" />
+          </div>
+          <div>
+            <label class="lbl" for="redTiktok">TikTok (URL o @usuario)</label>
+            <input id="redTiktok" class="inp" type="text" placeholder="https://tiktok.com/@tubazar" />
+          </div>
+        </div>
+
+        <!-- 4. Cuentas bancarias -->
+        <div class="card p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-semibold text-sky-400">4. Cuentas para transferencias</h2>
+            <button id="btnAddCuenta" type="button" class="btn-ghost text-xs py-1.5 px-3">+ Agregar cuenta</button>
+          </div>
+          <div id="cuentasList" class="space-y-3"></div>
+          <p id="cuentasEmpty" class="text-xs text-slate-400">No hay cuentas agregadas todavía.</p>
+        </div>
+
+        <!-- Guardar -->
+        <div class="sticky bottom-3">
+          <button id="btnSave" type="submit" class="btn-primary w-full py-3.5 text-base shadow-lg">
+            Guardar cambios
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth, onAuthStateChanged, signInWithEmailAndPassword,
+      signOut, sendPasswordResetEmail
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, updateDoc, setDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBGST0pWLU2Bjn56QQ33bcuHx4X1wjDZvA",
+      authDomain: "go-vex-panel.firebaseapp.com",
+      projectId: "go-vex-panel",
+      storageBucket: "go-vex-panel.firebasestorage.app",
+      messagingSenderId: "39802838018",
+      appId: "1:39802838018:web:71148bce62d29973589b1b",
+      measurementId: "G-RS2BS1XB63"
+    };
+
+    const ADMIN_UID = "ZA8ZHh7ZTuf0cGZQXn47wfVFuC63";
+    const MAX_DOC_BYTES_EST = 900_000; // Margen seguro bajo 1 MB
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Estado local
+    let currentUser = null;
+    let currentDocId = new URLSearchParams(location.search).get("id") || "bazar-ejemplo";
+    let currentOwnerUid = "";
+    let logoDataUrl = "";
+    let fotoDataUrl = "";
+    let cuentas = [];
+
+    // Helpers UI
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg, type = "info") {
+      const el = $("toast");
+      el.className = "rounded-xl px-4 py-3 text-sm font-medium";
+      if (type === "ok") el.classList.add("bg-emerald-900/70", "border", "border-emerald-500/50", "text-emerald-100");
+      else if (type === "err") el.classList.add("bg-rose-900/70", "border", "border-rose-500/50", "text-rose-100");
+      else el.classList.add("bg-sky-900/70", "border", "border-sky-500/50", "text-sky-100");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function hideToast() { $("toast").classList.add("hidden"); }
+
+    function approxBytes(str) {
+      return new Blob([str || ""]).size;
+    }
+
+    // Compresor automático a WebP con respaldo de calidad
+    async function compressToWebP(file, maxWidth, targetMaxKB = 150) {
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+
+      const img = await new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = reject;
+        image.src = dataUrl;
+      });
+
+      const scale = Math.min(1, maxWidth / img.width);
+      let w = Math.max(1, Math.round(img.width * scale));
+      let h = Math.max(1, Math.round(img.height * scale));
+
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+
+      let quality = 0.78;
+      let out = "";
+      for (let attempt = 0; attempt < 7; attempt++) {
+        canvas.width = w;
+        canvas.height = h;
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        out = canvas.toDataURL("image/webp", quality);
+        const kb = Math.round(approxBytes(out) / 1024);
+        if (kb <= targetMaxKB) return { dataUrl: out, kb };
+        quality = Math.max(0.35, quality - 0.1);
+        if (attempt >= 3) {
+          w = Math.max(200, Math.round(w * 0.85));
+          h = Math.max(200, Math.round(h * 0.85));
+        }
+      }
+      return { dataUrl: out, kb: Math.round(approxBytes(out) / 1024) };
+    }
+
+    function updateImagePreview(kind, dataUrl, kbText = "") {
+      const preview = $(kind === "logo" ? "logoPreview" : "fotoPreview");
+      const info = $(kind === "logo" ? "logoInfo" : "fotoInfo");
+      const clearBtn = $(kind === "logo" ? "btnClearLogo" : "btnClearFoto");
+      if (dataUrl) {
+        preview.src = dataUrl;
+        preview.classList.remove("hidden");
+        clearBtn.classList.remove("hidden");
+        const kb = Math.round(approxBytes(dataUrl) / 1024);
+        info.textContent = kbText || `Guardada (~${kb} KB)`;
+      } else {
+        preview.removeAttribute("src");
+        preview.classList.add("hidden");
+        clearBtn.classList.add("hidden");
+        info.textContent = "Sin imagen";
+      }
+    }
+
+    // Render cuentas bancarias sin innerHTML
+    function renderCuentas() {
+      const list = $("cuentasList");
+      list.textContent = "";
+      $("cuentasEmpty").classList.toggle("hidden", cuentas.length > 0);
+
+      cuentas.forEach((c, idx) => {
+        const box = document.createElement("div");
+        box.className = "rounded-xl border border-slate-700 bg-slate-900/60 p-3 space-y-2";
+
+        const top = document.createElement("div");
+        top.className = "flex items-center justify-between";
+        const title = document.createElement("span");
+        title.className = "text-xs font-semibold text-slate-300";
+        title.textContent = `Cuenta #${idx + 1}`;
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "text-xs text-rose-400 hover:underline";
+        del.textContent = "Eliminar";
+        del.addEventListener("click", () => {
+          cuentas.splice(idx, 1);
+          renderCuentas();
+        });
+        top.append(title, del);
+
+        const mkInput = (labelText, key, placeholder) => {
+          const wrap = document.createElement("div");
+          const lbl = document.createElement("label");
+          lbl.className = "lbl";
+          lbl.textContent = labelText;
+          const inp = document.createElement("input");
+          inp.className = "inp";
+          inp.type = "text";
+          inp.placeholder = placeholder;
+          inp.value = c[key] || "";
+          inp.addEventListener("input", (e) => { cuentas[idx][key] = e.target.value; });
+          wrap.append(lbl, inp);
+          return wrap;
+        };
+
+        const row = document.createElement("div");
+        row.className = "grid grid-cols-1 sm:grid-cols-2 gap-2";
+        row.append(
+          mkInput("Banco / App", "banco", "Ej. Nu, BBVA, Azteca"),
+          mkInput("Etiqueta (opcional)", "etiqueta", "Ej. Sin factura")
+        );
+
+        box.append(
+          top,
+          row,
+          mkInput("Titular", "titular", "Nombre completo"),
+          mkInput("CLABE o Tarjeta", "clabe", "18 dígitos o 16 dígitos")
+        );
+        list.append(box);
+      });
+    }
+
+    async function loadBazar(bazarId) {
+      const id = (bazarId || "").trim();
+      if (!id) return showToast("Escribe el ID del bazar.", "err");
+      currentDocId = id;
+      $("bazarIdInput").value = id;
+      hideToast();
+
+      try {
+        const ref = doc(db, "bazares", id);
+        const snap = await getDoc(ref);
+        if (!snap.exists()) {
+          if (currentUser?.uid === ADMIN_UID) {
+            currentOwnerUid = ADMIN_UID;
+            showToast(`"${id}" no existe aún. Al guardar se creará como Admin.`, "info");
+          } else {
+            return showToast(`No se encontró el bazar "${id}".`, "err");
+          }
+          return;
+        }
+        const d = snap.data();
+        currentOwnerUid = d.ownerUid || "";
+        const ev = d.evento || {};
+        const rd = d.redes || {};
+
+        $("eventoActivo").checked = ev.activo !== false;
+        $("eventoTitulo").value = ev.titulo || "";
+        $("eventoFecha").value = ev.fecha || "";
+        $("eventoHorario").value = ev.horario || "";
+        $("eventoLugar").value = ev.lugar || "";
+        $("eventoMaps").value = ev.mapsUrl || "";
+        $("eventoNota").value = ev.nota || "";
+
+        $("bazarNombre").value = d.nombre || "";
+        $("bazarDescripcion").value = d.descripcion || "";
+
+        logoDataUrl = d.logoUrl || "";
+        fotoDataUrl = d.fotoUrl || "";
+        updateImagePreview("logo", logoDataUrl);
+        updateImagePreview("foto", fotoDataUrl);
+
+        $("redWhatsapp").value = rd.whatsapp || "";
+        $("redInstagram").value = rd.instagram || "";
+        $("redFacebook").value = rd.facebook || "";
+        $("redTiktok").value = rd.tiktok || "";
+
+        cuentas = Array.isArray(d.cuentas) ? d.cuentas.map((c) => ({ ...c })) : [];
+        renderCuentas();
+
+        showToast(`Bazar "${id}" cargado.`, "ok");
+      } catch (err) {
+        console.error(err);
+        showToast("Error al cargar el bazar. Revisa el ID o tu conexión.", "err");
+      }
+    }
+
+    // Eventos Auth
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideToast();
+      $("btnLogin").disabled = true;
+      try {
+        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
+      } catch (err) {
+        console.error(err);
+        showToast("Correo o contraseña incorrectos.", "err");
+      } finally {
+        $("btnLogin").disabled = false;
+      }
+    });
+
+    $("btnForgot").addEventListener("click", async () => {
+      const email = $("loginEmail").value.trim();
+      if (!email) return showToast("Escribe tu correo arriba y vuelve a tocar «¿Olvidaste tu contraseña?».", "info");
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showToast("Listo. Revisa tu correo (y Spam) para crear una contraseña nueva.", "ok");
+      } catch (err) {
+        console.error(err);
+        showToast("No se pudo enviar el correo. Verifica que esté bien escrito.", "err");
+      }
+    });
+
+    $("btnLogout").addEventListener("click", () => signOut(auth));
+    $("btnLoadBazar").addEventListener("click", () => loadBazar($("bazarIdInput").value));
+
+    $("btnAddCuenta").addEventListener("click", () => {
+      cuentas.push({ banco: "", etiqueta: "", titular: "", clabe: "" });
+      renderCuentas();
+    });
+
+    // Compresión de imágenes al elegir archivo
+    $("logoFile").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const res = await compressToWebP(file, 400, 120);
+        logoDataUrl = res.dataUrl;
+        updateImagePreview("logo", logoDataUrl, `Comprimido: ~${res.kb} KB WebP`);
+      } catch {
+        showToast("No se pudo procesar el logo.", "err");
+      }
+    });
+
+    $("fotoFile").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const res = await compressToWebP(file, 800, 180);
+        fotoDataUrl = res.dataUrl;
+        updateImagePreview("foto", fotoDataUrl, `Comprimido: ~${res.kb} KB WebP`);
+      } catch {
+        showToast("No se pudo procesar la foto.", "err");
+      }
+    });
+
+    $("btnClearLogo").addEventListener("click", () => {
+      logoDataUrl = ""; $("logoFile").value = ""; updateImagePreview("logo", "");
+    });
+    $("btnClearFoto").addEventListener("click", () => {
+      fotoDataUrl = ""; $("fotoFile").value = ""; updateImagePreview("foto", "");
+    });
+
+    // Guardar cambios en Firestore
+    $("bazarForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser || !currentDocId) return;
+      $("btnSave").disabled = true;
+      hideToast();
+
+      const payload = {
+        nombre: $("bazarNombre").value.trim(),
+        descripcion: $("bazarDescripcion").value.trim(),
+        logoUrl: logoDataUrl,
+        fotoUrl: fotoDataUrl,
+        evento: {
+          activo: $("eventoActivo").checked,
+          titulo: $("eventoTitulo").value.trim(),
+          fecha: $("eventoFecha").value.trim(),
+          horario: $("eventoHorario").value.trim(),
+          lugar: $("eventoLugar").value.trim(),
+          mapsUrl: $("eventoMaps").value.trim(),
+          nota: $("eventoNota").value.trim()
+        },
+        redes: {
+          whatsapp: $("redWhatsapp").value.replace(/\D/g, ""),
+          instagram: $("redInstagram").value.trim(),
+          facebook: $("redFacebook").value.trim(),
+          tiktok: $("redTiktok").value.trim()
+        },
+        cuentas: cuentas.map((c) => ({
+          banco: (c.banco || "").trim(),
+          etiqueta: (c.etiqueta || "").trim(),
+          titular: (c.titular || "").trim(),
+          clabe: (c.clabe || "").trim()
+        })),
+        updatedAt: serverTimestamp()
+      };
+
+      const totalBytes = approxBytes(JSON.stringify(payload));
+      if (totalBytes > MAX_DOC_BYTES_EST) {
+        $("btnSave").disabled = false;
+        return showToast("Las fotos juntas superan el límite seguro (~900 KB). Usa una imagen más ligera o quita una.", "err");
+      }
+
+      try {
+        const ref = doc(db, "bazares", currentDocId);
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          await updateDoc(ref, payload);
+        } else {
+          await setDoc(ref, { ...payload, ownerUid: currentOwnerUid || currentUser.uid });
+        }
+        showToast("Cambios guardados y publicados en tiempo real.", "ok");
+      } catch (err) {
+        console.error(err);
+        showToast("No tienes permiso para editar este bazar o hubo un error al guardar.", "err");
+      } finally {
+        $("btnSave").disabled = false;
+      }
+    });
+
+    // Observador de sesión
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        $("loginView").classList.add("hidden");
+        $("editorView").classList.remove("hidden");
+        $("btnLogout").classList.remove("hidden");
+        $("userEmailLabel").textContent = user.email || "";
+        $("roleBadge").textContent = user.uid === ADMIN_UID ? "Admin Go-vex" : "Dueño de bazar";
+        loadBazar(currentDocId);
+      } else {
+        $("loginView").classList.remove("hidden");
+        $("editorView").classList.add("hidden");
+        $("btnLogout").classList.add("hidden");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -113,6 +113,8 @@
       -webkit-touch-callout: none;
       -webkit-user-select: none;
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
       touch-action: manipulation;
       cursor: pointer;
     }
@@ -152,9 +154,10 @@
 
     #admin-hold-svg {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      inset: -16px;
+      width: 140px;
+      height: 140px;
+      overflow: visible;
       transform: rotate(-90deg);
     }
     #admin-hold-track {
@@ -438,7 +441,7 @@
   <!-- OVERLAY DIFUMINADO OSCURO UNIFICADO (MANTIENE EL LOGO EN SU MISMO LUGAR) -->
   <div id="admin-hold-overlay" aria-hidden="true">
     <div id="admin-hold-ring-wrap">
-      <svg id="admin-hold-svg" viewBox="0 0 100 100">
+      <svg id="admin-hold-svg" viewBox="-15 -15 130 130">
         <circle id="admin-hold-track" cx="50" cy="50" r="47" fill="none" stroke-width="3" />
         <circle id="admin-hold-circle" cx="50" cy="50" r="47" fill="none" stroke-width="3.6" stroke-linecap="round" />
       </svg>

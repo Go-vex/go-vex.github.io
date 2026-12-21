@@ -88,9 +88,38 @@
     .save-bar {
       padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
     }
+
+    /* Burbuja flotante superior que baja suave (visible siempre, incluso al hacer scroll) */
+    #floatingToast {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      left: 50%;
+      z-index: 90;
+      max-width: calc(100vw - 28px);
+      transform: translate(-50%, -130%);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.3s ease;
+    }
+    #floatingToast.is-visible {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
   </style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Burbuja flotante superior (baja al guardar o mostrar avisos) -->
+  <div id="floatingToast" role="status" aria-live="polite">
+    <div id="floatingToastInner"
+         class="flex items-center gap-2.5 px-4 py-2.5 rounded-full shadow-lg border backdrop-blur-md text-xs sm:text-sm font-semibold">
+      <span id="floatingToastDot" class="w-2 h-2 rounded-full shrink-0"></span>
+      <span id="floatingToastText" class="leading-snug"></span>
+    </div>
+  </div>
 
   <div id="admin-shell" class="min-h-screen flex flex-col flex-1">
     <!-- Navbar minimalista igual a Go-Vex -->
@@ -128,7 +157,7 @@
 
     <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-8 pb-32 space-y-5">
 
-      <!-- Notificación / Toast -->
+      <!-- Notificación fija arriba (respaldo) -->
       <div id="toast" class="hidden rounded-2xl px-4 py-3 text-sm font-medium border"></div>
 
       <!-- VISTA 1: LOGIN -->
@@ -280,8 +309,8 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label class="lbl" for="redWhatsapp">WhatsApp (solo números con lada)</label>
-                <input id="redWhatsapp" class="inp font-mono" type="tel" inputmode="numeric" placeholder="524434796559" />
+                <label class="lbl" for="redWhatsapp">Número de WhatsApp (10 dígitos)</label>
+                <input id="redWhatsapp" class="inp font-mono" type="tel" inputmode="numeric" placeholder="4430000000" />
               </div>
               <div>
                 <label class="lbl" for="redInstagram">Instagram (URL o @usuario)</label>
@@ -368,6 +397,7 @@
     let currentDocId = new URLSearchParams(location.search).get("id") || "bazar-ejemplo";
     let currentOwnerUid = "";
     let cuentas = [];
+    let bubbleTimer = null;
 
     const $ = (id) => document.getElementById(id);
 
@@ -413,7 +443,35 @@
       togglePasswordVisibility();
     });
 
-    function showToast(msg, type = "info") {
+    // Burbuja flotante que baja desde arriba (ideal cuando el usuario está hasta abajo guardando)
+    function showBubble(msg, type = "info") {
+      const wrap = $("floatingToast");
+      const inner = $("floatingToastInner");
+      const dot = $("floatingToastDot");
+      const txt = $("floatingToastText");
+
+      inner.className = "flex items-center gap-2.5 px-4 py-2.5 rounded-full shadow-lg border backdrop-blur-md text-xs sm:text-sm font-semibold";
+      if (type === "ok") {
+        inner.classList.add("bg-ink/95", "border-white/10", "text-white");
+        dot.className = "w-2 h-2 rounded-full shrink-0 bg-emerald-400";
+      } else if (type === "err") {
+        inner.classList.add("bg-rose-600/95", "border-rose-400/30", "text-white");
+        dot.className = "w-2 h-2 rounded-full shrink-0 bg-white";
+      } else {
+        inner.classList.add("bg-white/95", "border-hairline", "text-ink");
+        dot.className = "w-2 h-2 rounded-full shrink-0 bg-brand";
+      }
+
+      txt.textContent = msg;
+      wrap.classList.add("is-visible");
+
+      clearTimeout(bubbleTimer);
+      bubbleTimer = setTimeout(() => {
+        wrap.classList.remove("is-visible");
+      }, 3400);
+    }
+
+    function showToast(msg, type = "info", { bubble = false } = {}) {
       const el = $("toast");
       el.className = "rounded-2xl px-4 py-3 text-sm font-medium border";
       if (type === "ok") {
@@ -425,9 +483,31 @@
       }
       el.textContent = msg;
       el.classList.remove("hidden");
+
+      // Si el aviso fijo arriba no se ve en pantalla (por scroll) o se pidió burbuja, baja la burbuja flotante
+      const rect = el.getBoundingClientRect();
+      const isOffscreen = rect.bottom < 72 || rect.top > window.innerHeight;
+      if (bubble || isOffscreen) {
+        showBubble(msg, type);
+      }
     }
 
-    function hideToast() { $("toast").classList.add("hidden"); }
+    function hideToast() {
+      $("toast").classList.add("hidden");
+    }
+
+    // Normaliza WhatsApp: el dueño escribe 10 dígitos y se guarda con 52 automáticamente para México
+    function formatWhatsappForSave(raw) {
+      const digits = (raw || "").replace(/\D/g, "");
+      if (digits.length === 10) return `52${digits}`;
+      return digits;
+    }
+
+    function formatWhatsappForDisplay(raw) {
+      const digits = (raw || "").replace(/\D/g, "");
+      if (digits.length === 12 && digits.startsWith("52")) return digits.slice(2);
+      return digits;
+    }
 
     function renderCuentas() {
       const list = $("cuentasList");
@@ -488,7 +568,7 @@
 
     async function loadBazar(bazarId) {
       const id = (bazarId || "").trim();
-      if (!id) return showToast("Escribe el ID del bazar.", "err");
+      if (!id) return showToast("Escribe el ID del bazar.", "err", { bubble: true });
       currentDocId = id;
       $("bazarIdInput").value = id;
       syncBackLinks(id);
@@ -502,7 +582,7 @@
             currentOwnerUid = ADMIN_UID;
             showToast(`"${id}" no existe aún. Al guardar se creará como Admin.`, "info");
           } else {
-            return showToast(`No se encontró el bazar "${id}".`, "err");
+            return showToast(`No se encontró el bazar "${id}".`, "err", { bubble: true });
           }
           return;
         }
@@ -523,7 +603,7 @@
         $("bazarNombre").value = d.nombre || "";
         $("bazarDescripcion").value = d.descripcion || "";
 
-        $("redWhatsapp").value = rd.whatsapp || "";
+        $("redWhatsapp").value = formatWhatsappForDisplay(rd.whatsapp || "");
         $("redInstagram").value = rd.instagram || "";
         $("redFacebook").value = rd.facebook || "";
         $("redTiktok").value = rd.tiktok || "";
@@ -534,7 +614,7 @@
         showToast(`Bazar "${id}" cargado correctamente.`, "ok");
       } catch (err) {
         console.error(err);
-        showToast("Error al cargar el bazar. Revisa el ID o tu conexión.", "err");
+        showToast("Error al cargar el bazar. Revisa el ID o tu conexión.", "err", { bubble: true });
       }
     }
 
@@ -546,7 +626,7 @@
         await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
       } catch (err) {
         console.error(err);
-        showToast("Correo o contraseña incorrectos.", "err");
+        showToast("Correo o contraseña incorrectos.", "err", { bubble: true });
       } finally {
         $("btnLogin").disabled = false;
       }
@@ -554,13 +634,13 @@
 
     $("btnForgot").addEventListener("click", async () => {
       const email = $("loginEmail").value.trim();
-      if (!email) return showToast("Escribe tu correo arriba y vuelve a tocar «¿Olvidaste tu contraseña?».", "info");
+      if (!email) return showToast("Escribe tu correo arriba y vuelve a tocar «¿Olvidaste tu contraseña?».", "info", { bubble: true });
       try {
         await sendPasswordResetEmail(auth, email);
-        showToast("Listo. Revisa tu correo (y Spam) para crear una contraseña nueva.", "ok");
+        showToast("Listo. Revisa tu correo (y Spam) para crear una contraseña nueva.", "ok", { bubble: true });
       } catch (err) {
         console.error(err);
-        showToast("No se pudo enviar el correo. Verifica que esté bien escrito.", "err");
+        showToast("No se pudo enviar el correo. Verifica que esté bien escrito.", "err", { bubble: true });
       }
     });
 
@@ -591,7 +671,7 @@
           nota: $("eventoNota").value.trim()
         },
         redes: {
-          whatsapp: $("redWhatsapp").value.replace(/\D/g, ""),
+          whatsapp: formatWhatsappForSave($("redWhatsapp").value),
           instagram: $("redInstagram").value.trim(),
           facebook: $("redFacebook").value.trim(),
           tiktok: $("redTiktok").value.trim()
@@ -613,10 +693,10 @@
         } else {
           await setDoc(ref, { ...payload, ownerUid: currentOwnerUid || currentUser.uid });
         }
-        showToast("Cambios guardados. Toca «Ver página» para verlos en vivo.", "ok");
+        showToast("Cambios guardados. Toca «Ver página» para verlos en vivo.", "ok", { bubble: true });
       } catch (err) {
         console.error(err);
-        showToast("No tienes permiso para editar este bazar o hubo un error al guardar.", "err");
+        showToast("No tienes permiso para editar este bazar o hubo un error al guardar.", "err", { bubble: true });
       } finally {
         $("btnSave").disabled = false;
       }

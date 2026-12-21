@@ -10,12 +10,8 @@
   <!-- Privacidad de referencia -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-  <!--
-    Content Security Policy (CSP)
-    Reemplaza https://TU-PROYECTO.supabase.co por la URL exacta de tu proyecto.
-    Nota: Con Tailwind Play CDN en un solo archivo se requiere 'unsafe-inline'.
-  -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://TU-PROYECTO.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <!-- Content Security Policy (CSP) configurada para Firebase Firestore -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://firestore.googleapis.com https://*.googleapis.com https://*.firebaseio.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
 
   <!-- Google Fonts: Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -229,11 +225,11 @@
 
     <main class="relative z-10 px-5 pt-24 pb-6 flex-1 flex flex-col">
 
-      <!-- 1. HERO + LOGO + GUARDAR CONTACTO -->
+      <!-- 1. HERO + LOGO (con acceso oculto al panel) + GUARDAR CONTACTO -->
       <section class="reveal-item relative bg-[#FFFFFF] border border-[#E5E7EB] rounded-[26px] shadow-card px-5 pt-14 pb-5 text-center" style="transition-delay: 80ms;">
         <div
           id="logo-wrapper"
-          class="absolute -top-11 left-1/2 -translate-x-1/2 w-[88px] h-[88px] rounded-full shadow-md flex items-center justify-center overflow-hidden"
+          class="absolute -top-11 left-1/2 -translate-x-1/2 w-[88px] h-[88px] rounded-full shadow-md flex items-center justify-center overflow-hidden select-none"
           style="background-color: var(--logo-bg); box-shadow: 0 0 0 4px var(--logo-ring), 0 8px 20px -6px rgba(17, 24, 39, 0.25);"
         >
           <span id="logo-fallback" class="text-[26px] font-extrabold tracking-tight text-white select-none">GV</span>
@@ -420,7 +416,7 @@
       <div id="event-active-body" class="space-y-4">
         <p id="event-note" class="hidden text-[12.5px] text-[#4B5563] leading-relaxed"></p>
 
-        <div>
+        <div id="event-days-section">
           <p class="text-[10.5px] uppercase tracking-[0.14em] font-bold text-[#6B7280] mb-2">Fechas y horarios</p>
           <ul id="event-days-list" class="space-y-2"></ul>
         </div>
@@ -447,10 +443,6 @@
               </svg>
               <span>Abrir en Google Maps</span>
             </a>
-
-            <div id="event-photo-wrap" class="hidden overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#E5E7EB]">
-              <img id="event-photo-img" alt="Foto del lugar del bazar" loading="lazy" decoding="async" class="w-full h-48 object-cover block" />
-            </div>
           </div>
         </div>
       </div>
@@ -479,19 +471,16 @@
 
   <script>
     /* =====================================================================
-     * CONFIGURACIÓN LOCAL / CONEXIÓN SUPABASE (PLANTILLA MAESTRA v1.1)
+     * CONFIGURACIÓN CONECTADA A FIREBASE (go-vex-panel)
      * ---------------------------------------------------------------------
-     * Si quieres conectarla a tu panel admin.html:
-     *   1. Pon enabled: true
-     *   2. Pega tu supabaseUrl y tu clave PÚBLICA (anon / publishable).
-     *   3. Pon el slug del bazar (también acepta ?b=mi-bazar en la URL).
-     * IMPORTANTE: Nunca pongas la clave secreta (service_role) aquí.
+     * Lee automáticamente de: bazares/{slug}
+     * También acepta ?b=mi-bazar en la URL para abrir otro bazar.
+     * Acceso oculto al panel: mantén presionado el logo 1.5s o da 5 toques.
      * ===================================================================== */
     const BAZAR_CONFIG = {
       remoteConfig: {
-        enabled: false,
-        supabaseUrl: "https://TU-PROYECTO.supabase.co",
-        supabaseAnonKey: "TU_CLAVE_PUBLICA_ANON_O_PUBLISHABLE",
+        enabled: true,
+        projectId: "go-vex-panel",
         slug: "bazar-ejemplo",
       },
 
@@ -535,47 +524,17 @@
         tiktok: "",
       },
 
-      bankAccounts: [
-        {
-          id: "bbva-demo",
-          bankPreset: "bbva",
-          bankName: "BBVA",
-          tag: "Débito",
-          subtitle: "Cuenta personal",
-          holder: "NOMBRE DEL TITULAR EJEMPLO",
-          clabe: "0120 0000 0000 0000 00",
-          secondaryLabel: "Número de Tarjeta",
-          secondaryValue: "4152 0000 0000 0000",
-          rfc: "",
-        },
-        {
-          id: "nu-demo",
-          bankPreset: "nu",
-          bankName: "Nu México",
-          tag: "SPEI",
-          subtitle: "Cuenta de débito",
-          holder: "NOMBRE DEL TITULAR EJEMPLO",
-          clabe: "6380 0000 0000 0000 00",
-          secondaryLabel: "Número de Cuenta",
-          secondaryValue: "",
-          rfc: "",
-        },
-      ],
+      bankAccounts: [],
 
       event: {
         active: true,
-        name: "Bazar de Fin de Semana",
-        note: "Pasa a conocernos, ¡te esperamos!",
-        venueName: "Plaza o Jardín Ejemplo · Stand #12",
-        venueAddress: "Col. Centro, Morelia, Michoacán",
-        mapsUrl: "https://maps.google.com/?q=Morelia,+Michoacan",
-        venuePhoto: "",
-        endDate: "2027-01-10T19:00",
-        days: [
-          { date: "2027-01-08", open: "11:00", close: "20:00" },
-          { date: "2027-01-09", open: "11:00", close: "20:00" },
-          { date: "2027-01-10", open: "11:00", close: "19:00" },
-        ],
+        name: "Próximo Bazar",
+        customDateText: "",
+        customHoursText: "",
+        note: "",
+        venueName: "Morelia, Michoacán",
+        venueAddress: "",
+        mapsUrl: "",
         emptyTitle: "Sin evento activo por ahora",
         emptyMessage: "Por el momento no hay bazar programado. Síguenos en redes o escríbenos por WhatsApp para enterarte de la próxima fecha.",
       },
@@ -734,8 +693,6 @@
       },
     };
 
-    const TIMEZONE = "America/Mexico_City";
-
     function cleanStr(val, maxLen = 160) {
       if (typeof val !== "string") return "";
       return val.replace(/[\u0000-\u001F\u007F]/g, " ").trim().slice(0, maxLen);
@@ -853,121 +810,119 @@
       return s;
     }
 
-    /* Carga segura de todos los datos del bazar desde Supabase (solo lectura) */
+    /* Carga en tiempo real desde Firebase Firestore (solo lectura pública) */
     async function loadRemoteConfig(baseConfig) {
       const remote = baseConfig.remoteConfig;
-      if (!remote || !remote.enabled) return baseConfig;
+      if (!remote || !remote.enabled || !remote.projectId) return baseConfig;
 
-      const baseUrl = safeExternalUrl(remote.supabaseUrl).replace(/\/+$/, "");
-      const anonKey = cleanStr(remote.supabaseAnonKey, 400);
       const slug = getRequestedSlug(remote.slug);
+      if (!slug) return baseConfig;
 
-      if (!baseUrl || baseUrl.includes("TU-PROYECTO") || !anonKey || anonKey.includes("TU_CLAVE") || !slug) {
-        return baseConfig;
-      }
-
-      const columns = [
-        "slug", "business_name", "tagline", "footer_text",
-        "logo_url", "logo_initials", "logo_circle_bg", "logo_ring_color", "logo_full_bleed",
-        "theme", "contact", "socials", "bank_accounts", "event",
-      ].join(",");
-
-      const endpoint = `${baseUrl}/rest/v1/bazares?slug=eq.${encodeURIComponent(slug)}&select=${columns}&limit=1`;
+      const endpoint = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(remote.projectId)}/databases/(default)/documents/bazares/${encodeURIComponent(slug)}`;
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 4500);
 
+      const fsVal = (field) => {
+        if (!field) return undefined;
+        if ("stringValue" in field) return field.stringValue;
+        if ("booleanValue" in field) return field.booleanValue;
+        if ("integerValue" in field) return Number(field.integerValue);
+        if ("doubleValue" in field) return Number(field.doubleValue);
+        if ("mapValue" in field) {
+          const out = {};
+          const f = field.mapValue.fields || {};
+          Object.keys(f).forEach((k) => { out[k] = fsVal(f[k]); });
+          return out;
+        }
+        if ("arrayValue" in field) {
+          return (field.arrayValue.values || []).map(fsVal);
+        }
+        return undefined;
+      };
+
       try {
-        const res = await fetch(endpoint, {
-          method: "GET",
-          headers: { apikey: anonKey, Accept: "application/json" },
-          signal: controller.signal,
-        });
+        const res = await fetch(endpoint, { method: "GET", signal: controller.signal });
         clearTimeout(timeoutId);
         if (!res.ok) return baseConfig;
 
-        const rows = await res.json();
-        if (!Array.isArray(rows) || rows.length === 0) return baseConfig;
-        const row = rows[0];
-        if (!row || typeof row !== "object") return baseConfig;
+        const doc = await res.json();
+        if (!doc || !doc.fields) return baseConfig;
 
-        if (typeof row.business_name === "string") baseConfig.businessName = cleanStr(row.business_name, 80);
-        if (typeof row.tagline === "string") baseConfig.tagline = cleanStr(row.tagline, 120);
-        if (typeof row.footer_text === "string") baseConfig.footerText = cleanStr(row.footer_text, 100);
-        if (typeof row.logo_url === "string") baseConfig.logoFile = safeAssetUrl(row.logo_url);
-        if (typeof row.logo_initials === "string") baseConfig.logoInitials = cleanStr(row.logo_initials, 3);
-        if (typeof row.logo_circle_bg === "string") baseConfig.logoCircleBg = safeColor(row.logo_circle_bg, baseConfig.logoCircleBg);
-        if (typeof row.logo_ring_color === "string") baseConfig.logoRingColor = safeColor(row.logo_ring_color, baseConfig.logoRingColor);
-        if (typeof row.logo_full_bleed === "boolean") baseConfig.logoFullBleed = row.logo_full_bleed;
+        const d = fsVal({ mapValue: { fields: doc.fields } }) || {};
 
-        if (row.theme && typeof row.theme === "object") {
-          const rt = row.theme;
-          if (typeof rt.themeColor === "string") baseConfig.theme.themeColor = safeColor(rt.themeColor, baseConfig.theme.themeColor);
-          if (typeof rt.heroStart === "string") baseConfig.theme.heroStart = safeColor(rt.heroStart, baseConfig.theme.heroStart);
-          if (typeof rt.heroEnd === "string") baseConfig.theme.heroEnd = safeColor(rt.heroEnd, baseConfig.theme.heroEnd);
-          if (typeof rt.heroGlow === "string") baseConfig.theme.heroGlow = safeColor(rt.heroGlow, baseConfig.theme.heroGlow);
-          if (typeof rt.brandAccent === "string") baseConfig.theme.brandAccent = safeColor(rt.brandAccent, baseConfig.theme.brandAccent);
-          if (typeof rt.brandTint === "string") baseConfig.theme.brandTint = safeColor(rt.brandTint, baseConfig.theme.brandTint);
-          if (typeof rt.instagramBg === "string") baseConfig.theme.instagramBg = safeColor(rt.instagramBg, baseConfig.theme.instagramBg);
-          if (typeof rt.instagramHover === "string") baseConfig.theme.instagramHover = safeColor(rt.instagramHover, baseConfig.theme.instagramHover);
+        if (typeof d.nombre === "string" && d.nombre.trim()) {
+          const nm = cleanStr(d.nombre, 80);
+          baseConfig.businessName = nm;
+          baseConfig.contact.fullName = nm;
+          baseConfig.contact.organization = `${nm} · Morelia`;
+        }
+        if (typeof d.descripcion === "string" && d.descripcion.trim()) {
+          baseConfig.tagline = cleanStr(d.descripcion, 120);
         }
 
-        if (row.contact && typeof row.contact === "object") {
-          const rc = row.contact;
-          if (typeof rc.fullName === "string") baseConfig.contact.fullName = cleanStr(rc.fullName, 80);
-          if (typeof rc.organization === "string") baseConfig.contact.organization = cleanStr(rc.organization, 100);
-          if (typeof rc.title === "string") baseConfig.contact.title = cleanStr(rc.title, 80);
-          if (typeof rc.phone === "string" || typeof rc.phone === "number") baseConfig.contact.phone = cleanDigits(rc.phone, 15);
-          if (typeof rc.email === "string") baseConfig.contact.email = cleanStr(rc.email, 120);
-          if (typeof rc.fileName === "string") baseConfig.contact.fileName = cleanStr(rc.fileName, 60);
-          if (typeof rc.buttonLabel === "string") baseConfig.contact.buttonLabel = cleanStr(rc.buttonLabel, 40);
-        }
-
-        if (row.socials && typeof row.socials === "object") {
-          const rs = row.socials;
-          if (typeof rs.whatsappPhone === "string" || typeof rs.whatsappPhone === "number") baseConfig.socials.whatsappPhone = cleanDigits(rs.whatsappPhone, 15);
-          if (typeof rs.whatsappLabel === "string") baseConfig.socials.whatsappLabel = cleanStr(rs.whatsappLabel, 24);
-          if (typeof rs.whatsappDefaultMsg === "string") baseConfig.socials.whatsappDefaultMsg = cleanStr(rs.whatsappDefaultMsg, 260);
-          if (typeof rs.instagram === "string") baseConfig.socials.instagram = safeExternalUrl(rs.instagram);
-          if (typeof rs.facebook === "string") baseConfig.socials.facebook = safeExternalUrl(rs.facebook);
-          if (typeof rs.tiktok === "string") baseConfig.socials.tiktok = safeExternalUrl(rs.tiktok);
-        }
-
-        if (Array.isArray(row.bank_accounts)) {
-          baseConfig.bankAccounts = row.bank_accounts
-            .slice(0, 6)
-            .filter((a) => a && typeof a === "object")
-            .map((a, i) => ({
-              id: cleanStr(a.id || `acc-${i}`, 32),
-              bankPreset: Object.prototype.hasOwnProperty.call(BANK_PRESETS, a.bankPreset) ? a.bankPreset : "default",
-              bankName: cleanStr(a.bankName, 32),
-              tag: cleanStr(a.tag, 20),
-              subtitle: cleanStr(a.subtitle, 28),
-              holder: cleanStr(a.holder, 60),
-              clabe: cleanStr(a.clabe, 36),
-              secondaryLabel: cleanStr(a.secondaryLabel, 30) || "Número de Tarjeta",
-              secondaryValue: cleanStr(a.secondaryValue, 36),
-              rfc: cleanStr(a.rfc, 18),
-            }));
-        }
-
-        if (row.event && typeof row.event === "object") {
-          const ev = row.event;
-          if (typeof ev.active === "boolean") baseConfig.event.active = ev.active;
-          if (typeof ev.name === "string") baseConfig.event.name = cleanStr(ev.name, 90);
-          if (typeof ev.note === "string") baseConfig.event.note = cleanStr(ev.note, 220);
-          if (typeof ev.venueName === "string") baseConfig.event.venueName = cleanStr(ev.venueName, 100);
-          if (typeof ev.venueAddress === "string") baseConfig.event.venueAddress = cleanStr(ev.venueAddress, 140);
-          if (typeof ev.mapsUrl === "string") baseConfig.event.mapsUrl = safeExternalUrl(ev.mapsUrl);
-          if (typeof ev.venuePhoto === "string") baseConfig.event.venuePhoto = safeAssetUrl(ev.venuePhoto);
-          if (typeof ev.endDate === "string") baseConfig.event.endDate = cleanStr(ev.endDate, 25);
-          if (typeof ev.emptyTitle === "string") baseConfig.event.emptyTitle = cleanStr(ev.emptyTitle, 80);
-          if (typeof ev.emptyMessage === "string") baseConfig.event.emptyMessage = cleanStr(ev.emptyMessage, 240);
-          if (Array.isArray(ev.days)) {
-            baseConfig.event.days = ev.days
-              .slice(0, 14)
-              .filter((d) => d && /^\d{4}-\d{2}-\d{2}$/.test(d.date) && /^\d{2}:\d{2}$/.test(d.open) && /^\d{2}:\d{2}$/.test(d.close))
-              .map((d) => ({ date: d.date, open: d.open, close: d.close }));
+        if (d.redes && typeof d.redes === "object") {
+          const wa = cleanDigits(d.redes.whatsapp, 15);
+          if (wa.length >= 8) {
+            baseConfig.socials.whatsappPhone = wa;
+            baseConfig.contact.phone = wa;
+          } else {
+            baseConfig.socials.whatsappPhone = "";
           }
+          if (d.redes.instagram) {
+            const ig = d.redes.instagram.trim();
+            baseConfig.socials.instagram = safeExternalUrl(ig.startsWith("http") ? ig : `https://instagram.com/${ig.replace(/^@/, "")}`);
+          } else {
+            baseConfig.socials.instagram = "";
+          }
+          baseConfig.socials.facebook = d.redes.facebook ? safeExternalUrl(d.redes.facebook) : "";
+          if (d.redes.tiktok) {
+            const tt = d.redes.tiktok.trim();
+            baseConfig.socials.tiktok = safeExternalUrl(tt.startsWith("http") ? tt : `https://tiktok.com/@${tt.replace(/^@/, "")}`);
+          } else {
+            baseConfig.socials.tiktok = "";
+          }
+        }
+
+        if (Array.isArray(d.cuentas)) {
+          baseConfig.bankAccounts = d.cuentas
+            .slice(0, 6)
+            .filter((a) => a && (a.clabe || a.titular))
+            .map((a, i) => {
+              const bLower = (a.banco || "").toLowerCase();
+              const preset = bLower.includes("nu") ? "nu"
+                : bLower.includes("bbva") ? "bbva"
+                : bLower.includes("azteca") ? "azteca"
+                : bLower.includes("banamex") ? "banamex"
+                : bLower.includes("mercado") ? "mercadopago"
+                : bLower.includes("banorte") ? "banorte"
+                : bLower.includes("santander") ? "santander"
+                : bLower.includes("hsbc") ? "hsbc"
+                : bLower.includes("banregio") ? "banregio"
+                : "default";
+              return {
+                id: `acc-${i}`,
+                bankPreset: preset,
+                bankName: cleanStr(a.banco, 32),
+                tag: cleanStr(a.etiqueta, 20),
+                subtitle: "Transferencia SPEI",
+                holder: cleanStr(a.titular, 60),
+                clabe: cleanStr(a.clabe, 36),
+                secondaryLabel: "Número de Cuenta",
+                secondaryValue: "",
+                rfc: "",
+              };
+            });
+        }
+
+        if (d.evento && typeof d.evento === "object") {
+          const ev = d.evento;
+          baseConfig.event.active = ev.activo !== false;
+          if (ev.titulo) baseConfig.event.name = cleanStr(ev.titulo, 90);
+          baseConfig.event.customDateText = cleanStr(ev.fecha || "", 80);
+          baseConfig.event.customHoursText = cleanStr(ev.horario || "", 80);
+          baseConfig.event.venueName = cleanStr(ev.lugar || "", 100);
+          baseConfig.event.mapsUrl = ev.mapsUrl ? safeExternalUrl(ev.mapsUrl) : "";
+          baseConfig.event.note = cleanStr(ev.nota || "", 220);
         }
       } catch (err) {
         clearTimeout(timeoutId);
@@ -1076,6 +1031,39 @@
           logoFallback.classList.remove("hidden");
         });
         logoImg.src = safeLogo;
+      }
+
+      // ----- Acceso oculto al Panel Go-Vex (mantener 1.5s o 5 toques rápidos en el logo) -----
+      if (logoWrapper) {
+        let tapCount = 0;
+        let tapTimer = null;
+        let holdTimer = null;
+        const goToAdmin = () => {
+          const slug = getRequestedSlug(cfg.remoteConfig?.slug || "bazar-ejemplo");
+          window.location.href = `admin.html?id=${encodeURIComponent(slug)}`;
+        };
+
+        logoWrapper.addEventListener("click", () => {
+          tapCount++;
+          clearTimeout(tapTimer);
+          if (tapCount >= 5) {
+            tapCount = 0;
+            goToAdmin();
+          } else {
+            tapTimer = setTimeout(() => { tapCount = 0; }, 1200);
+          }
+        });
+
+        logoWrapper.addEventListener("touchstart", () => {
+          holdTimer = setTimeout(goToAdmin, 1500);
+        }, { passive: true });
+        logoWrapper.addEventListener("touchend", () => clearTimeout(holdTimer));
+        logoWrapper.addEventListener("touchmove", () => clearTimeout(holdTimer));
+        logoWrapper.addEventListener("mousedown", () => {
+          holdTimer = setTimeout(goToAdmin, 1500);
+        });
+        logoWrapper.addEventListener("mouseup", () => clearTimeout(holdTimer));
+        logoWrapper.addEventListener("mouseleave", () => clearTimeout(holdTimer));
       }
 
       // ----- 2. Guardar contacto (iOS .vcf / Android tel:) -----
@@ -1356,35 +1344,10 @@
         const clabeRaw = cleanStr(acc.clabe, 36);
         if (clabeRaw) {
           list.appendChild(buildCopyField({
-            label: "CLABE Interbancaria",
+            label: "CLABE / Tarjeta",
             displayValue: formatDisplayDigits(clabeRaw, "clabe"),
             copyValue: cleanDigits(clabeRaw, 18) || clabeRaw.replace(/\s+/g, ""),
             toastLabel: "¡CLABE copiada!",
-            preset,
-            isMono: true,
-          }));
-        }
-
-        const secRaw = cleanStr(acc.secondaryValue, 36);
-        if (secRaw) {
-          const secLabel = cleanStr(acc.secondaryLabel, 30) || "Número de Tarjeta";
-          list.appendChild(buildCopyField({
-            label: secLabel,
-            displayValue: formatDisplayDigits(secRaw, "card"),
-            copyValue: cleanDigits(secRaw, 19) || secRaw.replace(/\s+/g, ""),
-            toastLabel: "¡Dato copiado!",
-            preset,
-            isMono: true,
-          }));
-        }
-
-        const rfcRaw = cleanStr(acc.rfc, 18).toUpperCase();
-        if (rfcRaw) {
-          list.appendChild(buildCopyField({
-            label: "RFC",
-            displayValue: rfcRaw,
-            copyValue: rfcRaw.replace(/\s+/g, ""),
-            toastLabel: "¡RFC copiado!",
             preset,
             isMono: true,
           }));
@@ -1571,90 +1534,10 @@
         });
       }
 
-      // ----- 5. Evento / Bazar -----
-      function getMexicoNow() {
-        const now = new Date();
-        const parts = new Intl.DateTimeFormat("en-US", {
-          timeZone: TIMEZONE,
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false,
-        }).formatToParts(now);
-
-        let year = "2026", month = "01", day = "01", hour = 0, minute = 0;
-        parts.forEach((p) => {
-          if (p.type === "year") year = p.value;
-          if (p.type === "month") month = p.value;
-          if (p.type === "day") day = p.value;
-          if (p.type === "hour") hour = parseInt(p.value, 10) % 24;
-          if (p.type === "minute") minute = parseInt(p.value, 10);
-        });
-        return { dateKey: `${year}-${month}-${day}`, minutesNow: hour * 60 + minute };
-      }
-
-      function toMinutes(hhmm) {
-        const m = /^(\d{2}):(\d{2})$/.exec(hhmm || "");
-        return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : 0;
-      }
-
-      function format12Hour(hhmm) {
-        const m = /^(\d{2}):(\d{2})$/.exec(hhmm || "");
-        if (!m) return hhmm || "";
-        const h24 = parseInt(m[1], 10);
-        const min = parseInt(m[2], 10);
-        const period = h24 >= 12 ? "PM" : "AM";
-        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
-        return `${h12}:${String(min).padStart(2, "0")} ${period}`;
-      }
-
-      function formatDateParts(dateKey) {
-        const [y, m, d] = dateKey.split("-").map(Number);
-        const utc = new Date(Date.UTC(y, m - 1, d));
-        const weekdayFull = new Intl.DateTimeFormat("es-MX", { weekday: "long", timeZone: "UTC" }).format(utc);
-        const weekdayShort = new Intl.DateTimeFormat("es-MX", { weekday: "short", timeZone: "UTC" }).format(utc).replace(".", "");
-        const monthShort = new Intl.DateTimeFormat("es-MX", { month: "short", timeZone: "UTC" }).format(utc).replace(".", "");
-        const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-        return { shortPill: `${cap(weekdayShort)} ${d} ${monthShort}`, longLabel: `${cap(weekdayFull)} ${d} ${monthShort}` };
-      }
-
-      function diffDaysBetween(fromKey, toKey) {
-        const [y1, m1, d1] = fromKey.split("-").map(Number);
-        const [y2, m2, d2] = toKey.split("-").map(Number);
-        return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
-      }
-
-      function parseEndDateTime(endStr, sortedDays) {
-        const s = cleanStr(endStr, 25);
-        const mFull = /^(\d{4}-\d{2}-\d{2})[T\s](\d{2}:\d{2})/.exec(s);
-        if (mFull) return { dateKey: mFull[1], minutes: toMinutes(mFull[2]) };
-        const mDate = /^(\d{4}-\d{2}-\d{2})$/.exec(s);
-        if (mDate) return { dateKey: mDate[1], minutes: 24 * 60 };
-        if (sortedDays.length > 0) {
-          const last = sortedDays[sortedDays.length - 1];
-          return { dateKey: last.date, minutes: toMinutes(last.close) };
-        }
-        return null;
-      }
-
+      // ----- 5. Evento / Bazar (sincronizado con admin.html) -----
       function syncEventUI() {
         const ev = cfg.event || {};
-        const { dateKey: nowKey, minutesNow } = getMexicoNow();
-
-        const sortedDays = Array.isArray(ev.days)
-          ? ev.days
-              .filter((d) => d && /^\d{4}-\d{2}-\d{2}$/.test(d.date) && /^\d{2}:\d{2}$/.test(d.open) && /^\d{2}:\d{2}$/.test(d.close))
-              .slice()
-              .sort((a, b) => a.date.localeCompare(b.date))
-          : [];
-
-        const endLimit = parseEndDateTime(ev.endDate, sortedDays);
-        const isExpired =
-          ev.active === false ||
-          sortedDays.length === 0 ||
-          (endLimit && (nowKey > endLimit.dateKey || (nowKey === endLimit.dateKey && minutesNow >= endLimit.minutes)));
+        const isInactive = ev.active === false;
 
         const iconWrap = document.getElementById("event-icon-wrap");
         const cardTitle = document.getElementById("event-card-title");
@@ -1670,16 +1553,15 @@
         const activeBody = document.getElementById("event-active-body");
         const emptyBody = document.getElementById("event-empty-body");
         const eventNote = document.getElementById("event-note");
+        const daysSection = document.getElementById("event-days-section");
         const daysList = document.getElementById("event-days-list");
         const venueSection = document.getElementById("event-venue-section");
         const venueMeta = document.getElementById("event-venue-meta");
         const venueNameEl = document.getElementById("event-venue-name");
         const venueAddrEl = document.getElementById("event-venue-address");
         const mapsBtn = document.getElementById("event-maps-btn");
-        const photoWrap = document.getElementById("event-photo-wrap");
-        const photoImg = document.getElementById("event-photo-img");
 
-        if (isExpired) {
+        if (isInactive) {
           iconWrap.style.backgroundColor = "#F3F4F6";
           iconWrap.style.color = "#6B7280";
           cardTitle.textContent = cleanStr(ev.emptyTitle, 80) || "Sin evento activo";
@@ -1712,52 +1594,21 @@
 
         activeBody.classList.remove("hidden");
         emptyBody.classList.add("hidden");
-        cardPreview.classList.remove("hidden");
 
-        const firstDay = sortedDays[0];
-        const todaySlot = sortedDays.find((d) => d.date === nowKey);
-        const nextSlot = sortedDays.find((d) => d.date > nowKey);
-
-        let titleText = "Próximo Bazar";
-        let dotClass = "w-2 h-2 rounded-full bg-amber-500 shrink-0";
-        let statusText = `Inicia ${formatDateParts(firstDay.date).shortPill} · ${format12Hour(firstDay.open)}`;
-
-        if (nowKey < firstDay.date) {
-          const daysAway = diffDaysBetween(nowKey, firstDay.date);
-          statusText = daysAway === 1 ? `Inicia mañana · ${format12Hour(firstDay.open)}` : `Inicia ${formatDateParts(firstDay.date).shortPill}`;
-        } else if (todaySlot) {
-          const openMin = toMinutes(todaySlot.open);
-          const closeMin = toMinutes(todaySlot.close);
-          if (minutesNow >= openMin && minutesNow < closeMin) {
-            titleText = "Bazar en curso";
-            dotClass = "w-2 h-2 rounded-full bg-[#10B981] shrink-0";
-            statusText = `Abierto ahora · Cierra ${format12Hour(todaySlot.close)}`;
-          } else if (minutesNow < openMin) {
-            titleText = "Bazar hoy";
-            statusText = `Abre hoy · ${format12Hour(todaySlot.open)}`;
-          } else if (nextSlot) {
-            titleText = "Bazar en curso";
-            const gap = diffDaysBetween(nowKey, nextSlot.date);
-            statusText = gap === 1 ? `Regresa mañana · ${format12Hour(nextSlot.open)}` : `Regresa ${formatDateParts(nextSlot.date).shortPill}`;
-          } else {
-            titleText = "Bazar finalizado";
-            dotClass = "w-2 h-2 rounded-full bg-stone-400 shrink-0";
-            statusText = "Concluyó la jornada de hoy";
-          }
-        } else if (nextSlot) {
-          titleText = "Bazar en curso";
-          const gap = diffDaysBetween(nowKey, nextSlot.date);
-          statusText = gap === 1 ? `Regresa mañana · ${format12Hour(nextSlot.open)}` : `Siguiente fecha: ${formatDateParts(nextSlot.date).shortPill}`;
-        }
+        const titleText = cleanStr(ev.name, 90) || "Próximo Bazar";
+        const dateStr = cleanStr(ev.customDateText, 80);
+        const hoursStr = cleanStr(ev.customHoursText, 80);
+        const statusSummary = [dateStr, hoursStr].filter(Boolean).join(" · ") || "Toca para ver detalles y ubicación";
 
         iconWrap.style.backgroundColor = "var(--brand-tint)";
         iconWrap.style.color = "var(--brand-accent)";
         cardTitle.textContent = titleText;
-        cardDot.className = dotClass;
-        cardSub.textContent = statusText;
-        sheetTitle.textContent = cleanStr(ev.name, 90) || titleText;
-        sheetDot.className = dotClass;
-        sheetStatus.textContent = statusText;
+        cardDot.className = "w-2 h-2 rounded-full bg-[#10B981] shrink-0";
+        cardSub.textContent = statusSummary;
+
+        sheetTitle.textContent = titleText;
+        sheetDot.className = "w-2 h-2 rounded-full bg-[#10B981] shrink-0";
+        sheetStatus.textContent = statusSummary;
 
         const noteStr = cleanStr(ev.note, 220);
         if (noteStr) {
@@ -1769,58 +1620,52 @@
 
         const vName = cleanStr(ev.venueName, 100);
         const vAddr = cleanStr(ev.venueAddress, 140);
-        if (vName) {
-          previewVenueText.textContent = vName;
-          previewVenueRow.classList.remove("hidden");
-        } else {
-          previewVenueRow.classList.add("hidden");
-        }
+        if (vName || dateStr) {
+          cardPreview.classList.remove("hidden");
+          if (vName) {
+            previewVenueText.textContent = vName;
+            previewVenueRow.classList.remove("hidden");
+          } else {
+            previewVenueRow.classList.add("hidden");
+          }
 
-        previewDays.replaceChildren();
-        const maxPreview = 4;
-        sortedDays.slice(0, maxPreview).forEach((d) => {
-          const isToday = d.date === nowKey;
-          const pill = el(
-            "span",
-            `px-2.5 py-1 rounded-full text-[10.5px] font-semibold border ${isToday ? "border-transparent text-white" : "bg-[#F8F9FA] border-[#E5E7EB] text-[#374151]"}`,
-            formatDateParts(d.date).shortPill
-          );
-          if (isToday) pill.style.backgroundColor = "var(--brand-accent)";
-          previewDays.appendChild(pill);
-        });
-        if (sortedDays.length > maxPreview) {
-          previewDays.appendChild(el("span", "px-2.5 py-1 rounded-full text-[10.5px] font-semibold bg-[#F3F4F6] text-[#6B7280]", `+${sortedDays.length - maxPreview}`));
+          previewDays.replaceChildren();
+          if (dateStr) {
+            const pill = el("span", "px-2.5 py-1 rounded-full text-[10.5px] font-semibold text-white", dateStr);
+            pill.style.backgroundColor = "var(--brand-accent)";
+            previewDays.appendChild(pill);
+          }
+          if (hoursStr) {
+            previewDays.appendChild(el("span", "px-2.5 py-1 rounded-full text-[10.5px] font-semibold bg-[#F8F9FA] border border-[#E5E7EB] text-[#374151]", hoursStr));
+          }
+        } else {
+          cardPreview.classList.add("hidden");
         }
 
         daysList.replaceChildren();
-        sortedDays.forEach((d) => {
-          const isToday = d.date === nowKey;
-          const isPastDay = d.date < nowKey;
-          const li = el(
-            "li",
-            `flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl text-xs ${isToday ? "font-semibold text-[#111827]" : "bg-[#F8F9FA] text-[#4B5563]"}${isPastDay ? " opacity-55" : ""}`
-          );
-          if (isToday) li.style.backgroundColor = "var(--brand-tint)";
-
-          const left = el("span", "flex items-center gap-2 min-w-0");
-          if (isToday) {
-            const dot = el("span", "w-2 h-2 rounded-full shrink-0");
-            dot.style.backgroundColor = "var(--brand-accent)";
-            left.appendChild(dot);
+        if (dateStr || hoursStr) {
+          daysSection.classList.remove("hidden");
+          if (dateStr) {
+            const li = el("li", "flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-[#111827]");
+            li.style.backgroundColor = "var(--brand-tint)";
+            li.appendChild(el("span", "text-[#4B5563]", "Fecha(s)"));
+            const r = el("span", "font-bold text-right", dateStr);
+            r.style.color = "var(--brand-accent)";
+            li.appendChild(r);
+            daysList.appendChild(li);
           }
-          left.appendChild(el("span", "truncate", formatDateParts(d.date).longLabel + (isToday ? " (Hoy)" : "")));
-
-          const right = el("span", `shrink-0 whitespace-nowrap ${isToday ? "font-bold" : "font-medium"}`, `${format12Hour(d.open)} – ${format12Hour(d.close)}`);
-          if (isToday) right.style.color = "var(--brand-accent)";
-          li.appendChild(left);
-          li.appendChild(right);
-          daysList.appendChild(li);
-        });
+          if (hoursStr) {
+            const li = el("li", "flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl text-xs bg-[#F8F9FA] text-[#4B5563]");
+            li.appendChild(el("span", "", "Horario"));
+            li.appendChild(el("span", "font-semibold text-[#111827] text-right", hoursStr));
+            daysList.appendChild(li);
+          }
+        } else {
+          daysSection.classList.add("hidden");
+        }
 
         const safeMaps = safeExternalUrl(ev.mapsUrl);
-        const safePhoto = safeAssetUrl(ev.venuePhoto);
-
-        if (!vName && !vAddr && !safeMaps && !safePhoto) {
+        if (!vName && !vAddr && !safeMaps) {
           venueSection.classList.add("hidden");
         } else {
           venueSection.classList.remove("hidden");
@@ -1843,18 +1688,6 @@
           } else {
             mapsBtn.removeAttribute("href");
             mapsBtn.classList.add("hidden");
-          }
-
-          if (safePhoto) {
-            if (photoImg.getAttribute("src") !== safePhoto) {
-              photoWrap.classList.add("hidden");
-              photoImg.onload = () => photoWrap.classList.remove("hidden");
-              photoImg.onerror = () => photoWrap.classList.add("hidden");
-              photoImg.src = safePhoto;
-            }
-          } else {
-            photoImg.removeAttribute("src");
-            photoWrap.classList.add("hidden");
           }
         }
       }
@@ -1904,7 +1737,6 @@
       });
 
       syncEventUI();
-      setInterval(syncEventUI, 60000);
 
       setTimeout(() => {
         requestAnimationFrame(() => document.body.classList.add("app-ready"));

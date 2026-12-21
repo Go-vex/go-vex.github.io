@@ -120,7 +120,21 @@
           </div>
           <div>
             <label class="lbl" for="loginPassword">Contraseña</label>
-            <input id="loginPassword" class="inp" type="password" required placeholder="••••••••" autocomplete="current-password" />
+            <div class="relative">
+              <input id="loginPassword" class="inp pr-11" type="password" required placeholder="••••••••" autocomplete="current-password" />
+              <button id="togglePasswordBtn" type="button" aria-label="Mostrar contraseña"
+                      class="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slateBody hover:text-ink transition-colors">
+                <!-- Ojito abierto (mostrar) -->
+                <svg id="eyeOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <!-- Ojito tachado (ocultar) -->
+                <svg id="eyeClosedIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
+                </svg>
+              </button>
+            </div>
           </div>
           <button id="btnLogin" type="submit"
                   class="w-full min-h-[48px] bg-ink hover:bg-slate-800 text-white text-sm font-semibold rounded-xl shadow-pill transition-colors disabled:opacity-50">
@@ -212,7 +226,7 @@
           </div>
         </div>
 
-        <!-- 2. Perfil del bazar (sin foto pesada, solo texto y logo ligero opcional) -->
+        <!-- 2. Perfil del bazar (sin foto pesada, solo texto) -->
         <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
           <div>
             <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Identidad</p>
@@ -323,6 +337,16 @@
     let cuentas = [];
 
     const $ = (id) => document.getElementById(id);
+
+    // Mostrar / ocultar contraseña
+    $("togglePasswordBtn").addEventListener("click", () => {
+      const inp = $("loginPassword");
+      const isHidden = inp.type === "password";
+      inp.type = isHidden ? "text" : "password";
+      $("eyeOpenIcon").classList.toggle("hidden", isHidden);
+      $("eyeClosedIcon").classList.toggle("hidden", !isHidden);
+      $("togglePasswordBtn").setAttribute("aria-label", isHidden ? "Ocultar contraseña" : "Mostrar contraseña");
+    });
 
     function showToast(msg, type = "info") {
       const el = $("toast");

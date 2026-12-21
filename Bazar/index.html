@@ -108,6 +108,45 @@
       transform: none;
     }
 
+    /* Animación de mantener presionado el logo (3.5s) para abrir Admin */
+    #logo-wrapper {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      touch-action: manipulation;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #logo-wrapper.is-holding {
+      transform: translateX(-50%) scale(0.93);
+    }
+    #logo-wrapper.is-unlocked {
+      transform: translateX(-50%) scale(1.06);
+    }
+    #logo-hold-svg {
+      position: absolute;
+      inset: -6px;
+      width: calc(100% + 12px);
+      height: calc(100% + 12px);
+      transform: rotate(-90deg);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    #logo-wrapper.is-holding #logo-hold-svg,
+    #logo-wrapper.is-unlocked #logo-hold-svg {
+      opacity: 1;
+    }
+    #logo-hold-circle {
+      stroke-dasharray: 295.31;
+      stroke-dashoffset: 295.31;
+      transition: stroke-dashoffset 0.18s ease-out;
+    }
+    #logo-wrapper.is-holding #logo-hold-circle {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 3.5s linear;
+    }
+
     .social-ig-btn { background-color: var(--ig-bg); }
     .social-ig-btn:hover { background-color: var(--ig-hover); }
 
@@ -225,15 +264,23 @@
 
     <main class="relative z-10 px-5 pt-24 pb-6 flex-1 flex flex-col">
 
-      <!-- 1. HERO + LOGO (con acceso oculto al panel) + GUARDAR CONTACTO -->
+      <!-- 1. HERO + LOGO (mantén presionado 3.5s para abrir Admin) + GUARDAR CONTACTO -->
       <section class="reveal-item relative bg-[#FFFFFF] border border-[#E5E7EB] rounded-[26px] shadow-card px-5 pt-14 pb-5 text-center" style="transition-delay: 80ms;">
         <div
           id="logo-wrapper"
-          class="absolute -top-11 left-1/2 -translate-x-1/2 w-[88px] h-[88px] rounded-full shadow-md flex items-center justify-center overflow-hidden select-none"
+          class="absolute -top-11 left-1/2 -translate-x-1/2 w-[88px] h-[88px] rounded-full shadow-md flex items-center justify-center"
           style="background-color: var(--logo-bg); box-shadow: 0 0 0 4px var(--logo-ring), 0 8px 20px -6px rgba(17, 24, 39, 0.25);"
         >
-          <span id="logo-fallback" class="text-[26px] font-extrabold tracking-tight text-white select-none">GV</span>
-          <img id="biz-logo" alt="Logo del bazar" class="hidden w-full h-full object-contain block" />
+          <!-- Anillo de progreso 3.5s -->
+          <svg id="logo-hold-svg" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="47" fill="none" stroke="rgba(37, 99, 235, 0.18)" stroke-width="4" />
+            <circle id="logo-hold-circle" cx="50" cy="50" r="47" fill="none" stroke="#2563EB" stroke-width="4.5" stroke-linecap="round" />
+          </svg>
+
+          <div class="w-full h-full rounded-full overflow-hidden flex items-center justify-center">
+            <span id="logo-fallback" class="text-[26px] font-extrabold tracking-tight text-white select-none">GV</span>
+            <img id="biz-logo" alt="Logo del bazar" class="hidden w-full h-full object-contain block pointer-events-none" />
+          </div>
         </div>
 
         <h1 id="biz-name" class="text-[22px] font-bold text-[#111827] leading-tight tracking-editorial">Bazar Ejemplo</h1>
@@ -475,7 +522,7 @@
      * ---------------------------------------------------------------------
      * Lee automáticamente de: bazares/{slug}
      * También acepta ?b=mi-bazar en la URL para abrir otro bazar.
-     * Acceso oculto al panel: mantén presionado el logo 1.5s o da 5 toques.
+     * Acceso oculto al panel: mantén presionado el logo 3.5s.
      * ===================================================================== */
     const BAZAR_CONFIG = {
       remoteConfig: {
@@ -520,21 +567,46 @@
         whatsappLabel: "WhatsApp",
         whatsappDefaultMsg: "Hola, vi tu tarjeta digital y quiero más información.",
         instagram: "https://www.instagram.com/",
-        facebook: "",
-        tiktok: "",
+        facebook: "https://www.facebook.com/",
+        tiktok: "https://www.tiktok.com/",
       },
 
-      bankAccounts: [],
+      bankAccounts: [
+        {
+          id: "bbva-demo",
+          bankPreset: "bbva",
+          bankName: "BBVA",
+          tag: "Débito",
+          subtitle: "Cuenta personal",
+          holder: "NOMBRE DEL TITULAR EJEMPLO",
+          clabe: "0120 0000 0000 0000 00",
+          secondaryLabel: "Número de Tarjeta",
+          secondaryValue: "4152 0000 0000 0000",
+          rfc: "",
+        },
+        {
+          id: "nu-demo",
+          bankPreset: "nu",
+          bankName: "Nu México",
+          tag: "SPEI",
+          subtitle: "Cuenta de débito",
+          holder: "NOMBRE DEL TITULAR EJEMPLO",
+          clabe: "6380 0000 0000 0000 00",
+          secondaryLabel: "Número de Cuenta",
+          secondaryValue: "",
+          rfc: "",
+        },
+      ],
 
       event: {
         active: true,
-        name: "Próximo Bazar",
-        customDateText: "",
-        customHoursText: "",
-        note: "",
-        venueName: "Morelia, Michoacán",
-        venueAddress: "",
-        mapsUrl: "",
+        name: "Bazar de Fin de Semana",
+        customDateText: "Sáb 26 y Dom 27 Dic",
+        customHoursText: "11:00 AM – 8:00 PM",
+        note: "Pasa a conocernos, entrada libre y aceptamos transferencia.",
+        venueName: "Plaza o Jardín Ejemplo · Stand #12",
+        venueAddress: "Col. Centro, Morelia, Michoacán",
+        mapsUrl: "https://maps.google.com/?q=Morelia,+Michoacan",
         emptyTitle: "Sin evento activo por ahora",
         emptyMessage: "Por el momento no hay bazar programado. Síguenos en redes o escríbenos por WhatsApp para enterarte de la próxima fecha.",
       },
@@ -810,7 +882,7 @@
       return s;
     }
 
-    /* Carga en tiempo real desde Firebase Firestore (solo lectura pública) */
+    /* Carga en tiempo real desde Firebase Firestore (solo sobrescribe si ya guardaste datos) */
     async function loadRemoteConfig(baseConfig) {
       const remote = baseConfig.remoteConfig;
       if (!remote || !remote.enabled || !remote.projectId) return baseConfig;
@@ -861,30 +933,33 @@
         }
 
         if (d.redes && typeof d.redes === "object") {
-          const wa = cleanDigits(d.redes.whatsapp, 15);
-          if (wa.length >= 8) {
-            baseConfig.socials.whatsappPhone = wa;
-            baseConfig.contact.phone = wa;
-          } else {
-            baseConfig.socials.whatsappPhone = "";
-          }
-          if (d.redes.instagram) {
-            const ig = d.redes.instagram.trim();
-            baseConfig.socials.instagram = safeExternalUrl(ig.startsWith("http") ? ig : `https://instagram.com/${ig.replace(/^@/, "")}`);
-          } else {
-            baseConfig.socials.instagram = "";
-          }
-          baseConfig.socials.facebook = d.redes.facebook ? safeExternalUrl(d.redes.facebook) : "";
-          if (d.redes.tiktok) {
-            const tt = d.redes.tiktok.trim();
-            baseConfig.socials.tiktok = safeExternalUrl(tt.startsWith("http") ? tt : `https://tiktok.com/@${tt.replace(/^@/, "")}`);
-          } else {
-            baseConfig.socials.tiktok = "";
+          const hasAnySocial = Boolean(d.redes.whatsapp || d.redes.instagram || d.redes.facebook || d.redes.tiktok);
+          if (hasAnySocial) {
+            const wa = cleanDigits(d.redes.whatsapp, 15);
+            if (wa.length >= 8) {
+              baseConfig.socials.whatsappPhone = wa;
+              baseConfig.contact.phone = wa;
+            } else {
+              baseConfig.socials.whatsappPhone = "";
+            }
+            if (d.redes.instagram) {
+              const ig = d.redes.instagram.trim();
+              baseConfig.socials.instagram = safeExternalUrl(ig.startsWith("http") ? ig : `https://instagram.com/${ig.replace(/^@/, "")}`);
+            } else {
+              baseConfig.socials.instagram = "";
+            }
+            baseConfig.socials.facebook = d.redes.facebook ? safeExternalUrl(d.redes.facebook) : "";
+            if (d.redes.tiktok) {
+              const tt = d.redes.tiktok.trim();
+              baseConfig.socials.tiktok = safeExternalUrl(tt.startsWith("http") ? tt : `https://tiktok.com/@${tt.replace(/^@/, "")}`);
+            } else {
+              baseConfig.socials.tiktok = "";
+            }
           }
         }
 
-        if (Array.isArray(d.cuentas)) {
-          baseConfig.bankAccounts = d.cuentas
+        if (Array.isArray(d.cuentas) && d.cuentas.length > 0) {
+          const mapped = d.cuentas
             .slice(0, 6)
             .filter((a) => a && (a.clabe || a.titular))
             .map((a, i) => {
@@ -912,17 +987,21 @@
                 rfc: "",
               };
             });
+          if (mapped.length > 0) baseConfig.bankAccounts = mapped;
         }
 
         if (d.evento && typeof d.evento === "object") {
           const ev = d.evento;
           baseConfig.event.active = ev.activo !== false;
           if (ev.titulo) baseConfig.event.name = cleanStr(ev.titulo, 90);
-          baseConfig.event.customDateText = cleanStr(ev.fecha || "", 80);
-          baseConfig.event.customHoursText = cleanStr(ev.horario || "", 80);
-          baseConfig.event.venueName = cleanStr(ev.lugar || "", 100);
-          baseConfig.event.mapsUrl = ev.mapsUrl ? safeExternalUrl(ev.mapsUrl) : "";
-          baseConfig.event.note = cleanStr(ev.nota || "", 220);
+          if (ev.fecha) baseConfig.event.customDateText = cleanStr(ev.fecha, 80);
+          if (ev.horario) baseConfig.event.customHoursText = cleanStr(ev.horario, 80);
+          if (ev.lugar) {
+            baseConfig.event.venueName = cleanStr(ev.lugar, 100);
+            baseConfig.event.venueAddress = "";
+          }
+          if (ev.mapsUrl) baseConfig.event.mapsUrl = safeExternalUrl(ev.mapsUrl);
+          if (typeof ev.nota === "string" && ev.nota.trim()) baseConfig.event.note = cleanStr(ev.nota, 220);
         }
       } catch (err) {
         clearTimeout(timeoutId);
@@ -1019,8 +1098,8 @@
       if (safeLogo) {
         logoImg.alt = `Logo ${bizName}`;
         logoImg.className = cfg.logoFullBleed
-          ? "w-full h-full object-cover rounded-full block"
-          : "w-[78%] h-[78%] object-contain block";
+          ? "w-full h-full object-cover rounded-full block pointer-events-none"
+          : "w-[78%] h-[78%] object-contain block pointer-events-none";
         logoWrapper.classList.toggle("p-0", Boolean(cfg.logoFullBleed));
         logoImg.addEventListener("load", () => {
           logoFallback.classList.add("hidden");
@@ -1033,37 +1112,42 @@
         logoImg.src = safeLogo;
       }
 
-      // ----- Acceso oculto al Panel Go-Vex (mantener 1.5s o 5 toques rápidos en el logo) -----
+      // ----- Acceso oculto al Panel Go-Vex (mantener presionado 3.5s con animación circular) -----
       if (logoWrapper) {
-        let tapCount = 0;
-        let tapTimer = null;
         let holdTimer = null;
-        const goToAdmin = () => {
-          const slug = getRequestedSlug(cfg.remoteConfig?.slug || "bazar-ejemplo");
-          window.location.href = `admin.html?id=${encodeURIComponent(slug)}`;
+        let isHolding = false;
+        const HOLD_MS = 3500;
+
+        const cancelHold = () => {
+          if (!isHolding) return;
+          isHolding = false;
+          clearTimeout(holdTimer);
+          logoWrapper.classList.remove("is-holding");
         };
 
-        logoWrapper.addEventListener("click", () => {
-          tapCount++;
-          clearTimeout(tapTimer);
-          if (tapCount >= 5) {
-            tapCount = 0;
-            goToAdmin();
-          } else {
-            tapTimer = setTimeout(() => { tapCount = 0; }, 1200);
-          }
-        });
+        const startHold = (e) => {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          isHolding = true;
+          logoWrapper.classList.add("is-holding");
+          clearTimeout(holdTimer);
+          holdTimer = setTimeout(() => {
+            isHolding = false;
+            logoWrapper.classList.remove("is-holding");
+            logoWrapper.classList.add("is-unlocked");
+            if (navigator.vibrate) navigator.vibrate(40);
+            showToast("Abriendo panel Go-Vex...");
+            const slug = getRequestedSlug(cfg.remoteConfig?.slug || "bazar-ejemplo");
+            setTimeout(() => {
+              window.location.href = `admin.html?id=${encodeURIComponent(slug)}`;
+            }, 260);
+          }, HOLD_MS);
+        };
 
-        logoWrapper.addEventListener("touchstart", () => {
-          holdTimer = setTimeout(goToAdmin, 1500);
-        }, { passive: true });
-        logoWrapper.addEventListener("touchend", () => clearTimeout(holdTimer));
-        logoWrapper.addEventListener("touchmove", () => clearTimeout(holdTimer));
-        logoWrapper.addEventListener("mousedown", () => {
-          holdTimer = setTimeout(goToAdmin, 1500);
-        });
-        logoWrapper.addEventListener("mouseup", () => clearTimeout(holdTimer));
-        logoWrapper.addEventListener("mouseleave", () => clearTimeout(holdTimer));
+        logoWrapper.addEventListener("contextmenu", (e) => e.preventDefault());
+        logoWrapper.addEventListener("pointerdown", startHold);
+        logoWrapper.addEventListener("pointerup", cancelHold);
+        logoWrapper.addEventListener("pointerleave", cancelHold);
+        logoWrapper.addEventListener("pointercancel", cancelHold);
       }
 
       // ----- 2. Guardar contacto (iOS .vcf / Android tel:) -----
@@ -1348,6 +1432,19 @@
             displayValue: formatDisplayDigits(clabeRaw, "clabe"),
             copyValue: cleanDigits(clabeRaw, 18) || clabeRaw.replace(/\s+/g, ""),
             toastLabel: "¡CLABE copiada!",
+            preset,
+            isMono: true,
+          }));
+        }
+
+        const secRaw = cleanStr(acc.secondaryValue, 36);
+        if (secRaw) {
+          const secLabel = cleanStr(acc.secondaryLabel, 30) || "Número de Tarjeta";
+          list.appendChild(buildCopyField({
+            label: secLabel,
+            displayValue: formatDisplayDigits(secRaw, "card"),
+            copyValue: cleanDigits(secRaw, 19) || secRaw.replace(/\s+/g, ""),
+            toastLabel: "¡Dato copiado!",
             preset,
             isMono: true,
           }));

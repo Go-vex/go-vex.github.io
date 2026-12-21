@@ -1191,4 +1191,660 @@
             const rawFile = cleanStr(c.fileName || "contacto.vcf", 60).replace(/[^a-zA-Z0-9._-]/g, "_");
             const fileName = rawFile.toLowerCase().endsWith(".vcf") ? rawFile : `${rawFile}.vcf`;
             const blob = new Blob([lines.join("\r\n")], { type: "text/vcard;charset=utf-8" });
-            const url = URL.createObject
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 2500);
+            showToast("Abriendo ficha de contacto...");
+          } else {
+            const dial = safeExternalUrl(`tel:+${contactDigits}`, { allowTel: true });
+            if (dial) window.location.href = dial;
+          }
+        });
+      }
+
+      // ----- 3. Pastillas de redes sociales -----
+      const socialItems = [];
+      const socials = cfg.socials || {};
+      const waDigits = cleanDigits(socials.whatsappPhone, 15);
+      if (waDigits.length >= 8) {
+        const waMsg = cleanStr(socials.whatsappDefaultMsg, 260);
+        const waUrl = waMsg
+          ? `https://wa.me/${waDigits}?text=${encodeURIComponent(waMsg)}`
+          : `https://wa.me/${waDigits}`;
+        socialItems.push({
+          kind: "whatsapp",
+          label: cleanStr(socials.whatsappLabel, 24) || "WhatsApp",
+          href: safeExternalUrl(waUrl),
+          cls: "bg-[#15803D] hover:bg-[#166534] shadow-brandGlow ring-2 ring-[#15803D]/15",
+        });
+      }
+      const igUrl = safeExternalUrl(socials.instagram);
+      if (igUrl) socialItems.push({ kind: "instagram", label: "Instagram", href: igUrl, cls: "social-ig-btn shadow-card" });
+      const fbUrl = safeExternalUrl(socials.facebook);
+      if (fbUrl) socialItems.push({ kind: "facebook", label: "Facebook", href: fbUrl, cls: "bg-[#1E4B7A] hover:bg-[#16385C] shadow-card" });
+      const ttUrl = safeExternalUrl(socials.tiktok);
+      if (ttUrl) socialItems.push({ kind: "tiktok", label: "TikTok", href: ttUrl, cls: "bg-[#18181B] hover:bg-[#27272A] shadow-pill" });
+
+      const socialSection = document.getElementById("social-section");
+      const socialGrid = document.getElementById("social-grid");
+
+      if (socialItems.length === 0) {
+        socialSection.classList.add("hidden");
+      } else {
+        socialGrid.className = socialItems.length === 1 ? "grid grid-cols-1 gap-3" : "grid grid-cols-2 gap-3";
+        socialItems.forEach((item, idx) => {
+          if (!item.href) return;
+          const a = el("a", `w-full h-[48px] px-4 py-3 rounded-full text-white text-[13.5px] font-semibold flex items-center justify-center gap-2.5 active:scale-[0.96] transition-all duration-150 ${item.cls}`);
+          if (socialItems.length === 3 && idx === 2) a.classList.add("col-span-2");
+          a.setAttribute("href", item.href);
+          a.setAttribute("target", "_blank");
+          a.setAttribute("rel", "noopener noreferrer");
+          a.appendChild(buildSocialIcon(item.kind));
+          a.appendChild(el("span", "", item.label));
+          socialGrid.appendChild(a);
+        });
+      }
+
+      // ----- 4. Tarjetas de transferencia -----
+      const validAccounts = Array.isArray(cfg.bankAccounts)
+        ? cfg.bankAccounts.filter((acc) => acc && (cleanStr(acc.clabe, 40) || cleanStr(acc.secondaryValue, 40))).slice(0, 6)
+        : [];
+
+      const bankOpenBtn = document.getElementById("btn-open-bank-modal");
+      const bankCardSubtitle = document.getElementById("bank-card-subtitle");
+      const bankChipsRow = document.getElementById("bank-chips-row");
+      const bankBackdrop = document.getElementById("bank-modal-backdrop");
+      const bankModalCard = document.getElementById("bank-modal-card");
+      const bankViewPicker = document.getElementById("bank-view-picker");
+      const bankPickerList = document.getElementById("bank-picker-list");
+      const bankViewCard = document.getElementById("bank-view-card");
+      const btnBackToPicker = document.getElementById("btn-back-to-picker");
+      const backPickerLabel = document.getElementById("back-picker-label");
+      const bottomSwitchWrap = document.getElementById("bank-bottom-switch-wrap");
+      const changeAccountLabel = document.getElementById("change-account-label");
+      const bankFlipInner = document.getElementById("bank-flip-inner");
+      const frontSlot = document.getElementById("bank-card-front-slot");
+      const backSlot = document.getElementById("bank-card-back-slot");
+
+      let viewTimer = null;
+      let autoFlipTimer = null;
+      let settleTimer = null;
+      const copiedTimers = new WeakMap();
+
+      function getBankPreset(key) {
+        return BANK_PRESETS[key] || BANK_PRESETS.default;
+      }
+
+      function formatMaskedCard(rawVal) {
+        const digits = cleanDigits(rawVal, 19);
+        if (digits.length === 16) return `${digits.slice(0, 4)} •••• •••• ${digits.slice(12)}`;
+        if (digits.length >= 4) return `•••• •••• •••• ${digits.slice(-4)}`;
+        return "•••• •••• •••• ••••";
+      }
+
+      function formatAccountSubtitle(acc) {
+        if (cleanDigits(acc.secondaryValue, 19).length >= 4) return formatMaskedCard(acc.secondaryValue);
+        const clabeDigits = cleanDigits(acc.clabe, 18);
+        if (clabeDigits.length >= 4) return `CLABE · •••• ${clabeDigits.slice(-4)}`;
+        return "Ver datos para transferir";
+      }
+
+      function clearBankTimers() {
+        clearTimeout(viewTimer);
+        clearTimeout(autoFlipTimer);
+        clearTimeout(settleTimer);
+      }
+
+      function clearCopiedStates() {
+        backSlot.querySelectorAll(".copy-field-btn").forEach((b) => {
+          b.classList.remove("is-copied");
+          const pill = b.querySelector(".copy-pill");
+          if (pill) pill.textContent = "Copiar";
+          clearTimeout(copiedTimers.get(b));
+        });
+      }
+
+      function flashCopied(btnEl) {
+        backSlot.querySelectorAll(".copy-field-btn").forEach((other) => {
+          if (other !== btnEl) {
+            other.classList.remove("is-copied");
+            const p = other.querySelector(".copy-pill");
+            if (p) p.textContent = "Copiar";
+          }
+        });
+        btnEl.classList.add("is-copied");
+        const pill = btnEl.querySelector(".copy-pill");
+        if (pill) pill.textContent = "✓ Copiado";
+        clearTimeout(copiedTimers.get(btnEl));
+        copiedTimers.set(btnEl, setTimeout(() => {
+          btnEl.classList.remove("is-copied");
+          if (pill) pill.textContent = "Copiar";
+        }, 1600));
+      }
+
+      function resetBankFlip() {
+        bankFlipInner.classList.remove("is-flipped", "flip-settled");
+        bankFlipInner.style.transition = "none";
+        void bankFlipInner.offsetWidth;
+        bankFlipInner.style.transition = "";
+        clearCopiedStates();
+      }
+
+      function buildCardFront(acc, preset) {
+        const card = el("div", "relative overflow-hidden min-h-[282px] h-full rounded-[24px] p-5 text-white border border-white/15 flex flex-col justify-between");
+        card.style.background = preset.gradient;
+        card.style.boxShadow = `0 22px 50px -12px ${preset.glow}, 0 6px 16px -4px rgba(17, 24, 39, 0.28)`;
+
+        card.appendChild(el("div", "pointer-events-none absolute -top-16 -right-14 w-56 h-56 rounded-full bg-white/10 blur-2xl"));
+        const stripe = el("div", "pointer-events-none absolute top-0 left-0 right-0 h-1.5 opacity-90");
+        stripe.style.background = `linear-gradient(to right, ${preset.stripeBg}, transparent)`;
+        card.appendChild(stripe);
+        card.appendChild(el("div", "pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-white/15 to-transparent animate-sheen"));
+
+        const topRow = el("div", "relative z-10 flex items-start justify-between gap-2");
+        const brandWrap = el("div", "");
+        brandWrap.appendChild(el("span", "text-[21px] font-extrabold tracking-tight leading-none block", cleanStr(acc.bankName, 32) || preset.brandMark));
+        const subMeta = [cleanStr(acc.tag, 20), cleanStr(acc.subtitle, 28)].filter(Boolean).join(" · ");
+        if (subMeta) brandWrap.appendChild(el("span", "block mt-1.5 text-[10px] uppercase tracking-[0.16em] text-white/80 font-bold", subMeta));
+        topRow.appendChild(brandWrap);
+        topRow.appendChild(buildContactlessIcon());
+        card.appendChild(topRow);
+
+        const midRow = el("div", "relative z-10 my-4 flex items-center gap-3.5");
+        const chip = el("div", "w-12 h-9 rounded-[7px] border border-white/30 shadow-inner flex items-center justify-center shrink-0");
+        chip.style.background = preset.chipBg;
+        const chipInner = el("div", "w-8 h-6 border border-[#111827]/30 rounded-[3px] grid grid-cols-2");
+        chipInner.appendChild(el("div", "border-r border-[#111827]/30"));
+        chipInner.appendChild(el("div", ""));
+        chip.appendChild(chipInner);
+        midRow.appendChild(chip);
+        midRow.appendChild(el("p", "font-mono text-[15px] min-[390px]:text-[16.5px] tracking-[0.13em] text-white font-semibold whitespace-nowrap", formatAccountSubtitle(acc)));
+        card.appendChild(midRow);
+
+        const botRow = el("div", "relative z-10 flex items-end justify-between gap-2");
+        const holderWrap = el("div", "min-w-0");
+        holderWrap.appendChild(el("p", "text-[9.5px] uppercase tracking-[0.18em] text-white/65 font-semibold", "Titular de la cuenta"));
+        holderWrap.appendChild(el("p", "text-[15.5px] min-[390px]:text-[16.5px] font-bold tracking-wide text-white mt-0.5 leading-tight truncate", cleanStr(acc.holder, 60) || bizName.toUpperCase()));
+        botRow.appendChild(holderWrap);
+        if (acc.tag) botRow.appendChild(el("span", "shrink-0 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white/95 border border-white/35 px-2 py-0.5 rounded", cleanStr(acc.tag, 14)));
+        card.appendChild(botRow);
+
+        return card;
+      }
+
+      function buildCopyField({ label, displayValue, copyValue, toastLabel, preset, isMono }) {
+        const btn = el("button", "copy-field-btn rounded-2xl bg-[#F8F9FA] hover:bg-[#F1F5F9] border border-[#E5E7EB] px-3.5 py-2.5 block");
+        btn.setAttribute("type", "button");
+        btn.style.setProperty("--copy-accent", preset.accent);
+        btn.style.setProperty("--copy-soft", preset.soft);
+        btn.style.setProperty("--copy-border", preset.border);
+        btn.style.setProperty("--copy-ring", preset.ring);
+
+        const head = el("div", "flex items-center justify-between gap-2 mb-0.5");
+        head.appendChild(el("span", "text-[10px] uppercase tracking-wider font-bold text-[#6B7280]", label));
+        const pill = el("span", "copy-pill px-2.5 py-0.5 rounded-lg text-[10.5px] font-bold shrink-0", "Copiar");
+        pill.style.backgroundColor = preset.badgeBg;
+        pill.style.color = preset.badgeText;
+        head.appendChild(pill);
+        btn.appendChild(head);
+
+        btn.appendChild(el(
+          "p",
+          isMono
+            ? "text-[13px] min-[390px]:text-[14px] font-mono font-bold text-[#111827] tracking-wider leading-snug break-all"
+            : "text-[13px] min-[390px]:text-[13.8px] font-bold text-[#111827] tracking-tight leading-snug",
+          displayValue
+        ));
+
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          copyText(copyValue, () => {
+            flashCopied(btn);
+            showToast(toastLabel);
+          }, () => {
+            showToast("Mantén presionado el dato para copiarlo");
+          });
+        });
+
+        return btn;
+      }
+
+      function buildCardBack(acc, preset) {
+        const card = el("div", "min-h-[282px] h-full w-full rounded-[24px] bg-[#FFFFFF] border border-[#E5E7EB] overflow-hidden flex flex-col justify-between");
+        card.style.boxShadow = `0 22px 50px -12px ${preset.glow}, 0 6px 16px -4px rgba(17, 24, 39, 0.25)`;
+
+        const band = el("div", "w-full h-10 flex items-center justify-between px-4 gap-2 shrink-0");
+        band.style.backgroundColor = preset.headerBg;
+        band.style.borderBottom = `3px solid ${preset.stripeBg}`;
+        band.appendChild(el("span", "text-[10.5px] font-bold uppercase tracking-[0.14em] text-white/95 truncate", cleanStr(acc.bankName, 30) || preset.brandMark));
+        if (acc.tag) band.appendChild(el("span", "text-[10px] font-bold uppercase tracking-wider text-white/90 shrink-0", cleanStr(acc.tag, 18)));
+        card.appendChild(band);
+
+        const body = el("div", "p-3.5 flex-1 flex flex-col justify-between");
+        const list = el("div", "space-y-2.5");
+
+        const holderVal = cleanStr(acc.holder, 60) || bizName.toUpperCase();
+        list.appendChild(buildCopyField({ label: "Titular de la cuenta", displayValue: holderVal, copyValue: holderVal, toastLabel: "¡Titular copiado!", preset, isMono: false }));
+
+        const clabeRaw = cleanStr(acc.clabe, 36);
+        if (clabeRaw) {
+          list.appendChild(buildCopyField({
+            label: "CLABE / Tarjeta",
+            displayValue: formatDisplayDigits(clabeRaw, "clabe"),
+            copyValue: cleanDigits(clabeRaw, 18) || clabeRaw.replace(/\s+/g, ""),
+            toastLabel: "¡CLABE copiada!",
+            preset,
+            isMono: true,
+          }));
+        }
+
+        const secRaw = cleanStr(acc.secondaryValue, 36);
+        if (secRaw) {
+          const secLabel = cleanStr(acc.secondaryLabel, 30) || "Número de Tarjeta";
+          list.appendChild(buildCopyField({
+            label: secLabel,
+            displayValue: formatDisplayDigits(secRaw, "card"),
+            copyValue: cleanDigits(secRaw, 19) || secRaw.replace(/\s+/g, ""),
+            toastLabel: "¡Dato copiado!",
+            preset,
+            isMono: true,
+          }));
+        }
+
+        body.appendChild(list);
+        body.appendChild(el("p", "mt-2.5 text-center text-[10.5px] font-medium text-[#6B7280]", "Toca cualquier recuadro para copiarlo"));
+        card.appendChild(body);
+        return card;
+      }
+
+      function renderBankCard(acc) {
+        const preset = getBankPreset(acc.bankPreset);
+        frontSlot.replaceChildren(buildCardFront(acc, preset));
+        backSlot.replaceChildren(buildCardBack(acc, preset));
+      }
+
+      function syncBankCardHeight() {
+        if (bankFlipInner.classList.contains("flip-settled")) {
+          bankFlipInner.style.minHeight = "";
+          return;
+        }
+        const f = frontSlot.firstElementChild;
+        const b = backSlot.firstElementChild;
+        bankFlipInner.style.minHeight = "0px";
+        const fH = f ? Math.ceil(f.getBoundingClientRect().height) : 282;
+        const bH = b ? Math.ceil(b.scrollHeight) : 282;
+        bankFlipInner.style.minHeight = `${Math.max(fH, bH, 282)}px`;
+      }
+
+      function playSingleFlip() {
+        autoFlipTimer = setTimeout(() => {
+          bankFlipInner.classList.add("is-flipped");
+          settleTimer = setTimeout(() => {
+            bankFlipInner.classList.add("flip-settled");
+            bankFlipInner.style.minHeight = "";
+          }, 780);
+        }, 450);
+      }
+
+      function showBankCardView(acc, immediate = false) {
+        clearBankTimers();
+        resetBankFlip();
+        renderBankCard(acc);
+
+        const multiple = validAccounts.length >= 2;
+        btnBackToPicker.classList.toggle("hidden", !multiple);
+        bottomSwitchWrap.classList.toggle("hidden", !multiple);
+        if (multiple) {
+          backPickerLabel.textContent = `${validAccounts.length} cuentas`;
+          changeAccountLabel.textContent = `← Ver las ${validAccounts.length} cuentas`;
+        }
+
+        const activate = () => {
+          bankViewPicker.classList.add("hidden");
+          bankViewCard.classList.remove("hidden");
+          syncBankCardHeight();
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              bankViewCard.classList.remove("view-hidden");
+              syncBankCardHeight();
+              playSingleFlip();
+            });
+          });
+        };
+
+        if (immediate) activate();
+        else {
+          bankViewPicker.classList.add("view-hidden");
+          viewTimer = setTimeout(activate, 180);
+        }
+      }
+
+      function showPickerView() {
+        clearBankTimers();
+        clearCopiedStates();
+        bankViewCard.classList.add("view-hidden");
+        viewTimer = setTimeout(() => {
+          bankViewCard.classList.add("hidden");
+          resetBankFlip();
+          bankViewPicker.classList.remove("hidden");
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => bankViewPicker.classList.remove("view-hidden"));
+          });
+        }, 180);
+      }
+
+      function openBankModal() {
+        if (validAccounts.length === 0) return;
+        clearBankTimers();
+        resetBankFlip();
+        bankBackdrop.classList.remove("is-hidden");
+        bankModalCard.classList.remove("is-hidden");
+        document.body.style.overflow = "hidden";
+
+        if (validAccounts.length === 1) {
+          bankViewPicker.classList.add("hidden", "view-hidden");
+          showBankCardView(validAccounts[0], true);
+        } else {
+          bankViewCard.classList.add("hidden", "view-hidden");
+          bankViewPicker.classList.remove("hidden", "view-hidden");
+        }
+      }
+
+      function closeBankModal() {
+        clearBankTimers();
+        bankBackdrop.classList.add("is-hidden");
+        bankModalCard.classList.add("is-hidden");
+        document.body.style.overflow = "";
+        viewTimer = setTimeout(() => {
+          resetBankFlip();
+          bankViewCard.classList.add("hidden", "view-hidden");
+          bankViewPicker.classList.add("hidden", "view-hidden");
+        }, 260);
+      }
+
+      if (validAccounts.length > 0) {
+        bankOpenBtn.classList.remove("hidden");
+        bankCardSubtitle.textContent = validAccounts.length === 1 ? "Toca para ver tarjeta y CLABE" : "Elige una cuenta para ver CLABE";
+        bankChipsRow.className = validAccounts.length === 1 ? "mt-3 grid grid-cols-1 gap-2" : "mt-3 grid grid-cols-2 gap-2";
+
+        validAccounts.forEach((acc, idx) => {
+          const preset = getBankPreset(acc.bankPreset);
+          const chip = el("div", "rounded-[12px] px-2.5 py-1.5 flex items-center gap-2 min-w-0 border");
+          chip.style.backgroundColor = preset.badgeBg;
+          chip.style.borderColor = preset.border.replace(/[\d.]+\)$/, "0.18)");
+
+          const dot = el("span", "w-2 h-2 rounded-full shrink-0");
+          dot.style.backgroundColor = preset.dotColor;
+          chip.appendChild(dot);
+
+          const textWrap = el("div", "min-w-0 leading-tight");
+          const nameEl = el("span", "block text-[11.5px] font-bold truncate", cleanStr(acc.bankName, 24) || preset.brandMark);
+          nameEl.style.color = preset.badgeText;
+          textWrap.appendChild(nameEl);
+          if (acc.tag) {
+            const tagEl = el("span", "block text-[10px] font-medium truncate opacity-80", cleanStr(acc.tag, 20));
+            tagEl.style.color = preset.badgeText;
+            textWrap.appendChild(tagEl);
+          }
+          chip.appendChild(textWrap);
+          bankChipsRow.appendChild(chip);
+
+          const pBtn = el("button", "group relative overflow-hidden w-full min-h-[138px] rounded-[22px] p-[18px] text-left text-white border border-white/15 flex flex-col justify-between active:scale-[0.98] transition-transform duration-150");
+          pBtn.setAttribute("type", "button");
+          pBtn.style.background = preset.gradient;
+          pBtn.style.boxShadow = `0 18px 40px -12px ${preset.glow}`;
+
+          const stripe = el("div", "pointer-events-none absolute top-0 left-0 right-0 h-1.5 opacity-90");
+          stripe.style.background = `linear-gradient(to right, ${preset.stripeBg}, transparent)`;
+          pBtn.appendChild(stripe);
+
+          const sheen = el("div", "pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-transparent via-white/15 to-transparent animate-sheen");
+          sheen.style.animationDelay = `${idx * 1.1}s`;
+          pBtn.appendChild(sheen);
+
+          const pTop = el("div", "relative z-10 flex items-start justify-between gap-2");
+          pTop.appendChild(el("span", "inline-flex items-center bg-white text-[#111827] rounded-xl px-2.5 py-1.5 text-[13px] font-extrabold shadow-sm leading-none", cleanStr(acc.bankName, 26) || preset.brandMark));
+          if (acc.tag) pTop.appendChild(el("span", "shrink-0 px-2.5 py-1 rounded-full bg-white/20 border border-white/25 text-[9.5px] font-extrabold uppercase tracking-wider text-white", cleanStr(acc.tag, 18)));
+          pBtn.appendChild(pTop);
+
+          const pBot = el("div", "relative z-10 mt-4 flex items-end justify-between gap-2");
+          const pInfo = el("div", "min-w-0");
+          if (acc.subtitle) pInfo.appendChild(el("p", "text-[10px] uppercase tracking-[0.16em] text-white/75 font-semibold truncate", cleanStr(acc.subtitle, 28)));
+          pInfo.appendChild(el("p", "font-mono text-[13.5px] font-semibold tracking-[0.12em] text-white mt-0.5 whitespace-nowrap", formatAccountSubtitle(acc)));
+          pBot.appendChild(pInfo);
+
+          const cta = el("span", "shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/20 group-hover:bg-white/30 text-[11px] font-bold text-white transition-colors");
+          cta.appendChild(el("span", "", "Ver datos"));
+          cta.appendChild(buildChevronIcon("w-3.5 h-3.5"));
+          pBot.appendChild(cta);
+          pBtn.appendChild(pBot);
+
+          pBtn.addEventListener("click", () => showBankCardView(acc, false));
+          bankPickerList.appendChild(pBtn);
+        });
+
+        bankOpenBtn.addEventListener("click", openBankModal);
+        btnBackToPicker.addEventListener("click", showPickerView);
+        document.getElementById("btn-change-account").addEventListener("click", showPickerView);
+        document.querySelectorAll("[data-close-bank]").forEach((b) => b.addEventListener("click", closeBankModal));
+        bankBackdrop.addEventListener("click", (e) => {
+          if (e.target === bankBackdrop) closeBankModal();
+        });
+      }
+
+      // ----- 5. Evento / Bazar (sincronizado con admin.html) -----
+      function syncEventUI() {
+        const ev = cfg.event || {};
+        const isInactive = ev.active === false;
+
+        const iconWrap = document.getElementById("event-icon-wrap");
+        const cardTitle = document.getElementById("event-card-title");
+        const cardDot = document.getElementById("event-status-dot");
+        const cardSub = document.getElementById("event-card-subtitle");
+        const cardPreview = document.getElementById("event-card-preview");
+        const previewVenueRow = document.getElementById("event-preview-venue-row");
+        const previewVenueText = document.getElementById("event-preview-venue-text");
+        const previewDays = document.getElementById("event-preview-days");
+        const sheetTitle = document.getElementById("event-sheet-title");
+        const sheetDot = document.getElementById("event-sheet-dot");
+        const sheetStatus = document.getElementById("event-sheet-status");
+        const activeBody = document.getElementById("event-active-body");
+        const emptyBody = document.getElementById("event-empty-body");
+        const eventNote = document.getElementById("event-note");
+        const daysSection = document.getElementById("event-days-section");
+        const daysList = document.getElementById("event-days-list");
+        const venueSection = document.getElementById("event-venue-section");
+        const venueMeta = document.getElementById("event-venue-meta");
+        const venueNameEl = document.getElementById("event-venue-name");
+        const venueAddrEl = document.getElementById("event-venue-address");
+        const mapsBtn = document.getElementById("event-maps-btn");
+
+        if (isInactive) {
+          iconWrap.style.backgroundColor = "#F3F4F6";
+          iconWrap.style.color = "#6B7280";
+          cardTitle.textContent = cleanStr(ev.emptyTitle, 80) || "Sin evento activo";
+          cardDot.className = "w-2 h-2 rounded-full bg-stone-400 shrink-0";
+          cardSub.textContent = "Por ahora no hay bazar programado";
+          cardPreview.classList.add("hidden");
+
+          sheetTitle.textContent = cleanStr(ev.emptyTitle, 80) || "Sin evento activo";
+          sheetDot.className = "w-2 h-2 rounded-full bg-stone-400 shrink-0";
+          sheetStatus.textContent = "No hay fecha programada";
+          activeBody.classList.add("hidden");
+          emptyBody.classList.remove("hidden");
+
+          document.getElementById("event-empty-title").textContent = cleanStr(ev.emptyTitle, 80) || "Sin evento activo por ahora";
+          document.getElementById("event-empty-message").textContent = cleanStr(ev.emptyMessage, 240) || "No hay bazar programado en este momento. Síguenos en redes para la próxima fecha.";
+
+          const ctaWrap = document.getElementById("event-empty-cta-wrap");
+          ctaWrap.replaceChildren();
+          socialItems.slice(0, 2).forEach((sItem) => {
+            if (!sItem.href) return;
+            const link = el("a", `px-4 py-2 rounded-full text-white text-xs font-semibold inline-flex items-center gap-1.5 active:scale-[0.97] transition-transform ${sItem.cls}`);
+            link.setAttribute("href", sItem.href);
+            link.setAttribute("target", "_blank");
+            link.setAttribute("rel", "noopener noreferrer");
+            link.appendChild(el("span", "", sItem.label));
+            ctaWrap.appendChild(link);
+          });
+          return;
+        }
+
+        activeBody.classList.remove("hidden");
+        emptyBody.classList.add("hidden");
+
+        const titleText = cleanStr(ev.name, 90) || "Próximo Bazar";
+        const dateStr = cleanStr(ev.customDateText, 80);
+        const hoursStr = cleanStr(ev.customHoursText, 80);
+        const statusSummary = [dateStr, hoursStr].filter(Boolean).join(" · ") || "Toca para ver detalles y ubicación";
+
+        iconWrap.style.backgroundColor = "var(--brand-tint)";
+        iconWrap.style.color = "var(--brand-accent)";
+        cardTitle.textContent = titleText;
+        cardDot.className = "w-2 h-2 rounded-full bg-[#10B981] shrink-0";
+        cardSub.textContent = statusSummary;
+
+        sheetTitle.textContent = titleText;
+        sheetDot.className = "w-2 h-2 rounded-full bg-[#10B981] shrink-0";
+        sheetStatus.textContent = statusSummary;
+
+        const noteStr = cleanStr(ev.note, 220);
+        if (noteStr) {
+          eventNote.textContent = noteStr;
+          eventNote.classList.remove("hidden");
+        } else {
+          eventNote.classList.add("hidden");
+        }
+
+        const vName = cleanStr(ev.venueName, 100);
+        const vAddr = cleanStr(ev.venueAddress, 140);
+        if (vName || dateStr) {
+          cardPreview.classList.remove("hidden");
+          if (vName) {
+            previewVenueText.textContent = vName;
+            previewVenueRow.classList.remove("hidden");
+          } else {
+            previewVenueRow.classList.add("hidden");
+          }
+
+          previewDays.replaceChildren();
+          if (dateStr) {
+            const pill = el("span", "px-2.5 py-1 rounded-full text-[10.5px] font-semibold text-white", dateStr);
+            pill.style.backgroundColor = "var(--brand-accent)";
+            previewDays.appendChild(pill);
+          }
+          if (hoursStr) {
+            previewDays.appendChild(el("span", "px-2.5 py-1 rounded-full text-[10.5px] font-semibold bg-[#F8F9FA] border border-[#E5E7EB] text-[#374151]", hoursStr));
+          }
+        } else {
+          cardPreview.classList.add("hidden");
+        }
+
+        daysList.replaceChildren();
+        if (dateStr || hoursStr) {
+          daysSection.classList.remove("hidden");
+          if (dateStr) {
+            const li = el("li", "flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-[#111827]");
+            li.style.backgroundColor = "var(--brand-tint)";
+            li.appendChild(el("span", "text-[#4B5563]", "Fecha(s)"));
+            const r = el("span", "font-bold text-right", dateStr);
+            r.style.color = "var(--brand-accent)";
+            li.appendChild(r);
+            daysList.appendChild(li);
+          }
+          if (hoursStr) {
+            const li = el("li", "flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl text-xs bg-[#F8F9FA] text-[#4B5563]");
+            li.appendChild(el("span", "", "Horario"));
+            li.appendChild(el("span", "font-semibold text-[#111827] text-right", hoursStr));
+            daysList.appendChild(li);
+          }
+        } else {
+          daysSection.classList.add("hidden");
+        }
+
+        const safeMaps = safeExternalUrl(ev.mapsUrl);
+        if (!vName && !vAddr && !safeMaps) {
+          venueSection.classList.add("hidden");
+        } else {
+          venueSection.classList.remove("hidden");
+          if (vName || vAddr) {
+            venueMeta.classList.remove("hidden");
+            venueNameEl.textContent = vName || vAddr;
+            if (vName && vAddr) {
+              venueAddrEl.textContent = vAddr;
+              venueAddrEl.classList.remove("hidden");
+            } else {
+              venueAddrEl.classList.add("hidden");
+            }
+          } else {
+            venueMeta.classList.add("hidden");
+          }
+
+          if (safeMaps) {
+            mapsBtn.setAttribute("href", safeMaps);
+            mapsBtn.classList.remove("hidden");
+          } else {
+            mapsBtn.removeAttribute("href");
+            mapsBtn.classList.add("hidden");
+          }
+        }
+      }
+
+      const sheetBackdrop = document.getElementById("sheet-backdrop");
+      const sheetEvent = document.getElementById("sheet-event");
+      let sheetCloseTimer = null;
+
+      function openEventSheet() {
+        syncEventUI();
+        clearTimeout(sheetCloseTimer);
+        sheetBackdrop.classList.remove("hidden");
+        sheetEvent.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            sheetBackdrop.classList.remove("opacity-0", "pointer-events-none");
+            sheetEvent.classList.remove("translate-y-full");
+          });
+        });
+      }
+
+      function closeEventSheet() {
+        sheetBackdrop.classList.add("opacity-0", "pointer-events-none");
+        sheetEvent.classList.add("translate-y-full");
+        document.body.style.overflow = "";
+        clearTimeout(sheetCloseTimer);
+        sheetCloseTimer = setTimeout(() => {
+          sheetBackdrop.classList.add("hidden");
+          sheetEvent.classList.add("hidden");
+        }, 300);
+      }
+
+      document.getElementById("btn-open-event").addEventListener("click", openEventSheet);
+      document.getElementById("btn-close-event").addEventListener("click", closeEventSheet);
+      sheetBackdrop.addEventListener("click", closeEventSheet);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (!bankBackdrop.classList.contains("is-hidden")) closeBankModal();
+          else if (!sheetEvent.classList.contains("hidden")) closeEventSheet();
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        if (!bankViewCard.classList.contains("hidden")) syncBankCardHeight();
+      });
+
+      syncEventUI();
+
+      setTimeout(() => {
+        requestAnimationFrame(() => document.body.classList.add("app-ready"));
+      }, 60);
+    });
+  </script>
+</body>
+</html>

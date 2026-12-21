@@ -48,6 +48,20 @@
       color: #0B0F19;
       -webkit-tap-highlight-color: transparent;
     }
+    #admin-shell {
+      opacity: 0;
+      transform: scale(0.985) translateY(8px);
+      filter: blur(6px);
+      transition:
+        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .app-ready #admin-shell {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
     .inp {
       width: 100%;
       background: #FFFFFF;
@@ -78,240 +92,251 @@
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
 
-  <!-- Navbar minimalista igual a Go-Vex -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-hairline">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <svg width="26" height="26" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
-          <rect x="2.5" y="2.5" width="35" height="35" rx="3.5" stroke="#0B0F19" stroke-width="2.8"/>
-          <rect x="9" y="9" width="9" height="9" rx="1.2" fill="#0B0F19"/>
-          <rect x="22" y="9" width="9" height="9" rx="1.2" fill="#3B82F6"/>
-          <rect x="9" y="22" width="9" height="9" rx="1.2" fill="#0B0F19"/>
-          <circle cx="26.5" cy="26.5" r="4.5" fill="#0B0F19"/>
-        </svg>
-        <div class="flex items-center gap-2">
-          <span class="font-semibold text-base tracking-tighter2 text-ink">Go-Vex</span>
-          <span class="px-2 py-0.5 rounded-full bg-iconTint text-brand text-[11px] font-semibold">Panel</span>
+  <div id="admin-shell" class="min-h-screen flex flex-col flex-1">
+    <!-- Navbar minimalista igual a Go-Vex -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-hairline">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <svg width="26" height="26" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+            <rect x="2.5" y="2.5" width="35" height="35" rx="3.5" stroke="#0B0F19" stroke-width="2.8"/>
+            <rect x="9" y="9" width="9" height="9" rx="1.2" fill="#0B0F19"/>
+            <rect x="22" y="9" width="9" height="9" rx="1.2" fill="#3B82F6"/>
+            <rect x="9" y="22" width="9" height="9" rx="1.2" fill="#0B0F19"/>
+            <circle cx="26.5" cy="26.5" r="4.5" fill="#0B0F19"/>
+          </svg>
+          <div class="flex items-center gap-2">
+            <span class="font-semibold text-base tracking-tighter2 text-ink">Go-Vex</span>
+            <span class="px-2 py-0.5 rounded-full bg-iconTint text-brand text-[11px] font-semibold">Panel</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="btnBackToSiteTop" href="index.html"
+             class="inline-flex items-center justify-center gap-1.5 bg-surfaceLight hover:bg-slate-200/70 text-ink border border-hairline text-xs sm:text-sm font-medium px-3.5 min-h-[38px] rounded-full transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Ver página</span>
+          </a>
+          <button id="btnLogout" type="button"
+                  class="hidden inline-flex items-center justify-center bg-white hover:bg-rose-50 text-slateBody hover:text-rose-600 border border-hairline text-xs sm:text-sm font-medium px-3.5 min-h-[38px] rounded-full transition-colors">
+            Salir
+          </button>
         </div>
       </div>
+    </header>
 
-      <button id="btnLogout" type="button"
-              class="hidden inline-flex items-center justify-center bg-surfaceLight hover:bg-slate-200/70 text-ink border border-hairline text-xs sm:text-sm font-medium px-3.5 min-h-[38px] rounded-full transition-colors">
-        Cerrar sesión
-      </button>
-    </div>
-  </header>
+    <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-8 pb-32 space-y-5">
 
-  <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-8 pb-32 space-y-5">
+      <!-- Notificación / Toast -->
+      <div id="toast" class="hidden rounded-2xl px-4 py-3 text-sm font-medium border"></div>
 
-    <!-- Notificación / Toast -->
-    <div id="toast" class="hidden rounded-2xl px-4 py-3 text-sm font-medium border"></div>
-
-    <!-- ================================================================= -->
-    <!-- VISTA 1: LOGIN                                                    -->
-    <!-- ================================================================= -->
-    <section id="loginView" class="max-w-md mx-auto pt-4 sm:pt-8">
-      <div class="bg-white border border-hairline rounded-2xl shadow-card p-6 sm:p-8 space-y-5">
-        <div class="text-center space-y-1.5">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surfaceLight border border-hairline text-[11px] font-medium text-slateBody">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-            Administración de Bazar
-          </span>
-          <h1 class="text-2xl font-bold text-ink tracking-editorial pt-1">Iniciar sesión</h1>
-          <p class="text-sm text-slateBody">Entra con el correo y contraseña de tu cuenta Go-Vex.</p>
-        </div>
-
-        <form id="loginForm" class="space-y-4">
-          <div>
-            <label class="lbl" for="loginEmail">Correo electrónico</label>
-            <input id="loginEmail" class="inp" type="email" required placeholder="tu@correo.com" autocomplete="email" />
+      <!-- VISTA 1: LOGIN -->
+      <section id="loginView" class="max-w-md mx-auto pt-4 sm:pt-8">
+        <div class="bg-white border border-hairline rounded-2xl shadow-card p-6 sm:p-8 space-y-5">
+          <div class="text-center space-y-1.5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surfaceLight border border-hairline text-[11px] font-medium text-slateBody">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              Administración de Bazar
+            </span>
+            <h1 class="text-2xl font-bold text-ink tracking-editorial pt-1">Iniciar sesión</h1>
+            <p class="text-sm text-slateBody">Entra con el correo y contraseña de tu cuenta Go-Vex.</p>
           </div>
-          <div>
-            <label class="lbl" for="loginPassword">Contraseña</label>
-            <div class="relative">
-              <input id="loginPassword" class="inp pr-12" type="password" required placeholder="••••••••" autocomplete="current-password" />
-              <button id="togglePasswordBtn" type="button" tabindex="-1" aria-label="Mostrar contraseña"
-                      class="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-slateBody hover:text-ink transition-colors select-none">
-                <!-- Ojito abierto (mostrar) -->
-                <svg id="eyeOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                  <circle cx="12" cy="12" r="3" />
-                </svg>
-                <!-- Ojito tachado (ocultar) -->
-                <svg id="eyeClosedIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
-                </svg>
+
+          <form id="loginForm" class="space-y-4">
+            <div>
+              <label class="lbl" for="loginEmail">Correo electrónico</label>
+              <input id="loginEmail" class="inp" type="email" required placeholder="tu@correo.com" autocomplete="email" />
+            </div>
+            <div>
+              <label class="lbl" for="loginPassword">Contraseña</label>
+              <div class="relative">
+                <input id="loginPassword" class="inp pr-12" type="password" required placeholder="••••••••" autocomplete="current-password" />
+                <button id="togglePasswordBtn" type="button" tabindex="-1" aria-label="Mostrar contraseña"
+                        class="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-slateBody hover:text-ink transition-colors select-none">
+                  <svg id="eyeOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <svg id="eyeClosedIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <button id="btnLogin" type="submit"
+                    class="w-full min-h-[48px] bg-ink hover:bg-slate-800 text-white text-sm font-semibold rounded-xl shadow-pill transition-colors disabled:opacity-50">
+              Entrar al panel
+            </button>
+          </form>
+
+          <div class="text-center pt-1">
+            <button id="btnForgot" type="button" class="text-sm font-medium text-brand hover:underline min-h-[36px] px-2">
+              ¿Olvidaste tu contraseña?
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 2: EDITOR -->
+      <section id="editorView" class="hidden space-y-5">
+
+        <!-- Barra de sesión y selector de slug -->
+        <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-hairline">
+            <div class="min-w-0">
+              <p class="text-[11px] font-medium uppercase tracking-wider text-slateBody">Sesión activa</p>
+              <p id="userEmailLabel" class="text-sm font-semibold text-ink truncate"></p>
+            </div>
+            <span id="roleBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-iconTint text-brand text-xs font-semibold shrink-0"></span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="flex-1">
+              <label class="lbl" for="bazarIdInput">ID del bazar (slug)</label>
+              <input id="bazarIdInput" class="inp font-mono" type="text" placeholder="bazar-ejemplo" autocapitalize="none" autocorrect="off" />
+            </div>
+            <div class="flex items-end">
+              <button id="btnLoadBazar" type="button"
+                      class="w-full sm:w-auto min-h-[46px] px-5 rounded-xl bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-sm font-semibold transition-colors">
+                Cargar
               </button>
             </div>
           </div>
-          <button id="btnLogin" type="submit"
-                  class="w-full min-h-[48px] bg-ink hover:bg-slate-800 text-white text-sm font-semibold rounded-xl shadow-pill transition-colors disabled:opacity-50">
-            Entrar al panel
-          </button>
+        </div>
+
+        <form id="bazarForm" class="space-y-5">
+
+          <!-- 1. Próximo evento / Ubicación -->
+          <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Prioridad #1</p>
+                <h2 class="text-lg font-bold text-ink tracking-tighter2">Próximo evento y ubicación</h2>
+              </div>
+              <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-ink bg-surfaceLight border border-hairline px-3 min-h-[36px] rounded-full shrink-0">
+                <input id="eventoActivo" type="checkbox" class="h-4 w-4 accent-brand rounded" />
+                <span>Activo</span>
+              </label>
+            </div>
+
+            <div>
+              <label class="lbl" for="eventoTitulo">Nombre del evento o edición</label>
+              <input id="eventoTitulo" class="inp" type="text" placeholder="Ej. Bazar de Temporada · Morelia" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="lbl" for="eventoFecha">Fecha(s)</label>
+                <input id="eventoFecha" class="inp" type="text" placeholder="Ej. 20 y 21 de diciembre" />
+              </div>
+              <div>
+                <label class="lbl" for="eventoHorario">Horario</label>
+                <input id="eventoHorario" class="inp" type="text" placeholder="Ej. 11:00 AM a 8:00 PM" />
+              </div>
+            </div>
+
+            <div>
+              <label class="lbl" for="eventoLugar">Lugar / Dirección</label>
+              <input id="eventoLugar" class="inp" type="text" placeholder="Ej. Salón X, Col. Centro, Morelia" />
+            </div>
+
+            <div>
+              <label class="lbl" for="eventoMaps">Link de Google Maps</label>
+              <input id="eventoMaps" class="inp" type="url" placeholder="https://maps.app.goo.gl/..." />
+            </div>
+
+            <div>
+              <label class="lbl" for="eventoNota">Nota extra (opcional)</label>
+              <textarea id="eventoNota" class="inp" rows="2" placeholder="Entrada libre, estacionamiento disponible..."></textarea>
+            </div>
+          </div>
+
+          <!-- 2. Perfil del bazar -->
+          <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Identidad</p>
+              <h2 class="text-lg font-bold text-ink tracking-tighter2">Perfil del bazar</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="lbl" for="bazarNombre">Nombre del bazar</label>
+                <input id="bazarNombre" class="inp" type="text" placeholder="Ej. Bazar Estelar" />
+              </div>
+              <div>
+                <label class="lbl" for="bazarDescripcion">Eslogan o descripción corta</label>
+                <input id="bazarDescripcion" class="inp" type="text" placeholder="Ropa, accesorios y marcas locales" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Redes y contacto -->
+          <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Contacto</p>
+              <h2 class="text-lg font-bold text-ink tracking-tighter2">Redes y WhatsApp</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="lbl" for="redWhatsapp">WhatsApp (solo números con lada)</label>
+                <input id="redWhatsapp" class="inp font-mono" type="tel" inputmode="numeric" placeholder="524434796559" />
+              </div>
+              <div>
+                <label class="lbl" for="redInstagram">Instagram (URL o @usuario)</label>
+                <input id="redInstagram" class="inp" type="text" placeholder="https://instagram.com/tubazar" />
+              </div>
+              <div>
+                <label class="lbl" for="redFacebook">Facebook (URL)</label>
+                <input id="redFacebook" class="inp" type="url" placeholder="https://facebook.com/tubazar" />
+              </div>
+              <div>
+                <label class="lbl" for="redTiktok">TikTok (URL o @usuario)</label>
+                <input id="redTiktok" class="inp" type="text" placeholder="https://tiktok.com/@tubazar" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Cuentas bancarias -->
+          <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Pagos</p>
+                <h2 class="text-lg font-bold text-ink tracking-tighter2">Cuentas para transferencias</h2>
+              </div>
+              <button id="btnAddCuenta" type="button"
+                      class="inline-flex items-center justify-center px-3.5 min-h-[38px] rounded-xl bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-xs font-semibold transition-colors">
+                + Agregar cuenta
+              </button>
+            </div>
+            <div id="cuentasList" class="space-y-3"></div>
+            <p id="cuentasEmpty" class="text-xs text-slateBody bg-surfaceLight border border-dashed border-hairline rounded-xl p-4 text-center">
+              No hay cuentas agregadas todavía.
+            </p>
+          </div>
+
+          <!-- Barra inferior fija: Ver página + Guardar cambios -->
+          <div class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-hairline px-4 pt-3 save-bar">
+            <div class="max-w-3xl mx-auto flex items-center gap-2.5">
+              <a id="btnBackToSiteBottom" href="index.html"
+                 class="shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[48px] px-4 sm:px-5 rounded-xl bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-sm font-semibold transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+                <span>Ver página</span>
+              </a>
+              <button id="btnSave" type="submit"
+                      class="flex-1 min-h-[48px] px-6 bg-brand hover:bg-blue-700 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors disabled:opacity-50">
+                Guardar cambios
+              </button>
+            </div>
+          </div>
+
         </form>
-
-        <div class="text-center pt-1">
-          <button id="btnForgot" type="button" class="text-sm font-medium text-brand hover:underline min-h-[36px] px-2">
-            ¿Olvidaste tu contraseña?
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================= -->
-    <!-- VISTA 2: EDITOR                                                   -->
-    <!-- ================================================================= -->
-    <section id="editorView" class="hidden space-y-5">
-
-      <!-- Barra de sesión y selector de slug -->
-      <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-hairline">
-          <div class="min-w-0">
-            <p class="text-[11px] font-medium uppercase tracking-wider text-slateBody">Sesión activa</p>
-            <p id="userEmailLabel" class="text-sm font-semibold text-ink truncate"></p>
-          </div>
-          <span id="roleBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-iconTint text-brand text-xs font-semibold shrink-0"></span>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-2.5">
-          <div class="flex-1">
-            <label class="lbl" for="bazarIdInput">ID del bazar (slug)</label>
-            <input id="bazarIdInput" class="inp font-mono" type="text" placeholder="bazar-ejemplo" autocapitalize="none" autocorrect="off" />
-          </div>
-          <div class="flex items-end">
-            <button id="btnLoadBazar" type="button"
-                    class="w-full sm:w-auto min-h-[46px] px-5 rounded-xl bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-sm font-semibold transition-colors">
-              Cargar
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <form id="bazarForm" class="space-y-5">
-
-        <!-- 1. Próximo evento / Ubicación -->
-        <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Prioridad #1</p>
-              <h2 class="text-lg font-bold text-ink tracking-tighter2">Próximo evento y ubicación</h2>
-            </div>
-            <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-ink bg-surfaceLight border border-hairline px-3 min-h-[36px] rounded-full shrink-0">
-              <input id="eventoActivo" type="checkbox" class="h-4 w-4 accent-brand rounded" />
-              <span>Activo</span>
-            </label>
-          </div>
-
-          <div>
-            <label class="lbl" for="eventoTitulo">Nombre del evento o edición</label>
-            <input id="eventoTitulo" class="inp" type="text" placeholder="Ej. Bazar de Temporada · Morelia" />
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
-              <label class="lbl" for="eventoFecha">Fecha(s)</label>
-              <input id="eventoFecha" class="inp" type="text" placeholder="Ej. 20 y 21 de diciembre" />
-            </div>
-            <div>
-              <label class="lbl" for="eventoHorario">Horario</label>
-              <input id="eventoHorario" class="inp" type="text" placeholder="Ej. 11:00 AM a 8:00 PM" />
-            </div>
-          </div>
-
-          <div>
-            <label class="lbl" for="eventoLugar">Lugar / Dirección</label>
-            <input id="eventoLugar" class="inp" type="text" placeholder="Ej. Salón X, Col. Centro, Morelia" />
-          </div>
-
-          <div>
-            <label class="lbl" for="eventoMaps">Link de Google Maps</label>
-            <input id="eventoMaps" class="inp" type="url" placeholder="https://maps.app.goo.gl/..." />
-          </div>
-
-          <div>
-            <label class="lbl" for="eventoNota">Nota extra (opcional)</label>
-            <textarea id="eventoNota" class="inp" rows="2" placeholder="Entrada libre, estacionamiento disponible..."></textarea>
-          </div>
-        </div>
-
-        <!-- 2. Perfil del bazar -->
-        <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
-          <div>
-            <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Identidad</p>
-            <h2 class="text-lg font-bold text-ink tracking-tighter2">Perfil del bazar</h2>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
-              <label class="lbl" for="bazarNombre">Nombre del bazar</label>
-              <input id="bazarNombre" class="inp" type="text" placeholder="Ej. Bazar Estelar" />
-            </div>
-            <div>
-              <label class="lbl" for="bazarDescripcion">Eslogan o descripción corta</label>
-              <input id="bazarDescripcion" class="inp" type="text" placeholder="Ropa, accesorios y marcas locales" />
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. Redes y contacto -->
-        <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
-          <div>
-            <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Contacto</p>
-            <h2 class="text-lg font-bold text-ink tracking-tighter2">Redes y WhatsApp</h2>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
-              <label class="lbl" for="redWhatsapp">WhatsApp (solo números con lada)</label>
-              <input id="redWhatsapp" class="inp font-mono" type="tel" inputmode="numeric" placeholder="524434796559" />
-            </div>
-            <div>
-              <label class="lbl" for="redInstagram">Instagram (URL o @usuario)</label>
-              <input id="redInstagram" class="inp" type="text" placeholder="https://instagram.com/tubazar" />
-            </div>
-            <div>
-              <label class="lbl" for="redFacebook">Facebook (URL)</label>
-              <input id="redFacebook" class="inp" type="url" placeholder="https://facebook.com/tubazar" />
-            </div>
-            <div>
-              <label class="lbl" for="redTiktok">TikTok (URL o @usuario)</label>
-              <input id="redTiktok" class="inp" type="text" placeholder="https://tiktok.com/@tubazar" />
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. Cuentas bancarias -->
-        <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Pagos</p>
-              <h2 class="text-lg font-bold text-ink tracking-tighter2">Cuentas para transferencias</h2>
-            </div>
-            <button id="btnAddCuenta" type="button"
-                    class="inline-flex items-center justify-center px-3.5 min-h-[38px] rounded-xl bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-xs font-semibold transition-colors">
-              + Agregar cuenta
-            </button>
-          </div>
-          <div id="cuentasList" class="space-y-3"></div>
-          <p id="cuentasEmpty" class="text-xs text-slateBody bg-surfaceLight border border-dashed border-hairline rounded-xl p-4 text-center">
-            No hay cuentas agregadas todavía.
-          </p>
-        </div>
-
-        <!-- Barra inferior fija de guardado (adaptada al notch de iPhone) -->
-        <div class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-hairline px-4 pt-3 save-bar">
-          <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
-            <span class="hidden sm:inline text-xs text-slateBody">Los cambios se reflejan en tiempo real en tu página.</span>
-            <button id="btnSave" type="submit"
-                    class="w-full sm:w-auto min-h-[48px] px-7 bg-brand hover:bg-blue-700 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors disabled:opacity-50">
-              Guardar cambios
-            </button>
-          </div>
-        </div>
-
-      </form>
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -346,7 +371,19 @@
 
     const $ = (id) => document.getElementById(id);
 
-    // Mostrar / ocultar contraseña (sin cerrar el teclado en celular)
+    function syncBackLinks(slug) {
+      const target = slug && slug !== "bazar-ejemplo"
+        ? `index.html?b=${encodeURIComponent(slug)}`
+        : "index.html";
+      $("btnBackToSiteTop").href = target;
+      $("btnBackToSiteBottom").href = target;
+    }
+    syncBackLinks(currentDocId);
+
+    setTimeout(() => {
+      requestAnimationFrame(() => document.body.classList.add("app-ready"));
+    }, 40);
+
     const toggleBtn = $("togglePasswordBtn");
     const pwdInput = $("loginPassword");
 
@@ -454,6 +491,7 @@
       if (!id) return showToast("Escribe el ID del bazar.", "err");
       currentDocId = id;
       $("bazarIdInput").value = id;
+      syncBackLinks(id);
       hideToast();
 
       try {
@@ -575,7 +613,7 @@
         } else {
           await setDoc(ref, { ...payload, ownerUid: currentOwnerUid || currentUser.uid });
         }
-        showToast("Cambios guardados y publicados en tiempo real.", "ok");
+        showToast("Cambios guardados. Toca «Ver página» para verlos en vivo.", "ok");
       } catch (err) {
         console.error(err);
         showToast("No tienes permiso para editar este bazar o hubo un error al guardar.", "err");

@@ -108,49 +108,91 @@
       transform: none;
     }
 
-    /* Animación refinada de mantener presionado el logo (1.6s) con color dinámico de la marca */
     #logo-wrapper {
       -webkit-touch-callout: none;
       -webkit-user-select: none;
       user-select: none;
       touch-action: manipulation;
       cursor: pointer;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    #logo-wrapper.is-holding {
-      transform: translateX(-50%) scale(0.95);
-    }
-    #logo-wrapper.is-unlocked {
-      transform: translateX(-50%) scale(1.04);
-    }
-    #logo-hold-svg {
-      position: absolute;
-      inset: -5px;
-      width: calc(100% + 10px);
-      height: calc(100% + 10px);
-      transform: rotate(-90deg);
+
+    /* Overlay difuminado estilo Apple al mantener presionado el logo */
+    #admin-hold-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      background: rgba(248, 249, 250, 0.76);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.18s ease;
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    #logo-wrapper.is-holding #logo-hold-svg,
-    #logo-wrapper.is-unlocked #logo-hold-svg {
+    #admin-hold-overlay.is-active {
       opacity: 1;
     }
-    #logo-hold-track {
-      stroke: var(--brand-accent);
-      opacity: 0.16;
+
+    #admin-hold-ring-wrap {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0.9);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    #logo-hold-circle {
+    #admin-hold-overlay.is-active #admin-hold-ring-wrap {
+      transform: scale(1);
+    }
+    #admin-hold-overlay.is-completing #admin-hold-ring-wrap {
+      transform: scale(1.06);
+    }
+
+    #admin-hold-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    #admin-hold-track {
+      stroke: var(--brand-accent);
+      opacity: 0.14;
+    }
+    #admin-hold-circle {
       stroke: var(--brand-accent);
       stroke-dasharray: 295.31;
       stroke-dashoffset: 295.31;
-      filter: drop-shadow(0 0 3px var(--hero-glow));
       transition: stroke-dashoffset 0.2s ease-out;
     }
-    #logo-wrapper.is-holding #logo-hold-circle {
+    #admin-hold-overlay.is-holding #admin-hold-circle {
       stroke-dashoffset: 0;
       transition: stroke-dashoffset 1.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    #admin-hold-overlay.is-completing #admin-hold-circle {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.22s ease-out;
+    }
+
+    #admin-hold-label {
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: rgba(17, 24, 39, 0.52);
+      transform: translateY(6px);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+    }
+    #admin-hold-overlay.is-active #admin-hold-label {
+      transform: translateY(0);
+    }
+    #admin-hold-overlay.is-completing #admin-hold-label {
+      color: rgba(17, 24, 39, 0.78);
     }
 
     .social-ig-btn { background-color: var(--ig-bg); }
@@ -195,7 +237,6 @@
     .flip-card-inner.is-flipped .flip-face-front { pointer-events: none; z-index: 1; }
     .flip-card-inner.is-flipped .flip-face-back { pointer-events: auto; z-index: 2; }
 
-    /* Al terminar el giro se aplana a 2D para que copiar funcione perfecto en iOS/Android */
     .flip-card-inner.flip-settled {
       transform: none !important;
       -webkit-transform: none !important;
@@ -270,23 +311,15 @@
 
     <main class="relative z-10 px-5 pt-24 pb-6 flex-1 flex flex-col">
 
-      <!-- 1. HERO + LOGO (mantén presionado 1.6s para abrir Admin) + GUARDAR CONTACTO -->
+      <!-- 1. HERO + LOGO (mantén presionado para abrir panel) + GUARDAR CONTACTO -->
       <section class="reveal-item relative bg-[#FFFFFF] border border-[#E5E7EB] rounded-[26px] shadow-card px-5 pt-14 pb-5 text-center" style="transition-delay: 80ms;">
         <div
           id="logo-wrapper"
-          class="absolute -top-11 left-1/2 -translate-x-1/2 w-[88px] h-[88px] rounded-full shadow-md flex items-center justify-center"
+          class="absolute -top-11 left-1/2 -translate-x-1/2 w-[88px] h-[88px] rounded-full shadow-md flex items-center justify-center overflow-hidden"
           style="background-color: var(--logo-bg); box-shadow: 0 0 0 4px var(--logo-ring), 0 8px 20px -6px rgba(17, 24, 39, 0.25);"
         >
-          <!-- Anillo de progreso dinámico 1.6s (toma el color de la marca) -->
-          <svg id="logo-hold-svg" viewBox="0 0 100 100" aria-hidden="true">
-            <circle id="logo-hold-track" cx="50" cy="50" r="47" fill="none" stroke-width="3.2" />
-            <circle id="logo-hold-circle" cx="50" cy="50" r="47" fill="none" stroke-width="3.4" stroke-linecap="round" />
-          </svg>
-
-          <div class="w-full h-full rounded-full overflow-hidden flex items-center justify-center">
-            <span id="logo-fallback" class="text-[26px] font-extrabold tracking-tight text-white select-none">GV</span>
-            <img id="biz-logo" alt="Logo del bazar" class="hidden w-full h-full object-contain block pointer-events-none" />
-          </div>
+          <span id="logo-fallback" class="text-[26px] font-extrabold tracking-tight text-white select-none">GV</span>
+          <img id="biz-logo" alt="Logo del bazar" class="hidden w-full h-full object-contain block pointer-events-none" />
         </div>
 
         <h1 id="biz-name" class="text-[22px] font-bold text-[#111827] leading-tight tracking-editorial">Bazar Ejemplo</h1>
@@ -310,7 +343,7 @@
         </div>
       </section>
 
-      <!-- 2. REDES SOCIALES (1=ancha | 2=50/50 | 3=2+1 | 4=2x2) -->
+      <!-- 2. REDES SOCIALES -->
       <section id="social-section" aria-label="Redes y contacto directo" class="reveal-item mt-5" style="transition-delay: 180ms;">
         <div id="social-grid" class="grid grid-cols-2 gap-3"></div>
       </section>
@@ -399,6 +432,25 @@
     <footer class="reveal-item relative z-10 py-5 text-center" style="transition-delay: 340ms;">
       <p id="footer-text" class="text-[11px] font-medium text-[#6B7280]/85 tracking-wide">Go-vex · Morelia, Michoacán</p>
     </footer>
+  </div>
+
+  <!-- OVERLAY DIFUMINADO ESTILO APPLE (AL MANTENER PRESIONADO EL LOGO) -->
+  <div id="admin-hold-overlay" aria-hidden="true">
+    <div id="admin-hold-ring-wrap">
+      <svg id="admin-hold-svg" viewBox="0 0 100 100">
+        <circle id="admin-hold-track" cx="50" cy="50" r="47" fill="none" stroke-width="3" />
+        <circle id="admin-hold-circle" cx="50" cy="50" r="47" fill="none" stroke-width="3.4" stroke-linecap="round" />
+      </svg>
+      <div
+        id="admin-hold-logo-circle"
+        class="w-[88px] h-[88px] rounded-full shadow-lg flex items-center justify-center overflow-hidden"
+        style="background-color: var(--logo-bg);"
+      >
+        <span id="admin-hold-fallback" class="text-[26px] font-extrabold tracking-tight text-white select-none">GV</span>
+        <img id="admin-hold-img" alt="" class="hidden w-full h-full object-contain block" />
+      </div>
+    </div>
+    <p id="admin-hold-label">Abriendo panel de configuración</p>
   </div>
 
   <!-- MODAL BANCARIO -->
@@ -523,13 +575,6 @@
   <div id="toast-msg" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-full bg-[#111827] text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none translate-y-2 whitespace-nowrap">Listo</div>
 
   <script>
-    /* =====================================================================
-     * CÓDIGO MAESTRO GO-VEX · CONECTADO A FIREBASE (go-vex-panel)
-     * ---------------------------------------------------------------------
-     * Lee automáticamente de: bazares/{slug}
-     * También acepta ?b=mi-bazar en la URL para abrir otro bazar.
-     * Acceso oculto al panel: mantén presionado el logo 1.6s.
-     * ===================================================================== */
     const BAZAR_CONFIG = {
       remoteConfig: {
         enabled: true,
@@ -888,7 +933,6 @@
       return s;
     }
 
-    /* Carga en tiempo real desde Firebase Firestore (solo sobrescribe si ya guardaste datos) */
     async function loadRemoteConfig(baseConfig) {
       const remote = baseConfig.remoteConfig;
       if (!remote || !remote.enabled || !remote.projectId) return baseConfig;
@@ -1018,7 +1062,6 @@
     document.addEventListener("DOMContentLoaded", async () => {
       const cfg = await loadRemoteConfig(BAZAR_CONFIG);
 
-      // ----- Toast -----
       const toast = document.getElementById("toast-msg");
       let toastTimer = null;
       function showToast(msg) {
@@ -1030,7 +1073,6 @@
         }, 2300);
       }
 
-      // ----- Copiado síncrono + Clipboard API -----
       function copyText(text, onSuccess, onError) {
         let copiedSync = false;
         try {
@@ -1073,7 +1115,6 @@
         }
       }
 
-      // ----- 1. Tema, textos y logo -----
       const rootStyle = document.documentElement.style;
       const t = cfg.theme || {};
       rootStyle.setProperty("--hero-start", safeColor(t.heroStart, "#18362E"));
@@ -1098,55 +1139,75 @@
       const logoImg = document.getElementById("biz-logo");
       const logoFallback = document.getElementById("logo-fallback");
       const logoWrapper = document.getElementById("logo-wrapper");
-      logoFallback.textContent = cleanStr(cfg.logoInitials || bizName.slice(0, 2).toUpperCase(), 3);
+      const holdImg = document.getElementById("admin-hold-img");
+      const holdFallback = document.getElementById("admin-hold-fallback");
+
+      const initials = cleanStr(cfg.logoInitials || bizName.slice(0, 2).toUpperCase(), 3);
+      logoFallback.textContent = initials;
+      holdFallback.textContent = initials;
 
       const safeLogo = safeAssetUrl(cfg.logoFile);
       if (safeLogo) {
-        logoImg.alt = `Logo ${bizName}`;
-        logoImg.className = cfg.logoFullBleed
+        const imgCls = cfg.logoFullBleed
           ? "w-full h-full object-cover rounded-full block pointer-events-none"
           : "w-[78%] h-[78%] object-contain block pointer-events-none";
+        logoImg.alt = `Logo ${bizName}`;
+        logoImg.className = imgCls;
+        holdImg.className = imgCls;
         logoWrapper.classList.toggle("p-0", Boolean(cfg.logoFullBleed));
         logoImg.addEventListener("load", () => {
           logoFallback.classList.add("hidden");
           logoImg.classList.remove("hidden");
+          holdFallback.classList.add("hidden");
+          holdImg.classList.remove("hidden");
         });
         logoImg.addEventListener("error", () => {
           logoImg.classList.add("hidden");
           logoFallback.classList.remove("hidden");
+          holdImg.classList.add("hidden");
+          holdFallback.classList.remove("hidden");
         });
         logoImg.src = safeLogo;
+        holdImg.src = safeLogo;
       }
 
-      // ----- Acceso oculto al Panel Go-Vex (mantener presionado 1.6s con anillo del color de la marca) -----
-      if (logoWrapper) {
-        let holdTimer = null;
+      // Acceso oculto estilo Apple (difuminado total + cierre suave al ~85%)
+      const holdOverlay = document.getElementById("admin-hold-overlay");
+      if (logoWrapper && holdOverlay) {
+        let lockTimer = null;
         let isHolding = false;
-        const HOLD_MS = 1600;
+        let isLocked = false;
+        const LOCK_AT_MS = 1350;
 
         const cancelHold = () => {
-          if (!isHolding) return;
+          if (!isHolding || isLocked) return;
           isHolding = false;
-          clearTimeout(holdTimer);
-          logoWrapper.classList.remove("is-holding");
+          clearTimeout(lockTimer);
+          holdOverlay.classList.remove("is-active", "is-holding");
         };
 
         const startHold = (e) => {
           if (e.pointerType === "mouse" && e.button !== 0) return;
+          if (isLocked) return;
           isHolding = true;
-          logoWrapper.classList.add("is-holding");
-          clearTimeout(holdTimer);
-          holdTimer = setTimeout(() => {
+          holdOverlay.classList.add("is-active");
+          requestAnimationFrame(() => {
+            if (isHolding) holdOverlay.classList.add("is-holding");
+          });
+
+          clearTimeout(lockTimer);
+          lockTimer = setTimeout(() => {
+            isLocked = true;
             isHolding = false;
-            logoWrapper.classList.remove("is-holding");
-            logoWrapper.classList.add("is-unlocked");
-            if (navigator.vibrate) navigator.vibrate(35);
-            showToast("Abriendo panel Go-Vex...");
+            holdOverlay.classList.remove("is-holding");
+            holdOverlay.classList.add("is-completing");
+            if (navigator.vibrate) navigator.vibrate(30);
+
             const slug = getRequestedSlug(cfg.remoteConfig?.slug || "bazar-ejemplo");
             setTimeout(() => {
               window.location.href = `admin.html?id=${encodeURIComponent(slug)}`;
-            }, 220);
-          }, HOLD_MS);
+            }, 280);
+          }, LOCK_AT_MS);
         };
 
         logoWrapper.addEventListener("contextmenu", (e) => e.preventDefault());
@@ -1156,7 +1217,6 @@
         logoWrapper.addEventListener("pointercancel", cancelHold);
       }
 
-      // ----- 2. Guardar contacto (iOS .vcf / Android tel:) -----
       const saveBtn = document.getElementById("btn-save-contact");
       const saveWrap = document.getElementById("save-contact-wrap");
       const saveLabel = document.getElementById("save-contact-label");
@@ -1207,7 +1267,6 @@
         });
       }
 
-      // ----- 3. Pastillas de redes sociales -----
       const socialItems = [];
       const socials = cfg.socials || {};
       const waDigits = cleanDigits(socials.whatsappPhone, 15);
@@ -1250,7 +1309,6 @@
         });
       }
 
-      // ----- 4. Tarjetas de transferencia -----
       const validAccounts = Array.isArray(cfg.bankAccounts)
         ? cfg.bankAccounts.filter((acc) => acc && (cleanStr(acc.clabe, 40) || cleanStr(acc.secondaryValue, 40))).slice(0, 6)
         : [];
@@ -1637,7 +1695,6 @@
         });
       }
 
-      // ----- 5. Evento / Bazar (sincronizado con admin.html) -----
       function syncEventUI() {
         const ev = cfg.event || {};
         const isInactive = ev.active === false;

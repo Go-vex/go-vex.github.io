@@ -1,107 +1,191 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panel Go-vex · Administrar Bazar</title>
+  <title>Go-Vex Panel | Administrar Bazar</title>
+
+  <!-- Google Fonts: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0B0F19',
+            slateBody: '#475569',
+            surfaceLight: '#F8FAFC',
+            canvas: '#F6F8FB',
+            hairline: '#E2E8F0',
+            brand: '#2563EB',
+            brandLight: '#3B82F6',
+            iconTint: '#EFF6FF',
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          letterSpacing: {
+            editorial: '-0.03em',
+            tighter2: '-0.025em',
+          },
+          boxShadow: {
+            card: '0 12px 32px -8px rgba(11, 15, 25, 0.06), 0 2px 6px -1px rgba(11, 15, 25, 0.03)',
+            pill: '0 8px 22px -6px rgba(11, 15, 25, 0.28)',
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    body { background: #0f172a; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 1rem; }
+    body { background: #F6F8FB; color: #0B0F19; }
     .inp {
-      width: 100%; background: #0f172a; border: 1px solid #334155;
-      border-radius: 0.65rem; padding: 0.65rem 0.85rem; color: #f8fafc; font-size: 0.95rem;
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.75rem;
+      padding: 0.68rem 0.9rem;
+      color: #0B0F19;
+      font-size: 0.92rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .inp:focus { outline: none; border-color: #38bdf8; }
-    .btn-primary {
-      background: #0284c7; color: #fff; font-weight: 600;
-      border-radius: 0.65rem; padding: 0.7rem 1.1rem; transition: opacity .15s;
+    .inp:focus {
+      outline: none;
+      border-color: #2563EB;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
-    .btn-primary:hover { opacity: .92; }
-    .btn-primary:disabled { opacity: .5; cursor: not-allowed; }
-    .btn-ghost {
-      background: transparent; border: 1px solid #475569; color: #e2e8f0;
-      border-radius: 0.65rem; padding: 0.6rem 1rem; font-size: 0.9rem;
+    .lbl {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 0.35rem;
     }
-    label.lbl { display: block; font-size: 0.82rem; color: #94a3b8; margin-bottom: 0.3rem; }
   </style>
 </head>
-<body class="min-h-screen p-4 pb-16">
-  <main class="max-w-xl mx-auto space-y-4">
+<body class="font-sans antialiased min-h-screen flex flex-col">
 
-    <!-- Header -->
-    <header class="flex items-center justify-between py-2">
-      <div>
-        <h1 class="text-xl font-bold tracking-tight">Go-vex <span class="text-sky-400">Panel</span></h1>
-        <p class="text-xs text-slate-400">Administración de bazar</p>
-      </div>
-      <button id="btnLogout" class="btn-ghost hidden" type="button">Cerrar sesión</button>
-    </header>
-
-    <!-- Mensajes -->
-    <div id="toast" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></div>
-
-    <!-- Vista Login -->
-    <section id="loginView" class="card p-6 space-y-4">
-      <div>
-        <h2 class="text-lg font-semibold">Iniciar sesión</h2>
-        <p class="text-sm text-slate-400">Entra con el correo y contraseña de tu bazar.</p>
-      </div>
-      <form id="loginForm" class="space-y-3">
-        <div>
-          <label class="lbl" for="loginEmail">Correo electrónico</label>
-          <input id="loginEmail" class="inp" type="email" required placeholder="tu@correo.com" autocomplete="email" />
+  <!-- Navbar minimalista igual a Go-Vex -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <svg width="26" height="26" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+          <rect x="2.5" y="2.5" width="35" height="35" rx="3.5" stroke="#0B0F19" stroke-width="2.8"/>
+          <rect x="9" y="9" width="9" height="9" rx="1.2" fill="#0B0F19"/>
+          <rect x="22" y="9" width="9" height="9" rx="1.2" fill="#3B82F6"/>
+          <rect x="9" y="22" width="9" height="9" rx="1.2" fill="#0B0F19"/>
+          <circle cx="26.5" cy="26.5" r="4.5" fill="#0B0F19"/>
+        </svg>
+        <div class="flex items-center gap-2">
+          <span class="font-semibold text-base tracking-tighter2 text-ink">Go-Vex</span>
+          <span class="px-2 py-0.5 rounded-full bg-iconTint text-brand text-[11px] font-semibold">Panel</span>
         </div>
-        <div>
-          <label class="lbl" for="loginPassword">Contraseña</label>
-          <input id="loginPassword" class="inp" type="password" required placeholder="••••••••" autocomplete="current-password" />
+      </div>
+
+      <button id="btnLogout" type="button"
+              class="hidden inline-flex items-center justify-center bg-surfaceLight hover:bg-slate-200/70 text-ink border border-hairline text-xs sm:text-sm font-medium px-3.5 py-2 rounded-full transition-colors">
+        Cerrar sesión
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-8 pb-28 space-y-5">
+
+    <!-- Notificación / Toast -->
+    <div id="toast" class="hidden rounded-2xl px-4 py-3 text-sm font-medium border"></div>
+
+    <!-- ================================================================= -->
+    <!-- VISTA 1: LOGIN                                                    -->
+    <!-- ================================================================= -->
+    <section id="loginView" class="max-w-md mx-auto pt-4 sm:pt-8">
+      <div class="bg-white border border-hairline rounded-2xl shadow-card p-6 sm:p-8 space-y-5">
+        <div class="text-center space-y-1.5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surfaceLight border border-hairline text-[11px] font-medium text-slateBody">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            Administración de Bazar
+          </span>
+          <h1 class="text-2xl font-bold text-ink tracking-editorial pt-1">Iniciar sesión</h1>
+          <p class="text-sm text-slateBody">Entra con el correo y contraseña de tu cuenta Go-Vex.</p>
         </div>
-        <button id="btnLogin" class="btn-primary w-full" type="submit">Entrar al panel</button>
-      </form>
-      <div class="text-center">
-        <button id="btnForgot" class="text-sm text-sky-400 hover:underline" type="button">
-          ¿Olvidaste tu contraseña?
-        </button>
+
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label class="lbl" for="loginEmail">Correo electrónico</label>
+            <input id="loginEmail" class="inp" type="email" required placeholder="tu@correo.com" autocomplete="email" />
+          </div>
+          <div>
+            <label class="lbl" for="loginPassword">Contraseña</label>
+            <input id="loginPassword" class="inp" type="password" required placeholder="••••••••" autocomplete="current-password" />
+          </div>
+          <button id="btnLogin" type="submit"
+                  class="w-full min-h-[48px] bg-ink hover:bg-slate-800 text-white text-sm font-semibold rounded-xl shadow-pill transition-colors disabled:opacity-50">
+            Entrar al panel
+          </button>
+        </form>
+
+        <div class="text-center pt-1">
+          <button id="btnForgot" type="button" class="text-sm font-medium text-brand hover:underline">
+            ¿Olvidaste tu contraseña?
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- Vista Editor -->
-    <section id="editorView" class="hidden space-y-4">
+    <!-- ================================================================= -->
+    <!-- VISTA 2: EDITOR                                                   -->
+    <!-- ================================================================= -->
+    <section id="editorView" class="hidden space-y-5">
 
-      <!-- Selección de documento -->
-      <div class="card p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <!-- Barra de sesión y selector de slug -->
+      <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-hairline">
           <div>
-            <p class="text-xs text-slate-400">Sesión activa</p>
-            <p id="userEmailLabel" class="text-sm font-medium"></p>
+            <p class="text-[11px] font-medium uppercase tracking-wider text-slateBody">Sesión activa</p>
+            <p id="userEmailLabel" class="text-sm font-semibold text-ink"></p>
           </div>
-          <span id="roleBadge" class="text-xs px-2.5 py-1 rounded-full bg-slate-800 border border-slate-600"></span>
+          <span id="roleBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-iconTint text-brand text-xs font-semibold"></span>
         </div>
-        <div class="flex gap-2">
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
           <div class="flex-1">
             <label class="lbl" for="bazarIdInput">ID del bazar (slug)</label>
-            <input id="bazarIdInput" class="inp" type="text" placeholder="bazar-ejemplo" />
+            <input id="bazarIdInput" class="inp font-mono text-sm" type="text" placeholder="bazar-ejemplo" />
           </div>
           <div class="flex items-end">
-            <button id="btnLoadBazar" class="btn-ghost h-[44px]" type="button">Cargar</button>
+            <button id="btnLoadBazar" type="button"
+                    class="w-full sm:w-auto min-h-[44px] px-5 rounded-xl bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-sm font-semibold transition-colors">
+              Cargar
+            </button>
           </div>
         </div>
       </div>
 
-      <form id="bazarForm" class="space-y-4">
+      <form id="bazarForm" class="space-y-5">
 
-        <!-- 1. Próximo evento (prioridad #1) -->
-        <div class="card p-5 space-y-3">
-          <h2 class="font-semibold text-sky-400">1. Próximo evento / Bazar</h2>
-          <div class="flex items-center gap-2">
-            <input id="eventoActivo" type="checkbox" class="h-4 w-4 accent-sky-500" />
-            <label for="eventoActivo" class="text-sm">Mostrar evento como activo en la página</label>
+        <!-- 1. Próximo evento / Ubicación -->
+        <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Prioridad #1</p>
+              <h2 class="text-lg font-bold text-ink tracking-tighter2">Próximo evento y ubicación</h2>
+            </div>
+            <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-ink bg-surfaceLight border border-hairline px-3 py-1.5 rounded-full">
+              <input id="eventoActivo" type="checkbox" class="h-4 w-4 accent-brand rounded" />
+              <span>Activo</span>
+            </label>
           </div>
+
           <div>
             <label class="lbl" for="eventoTitulo">Nombre del evento o edición</label>
-            <input id="eventoTitulo" class="inp" type="text" placeholder="Ej. Bazar de Navidad · Morelia" />
+            <input id="eventoTitulo" class="inp" type="text" placeholder="Ej. Bazar de Temporada · Morelia" />
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
               <label class="lbl" for="eventoFecha">Fecha(s)</label>
               <input id="eventoFecha" class="inp" type="text" placeholder="Ej. 20 y 21 de diciembre" />
@@ -111,94 +195,98 @@
               <input id="eventoHorario" class="inp" type="text" placeholder="Ej. 11:00 AM a 8:00 PM" />
             </div>
           </div>
+
           <div>
             <label class="lbl" for="eventoLugar">Lugar / Dirección</label>
-            <input id="eventoLugar" class="inp" type="text" placeholder="Ej. Salón X, Col. Centro" />
+            <input id="eventoLugar" class="inp" type="text" placeholder="Ej. Salón X, Col. Centro, Morelia" />
           </div>
+
           <div>
-            <label class="lbl" for="eventoMaps">Link de Google Maps (opcional)</label>
+            <label class="lbl" for="eventoMaps">Link de Google Maps</label>
             <input id="eventoMaps" class="inp" type="url" placeholder="https://maps.app.goo.gl/..." />
           </div>
+
           <div>
             <label class="lbl" for="eventoNota">Nota extra (opcional)</label>
-            <textarea id="eventoNota" class="inp" rows="2" placeholder="Entrada libre, aceptamos transferencia..."></textarea>
+            <textarea id="eventoNota" class="inp" rows="2" placeholder="Entrada libre, estacionamiento disponible..."></textarea>
           </div>
         </div>
 
-        <!-- 2. Perfil y fotos (con compresor automático WebP) -->
-        <div class="card p-5 space-y-3">
-          <h2 class="font-semibold text-sky-400">2. Perfil y fotos</h2>
+        <!-- 2. Perfil del bazar (sin foto pesada, solo texto y logo ligero opcional) -->
+        <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
           <div>
-            <label class="lbl" for="bazarNombre">Nombre del bazar</label>
-            <input id="bazarNombre" class="inp" type="text" placeholder="Ej. Bazar Estelar" />
-          </div>
-          <div>
-            <label class="lbl" for="bazarDescripcion">Descripción corta / eslogan</label>
-            <input id="bazarDescripcion" class="inp" type="text" placeholder="Ropa, accesorios y marcas locales" />
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Identidad</p>
+            <h2 class="text-lg font-bold text-ink tracking-tighter2">Perfil del bazar</h2>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-            <!-- Logo -->
-            <div class="space-y-2">
-              <label class="lbl" for="logoFile">Logo (máx. 400px · WebP)</label>
-              <input id="logoFile" type="file" accept="image/*" class="text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-sky-600 file:text-white" />
-              <div class="flex items-center gap-2">
-                <img id="logoPreview" alt="Vista previa del logo" class="hidden w-14 h-14 rounded-xl object-cover border border-slate-600" />
-                <span id="logoInfo" class="text-xs text-slate-400"></span>
-              </div>
-              <button id="btnClearLogo" type="button" class="text-xs text-rose-400 hover:underline hidden">Quitar logo</button>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="lbl" for="bazarNombre">Nombre del bazar</label>
+              <input id="bazarNombre" class="inp" type="text" placeholder="Ej. Bazar Estelar" />
             </div>
-
-            <!-- Portada / Foto bazar -->
-            <div class="space-y-2">
-              <label class="lbl" for="fotoFile">Foto del bazar (máx. 800px · WebP)</label>
-              <input id="fotoFile" type="file" accept="image/*" class="text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-sky-600 file:text-white" />
-              <div class="flex items-center gap-2">
-                <img id="fotoPreview" alt="Vista previa de la foto" class="hidden w-20 h-14 rounded-xl object-cover border border-slate-600" />
-                <span id="fotoInfo" class="text-xs text-slate-400"></span>
-              </div>
-              <button id="btnClearFoto" type="button" class="text-xs text-rose-400 hover:underline hidden">Quitar foto</button>
+            <div>
+              <label class="lbl" for="bazarDescripcion">Eslogan o descripción corta</label>
+              <input id="bazarDescripcion" class="inp" type="text" placeholder="Ropa, accesorios y marcas locales" />
             </div>
           </div>
         </div>
 
         <!-- 3. Redes y contacto -->
-        <div class="card p-5 space-y-3">
-          <h2 class="font-semibold text-sky-400">3. Redes y contacto</h2>
+        <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
           <div>
-            <label class="lbl" for="redWhatsapp">WhatsApp (solo números con lada, ej. 524431234567)</label>
-            <input id="redWhatsapp" class="inp" type="tel" placeholder="524431234567" />
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Contacto</p>
+            <h2 class="text-lg font-bold text-ink tracking-tighter2">Redes y WhatsApp</h2>
           </div>
-          <div>
-            <label class="lbl" for="redInstagram">Instagram (URL o @usuario)</label>
-            <input id="redInstagram" class="inp" type="text" placeholder="https://instagram.com/tubazar" />
-          </div>
-          <div>
-            <label class="lbl" for="redFacebook">Facebook (URL)</label>
-            <input id="redFacebook" class="inp" type="url" placeholder="https://facebook.com/tubazar" />
-          </div>
-          <div>
-            <label class="lbl" for="redTiktok">TikTok (URL o @usuario)</label>
-            <input id="redTiktok" class="inp" type="text" placeholder="https://tiktok.com/@tubazar" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="lbl" for="redWhatsapp">WhatsApp (solo números con lada)</label>
+              <input id="redWhatsapp" class="inp font-mono text-sm" type="tel" placeholder="524434796559" />
+            </div>
+            <div>
+              <label class="lbl" for="redInstagram">Instagram (URL o @usuario)</label>
+              <input id="redInstagram" class="inp" type="text" placeholder="https://instagram.com/tubazar" />
+            </div>
+            <div>
+              <label class="lbl" for="redFacebook">Facebook (URL)</label>
+              <input id="redFacebook" class="inp" type="url" placeholder="https://facebook.com/tubazar" />
+            </div>
+            <div>
+              <label class="lbl" for="redTiktok">TikTok (URL o @usuario)</label>
+              <input id="redTiktok" class="inp" type="text" placeholder="https://tiktok.com/@tubazar" />
+            </div>
           </div>
         </div>
 
         <!-- 4. Cuentas bancarias -->
-        <div class="card p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <h2 class="font-semibold text-sky-400">4. Cuentas para transferencias</h2>
-            <button id="btnAddCuenta" type="button" class="btn-ghost text-xs py-1.5 px-3">+ Agregar cuenta</button>
+        <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Pagos</p>
+              <h2 class="text-lg font-bold text-ink tracking-tighter2">Cuentas para transferencias</h2>
+            </div>
+            <button id="btnAddCuenta" type="button"
+                    class="inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-xs font-semibold transition-colors">
+              + Agregar cuenta
+            </button>
           </div>
           <div id="cuentasList" class="space-y-3"></div>
-          <p id="cuentasEmpty" class="text-xs text-slate-400">No hay cuentas agregadas todavía.</p>
+          <p id="cuentasEmpty" class="text-xs text-slateBody bg-surfaceLight border border-dashed border-hairline rounded-xl p-4 text-center">
+            No hay cuentas agregadas todavía.
+          </p>
         </div>
 
-        <!-- Guardar -->
-        <div class="sticky bottom-3">
-          <button id="btnSave" type="submit" class="btn-primary w-full py-3.5 text-base shadow-lg">
-            Guardar cambios
-          </button>
+        <!-- Barra inferior fija de guardado -->
+        <div class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-hairline px-4 py-3">
+          <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
+            <span class="hidden sm:inline text-xs text-slateBody">Los cambios se reflejan en tiempo real en tu página.</span>
+            <button id="btnSave" type="submit"
+                    class="w-full sm:w-auto min-h-[46px] px-7 bg-brand hover:bg-blue-700 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors disabled:opacity-50">
+              Guardar cambios
+            </button>
+          </div>
         </div>
+
       </form>
     </section>
   </main>
@@ -224,100 +312,34 @@
     };
 
     const ADMIN_UID = "ZA8ZHh7ZTuf0cGZQXn47wfVFuC63";
-    const MAX_DOC_BYTES_EST = 900_000; // Margen seguro bajo 1 MB
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // Estado local
     let currentUser = null;
     let currentDocId = new URLSearchParams(location.search).get("id") || "bazar-ejemplo";
     let currentOwnerUid = "";
-    let logoDataUrl = "";
-    let fotoDataUrl = "";
     let cuentas = [];
 
-    // Helpers UI
     const $ = (id) => document.getElementById(id);
 
     function showToast(msg, type = "info") {
       const el = $("toast");
-      el.className = "rounded-xl px-4 py-3 text-sm font-medium";
-      if (type === "ok") el.classList.add("bg-emerald-900/70", "border", "border-emerald-500/50", "text-emerald-100");
-      else if (type === "err") el.classList.add("bg-rose-900/70", "border", "border-rose-500/50", "text-rose-100");
-      else el.classList.add("bg-sky-900/70", "border", "border-sky-500/50", "text-sky-100");
+      el.className = "rounded-2xl px-4 py-3 text-sm font-medium border";
+      if (type === "ok") {
+        el.classList.add("bg-emerald-50", "border-emerald-200", "text-emerald-800");
+      } else if (type === "err") {
+        el.classList.add("bg-rose-50", "border-rose-200", "text-rose-800");
+      } else {
+        el.classList.add("bg-iconTint", "border-blue-200", "text-brand");
+      }
       el.textContent = msg;
       el.classList.remove("hidden");
     }
 
     function hideToast() { $("toast").classList.add("hidden"); }
 
-    function approxBytes(str) {
-      return new Blob([str || ""]).size;
-    }
-
-    // Compresor automático a WebP con respaldo de calidad
-    async function compressToWebP(file, maxWidth, targetMaxKB = 150) {
-      const dataUrl = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-
-      const img = await new Promise((resolve, reject) => {
-        const image = new Image();
-        image.onload = () => resolve(image);
-        image.onerror = reject;
-        image.src = dataUrl;
-      });
-
-      const scale = Math.min(1, maxWidth / img.width);
-      let w = Math.max(1, Math.round(img.width * scale));
-      let h = Math.max(1, Math.round(img.height * scale));
-
-      const canvas = document.createElement("canvas");
-      const ctx = canvas.getContext("2d");
-
-      let quality = 0.78;
-      let out = "";
-      for (let attempt = 0; attempt < 7; attempt++) {
-        canvas.width = w;
-        canvas.height = h;
-        ctx.clearRect(0, 0, w, h);
-        ctx.drawImage(img, 0, 0, w, h);
-        out = canvas.toDataURL("image/webp", quality);
-        const kb = Math.round(approxBytes(out) / 1024);
-        if (kb <= targetMaxKB) return { dataUrl: out, kb };
-        quality = Math.max(0.35, quality - 0.1);
-        if (attempt >= 3) {
-          w = Math.max(200, Math.round(w * 0.85));
-          h = Math.max(200, Math.round(h * 0.85));
-        }
-      }
-      return { dataUrl: out, kb: Math.round(approxBytes(out) / 1024) };
-    }
-
-    function updateImagePreview(kind, dataUrl, kbText = "") {
-      const preview = $(kind === "logo" ? "logoPreview" : "fotoPreview");
-      const info = $(kind === "logo" ? "logoInfo" : "fotoInfo");
-      const clearBtn = $(kind === "logo" ? "btnClearLogo" : "btnClearFoto");
-      if (dataUrl) {
-        preview.src = dataUrl;
-        preview.classList.remove("hidden");
-        clearBtn.classList.remove("hidden");
-        const kb = Math.round(approxBytes(dataUrl) / 1024);
-        info.textContent = kbText || `Guardada (~${kb} KB)`;
-      } else {
-        preview.removeAttribute("src");
-        preview.classList.add("hidden");
-        clearBtn.classList.add("hidden");
-        info.textContent = "Sin imagen";
-      }
-    }
-
-    // Render cuentas bancarias sin innerHTML
     function renderCuentas() {
       const list = $("cuentasList");
       list.textContent = "";
@@ -325,16 +347,16 @@
 
       cuentas.forEach((c, idx) => {
         const box = document.createElement("div");
-        box.className = "rounded-xl border border-slate-700 bg-slate-900/60 p-3 space-y-2";
+        box.className = "rounded-xl border border-hairline bg-surfaceLight p-4 space-y-3";
 
         const top = document.createElement("div");
         top.className = "flex items-center justify-between";
         const title = document.createElement("span");
-        title.className = "text-xs font-semibold text-slate-300";
+        title.className = "text-xs font-bold text-ink";
         title.textContent = `Cuenta #${idx + 1}`;
         const del = document.createElement("button");
         del.type = "button";
-        del.className = "text-xs text-rose-400 hover:underline";
+        del.className = "text-xs font-semibold text-rose-600 hover:underline";
         del.textContent = "Eliminar";
         del.addEventListener("click", () => {
           cuentas.splice(idx, 1);
@@ -342,13 +364,13 @@
         });
         top.append(title, del);
 
-        const mkInput = (labelText, key, placeholder) => {
+        const mkInput = (labelText, key, placeholder, extraClass = "") => {
           const wrap = document.createElement("div");
           const lbl = document.createElement("label");
           lbl.className = "lbl";
           lbl.textContent = labelText;
           const inp = document.createElement("input");
-          inp.className = "inp";
+          inp.className = `inp ${extraClass}`;
           inp.type = "text";
           inp.placeholder = placeholder;
           inp.value = c[key] || "";
@@ -358,7 +380,7 @@
         };
 
         const row = document.createElement("div");
-        row.className = "grid grid-cols-1 sm:grid-cols-2 gap-2";
+        row.className = "grid grid-cols-1 sm:grid-cols-2 gap-3";
         row.append(
           mkInput("Banco / App", "banco", "Ej. Nu, BBVA, Azteca"),
           mkInput("Etiqueta (opcional)", "etiqueta", "Ej. Sin factura")
@@ -368,7 +390,7 @@
           top,
           row,
           mkInput("Titular", "titular", "Nombre completo"),
-          mkInput("CLABE o Tarjeta", "clabe", "18 dígitos o 16 dígitos")
+          mkInput("CLABE o Tarjeta", "clabe", "18 dígitos o 16 dígitos", "font-mono text-sm")
         );
         list.append(box);
       });
@@ -393,6 +415,7 @@
           }
           return;
         }
+
         const d = snap.data();
         currentOwnerUid = d.ownerUid || "";
         const ev = d.evento || {};
@@ -409,11 +432,6 @@
         $("bazarNombre").value = d.nombre || "";
         $("bazarDescripcion").value = d.descripcion || "";
 
-        logoDataUrl = d.logoUrl || "";
-        fotoDataUrl = d.fotoUrl || "";
-        updateImagePreview("logo", logoDataUrl);
-        updateImagePreview("foto", fotoDataUrl);
-
         $("redWhatsapp").value = rd.whatsapp || "";
         $("redInstagram").value = rd.instagram || "";
         $("redFacebook").value = rd.facebook || "";
@@ -422,14 +440,13 @@
         cuentas = Array.isArray(d.cuentas) ? d.cuentas.map((c) => ({ ...c })) : [];
         renderCuentas();
 
-        showToast(`Bazar "${id}" cargado.`, "ok");
+        showToast(`Bazar "${id}" cargado correctamente.`, "ok");
       } catch (err) {
         console.error(err);
         showToast("Error al cargar el bazar. Revisa el ID o tu conexión.", "err");
       }
     }
 
-    // Eventos Auth
     $("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       hideToast();
@@ -464,39 +481,6 @@
       renderCuentas();
     });
 
-    // Compresión de imágenes al elegir archivo
-    $("logoFile").addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const res = await compressToWebP(file, 400, 120);
-        logoDataUrl = res.dataUrl;
-        updateImagePreview("logo", logoDataUrl, `Comprimido: ~${res.kb} KB WebP`);
-      } catch {
-        showToast("No se pudo procesar el logo.", "err");
-      }
-    });
-
-    $("fotoFile").addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const res = await compressToWebP(file, 800, 180);
-        fotoDataUrl = res.dataUrl;
-        updateImagePreview("foto", fotoDataUrl, `Comprimido: ~${res.kb} KB WebP`);
-      } catch {
-        showToast("No se pudo procesar la foto.", "err");
-      }
-    });
-
-    $("btnClearLogo").addEventListener("click", () => {
-      logoDataUrl = ""; $("logoFile").value = ""; updateImagePreview("logo", "");
-    });
-    $("btnClearFoto").addEventListener("click", () => {
-      fotoDataUrl = ""; $("fotoFile").value = ""; updateImagePreview("foto", "");
-    });
-
-    // Guardar cambios en Firestore
     $("bazarForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser || !currentDocId) return;
@@ -506,8 +490,6 @@
       const payload = {
         nombre: $("bazarNombre").value.trim(),
         descripcion: $("bazarDescripcion").value.trim(),
-        logoUrl: logoDataUrl,
-        fotoUrl: fotoDataUrl,
         evento: {
           activo: $("eventoActivo").checked,
           titulo: $("eventoTitulo").value.trim(),
@@ -532,12 +514,6 @@
         updatedAt: serverTimestamp()
       };
 
-      const totalBytes = approxBytes(JSON.stringify(payload));
-      if (totalBytes > MAX_DOC_BYTES_EST) {
-        $("btnSave").disabled = false;
-        return showToast("Las fotos juntas superan el límite seguro (~900 KB). Usa una imagen más ligera o quita una.", "err");
-      }
-
       try {
         const ref = doc(db, "bazares", currentDocId);
         const snap = await getDoc(ref);
@@ -555,7 +531,6 @@
       }
     });
 
-    // Observador de sesión
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
       if (user) {
@@ -563,7 +538,7 @@
         $("editorView").classList.remove("hidden");
         $("btnLogout").classList.remove("hidden");
         $("userEmailLabel").textContent = user.email || "";
-        $("roleBadge").textContent = user.uid === ADMIN_UID ? "Admin Go-vex" : "Dueño de bazar";
+        $("roleBadge").textContent = user.uid === ADMIN_UID ? "Admin Go-Vex" : "Dueño de bazar";
         loadBazar(currentDocId);
       } else {
         $("loginView").classList.remove("hidden");

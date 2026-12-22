@@ -136,6 +136,30 @@
       font-weight: 700;
       box-shadow: 0 4px 10px -2px rgba(37, 99, 235, 0.35);
     }
+    .time-preset {
+      padding: 0.42rem 0.72rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border: 1px solid #E2E8F0;
+      background: #FFFFFF;
+      color: #0B0F19;
+      transition: background-color 0.14s, color 0.14s, border-color 0.14s, transform 0.1s;
+    }
+    .time-preset:hover {
+      background: #EFF6FF;
+      border-color: #BFDBFE;
+      color: #2563EB;
+    }
+    .time-preset:active {
+      transform: scale(0.95);
+    }
+    .time-preset.is-active {
+      background: #2563EB;
+      border-color: #2563EB;
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px -2px rgba(37, 99, 235, 0.32);
+    }
   </style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
@@ -402,15 +426,39 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div>
-                <label class="lbl" for="eventoFecha">Fecha(s)</label>
-                <input id="eventoFecha" class="inp" type="text" placeholder="Ej. 20 y 21 de diciembre" />
+            <div>
+              <label class="lbl" for="eventoFecha">Fecha(s) (se llena solo con el calendario)</label>
+              <input id="eventoFecha" class="inp" type="text" placeholder="Ej. 20 y 21 de diciembre" />
+            </div>
+
+            <!-- Selector interactivo de horario (similar al calendario) -->
+            <div class="space-y-2">
+              <label class="lbl mb-0">Selecciona el horario del bazar</label>
+              <div class="rounded-xl border border-hairline bg-surfaceLight p-3.5 sm:p-4 space-y-3">
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slateBody mb-1" for="horaInicio">Hora de inicio</label>
+                    <select id="horaInicio" class="inp bg-white cursor-pointer"></select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slateBody mb-1" for="horaFin">Hora de cierre</label>
+                    <select id="horaFin" class="inp bg-white cursor-pointer"></select>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" class="time-preset" data-start="10:00 AM" data-end="6:00 PM">10 AM – 6 PM</button>
+                  <button type="button" class="time-preset" data-start="11:00 AM" data-end="8:00 PM">11 AM – 8 PM</button>
+                  <button type="button" class="time-preset" data-start="12:00 PM" data-end="9:00 PM">12 PM – 9 PM</button>
+                  <button type="button" class="time-preset" data-start="4:00 PM" data-end="10:00 PM">4 PM – 10 PM</button>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-1 border-t border-hairline/80">
+                  <p id="timeHint" class="text-[11px] text-slateBody">Elige hora de inicio y cierre</p>
+                  <button id="timeClear" type="button" class="text-[11px] font-semibold text-rose-600 hover:underline shrink-0">
+                    Limpiar
+                  </button>
+                </div>
               </div>
-              <div>
-                <label class="lbl" for="eventoHorario">Horario</label>
-                <input id="eventoHorario" class="inp" type="text" placeholder="Ej. 11:00 AM a 8:00 PM" />
-              </div>
+              <input id="eventoHorario" class="inp mt-2" type="text" placeholder="Ej. 11:00 AM a 8:00 PM" />
             </div>
 
             <div>
@@ -448,13 +496,13 @@
             </div>
           </div>
 
-          <!-- 2.5 Guardar contacto (vCard para iPhone) -->
+          <!-- 2.5 Guardar contacto (vCard para iPhone + Teléfonos compartidos con WhatsApp) -->
           <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
             <div class="space-y-1">
               <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Ficha de contacto</p>
-              <h2 class="text-lg font-bold text-ink tracking-tighter2">Guardar contacto</h2>
+              <h2 class="text-lg font-bold text-ink tracking-tighter2">Guardar contacto y teléfonos</h2>
               <p class="text-xs text-slateBody bg-iconTint/70 border border-blue-100 rounded-xl px-3 py-2">
-                <strong>Solo para iPhone:</strong> estos datos se usan en la ficha (.vcf) que se descarga al tocar «Guardar contacto». En <strong>Android</strong>, el botón abre directamente el marcador telefónico con tu número.
+                <strong>Solo para iPhone:</strong> el nombre y organización se usan en la ficha (.vcf) al tocar «Guardar contacto». En <strong>Android</strong>, el botón abre directamente el marcador telefónico.
               </p>
             </div>
 
@@ -467,34 +515,14 @@
                 <label class="lbl" for="contactOrg">Empresa / Organización</label>
                 <input id="contactOrg" class="inp" type="text" placeholder="Ej. Mezcal Atemoc · Morelia" />
               </div>
-              <div>
-                <label class="lbl" for="contactTitle">Puesto o etiqueta</label>
-                <input id="contactTitle" class="inp" type="text" placeholder="Ej. Ventas y pedidos" />
-              </div>
-              <div>
-                <label class="lbl" for="contactEmail">Correo electrónico (opcional)</label>
-                <input id="contactEmail" class="inp" type="email" placeholder="contacto@tunegocio.com" />
-              </div>
-            </div>
-            <div>
-              <label class="lbl" for="contactBtnLabel">Texto del botón</label>
-              <input id="contactBtnLabel" class="inp" type="text" placeholder="Guardar contacto" />
-            </div>
-          </div>
-
-          <!-- 3. Redes y contacto -->
-          <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
-            <div>
-              <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Contacto</p>
-              <h2 class="text-lg font-bold text-ink tracking-tighter2">Redes y WhatsApp</h2>
             </div>
 
-            <!-- Lista dinámica de WhatsApp / Teléfonos (1 = directo, 2+ = selector animado) -->
-            <div class="space-y-2.5">
+            <!-- Lista dinámica de números (aplica para Guardar contacto y WhatsApp) -->
+            <div class="pt-2 border-t border-hairline space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <label class="lbl mb-0">WhatsApp / Teléfono(s) (10 dígitos)</label>
-                  <p class="text-[11px] text-slateBody">1 número abre directo · 2 o más abren el selector animado en tu página.</p>
+                  <label class="lbl mb-0">Número(s) de teléfono / WhatsApp (10 dígitos)</label>
+                  <p class="text-[11px] text-slateBody">1 número abre directo · 2 o más activan el selector animado en «Guardar contacto» y «WhatsApp».</p>
                 </div>
                 <button id="btnAddWhatsapp" type="button"
                         class="inline-flex items-center justify-center px-3 min-h-[34px] rounded-xl bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-xs font-semibold transition-colors">
@@ -505,6 +533,14 @@
               <p id="whatsappsEmpty" class="hidden text-xs text-slateBody bg-surfaceLight border border-dashed border-hairline rounded-xl p-3 text-center">
                 No hay números agregados.
               </p>
+            </div>
+          </div>
+
+          <!-- 3. Redes sociales -->
+          <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Contacto</p>
+              <h2 class="text-lg font-bold text-ink tracking-tighter2">Redes sociales</h2>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -980,6 +1016,99 @@
       renderCalendar();
     });
 
+    // Selector interactivo de horario (30 min steps)
+    function buildTimeOptions() {
+      const startSel = $("horaInicio");
+      const endSel = $("horaFin");
+      if (!startSel || !endSel) return;
+      startSel.textContent = "";
+      endSel.textContent = "";
+
+      const optEmpty1 = document.createElement("option");
+      optEmpty1.value = "";
+      optEmpty1.textContent = "Elegir...";
+      startSel.appendChild(optEmpty1);
+
+      const optEmpty2 = document.createElement("option");
+      optEmpty2.value = "";
+      optEmpty2.textContent = "Elegir...";
+      endSel.appendChild(optEmpty2);
+
+      for (let h = 0; h < 24; h++) {
+        for (const m of [0, 30]) {
+          const period = h < 12 ? "AM" : "PM";
+          const h12 = h % 12 === 0 ? 12 : h % 12;
+          const label = `${h12}:${String(m).padStart(2, "0")} ${period}`;
+          const o1 = document.createElement("option");
+          o1.value = label;
+          o1.textContent = label;
+          startSel.appendChild(o1);
+          const o2 = document.createElement("option");
+          o2.value = label;
+          o2.textContent = label;
+          endSel.appendChild(o2);
+        }
+      }
+    }
+
+    function syncTimePresetHighlight() {
+      const s = $("horaInicio").value;
+      const e = $("horaFin").value;
+      document.querySelectorAll(".time-preset").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.start === s && btn.dataset.end === e && Boolean(s));
+      });
+      const hint = $("timeHint");
+      if (hint) {
+        if (s && e) hint.textContent = `${s} a ${e}`;
+        else if (s) hint.textContent = `Inicio: ${s} · falta cierre`;
+        else hint.textContent = "Elige hora de inicio y cierre";
+      }
+    }
+
+    function updateHorarioFromSelects() {
+      const s = $("horaInicio").value;
+      const e = $("horaFin").value;
+      if (s && e) $("eventoHorario").value = `${s} a ${e}`;
+      else if (s) $("eventoHorario").value = s;
+      else $("eventoHorario").value = "";
+      syncTimePresetHighlight();
+    }
+
+    function syncSelectsFromHorarioText(raw) {
+      const txt = (raw || "").trim();
+      const startSel = $("horaInicio");
+      const endSel = $("horaFin");
+      if (!startSel || !endSel) return;
+      const match = txt.match(/(\d{1,2}:\d{2}\s*[AP]M)\s*(?:a|-|–)\s*(\d{1,2}:\d{2}\s*[AP]M)/i);
+      if (match) {
+        const norm = (v) => v.toUpperCase().replace(/\s+/g, " ").trim();
+        startSel.value = norm(match[1]);
+        endSel.value = norm(match[2]);
+      } else {
+        startSel.value = "";
+        endSel.value = "";
+      }
+      syncTimePresetHighlight();
+    }
+
+    buildTimeOptions();
+    $("horaInicio").addEventListener("change", updateHorarioFromSelects);
+    $("horaFin").addEventListener("change", updateHorarioFromSelects);
+    document.querySelectorAll(".time-preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("horaInicio").value = btn.dataset.start;
+        $("horaFin").value = btn.dataset.end;
+        updateHorarioFromSelects();
+      });
+    });
+    $("timeClear").addEventListener("click", () => {
+      $("horaInicio").value = "";
+      $("horaFin").value = "";
+      $("eventoHorario").value = "";
+      syncTimePresetHighlight();
+    });
+    $("eventoHorario").addEventListener("input", () => syncSelectsFromHorarioText($("eventoHorario").value));
+
     function fillFormFromData(d = {}, def = {}) {
       const evDef = def.evento || {};
       const evDoc = d.evento || {};
@@ -999,6 +1128,7 @@
       renderCalendar();
       $("eventoFecha").value = evDoc.fecha || evDef.fecha || (selectedDatesIso.length > 0 ? formatSelectedDatesEs(selectedDatesIso) : "");
       $("eventoHorario").value = evDoc.horario || evDef.horario || "";
+      syncSelectsFromHorarioText($("eventoHorario").value);
       $("eventoLugar").value = evDoc.lugar || evDef.lugar || "";
       $("eventoMaps").value = evDoc.mapsUrl || evDef.mapsUrl || "";
       $("eventoNota").value = evDoc.nota || evDef.nota || "";
@@ -1011,9 +1141,7 @@
       const ctDoc = d.contacto || {};
       $("contactFullName").value = ctDoc.nombre || ctDef.nombre || d.nombre || def.nombre || "";
       $("contactOrg").value = ctDoc.organizacion || ctDef.organizacion || "";
-      $("contactTitle").value = ctDoc.titulo || ctDef.titulo || "";
-      $("contactEmail").value = ctDoc.email || ctDef.email || "";
-      $("contactBtnLabel").value = ctDoc.buttonLabel || ctDef.buttonLabel || "Guardar contacto";
+
 
       // Precargar lista de WhatsApps (si Firestore tiene lista o un solo número, no se borran los defaults si viene vacío)
       if (Array.isArray(rdDoc.whatsapps) && rdDoc.whatsapps.some((w) => w && w.phone)) {
@@ -1127,9 +1255,7 @@
         contacto: {
           nombre: $("contactFullName").value.trim(),
           organizacion: $("contactOrg").value.trim(),
-          titulo: $("contactTitle").value.trim(),
-          email: $("contactEmail").value.trim(),
-          buttonLabel: $("contactBtnLabel").value.trim() || "Guardar contacto"
+          buttonLabel: "Guardar contacto"
         },
         evento: {
           activo: $("eventoActivo").checked,

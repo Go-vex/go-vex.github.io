@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Bio-Mich | Go-vex Perfil Digital</title>
   <meta name="description" content="Perfil digital interactivo NFC y QR para bazares · Go-vex." />
-  <meta name="theme-color" content="#09090B" />
+  <meta name="theme-color" content="#022C22" />
 
   <!-- Privacidad de referencia -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -62,16 +62,16 @@
 
   <style>
     :root {
-      --hero-start: #18181B;
-      --hero-end: #09090B;
-      --hero-glow: rgba(4, 154, 71, 0.28);
+      --hero-start: #064E3B;
+      --hero-end: #022C22;
+      --hero-glow: rgba(16, 185, 129, 0.25);
       --brand-accent: #047857;
       --brand-tint: #ECFDF5;
       --hold-ring-color: #34D399;
       --ig-bg: #333A3E;
       --ig-hover: #1F2427;
-      --logo-bg: #000000;
-      --logo-ring: #049A47;
+      --logo-bg: #FFFFFF;
+      --logo-ring: #E5E7EB;
     }
 
     .app-vh {
@@ -293,6 +293,35 @@
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+
+    /* Pastilla de banco neutra dentro de la tarjeta Bento */
+    .bank-preview-pill {
+      background-color: #F8F9FA !important;
+      border: 1px solid #E5E7EB !important;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bank-preview-pill .bank-name {
+      color: #111827 !important;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.2;
+    }
+    .bank-preview-pill .bank-sub {
+      color: #6B7280 !important;
+      font-size: 0.78rem;
+      line-height: 1.2;
+    }
+    .bank-preview-pill .bank-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
 
     #toast-msg { transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
   </style>
@@ -609,15 +638,15 @@
 
       logoFile: "bio.webp",
       logoInitials: "BM",
-      logoCircleBg: "#000000",
-      logoRingColor: "#049A47",
+      logoCircleBg: "#FFFFFF",
+      logoRingColor: "#E5E7EB",
       logoFullBleed: false,
 
       theme: {
-        themeColor: "#09090B",
-        heroStart: "#18181B",
-        heroEnd: "#09090B",
-        heroGlow: "rgba(4, 154, 71, 0.28)",
+        themeColor: "#022C22",
+        heroStart: "#064E3B",
+        heroEnd: "#022C22",
+        heroGlow: "rgba(16, 185, 129, 0.25)",
         brandAccent: "#047857",
         brandTint: "#ECFDF5",
         instagramBg: "#333A3E",
@@ -1800,21 +1829,17 @@
 
         validAccounts.forEach((acc, idx) => {
           const preset = getBankPreset(acc.bankPreset);
-          const chip = el("div", "rounded-[12px] px-2.5 py-1.5 flex items-center gap-2 min-w-0 border");
-          chip.style.backgroundColor = preset.badgeBg;
-          chip.style.borderColor = preset.border.replace(/[\d.]+\)$/, "0.18)");
+          const chip = el("div", "bank-preview-pill min-w-0");
 
-          const dot = el("span", "w-2 h-2 rounded-full shrink-0");
+          const dot = el("span", "bank-dot");
           dot.style.backgroundColor = preset.dotColor;
           chip.appendChild(dot);
 
           const textWrap = el("div", "min-w-0 leading-tight");
-          const nameEl = el("span", "block text-[11.5px] font-bold truncate", cleanStr(acc.bankName, 24) || preset.brandMark);
-          nameEl.style.color = preset.badgeText;
+          const nameEl = el("span", "bank-name block truncate", cleanStr(acc.bankName, 24) || preset.brandMark);
           textWrap.appendChild(nameEl);
           if (acc.tag) {
-            const tagEl = el("span", "block text-[10px] font-medium truncate opacity-80", cleanStr(acc.tag, 20));
-            tagEl.style.color = preset.badgeText;
+            const tagEl = el("span", "bank-sub block truncate", cleanStr(acc.tag, 20));
             textWrap.appendChild(tagEl);
           }
           chip.appendChild(textWrap);

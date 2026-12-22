@@ -108,6 +108,34 @@
       opacity: 1;
       pointer-events: auto;
     }
+    .cal-day {
+      height: 38px;
+      border-radius: 0.7rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #0B0F19;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.14s, color 0.14s, transform 0.1s;
+    }
+    .cal-day:hover {
+      background: #EFF6FF;
+      color: #2563EB;
+    }
+    .cal-day:active {
+      transform: scale(0.93);
+    }
+    .cal-day.is-today {
+      box-shadow: inset 0 0 0 1.5px #CBD5E1;
+      font-weight: 700;
+    }
+    .cal-day.is-selected {
+      background: #2563EB !important;
+      color: #FFFFFF !important;
+      font-weight: 700;
+      box-shadow: 0 4px 10px -2px rgba(37, 99, 235, 0.35);
+    }
   </style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
@@ -252,6 +280,31 @@
             <div>
               <label class="lbl" for="eventoTitulo">Nombre del evento o edición</label>
               <input id="eventoTitulo" class="inp" type="text" placeholder="Ej. Bazar de Temporada · Morelia" />
+            </div>
+
+            <!-- Calendario interactivo para elegir uno o varios días -->
+            <div class="rounded-xl border border-hairline bg-surfaceLight p-3.5 sm:p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <button id="calPrev" type="button" aria-label="Mes anterior"
+                        class="w-9 h-9 rounded-lg bg-white border border-hairline hover:bg-slate-100 text-ink flex items-center justify-center font-bold transition-colors">
+                  ‹
+                </button>
+                <p id="calMonthLabel" class="text-sm font-bold text-ink capitalize text-center"></p>
+                <button id="calNext" type="button" aria-label="Mes siguiente"
+                        class="w-9 h-9 rounded-lg bg-white border border-hairline hover:bg-slate-100 text-ink flex items-center justify-center font-bold transition-colors">
+                  ›
+                </button>
+              </div>
+              <div class="grid grid-cols-7 gap-1 text-center text-[10.5px] font-semibold uppercase text-slateBody">
+                <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+              </div>
+              <div id="calGrid" class="grid grid-cols-7 gap-1"></div>
+              <div class="flex items-center justify-between gap-2 pt-1 border-t border-hairline/80">
+                <p id="calHint" class="text-[11px] text-slateBody">Toca uno o varios días para llenar la fecha</p>
+                <button id="calClear" type="button" class="text-[11px] font-semibold text-rose-600 hover:underline shrink-0">
+                  Limpiar
+                </button>
+              </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -429,6 +482,14 @@
     let currentDocId = new URLSearchParams(location.search).get("id") || "bazar-ejemplo";
     let currentOwnerUid = "";
     let cuentas = [];
+    let selectedDatesIso = [];
+    const nowDate = new Date();
+    let calYear = nowDate.getFullYear();
+    let calMonth = nowDate.getMonth();
+    const MESES_ES = [
+      "enero", "febrero", "marzo", "abril", "mayo", "junio",
+      "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+    ];
     let bubbleTimer = null;
 
     const $ = (id) => document.getElementById(id);
@@ -598,13 +659,106 @@
       });
     }
 
+    function toIsoDate(y, m, d) {
+      return `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    }
+
+    function formatSelectedDatesEs(isoList) {
+      const sorted = [...new Set(isoList)].sort();
+      if (sorted.length === 0) return "";
+      const groups = [];
+      sorted.forEach((iso) => {
+        const [y, m, d] = iso.split("-").map(Number);
+        const key = `${y}-${m}`;
+        let g = groups.find((x) => x.key === key);
+        if (!g) {
+          g = { key, y, m, days: [] };
+          groups.push(g);
+        }
+        g.days.push(d);
+      });
+      const joinList = (arr) => {
+        if (arr.length === 1) return arr[0];
+        return `${arr.slice(0, -1).join(", ")} y ${arr[arr.length - 1]}`;
+      };
+      const parts = groups.map((g) => `${joinList(g.days.map(String))} de ${MESES_ES[g.m - 1]}`);
+      return joinList(parts);
+    }
+
+    function renderCalendar() {
+      const grid = $("calGrid");
+      const label = $("calMonthLabel");
+      if (!grid || !label) return;
+      label.textContent = `${MESES_ES[calMonth]} ${calYear}`;
+      grid.textContent = "";
+
+      const firstDay = new Date(calYear, calMonth, 1);
+      const startOffset = (firstDay.getDay() + 6) % 7; // Lunes = 0
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const todayIso = toIsoDate(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate());
+
+      for (let i = 0; i < startOffset; i++) {
+        grid.appendChild(document.createElement("div"));
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = toIsoDate(calYear, calMonth, day);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cal-day";
+        btn.textContent = String(day);
+        if (iso === todayIso) btn.classList.add("is-today");
+        if (selectedDatesIso.includes(iso)) btn.classList.add("is-selected");
+        btn.addEventListener("click", () => {
+          const idx = selectedDatesIso.indexOf(iso);
+          if (idx >= 0) selectedDatesIso.splice(idx, 1);
+          else selectedDatesIso.push(iso);
+          selectedDatesIso.sort();
+          $("eventoFecha").value = formatSelectedDatesEs(selectedDatesIso);
+          renderCalendar();
+        });
+        grid.appendChild(btn);
+      }
+
+      const hint = $("calHint");
+      if (hint) {
+        hint.textContent = selectedDatesIso.length > 0
+          ? `${selectedDatesIso.length} día${selectedDatesIso.length > 1 ? "s" : ""} seleccionado${selectedDatesIso.length > 1 ? "s" : ""}`
+          : "Toca uno o varios días para llenar la fecha";
+      }
+    }
+
+    $("calPrev").addEventListener("click", () => {
+      calMonth--;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      renderCalendar();
+    });
+    $("calNext").addEventListener("click", () => {
+      calMonth++;
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    });
+    $("calClear").addEventListener("click", () => {
+      selectedDatesIso = [];
+      $("eventoFecha").value = "";
+      renderCalendar();
+    });
+
     function fillFormFromData(d = {}, def = {}) {
       const ev = { ...(def.evento || {}), ...(d.evento || {}) };
       const rd = { ...(def.redes || {}), ...(d.redes || {}) };
 
       $("eventoActivo").checked = ev.activo !== false;
       $("eventoTitulo").value = ev.titulo || "";
-      $("eventoFecha").value = ev.fecha || "";
+      selectedDatesIso = Array.isArray(ev.fechasIso)
+        ? ev.fechasIso.filter((x) => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x)).sort()
+        : [];
+      if (selectedDatesIso.length > 0) {
+        const [yy, mm] = selectedDatesIso[0].split("-").map(Number);
+        calYear = yy;
+        calMonth = mm - 1;
+      }
+      renderCalendar();
+      $("eventoFecha").value = ev.fecha || (selectedDatesIso.length > 0 ? formatSelectedDatesEs(selectedDatesIso) : "");
       $("eventoHorario").value = ev.horario || "";
       $("eventoLugar").value = ev.lugar || "";
       $("eventoMaps").value = ev.mapsUrl || "";
@@ -711,6 +865,7 @@
           activo: $("eventoActivo").checked,
           titulo: $("eventoTitulo").value.trim(),
           fecha: $("eventoFecha").value.trim(),
+          fechasIso: [...selectedDatesIso].sort(),
           horario: $("eventoHorario").value.trim(),
           lugar: $("eventoLugar").value.trim(),
           mapsUrl: $("eventoMaps").value.trim(),

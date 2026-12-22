@@ -389,6 +389,38 @@
 
     const ADMIN_UID = "ZA8ZHh7ZTuf0cGZQXn47wfVFuC63";
 
+    // Datos base para precargar el formulario si el documento aún no existe en Firestore
+    // o si le faltan campos. Al tocar "Guardar cambios" se sube completo a Firestore.
+    const DEFAULTS_BY_SLUG = {
+      "mezcal-atemoc": {
+        nombre: "Mezcal Atemoc",
+        descripcion: "Mezcal artesanal · Morelia, Michoacán",
+        evento: {
+          activo: true,
+          titulo: "Próximo Bazar",
+          fecha: "",
+          horario: "",
+          lugar: "Morelia, Michoacán",
+          mapsUrl: "",
+          nota: ""
+        },
+        redes: {
+          whatsapp: "524433655041",
+          instagram: "",
+          facebook: "https://www.facebook.com/share/19mfdoM7Yq/",
+          tiktok: ""
+        },
+        cuentas: [
+          {
+            banco: "Banorte",
+            etiqueta: "SPEI",
+            titular: "MISRAIM GONZÁLEZ",
+            clabe: "072470013253083526"
+          }
+        ]
+      }
+    };
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -566,6 +598,33 @@
       });
     }
 
+    function fillFormFromData(d = {}, def = {}) {
+      const ev = { ...(def.evento || {}), ...(d.evento || {}) };
+      const rd = { ...(def.redes || {}), ...(d.redes || {}) };
+
+      $("eventoActivo").checked = ev.activo !== false;
+      $("eventoTitulo").value = ev.titulo || "";
+      $("eventoFecha").value = ev.fecha || "";
+      $("eventoHorario").value = ev.horario || "";
+      $("eventoLugar").value = ev.lugar || "";
+      $("eventoMaps").value = ev.mapsUrl || "";
+      $("eventoNota").value = ev.nota || "";
+
+      $("bazarNombre").value = d.nombre || def.nombre || "";
+      $("bazarDescripcion").value = d.descripcion || def.descripcion || "";
+
+      $("redWhatsapp").value = formatWhatsappForDisplay(rd.whatsapp || "");
+      $("redInstagram").value = rd.instagram || "";
+      $("redFacebook").value = rd.facebook || "";
+      $("redTiktok").value = rd.tiktok || "";
+
+      const srcCuentas = Array.isArray(d.cuentas) && d.cuentas.length > 0
+        ? d.cuentas
+        : (Array.isArray(def.cuentas) ? def.cuentas : []);
+      cuentas = srcCuentas.map((c) => ({ ...c }));
+      renderCuentas();
+    }
+
     async function loadBazar(bazarId) {
       const id = (bazarId || "").trim();
       if (!id) return showToast("Escribe el ID del bazar.", "err", { bubble: true });
@@ -574,13 +633,20 @@
       syncBackLinks(id);
       hideToast();
 
+      const def = DEFAULTS_BY_SLUG[id] || {};
+
       try {
         const ref = doc(db, "bazares", id);
         const snap = await getDoc(ref);
         if (!snap.exists()) {
           if (currentUser?.uid === ADMIN_UID) {
             currentOwnerUid = ADMIN_UID;
-            showToast(`"${id}" no existe aún. Al guardar se creará como Admin.`, "info");
+            fillFormFromData({}, def);
+            if (Object.keys(def).length > 0) {
+              showToast(`"${id}" aún no está en Firestore. Se precargaron sus datos actuales — toca «Guardar cambios» para crearlo.`, "info", { bubble: true });
+            } else {
+              showToast(`"${id}" no existe aún. Al guardar se creará como Admin.`, "info");
+            }
           } else {
             return showToast(`No se encontró el bazar "${id}".`, "err", { bubble: true });
           }
@@ -589,27 +655,7 @@
 
         const d = snap.data();
         currentOwnerUid = d.ownerUid || "";
-        const ev = d.evento || {};
-        const rd = d.redes || {};
-
-        $("eventoActivo").checked = ev.activo !== false;
-        $("eventoTitulo").value = ev.titulo || "";
-        $("eventoFecha").value = ev.fecha || "";
-        $("eventoHorario").value = ev.horario || "";
-        $("eventoLugar").value = ev.lugar || "";
-        $("eventoMaps").value = ev.mapsUrl || "";
-        $("eventoNota").value = ev.nota || "";
-
-        $("bazarNombre").value = d.nombre || "";
-        $("bazarDescripcion").value = d.descripcion || "";
-
-        $("redWhatsapp").value = formatWhatsappForDisplay(rd.whatsapp || "");
-        $("redInstagram").value = rd.instagram || "";
-        $("redFacebook").value = rd.facebook || "";
-        $("redTiktok").value = rd.tiktok || "";
-
-        cuentas = Array.isArray(d.cuentas) ? d.cuentas.map((c) => ({ ...c })) : [];
-        renderCuentas();
+        fillFormFromData(d, def);
 
         showToast(`Bazar "${id}" cargado correctamente.`, "ok");
       } catch (err) {

@@ -503,13 +503,13 @@
     <p id="admin-hold-label">Abriendo panel de configuración</p>
   </div>
 
-  <!-- MODAL SELECTOR DE WHATSAPP -->
+  <!-- MODAL SELECTOR DE WHATSAPP / CONTACTO -->
   <div id="wa-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="wa-modal-title" class="modal-backdrop is-hidden fixed inset-0 z-50 flex items-center justify-center p-3 overflow-y-auto">
     <div id="wa-modal-card" class="modal-card is-hidden w-[95%] max-w-[390px] my-auto flex flex-col gap-3">
       <div class="w-full flex items-center justify-between text-white px-1 gap-2">
         <div>
           <p id="wa-modal-title" class="text-[15.5px] font-bold tracking-tight">Elige un WhatsApp</p>
-          <p class="text-[11.5px] text-white/80">Selecciona el número para enviarnos mensaje</p>
+          <p id="wa-modal-subtitle" class="text-[11.5px] text-white/80">Selecciona el número para enviarnos mensaje</p>
         </div>
         <button type="button" data-close-wa class="px-3 py-1.5 rounded-full bg-white hover:bg-[#F3F4F6] text-[#111827] text-xs font-bold shadow-md transition-colors shrink-0">Cerrar ✕</button>
       </div>
@@ -690,7 +690,7 @@
         whatsappLabel: "WhatsApp",
         whatsappDefaultMsg: "Hola, vi tu tarjeta digital de Bio-Mich y quiero más información.",
         instagram: "",
-        facebook: "https://www.facebook.com/share/19mfdoM7Yq/",
+        facebook: "https://www.facebook.com/profile.php?id=100085146867740&mibextid=ZbWKwL",
         tiktok: "",
       },
 
@@ -1347,50 +1347,77 @@
       const contactDigits = cleanDigits(cfg.contact && cfg.contact.phone, 15);
       saveLabel.textContent = cleanStr(cfg.contact && cfg.contact.buttonLabel, 40) || "Guardar contacto";
 
-      if (!contactDigits) {
+      const isIOS =
+        /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+      function triggerSaveContactForPhone(phoneDigits, suffix = "") {
+        if (!phoneDigits) return;
+        if (isIOS) {
+          const c = cfg.contact || {};
+          const displayName = suffix ? `${c.fullName || bizName} (${suffix})` : (c.fullName || bizName);
+          const lines = [
+            "BEGIN:VCARD",
+            "VERSION:3.0",
+            `N:;${escapeVCard(displayName)};;;`,
+            `FN:${escapeVCard(displayName)}`,
+          ];
+          if (c.organization) lines.push(`ORG:${escapeVCard(c.organization)}`);
+          if (c.title) lines.push(`TITLE:${escapeVCard(c.title)}`);
+          lines.push(`TEL;TYPE=CELL,VOICE:+${phoneDigits}`);
+          const mail = cleanStr(c.email, 120);
+          if (mail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) {
+            lines.push(`EMAIL:${escapeVCard(mail)}`);
+          }
+          lines.push("END:VCARD");
+
+          const baseFile = cleanStr(c.fileName || "contacto.vcf", 60)
+            .replace(/\.vcf$/i, "")
+            .replace(/[^a-zA-Z0-9._-]/g, "_");
+          const fileName = suffix ? `${baseFile}_${suffix.replace(/[^a-zA-Z0-9._-]/g, "_")}.vcf` : `${baseFile}.vcf`;
+          const blob = new Blob([lines.join("\r\n")], { type: "text/vcard;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 2500);
+          showToast("Abriendo ficha de contacto...");
+        } else {
+          const dial = safeExternalUrl(`tel:+${phoneDigits}`, { allowTel: true });
+          if (dial) window.location.href = dial;
+        }
+      }
+
+      const contactOptions = Array.isArray(cfg.socials && cfg.socials.whatsappOptions)
+        ? cfg.socials.whatsappOptions
+            .map((opt) => ({
+              label: cleanStr(opt.label, 30) || "Teléfono",
+              phone: cleanDigits(opt.phone, 15),
+              display: cleanStr(opt.display, 24),
+            }))
+            .filter((opt) => opt.phone.length >= 8)
+        : [];
+
+      if (!contactDigits && contactOptions.length === 0) {
         saveWrap.classList.add("hidden");
       } else {
-        const isIOS =
-          /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-
         saveBtn.addEventListener("click", () => {
-          if (isIOS) {
-            const c = cfg.contact || {};
-            const lines = [
-              "BEGIN:VCARD",
-              "VERSION:3.0",
-              `N:;${escapeVCard(c.fullName || bizName)};;;`,
-              `FN:${escapeVCard(c.fullName || bizName)}`,
-            ];
-            if (c.organization) lines.push(`ORG:${escapeVCard(c.organization)}`);
-            if (c.title) lines.push(`TITLE:${escapeVCard(c.title)}`);
-            lines.push(`TEL;TYPE=CELL,VOICE:+${contactDigits}`);
-            const secDigits = cleanDigits(c.secondaryPhone, 15);
-            if (secDigits && secDigits !== contactDigits) {
-              lines.push(`TEL;TYPE=CELL,VOICE:+${secDigits}`);
-            }
-            const mail = cleanStr(c.email, 120);
-            if (mail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) {
-              lines.push(`EMAIL:${escapeVCard(mail)}`);
-            }
-            lines.push("END:VCARD");
-
-            const rawFile = cleanStr(c.fileName || "contacto.vcf", 60).replace(/[^a-zA-Z0-9._-]/g, "_");
-            const fileName = rawFile.toLowerCase().endsWith(".vcf") ? rawFile : `${rawFile}.vcf`;
-            const blob = new Blob([lines.join("\r\n")], { type: "text/vcard;charset=utf-8" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = fileName;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(url), 2500);
-            showToast("Abriendo ficha de contacto...");
+          if (contactOptions.length >= 2) {
+            openPickerModal({
+              title: "Elige un teléfono",
+              subtitle: "Selecciona cuál número quieres guardar",
+              items: contactOptions.map((opt, idx) => ({
+                label: opt.label,
+                display: opt.display || opt.phone,
+                cta: isIOS ? "Guardar" : "Llamar",
+                onSelect: () => triggerSaveContactForPhone(opt.phone, `Linea_${idx + 1}`),
+              })),
+            });
           } else {
-            const dial = safeExternalUrl(`tel:+${contactDigits}`, { allowTel: true });
-            if (dial) window.location.href = dial;
+            triggerSaveContactForPhone(contactDigits || (contactOptions[0] && contactOptions[0].phone));
           }
         });
       }
@@ -1411,13 +1438,8 @@
       const waBackdrop = document.getElementById("wa-modal-backdrop");
       const waModalCard = document.getElementById("wa-modal-card");
       const waPickerList = document.getElementById("wa-picker-list");
-
-      function openWaModal() {
-        if (!waBackdrop || !waModalCard) return;
-        waBackdrop.classList.remove("is-hidden");
-        waModalCard.classList.remove("is-hidden");
-        document.body.style.overflow = "hidden";
-      }
+      const waModalTitle = document.getElementById("wa-modal-title");
+      const waModalSubtitle = document.getElementById("wa-modal-subtitle");
 
       function closeWaModal() {
         if (!waBackdrop || !waModalCard) return;
@@ -1426,45 +1448,100 @@
         document.body.style.overflow = "";
       }
 
-      if (waOptions.length >= 2) {
+      function openPickerModal({ title, subtitle, items }) {
+        if (!waBackdrop || !waModalCard || !waPickerList) return;
+        if (waModalTitle) waModalTitle.textContent = title;
+        if (waModalSubtitle) waModalSubtitle.textContent = subtitle;
         waPickerList.replaceChildren();
-        waOptions.forEach((opt) => {
-          const url = waMsg
-            ? `https://wa.me/${opt.phone}?text=${encodeURIComponent(waMsg)}`
-            : `https://wa.me/${opt.phone}`;
-          const safeHref = safeExternalUrl(url);
-          if (!safeHref) return;
 
-          const card = el("a", "group relative overflow-hidden w-full rounded-[20px] p-4 bg-white hover:bg-[#F8F9FA] text-[#111827] shadow-lg flex items-center justify-between gap-3 active:scale-[0.98] transition-all duration-150");
-          card.setAttribute("href", safeHref);
-          card.setAttribute("target", "_blank");
-          card.setAttribute("rel", "noopener noreferrer");
+        items.forEach((item) => {
+          if (item.href) {
+            const card = el("a", "group relative overflow-hidden w-full rounded-[20px] p-4 bg-white hover:bg-[#F8F9FA] text-[#111827] shadow-lg flex items-center justify-between gap-3 active:scale-[0.98] transition-all duration-150");
+            card.setAttribute("href", item.href);
+            card.setAttribute("target", "_blank");
+            card.setAttribute("rel", "noopener noreferrer");
 
-          const left = el("div", "flex items-center gap-3 min-w-0");
-          const iconBox = el("div", "w-11 h-11 rounded-full bg-[#15803D] text-white flex items-center justify-center shrink-0 shadow-sm");
-          iconBox.appendChild(buildSocialIcon("whatsapp"));
-          left.appendChild(iconBox);
+            const left = el("div", "flex items-center gap-3 min-w-0");
+            const iconBox = el("div", "w-11 h-11 rounded-full bg-[#15803D] text-white flex items-center justify-center shrink-0 shadow-sm");
+            iconBox.appendChild(buildSocialIcon("whatsapp"));
+            left.appendChild(iconBox);
 
-          const info = el("div", "min-w-0");
-          info.appendChild(el("p", "text-[14.5px] font-bold text-[#111827] leading-tight truncate", opt.label));
-          info.appendChild(el("p", "text-[12.5px] font-mono font-semibold text-[#6B7280] mt-0.5", opt.display || opt.phone));
-          left.appendChild(info);
+            const info = el("div", "min-w-0");
+            info.appendChild(el("p", "text-[14.5px] font-bold text-[#111827] leading-tight truncate", item.label));
+            info.appendChild(el("p", "text-[12.5px] font-mono font-semibold text-[#6B7280] mt-0.5", item.display));
+            left.appendChild(info);
 
-          const cta = el("span", "shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#ECFDF5] text-[#15803D] text-[11.5px] font-bold");
-          cta.appendChild(el("span", "", "Chatear"));
-          cta.appendChild(buildChevronIcon("w-3.5 h-3.5"));
+            const cta = el("span", "shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#ECFDF5] text-[#15803D] text-[11.5px] font-bold");
+            cta.appendChild(el("span", "", item.cta || "Chatear"));
+            cta.appendChild(buildChevronIcon("w-3.5 h-3.5"));
 
-          card.appendChild(left);
-          card.appendChild(cta);
-          card.addEventListener("click", () => setTimeout(closeWaModal, 180));
-          waPickerList.appendChild(card);
+            card.appendChild(left);
+            card.appendChild(cta);
+            card.addEventListener("click", () => setTimeout(closeWaModal, 180));
+            waPickerList.appendChild(card);
+          } else {
+            const card = el("button", "group relative overflow-hidden w-full rounded-[20px] p-4 bg-white hover:bg-[#F8F9FA] text-[#111827] shadow-lg flex items-center justify-between gap-3 active:scale-[0.98] transition-all duration-150 text-left");
+            card.setAttribute("type", "button");
+
+            const left = el("div", "flex items-center gap-3 min-w-0");
+            const iconBox = el("div", "w-11 h-11 rounded-full bg-[#0F172A] text-white flex items-center justify-center shrink-0 shadow-sm");
+            iconBox.appendChild(buildChevronIcon("w-4 h-4"));
+            left.appendChild(iconBox);
+
+            const info = el("div", "min-w-0");
+            info.appendChild(el("p", "text-[14.5px] font-bold text-[#111827] leading-tight truncate", item.label));
+            info.appendChild(el("p", "text-[12.5px] font-mono font-semibold text-[#6B7280] mt-0.5", item.display));
+            left.appendChild(info);
+
+            const cta = el("span", "shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#F1F5F9] text-[#0F172A] text-[11.5px] font-bold");
+            cta.appendChild(el("span", "", item.cta || "Guardar"));
+            cta.appendChild(buildChevronIcon("w-3.5 h-3.5"));
+
+            card.appendChild(left);
+            card.appendChild(cta);
+            card.addEventListener("click", () => {
+              closeWaModal();
+              if (item.onSelect) item.onSelect();
+            });
+            waPickerList.appendChild(card);
+          }
         });
 
-        document.querySelectorAll("[data-close-wa]").forEach((b) => b.addEventListener("click", closeWaModal));
+        waBackdrop.classList.remove("is-hidden");
+        waModalCard.classList.remove("is-hidden");
+        document.body.style.overflow = "hidden";
+      }
+
+      document.querySelectorAll("[data-close-wa]").forEach((b) => b.addEventListener("click", closeWaModal));
+      if (waBackdrop) {
         waBackdrop.addEventListener("click", (e) => {
           if (e.target === waBackdrop) closeWaModal();
         });
+      }
 
+      function openWaModal() {
+        openPickerModal({
+          title: "Elige un WhatsApp",
+          subtitle: "Selecciona el número para enviarnos mensaje",
+          items: waOptions
+            .map((opt) => {
+              const url = waMsg
+                ? `https://wa.me/${opt.phone}?text=${encodeURIComponent(waMsg)}`
+                : `https://wa.me/${opt.phone}`;
+              const safeHref = safeExternalUrl(url);
+              if (!safeHref) return null;
+              return {
+                label: opt.label,
+                display: opt.display || opt.phone,
+                href: safeHref,
+                cta: "Chatear",
+              };
+            })
+            .filter(Boolean),
+        });
+      }
+
+      if (waOptions.length >= 2) {
         socialItems.push({
           kind: "whatsapp",
           label: cleanStr(socials.whatsappLabel, 24) || "WhatsApp",

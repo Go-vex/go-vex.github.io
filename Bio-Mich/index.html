@@ -1410,7 +1410,7 @@
               title: "Elige un teléfono",
               subtitle: "Selecciona cuál número quieres guardar",
               items: contactOptions.map((opt, idx) => ({
-                label: opt.label,
+                label: `Teléfono ${idx + 1}`,
                 display: opt.display || opt.phone,
                 cta: isIOS ? "Guardar" : "Llamar",
                 onSelect: () => triggerSaveContactForPhone(opt.phone, `Linea_${idx + 1}`),

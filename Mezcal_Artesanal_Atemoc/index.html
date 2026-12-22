@@ -1064,29 +1064,57 @@
           baseConfig.tagline = cleanStr(d.descripcion, 120);
         }
 
+        if (d.contacto && typeof d.contacto === "object") {
+          const ct = d.contacto;
+          if (typeof ct.nombre === "string" && ct.nombre.trim()) baseConfig.contact.fullName = cleanStr(ct.nombre, 80);
+          if (typeof ct.organizacion === "string" && ct.organizacion.trim()) baseConfig.contact.organization = cleanStr(ct.organizacion, 80);
+          if (typeof ct.titulo === "string" && ct.titulo.trim()) baseConfig.contact.title = cleanStr(ct.titulo, 60);
+          if (typeof ct.email === "string") baseConfig.contact.email = cleanStr(ct.email, 120);
+          if (typeof ct.buttonLabel === "string" && ct.buttonLabel.trim()) baseConfig.contact.buttonLabel = cleanStr(ct.buttonLabel, 40);
+        }
+
         if (d.redes && typeof d.redes === "object") {
-          const hasAnySocial = Boolean(d.redes.whatsapp || d.redes.instagram || d.redes.facebook || d.redes.tiktok);
-          if (hasAnySocial) {
+          const remoteWas = Array.isArray(d.redes.whatsapps)
+            ? d.redes.whatsapps
+                .map((w, i) => {
+                  const p = cleanDigits(w && w.phone, 15);
+                  if (p.length < 8) return null;
+                  const ten = p.length === 12 && p.startsWith("52") ? p.slice(2) : p;
+                  const autoDisp = ten.length === 10 ? `${ten.slice(0, 3)} ${ten.slice(3, 6)} ${ten.slice(6)}` : ten;
+                  return {
+                    label: cleanStr((w && w.label) || `WhatsApp ${i + 1}`, 30),
+                    phone: p,
+                    display: cleanStr((w && w.display) || autoDisp, 24),
+                  };
+                })
+                .filter(Boolean)
+            : [];
+
+          if (remoteWas.length > 0) {
+            baseConfig.socials.whatsappOptions = remoteWas;
+            baseConfig.socials.whatsappPhone = remoteWas[0].phone;
+            baseConfig.contact.phone = remoteWas[0].phone;
+          } else if (d.redes.whatsapp) {
             const wa = cleanDigits(d.redes.whatsapp, 15);
             if (wa.length >= 8) {
+              baseConfig.socials.whatsappOptions = [];
               baseConfig.socials.whatsappPhone = wa;
               baseConfig.contact.phone = wa;
-            } else {
-              baseConfig.socials.whatsappPhone = "";
             }
+          }
+
+          if (d.redes.instagram !== undefined) {
             if (d.redes.instagram) {
               const ig = d.redes.instagram.trim();
               baseConfig.socials.instagram = safeExternalUrl(ig.startsWith("http") ? ig : `https://instagram.com/${ig.replace(/^@/, "")}`);
-            } else {
-              baseConfig.socials.instagram = "";
             }
-            baseConfig.socials.facebook = d.redes.facebook ? safeExternalUrl(d.redes.facebook) : "";
-            if (d.redes.tiktok) {
-              const tt = d.redes.tiktok.trim();
-              baseConfig.socials.tiktok = safeExternalUrl(tt.startsWith("http") ? tt : `https://tiktok.com/@${tt.replace(/^@/, "")}`);
-            } else {
-              baseConfig.socials.tiktok = "";
-            }
+          }
+          if (d.redes.facebook) {
+            baseConfig.socials.facebook = safeExternalUrl(d.redes.facebook);
+          }
+          if (d.redes.tiktok) {
+            const tt = d.redes.tiktok.trim();
+            baseConfig.socials.tiktok = safeExternalUrl(tt.startsWith("http") ? tt : `https://tiktok.com/@${tt.replace(/^@/, "")}`);
           }
         }
 
@@ -1114,8 +1142,8 @@
                 subtitle: "Transferencia SPEI",
                 holder: cleanStr(a.titular, 60),
                 clabe: cleanStr(a.clabe, 36),
-                secondaryLabel: "Número de Cuenta",
-                secondaryValue: "",
+                secondaryLabel: cleanStr(a.secondaryLabel, 30) || "Número de Cuenta",
+                secondaryValue: cleanStr(a.secondaryValue, 36),
                 rfc: "",
               };
             });
@@ -1566,13 +1594,36 @@
 
       if (socialItems.length === 0) {
         socialSection.classList.add("hidden");
+      } else if (socialItems.length >= 3) {
+        // 3 o más redes: íconos circulares con etiqueta debajo (estilo 1era imagen)
+        socialGrid.className = socialItems.length === 3
+          ? "grid grid-cols-3 gap-3 justify-items-center"
+          : "grid grid-cols-4 gap-2 justify-items-center";
+        socialItems.forEach((item) => {
+          if (!item.isWaModal && !item.href) return;
+          const wrap = el(item.isWaModal ? "button" : "a", "group flex flex-col items-center gap-1.5 active:scale-[0.94] transition-transform duration-150");
+          if (item.isWaModal) {
+            wrap.setAttribute("type", "button");
+            wrap.addEventListener("click", openWaModal);
+          } else {
+            wrap.setAttribute("href", item.href);
+            wrap.setAttribute("target", "_blank");
+            wrap.setAttribute("rel", "noopener noreferrer");
+          }
+          const circle = el("div", `w-[56px] h-[56px] rounded-full text-white flex items-center justify-center ${item.cls}`);
+          circle.appendChild(buildSocialIcon(item.kind));
+          const lbl = el("span", "text-[12px] font-semibold text-[#111827] leading-tight text-center", item.label);
+          wrap.appendChild(circle);
+          wrap.appendChild(lbl);
+          socialGrid.appendChild(wrap);
+        });
       } else {
+        // 1 o 2 redes: botones tipo píldora horizontales (estilo 2nda imagen)
         socialGrid.className = socialItems.length === 1 ? "grid grid-cols-1 gap-3" : "grid grid-cols-2 gap-3";
-        socialItems.forEach((item, idx) => {
+        socialItems.forEach((item) => {
           if (item.isWaModal) {
             const btn = el("button", `w-full h-[48px] px-4 py-3 rounded-full text-white text-[13.5px] font-semibold flex items-center justify-center gap-2.5 active:scale-[0.96] transition-all duration-150 ${item.cls}`);
             btn.setAttribute("type", "button");
-            if (socialItems.length === 3 && idx === 2) btn.classList.add("col-span-2");
             btn.appendChild(buildSocialIcon("whatsapp"));
             btn.appendChild(el("span", "", item.label));
             btn.addEventListener("click", openWaModal);
@@ -1581,7 +1632,6 @@
           }
           if (!item.href) return;
           const a = el("a", `w-full h-[48px] px-4 py-3 rounded-full text-white text-[13.5px] font-semibold flex items-center justify-center gap-2.5 active:scale-[0.96] transition-all duration-150 ${item.cls}`);
-          if (socialItems.length === 3 && idx === 2) a.classList.add("col-span-2");
           a.setAttribute("href", item.href);
           a.setAttribute("target", "_blank");
           a.setAttribute("rel", "noopener noreferrer");

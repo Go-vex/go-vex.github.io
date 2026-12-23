@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Go-Vex Panel | Administrar Bazar</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23FFFFFF'/%3E%3Crect x='2.5' y='2.5' width='35' height='35' rx='3.5' fill='none' stroke='%230B0F19' stroke-width='2.8'/%3E%3Crect x='9' y='9' width='9' height='9' rx='1.2' fill='%230B0F19'/%3E%3Crect x='22' y='9' width='9' height='9' rx='1.2' fill='%233B82F6'/%3E%3Crect x='9' y='22' width='9' height='9' rx='1.2' fill='%230B0F19'/%3E%3Ccircle cx='26.5' cy='26.5' r='4.5' fill='%230B0F19'/%3E%3C/svg%3E" />
 
   <!-- Google Fonts: Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -108,6 +109,58 @@
       opacity: 1;
       pointer-events: auto;
     }
+    .cal-day {
+      height: 38px;
+      border-radius: 0.7rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #0B0F19;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.14s, color 0.14s, transform 0.1s;
+    }
+    .cal-day:hover {
+      background: #EFF6FF;
+      color: #2563EB;
+    }
+    .cal-day:active {
+      transform: scale(0.93);
+    }
+    .cal-day.is-today {
+      box-shadow: inset 0 0 0 1.5px #CBD5E1;
+      font-weight: 700;
+    }
+    .cal-day.is-selected {
+      background: #2563EB !important;
+      color: #FFFFFF !important;
+      font-weight: 700;
+      box-shadow: 0 4px 10px -2px rgba(37, 99, 235, 0.35);
+    }
+    .time-preset {
+      padding: 0.42rem 0.72rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border: 1px solid #E2E8F0;
+      background: #FFFFFF;
+      color: #0B0F19;
+      transition: background-color 0.14s, color 0.14s, border-color 0.14s, transform 0.1s;
+    }
+    .time-preset:hover {
+      background: #EFF6FF;
+      border-color: #BFDBFE;
+      color: #2563EB;
+    }
+    .time-preset:active {
+      transform: scale(0.95);
+    }
+    .time-preset.is-active {
+      background: #2563EB;
+      border-color: #2563EB;
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px -2px rgba(37, 99, 235, 0.32);
+    }
   </style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
@@ -207,6 +260,79 @@
         </div>
       </section>
 
+      <!-- VISTA 1.5: CREAR / RESTABLECER CONTRASEÑA (ESTILO GO-VEX) -->
+      <section id="resetView" class="hidden max-w-md mx-auto pt-4 sm:pt-8">
+        <div class="bg-white border border-hairline rounded-2xl shadow-card p-6 sm:p-8 space-y-5">
+          <div class="flex flex-col items-center text-center space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-iconTint border border-blue-100 flex items-center justify-center mb-1">
+              <svg width="26" height="26" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2.5" y="2.5" width="35" height="35" rx="3.5" stroke="#0B0F19" stroke-width="2.8"/>
+                <rect x="9" y="9" width="9" height="9" rx="1.2" fill="#0B0F19"/>
+                <rect x="22" y="9" width="9" height="9" rx="1.2" fill="#3B82F6"/>
+                <rect x="9" y="22" width="9" height="9" rx="1.2" fill="#0B0F19"/>
+                <circle cx="26.5" cy="26.5" r="4.5" fill="#0B0F19"/>
+              </svg>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surfaceLight border border-hairline text-[11px] font-medium text-slateBody">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
+              Seguridad · Go-Vex
+            </span>
+            <h1 class="text-2xl font-bold text-ink tracking-editorial pt-1">Crea tu contraseña</h1>
+            <p id="resetEmailSubtitle" class="text-sm text-slateBody">Verificando tu enlace...</p>
+          </div>
+
+          <form id="resetForm" class="space-y-4">
+            <div>
+              <label class="lbl" for="newPassword">Nueva contraseña</label>
+              <div class="relative">
+                <input id="newPassword" class="inp pr-12" type="password" required minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="new-password" />
+                <button id="toggleNewPwdBtn" type="button" tabindex="-1" aria-label="Mostrar contraseña"
+                        class="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-slateBody hover:text-ink transition-colors select-none">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div>
+              <label class="lbl" for="confirmPassword">Confirmar contraseña</label>
+              <input id="confirmPassword" class="inp" type="password" required minlength="6" placeholder="Repite tu contraseña" autocomplete="new-password" />
+            </div>
+            <button id="btnResetSubmit" type="submit"
+                    class="w-full min-h-[48px] bg-ink hover:bg-slate-800 text-white text-sm font-semibold rounded-xl shadow-pill transition-colors disabled:opacity-50">
+              Guardar contraseña
+            </button>
+          </form>
+
+          <div id="resetSuccessBox" class="hidden text-center space-y-4 py-2">
+            <div class="w-12 h-12 mx-auto rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div class="space-y-1">
+              <h2 class="text-lg font-bold text-ink">¡Contraseña lista!</h2>
+              <p class="text-sm text-slateBody">Ya puedes entrar al panel con tu correo y la contraseña que creaste.</p>
+            </div>
+            <button id="btnGoToLogin" type="button"
+                    class="w-full min-h-[48px] bg-brand hover:bg-blue-700 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors">
+              Ir a iniciar sesión
+            </button>
+          </div>
+
+          <div id="resetErrorBox" class="hidden text-center space-y-3 py-2">
+            <p class="text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-3">
+              Este enlace ya expiró o ya fue usado. Pídele a Go-Vex un nuevo acceso o usa «¿Olvidaste tu contraseña?».
+            </p>
+            <button id="btnBackToLoginFromErr" type="button"
+                    class="w-full min-h-[44px] bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-sm font-semibold rounded-xl transition-colors">
+              Volver a iniciar sesión
+            </button>
+          </div>
+        </div>
+      </section>
+
       <!-- VISTA 2: EDITOR -->
       <section id="editorView" class="hidden space-y-5">
 
@@ -232,6 +358,25 @@
               </button>
             </div>
           </div>
+
+          <!-- Bloque exclusivo de Admin: Dar de alta cliente y enviar enlace en español -->
+          <div id="adminAccessBox" class="hidden pt-4 border-t border-hairline space-y-2.5">
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <div class="flex-1">
+                <label class="lbl" for="ownerEmailInput">Correo del dueño (acceso cliente)</label>
+                <input id="ownerEmailInput" class="inp" type="email" placeholder="cliente@gmail.com" autocomplete="off" />
+              </div>
+              <div class="flex items-end">
+                <button id="btnSendAccess" type="button"
+                        class="w-full sm:w-auto min-h-[46px] px-5 rounded-xl bg-ink hover:bg-slate-800 text-white text-sm font-semibold transition-colors disabled:opacity-50 whitespace-nowrap">
+                  Activar y enviar acceso
+                </button>
+              </div>
+            </div>
+            <p class="text-[11.5px] text-slateBody">
+              Crea su cuenta sin cerrar tu sesión de Admin, la vincula a este bazar y le manda el correo en español para que cree su contraseña.
+            </p>
+          </div>
         </div>
 
         <form id="bazarForm" class="space-y-5">
@@ -254,15 +399,67 @@
               <input id="eventoTitulo" class="inp" type="text" placeholder="Ej. Bazar de Temporada · Morelia" />
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div>
-                <label class="lbl" for="eventoFecha">Fecha(s)</label>
-                <input id="eventoFecha" class="inp" type="text" placeholder="Ej. 20 y 21 de diciembre" />
+            <!-- Calendario interactivo para elegir uno o varios días -->
+            <div class="space-y-2">
+              <label class="lbl mb-0">Selecciona los días que estará el bazar</label>
+              <div class="rounded-xl border border-hairline bg-surfaceLight p-3.5 sm:p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <button id="calPrev" type="button" aria-label="Mes anterior"
+                        class="w-9 h-9 rounded-lg bg-white border border-hairline hover:bg-slate-100 text-ink flex items-center justify-center font-bold transition-colors">
+                  ‹
+                </button>
+                <p id="calMonthLabel" class="text-sm font-bold text-ink capitalize text-center"></p>
+                <button id="calNext" type="button" aria-label="Mes siguiente"
+                        class="w-9 h-9 rounded-lg bg-white border border-hairline hover:bg-slate-100 text-ink flex items-center justify-center font-bold transition-colors">
+                  ›
+                </button>
               </div>
-              <div>
-                <label class="lbl" for="eventoHorario">Horario</label>
-                <input id="eventoHorario" class="inp" type="text" placeholder="Ej. 11:00 AM a 8:00 PM" />
+              <div class="grid grid-cols-7 gap-1 text-center text-[10.5px] font-semibold uppercase text-slateBody">
+                <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
               </div>
+              <div id="calGrid" class="grid grid-cols-7 gap-1"></div>
+              <div class="flex items-center justify-between gap-2 pt-1 border-t border-hairline/80">
+                <p id="calHint" class="text-[11px] text-slateBody">Toca uno o varios días para llenar la fecha</p>
+                <button id="calClear" type="button" class="text-[11px] font-semibold text-rose-600 hover:underline shrink-0">
+                  Limpiar
+                </button>
+              </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="lbl" for="eventoFecha">Fecha(s) (se llena solo con el calendario)</label>
+              <input id="eventoFecha" class="inp" type="text" placeholder="Ej. 20 y 21 de diciembre" />
+            </div>
+
+            <!-- Selector interactivo de horario (similar al calendario) -->
+            <div class="space-y-2">
+              <label class="lbl mb-0">Selecciona el horario del bazar</label>
+              <div class="rounded-xl border border-hairline bg-surfaceLight p-3.5 sm:p-4 space-y-3">
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slateBody mb-1" for="horaInicio">Hora de inicio</label>
+                    <select id="horaInicio" class="inp bg-white cursor-pointer"></select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slateBody mb-1" for="horaFin">Hora de cierre</label>
+                    <select id="horaFin" class="inp bg-white cursor-pointer"></select>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" class="time-preset" data-start="10:00 AM" data-end="6:00 PM">10 AM – 6 PM</button>
+                  <button type="button" class="time-preset" data-start="11:00 AM" data-end="8:00 PM">11 AM – 8 PM</button>
+                  <button type="button" class="time-preset" data-start="12:00 PM" data-end="9:00 PM">12 PM – 9 PM</button>
+                  <button type="button" class="time-preset" data-start="4:00 PM" data-end="10:00 PM">4 PM – 10 PM</button>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-1 border-t border-hairline/80">
+                  <p id="timeHint" class="text-[11px] text-slateBody">Elige hora de inicio y cierre</p>
+                  <button id="timeClear" type="button" class="text-[11px] font-semibold text-rose-600 hover:underline shrink-0">
+                    Limpiar
+                  </button>
+                </div>
+              </div>
+              <input id="eventoHorario" class="inp mt-2" type="text" placeholder="Ej. 11:00 AM a 8:00 PM" />
             </div>
 
             <div>
@@ -300,18 +497,72 @@
             </div>
           </div>
 
-          <!-- 3. Redes y contacto -->
+          <!-- 2.5 Guardar contacto (vCard iPhone / Marcador Android) -->
           <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
-            <div>
-              <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Contacto</p>
-              <h2 class="text-lg font-bold text-ink tracking-tighter2">Redes y WhatsApp</h2>
+            <div class="space-y-1">
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Botón negro</p>
+              <h2 class="text-lg font-bold text-ink tracking-tighter2">Guardar contacto</h2>
+              <p class="text-xs text-slateBody bg-iconTint/70 border border-blue-100 rounded-xl px-3 py-2">
+                <strong>Solo para iPhone:</strong> el nombre y organización se usan en la ficha (.vcf) al tocar «Guardar contacto». En <strong>Android</strong>, el botón abre el marcador telefónico con el número que elijas.
+              </p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label class="lbl" for="redWhatsapp">Número de WhatsApp (10 dígitos)</label>
-                <input id="redWhatsapp" class="inp font-mono" type="tel" inputmode="numeric" placeholder="4430000000" />
+                <label class="lbl" for="contactFullName">Nombre completo (como se guardará)</label>
+                <input id="contactFullName" class="inp" type="text" placeholder="Ej. Mezcal Atemoc" />
               </div>
+              <div>
+                <label class="lbl" for="contactOrg">Empresa / Organización</label>
+                <input id="contactOrg" class="inp" type="text" placeholder="Ej. Mezcal Atemoc · Morelia" />
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-hairline space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <label class="lbl mb-0">Teléfono(s) para guardar contacto</label>
+                  <p class="text-[11px] text-slateBody">Exactamente <strong>10 dígitos</strong>. Con 1 abre directo · con 2 o más muestra selector.</p>
+                </div>
+                <button id="btnAddContactPhone" type="button"
+                        class="inline-flex items-center justify-center px-3 min-h-[34px] rounded-xl bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-xs font-semibold transition-colors">
+                  + Agregar teléfono
+                </button>
+              </div>
+              <div id="contactPhonesList" class="space-y-2.5"></div>
+              <p id="contactPhonesEmpty" class="hidden text-xs text-slateBody bg-surfaceLight border border-dashed border-hairline rounded-xl p-3 text-center">
+                No hay teléfonos agregados para guardar contacto.
+              </p>
+            </div>
+          </div>
+
+          <!-- 3. WhatsApp -->
+          <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Botón verde</p>
+                <h2 class="text-lg font-bold text-ink tracking-tighter2">WhatsApp</h2>
+                <p class="text-[11px] text-slateBody mt-0.5">Exactamente <strong>10 dígitos</strong>. Con 1 abre el chat directo · con 2 o más muestra selector.</p>
+              </div>
+              <button id="btnAddWhatsapp" type="button"
+                      class="inline-flex items-center justify-center px-3 min-h-[34px] rounded-xl bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-xs font-semibold transition-colors shrink-0">
+                + Agregar WhatsApp
+              </button>
+            </div>
+            <div id="whatsappsList" class="space-y-2.5"></div>
+            <p id="whatsappsEmpty" class="hidden text-xs text-slateBody bg-surfaceLight border border-dashed border-hairline rounded-xl p-3 text-center">
+              No hay números de WhatsApp agregados.
+            </p>
+          </div>
+
+          <!-- 4. Redes sociales -->
+          <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Perfiles</p>
+              <h2 class="text-lg font-bold text-ink tracking-tighter2">Redes sociales</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
                 <label class="lbl" for="redInstagram">Instagram (URL o @usuario)</label>
                 <input id="redInstagram" class="inp" type="text" placeholder="https://instagram.com/tubazar" />
@@ -333,6 +584,7 @@
               <div>
                 <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Pagos</p>
                 <h2 class="text-lg font-bold text-ink tracking-tighter2">Cuentas para transferencias</h2>
+                <p class="text-[11px] text-slateBody mt-0.5">CLABE: <strong>18 dígitos exactos</strong> · Cuenta: <strong>10 dígitos exactos</strong> · Tarjeta: <strong>16 dígitos exactos</strong>.</p>
               </div>
               <button id="btnAddCuenta" type="button"
                       class="inline-flex items-center justify-center px-3.5 min-h-[38px] rounded-xl bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-xs font-semibold transition-colors">
@@ -368,10 +620,11 @@
   </div>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
       getAuth, onAuthStateChanged, signInWithEmailAndPassword,
-      signOut, sendPasswordResetEmail
+      createUserWithEmailAndPassword, signOut, sendPasswordResetEmail,
+      verifyPasswordResetCode, confirmPasswordReset
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
       getFirestore, doc, getDoc, updateDoc, setDoc, serverTimestamp
@@ -389,14 +642,119 @@
 
     const ADMIN_UID = "ZA8ZHh7ZTuf0cGZQXn47wfVFuC63";
 
+    // Datos base para precargar el formulario si el documento aún no existe en Firestore
+    // o si le faltan campos. Al tocar "Guardar cambios" se sube completo a Firestore.
+    const DEFAULTS_BY_SLUG = {
+      "bio-mich": {
+        nombre: "Bio-Mich",
+        descripcion: "Alta herbolaria · Morelia, Michoacán",
+        contacto: {
+          nombre: "Bio-Mich",
+          organizacion: "Bio-Mich · Morelia",
+          buttonLabel: "Guardar contacto",
+          telefonos: [
+            { label: "Teléfono 1", phone: "524433655041" },
+            { label: "Teléfono 2", phone: "524437350922" }
+          ]
+        },
+        evento: {
+          activo: true,
+          titulo: "Próximo Bazar",
+          fecha: "",
+          horario: "",
+          lugar: "Morelia, Michoacán",
+          mapsUrl: "",
+          nota: ""
+        },
+        redes: {
+          whatsapp: "524433655041",
+          whatsapps: [
+            { label: "WhatsApp 1", phone: "524433655041" },
+            { label: "WhatsApp 2", phone: "524437350922" }
+          ],
+          instagram: "",
+          facebook: "https://www.facebook.com/profile.php?id=100085146867740&mibextid=ZbWKwL",
+          tiktok: ""
+        },
+        cuentas: [
+          {
+            banco: "Banorte",
+            etiqueta: "SPEI",
+            titular: "MISRAIM GONZÁLEZ",
+            clabe: "072470013253083526",
+            secondaryLabel: "Número de Cuenta",
+            secondaryValue: "1325308352"
+          }
+        ]
+      },
+      "mezcal-atemoc": {
+        nombre: "Mezcal Atemoc",
+        descripcion: "Mezcal artesanal · Morelia, Michoacán",
+        contacto: {
+          nombre: "Mezcal Atemoc",
+          organizacion: "Mezcal Atemoc · Morelia",
+          buttonLabel: "Guardar contacto",
+          telefonos: [
+            { label: "Teléfono 1", phone: "524433655041" },
+            { label: "Teléfono 2", phone: "524437350922" }
+          ]
+        },
+        evento: {
+          activo: true,
+          titulo: "Próximo Bazar",
+          fecha: "",
+          horario: "",
+          lugar: "Morelia, Michoacán",
+          mapsUrl: "",
+          nota: ""
+        },
+        redes: {
+          whatsapp: "524433655041",
+          whatsapps: [
+            { label: "WhatsApp 1", phone: "524433655041" },
+            { label: "WhatsApp 2", phone: "524437350922" }
+          ],
+          instagram: "",
+          facebook: "https://www.facebook.com/share/19mfdoM7Yq/",
+          tiktok: ""
+        },
+        cuentas: [
+          {
+            banco: "Banorte",
+            etiqueta: "SPEI",
+            titular: "MISRAIM GONZÁLEZ",
+            clabe: "072470013253083526",
+            secondaryLabel: "Número de Cuenta",
+            secondaryValue: "1325308352"
+          }
+        ]
+      }
+    };
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    auth.languageCode = "es";
     const db = getFirestore(app);
+
+    const urlParams = new URLSearchParams(location.search);
+    const actionMode = urlParams.get("mode");
+    const oobCode = urlParams.get("oobCode");
+    let resetEmailResolved = "";
 
     let currentUser = null;
     let currentDocId = new URLSearchParams(location.search).get("id") || "bazar-ejemplo";
     let currentOwnerUid = "";
     let cuentas = [];
+    let whatsapps = [];
+    let contactPhones = [];
+    let selectedDatesIso = [];
+    const nowDate = new Date();
+    let calYear = nowDate.getFullYear();
+    let calMonth = nowDate.getMonth();
+    const MESES_ES = [
+      "enero", "febrero", "marzo", "abril", "mayo", "junio",
+      "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+    ];
     let bubbleTimer = null;
 
     const $ = (id) => document.getElementById(id);
@@ -411,6 +769,9 @@
     syncBackLinks(currentDocId);
 
     setTimeout(() => {
+      renderCalendar();
+      renderContactPhones();
+      renderWhatsapps();
       requestAnimationFrame(() => document.body.classList.add("app-ready"));
     }, 40);
 
@@ -509,6 +870,20 @@
       return digits;
     }
 
+    function updateDigitCounter(counterEl, len, exact) {
+      if (!counterEl) return;
+      if (len === 0) {
+        counterEl.textContent = `0/${exact}`;
+        counterEl.className = "text-[11px] font-mono font-semibold text-slateBody";
+      } else if (len === exact) {
+        counterEl.textContent = `${len}/${exact} ✓`;
+        counterEl.className = "text-[11px] font-mono font-semibold text-emerald-600";
+      } else {
+        counterEl.textContent = `${len}/${exact}`;
+        counterEl.className = "text-[11px] font-mono font-semibold text-rose-600";
+      }
+    }
+
     function renderCuentas() {
       const list = $("cuentasList");
       list.textContent = "";
@@ -533,7 +908,7 @@
         });
         top.append(title, del);
 
-        const mkInput = (labelText, key, placeholder, extraClass = "", inputMode = "") => {
+        const mkInput = (labelText, key, placeholder, extraClass = "") => {
           const wrap = document.createElement("div");
           const lbl = document.createElement("label");
           lbl.className = "lbl";
@@ -541,7 +916,6 @@
           const inp = document.createElement("input");
           inp.className = `inp ${extraClass}`;
           inp.type = "text";
-          if (inputMode) inp.inputMode = inputMode;
           inp.placeholder = placeholder;
           inp.value = c[key] || "";
           inp.addEventListener("input", (e) => { cuentas[idx][key] = e.target.value; });
@@ -552,18 +926,470 @@
         const row = document.createElement("div");
         row.className = "grid grid-cols-1 sm:grid-cols-2 gap-3";
         row.append(
-          mkInput("Banco / App", "banco", "Ej. Nu, BBVA, Azteca"),
-          mkInput("Etiqueta (opcional)", "etiqueta", "Ej. Sin factura")
+          mkInput("Banco / App", "banco", "Ej. Banorte, Nu, BBVA"),
+          mkInput("Etiqueta (opcional)", "etiqueta", "Ej. SPEI")
         );
+
+        // CLABE interbancaria: exactamente 18 dígitos
+        const clabeWrap = document.createElement("div");
+        const clabeHead = document.createElement("div");
+        clabeHead.className = "flex items-center justify-between gap-2 mb-1";
+        const clabeLbl = document.createElement("label");
+        clabeLbl.className = "lbl mb-0";
+        clabeLbl.textContent = "CLABE interbancaria (18 dígitos exactos)";
+        const clabeCnt = document.createElement("span");
+        const clabeClean = String(c.clabe || "").replace(/\D/g, "").slice(0, 18);
+        cuentas[idx].clabe = clabeClean;
+        updateDigitCounter(clabeCnt, clabeClean.length, 18);
+        clabeHead.append(clabeLbl, clabeCnt);
+
+        const clabeInp = document.createElement("input");
+        clabeInp.className = "inp font-mono";
+        clabeInp.type = "text";
+        clabeInp.inputMode = "numeric";
+        clabeInp.maxLength = 18;
+        clabeInp.placeholder = "18 dígitos";
+        clabeInp.value = clabeClean;
+        clabeInp.addEventListener("input", (e) => {
+          const clean = e.target.value.replace(/\D/g, "").slice(0, 18);
+          e.target.value = clean;
+          cuentas[idx].clabe = clean;
+          updateDigitCounter(clabeCnt, clean.length, 18);
+        });
+        clabeWrap.append(clabeHead, clabeInp);
+
+        // Dato extra: selector de tipo (Número de Cuenta 10 dígitos exactos o Tarjeta 16 dígitos exactos)
+        const secWrap = document.createElement("div");
+        secWrap.className = "space-y-1.5";
+        const isCard = (c.secondaryLabel || "").toLowerCase().includes("tarjeta") ||
+          String(c.secondaryValue || "").replace(/\D/g, "").length === 16;
+        const secType = isCard ? "tarjeta" : "cuenta";
+        const getSecExact = (t) => (t === "tarjeta" ? 16 : 10);
+
+        const secHead = document.createElement("div");
+        secHead.className = "flex items-center justify-between gap-2";
+        const secSel = document.createElement("select");
+        secSel.className = "text-xs font-semibold text-slateBody bg-white border border-hairline rounded-lg px-2 py-1 focus:outline-none focus:border-brand";
+        const op1 = document.createElement("option");
+        op1.value = "cuenta";
+        op1.textContent = "Número de Cuenta (10 dígitos exactos)";
+        const op2 = document.createElement("option");
+        op2.value = "tarjeta";
+        op2.textContent = "Número de Tarjeta (16 dígitos exactos)";
+        secSel.append(op1, op2);
+        secSel.value = secType;
+        cuentas[idx].secondaryLabel = secType === "tarjeta" ? "Número de Tarjeta" : "Número de Cuenta";
+
+        const secCnt = document.createElement("span");
+        let curExact = getSecExact(secType);
+        const secClean = String(c.secondaryValue || "").replace(/\D/g, "").slice(0, curExact);
+        cuentas[idx].secondaryValue = secClean;
+        updateDigitCounter(secCnt, secClean.length, curExact);
+        secHead.append(secSel, secCnt);
+
+        const secInp = document.createElement("input");
+        secInp.className = "inp font-mono";
+        secInp.type = "text";
+        secInp.inputMode = "numeric";
+        secInp.maxLength = curExact;
+        secInp.placeholder = secType === "tarjeta" ? "16 dígitos (opcional)" : "10 dígitos (opcional)";
+        secInp.value = secClean;
+
+        secSel.addEventListener("change", () => {
+          const t = secSel.value;
+          curExact = getSecExact(t);
+          cuentas[idx].secondaryLabel = t === "tarjeta" ? "Número de Tarjeta" : "Número de Cuenta";
+          secInp.maxLength = curExact;
+          secInp.placeholder = t === "tarjeta" ? "16 dígitos (opcional)" : "10 dígitos (opcional)";
+          const trimmed = secInp.value.replace(/\D/g, "").slice(0, curExact);
+          secInp.value = trimmed;
+          cuentas[idx].secondaryValue = trimmed;
+          updateDigitCounter(secCnt, trimmed.length, curExact);
+        });
+
+        secInp.addEventListener("input", (e) => {
+          const clean = e.target.value.replace(/\D/g, "").slice(0, curExact);
+          e.target.value = clean;
+          cuentas[idx].secondaryValue = clean;
+          updateDigitCounter(secCnt, clean.length, curExact);
+        });
+
+        secWrap.append(secHead, secInp);
 
         box.append(
           top,
           row,
           mkInput("Titular", "titular", "Nombre completo"),
-          mkInput("CLABE o Tarjeta", "clabe", "18 dígitos o 16 dígitos", "font-mono", "numeric")
+          clabeWrap,
+          secWrap
         );
         list.append(box);
       });
+    }
+
+    function formatWhatsappDisplaySpaced(raw) {
+      const d = formatWhatsappForDisplay(raw);
+      if (d.length === 10) return `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}`;
+      return d;
+    }
+
+    function renderPhoneList({ arr, listId, emptyId, prefixLabel, placeholderLabel, onChange }) {
+      const list = $(listId);
+      if (!list) return;
+      list.textContent = "";
+      $(emptyId).classList.toggle("hidden", arr.length > 0);
+
+      arr.forEach((item, idx) => {
+        const box = document.createElement("div");
+        box.className = "rounded-xl border border-hairline bg-surfaceLight p-3.5 space-y-2.5";
+
+        const top = document.createElement("div");
+        top.className = "flex items-center justify-between";
+        const title = document.createElement("span");
+        title.className = "text-xs font-bold text-ink";
+        title.textContent = `${prefixLabel} #${idx + 1}`;
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "text-xs font-semibold text-rose-600 hover:underline min-h-[30px] px-1";
+        del.textContent = "Eliminar";
+        del.addEventListener("click", () => {
+          arr.splice(idx, 1);
+          onChange();
+        });
+        top.append(title, del);
+
+        const row = document.createElement("div");
+        row.className = "grid grid-cols-1 sm:grid-cols-2 gap-2.5";
+
+        const wrapLbl = document.createElement("div");
+        const l1 = document.createElement("label");
+        l1.className = "lbl";
+        l1.textContent = "Etiqueta";
+        const i1 = document.createElement("input");
+        i1.className = "inp";
+        i1.type = "text";
+        i1.placeholder = placeholderLabel.replace("#", String(idx + 1));
+        i1.value = item.label || "";
+        i1.addEventListener("input", (e) => { arr[idx].label = e.target.value; });
+        wrapLbl.append(l1, i1);
+
+        const wrapPh = document.createElement("div");
+        const phHead = document.createElement("div");
+        phHead.className = "flex items-center justify-between gap-2 mb-1";
+        const l2 = document.createElement("label");
+        l2.className = "lbl mb-0";
+        l2.textContent = "10 dígitos exactos";
+        const phCnt = document.createElement("span");
+        const phClean = formatWhatsappForDisplay(item.phone || "").slice(0, 10);
+        arr[idx].phone = phClean;
+        updateDigitCounter(phCnt, phClean.length, 10);
+        phHead.append(l2, phCnt);
+
+        const i2 = document.createElement("input");
+        i2.className = "inp font-mono";
+        i2.type = "tel";
+        i2.inputMode = "numeric";
+        i2.maxLength = 10;
+        i2.placeholder = "4430000000";
+        i2.value = phClean;
+        i2.addEventListener("input", (e) => {
+          const clean = e.target.value.replace(/\D/g, "").slice(0, 10);
+          e.target.value = clean;
+          arr[idx].phone = clean;
+          updateDigitCounter(phCnt, clean.length, 10);
+        });
+        wrapPh.append(phHead, i2);
+
+        row.append(wrapLbl, wrapPh);
+        box.append(top, row);
+        list.append(box);
+      });
+    }
+
+    function renderContactPhones() {
+      renderPhoneList({
+        arr: contactPhones,
+        listId: "contactPhonesList",
+        emptyId: "contactPhonesEmpty",
+        prefixLabel: "Teléfono",
+        placeholderLabel: "Ej. Teléfono # / Oficina",
+        onChange: renderContactPhones
+      });
+    }
+
+    function renderWhatsapps() {
+      renderPhoneList({
+        arr: whatsapps,
+        listId: "whatsappsList",
+        emptyId: "whatsappsEmpty",
+        prefixLabel: "WhatsApp",
+        placeholderLabel: "Ej. WhatsApp # / Ventas",
+        onChange: renderWhatsapps
+      });
+    }
+
+    $("btnAddContactPhone").addEventListener("click", () => {
+      contactPhones.push({ label: `Teléfono ${contactPhones.length + 1}`, phone: "" });
+      renderContactPhones();
+    });
+
+    $("btnAddWhatsapp").addEventListener("click", () => {
+      whatsapps.push({ label: `WhatsApp ${whatsapps.length + 1}`, phone: "" });
+      renderWhatsapps();
+    });
+
+    function toIsoDate(y, m, d) {
+      return `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    }
+
+    function formatSelectedDatesEs(isoList) {
+      const sorted = [...new Set(isoList)].sort();
+      if (sorted.length === 0) return "";
+      const groups = [];
+      sorted.forEach((iso) => {
+        const [y, m, d] = iso.split("-").map(Number);
+        const key = `${y}-${m}`;
+        let g = groups.find((x) => x.key === key);
+        if (!g) {
+          g = { key, y, m, days: [] };
+          groups.push(g);
+        }
+        g.days.push(d);
+      });
+      const joinList = (arr) => {
+        if (arr.length === 1) return arr[0];
+        return `${arr.slice(0, -1).join(", ")} y ${arr[arr.length - 1]}`;
+      };
+      const parts = groups.map((g) => `${joinList(g.days.map(String))} de ${MESES_ES[g.m - 1]}`);
+      return joinList(parts);
+    }
+
+    function renderCalendar() {
+      const grid = $("calGrid");
+      const label = $("calMonthLabel");
+      if (!grid || !label) return;
+      label.textContent = `${MESES_ES[calMonth]} ${calYear}`;
+      grid.textContent = "";
+
+      const firstDay = new Date(calYear, calMonth, 1);
+      const startOffset = (firstDay.getDay() + 6) % 7; // Lunes = 0
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const todayIso = toIsoDate(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate());
+
+      for (let i = 0; i < startOffset; i++) {
+        grid.appendChild(document.createElement("div"));
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = toIsoDate(calYear, calMonth, day);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cal-day";
+        btn.textContent = String(day);
+        if (iso === todayIso) btn.classList.add("is-today");
+        if (selectedDatesIso.includes(iso)) btn.classList.add("is-selected");
+        btn.addEventListener("click", () => {
+          const idx = selectedDatesIso.indexOf(iso);
+          if (idx >= 0) selectedDatesIso.splice(idx, 1);
+          else selectedDatesIso.push(iso);
+          selectedDatesIso.sort();
+          $("eventoFecha").value = formatSelectedDatesEs(selectedDatesIso);
+          renderCalendar();
+        });
+        grid.appendChild(btn);
+      }
+
+      const hint = $("calHint");
+      if (hint) {
+        hint.textContent = selectedDatesIso.length > 0
+          ? `${selectedDatesIso.length} día${selectedDatesIso.length > 1 ? "s" : ""} seleccionado${selectedDatesIso.length > 1 ? "s" : ""}`
+          : "Toca uno o varios días para llenar la fecha";
+      }
+    }
+
+    $("calPrev").addEventListener("click", () => {
+      calMonth--;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      renderCalendar();
+    });
+    $("calNext").addEventListener("click", () => {
+      calMonth++;
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    });
+    $("calClear").addEventListener("click", () => {
+      selectedDatesIso = [];
+      $("eventoFecha").value = "";
+      renderCalendar();
+    });
+
+    // Selector interactivo de horario (30 min steps)
+    function buildTimeOptions() {
+      const startSel = $("horaInicio");
+      const endSel = $("horaFin");
+      if (!startSel || !endSel) return;
+      startSel.textContent = "";
+      endSel.textContent = "";
+
+      const optEmpty1 = document.createElement("option");
+      optEmpty1.value = "";
+      optEmpty1.textContent = "Elegir...";
+      startSel.appendChild(optEmpty1);
+
+      const optEmpty2 = document.createElement("option");
+      optEmpty2.value = "";
+      optEmpty2.textContent = "Elegir...";
+      endSel.appendChild(optEmpty2);
+
+      for (let h = 0; h < 24; h++) {
+        for (const m of [0, 30]) {
+          const period = h < 12 ? "AM" : "PM";
+          const h12 = h % 12 === 0 ? 12 : h % 12;
+          const label = `${h12}:${String(m).padStart(2, "0")} ${period}`;
+          const o1 = document.createElement("option");
+          o1.value = label;
+          o1.textContent = label;
+          startSel.appendChild(o1);
+          const o2 = document.createElement("option");
+          o2.value = label;
+          o2.textContent = label;
+          endSel.appendChild(o2);
+        }
+      }
+    }
+
+    function syncTimePresetHighlight() {
+      const s = $("horaInicio").value;
+      const e = $("horaFin").value;
+      document.querySelectorAll(".time-preset").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.start === s && btn.dataset.end === e && Boolean(s));
+      });
+      const hint = $("timeHint");
+      if (hint) {
+        if (s && e) hint.textContent = `${s} a ${e}`;
+        else if (s) hint.textContent = `Inicio: ${s} · falta cierre`;
+        else hint.textContent = "Elige hora de inicio y cierre";
+      }
+    }
+
+    function updateHorarioFromSelects() {
+      const s = $("horaInicio").value;
+      const e = $("horaFin").value;
+      if (s && e) $("eventoHorario").value = `${s} a ${e}`;
+      else if (s) $("eventoHorario").value = s;
+      else $("eventoHorario").value = "";
+      syncTimePresetHighlight();
+    }
+
+    function syncSelectsFromHorarioText(raw) {
+      const txt = (raw || "").trim();
+      const startSel = $("horaInicio");
+      const endSel = $("horaFin");
+      if (!startSel || !endSel) return;
+      const match = txt.match(/(\d{1,2}:\d{2}\s*[AP]M)\s*(?:a|-|–)\s*(\d{1,2}:\d{2}\s*[AP]M)/i);
+      if (match) {
+        const norm = (v) => v.toUpperCase().replace(/\s+/g, " ").trim();
+        startSel.value = norm(match[1]);
+        endSel.value = norm(match[2]);
+      } else {
+        startSel.value = "";
+        endSel.value = "";
+      }
+      syncTimePresetHighlight();
+    }
+
+    buildTimeOptions();
+    $("horaInicio").addEventListener("change", updateHorarioFromSelects);
+    $("horaFin").addEventListener("change", updateHorarioFromSelects);
+    document.querySelectorAll(".time-preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("horaInicio").value = btn.dataset.start;
+        $("horaFin").value = btn.dataset.end;
+        updateHorarioFromSelects();
+      });
+    });
+    $("timeClear").addEventListener("click", () => {
+      $("horaInicio").value = "";
+      $("horaFin").value = "";
+      $("eventoHorario").value = "";
+      syncTimePresetHighlight();
+    });
+    $("eventoHorario").addEventListener("input", () => syncSelectsFromHorarioText($("eventoHorario").value));
+
+    function fillFormFromData(d = {}, def = {}) {
+      const evDef = def.evento || {};
+      const evDoc = d.evento || {};
+      const rdDef = def.redes || {};
+      const rdDoc = d.redes || {};
+
+      $("eventoActivo").checked = evDoc.activo !== undefined ? evDoc.activo !== false : evDef.activo !== false;
+      $("eventoTitulo").value = evDoc.titulo || evDef.titulo || "";
+      selectedDatesIso = Array.isArray(evDoc.fechasIso)
+        ? evDoc.fechasIso.filter((x) => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x)).sort()
+        : [];
+      if (selectedDatesIso.length > 0) {
+        const [yy, mm] = selectedDatesIso[0].split("-").map(Number);
+        calYear = yy;
+        calMonth = mm - 1;
+      }
+      renderCalendar();
+      $("eventoFecha").value = evDoc.fecha || evDef.fecha || (selectedDatesIso.length > 0 ? formatSelectedDatesEs(selectedDatesIso) : "");
+      $("eventoHorario").value = evDoc.horario || evDef.horario || "";
+      syncSelectsFromHorarioText($("eventoHorario").value);
+      $("eventoLugar").value = evDoc.lugar || evDef.lugar || "";
+      $("eventoMaps").value = evDoc.mapsUrl || evDef.mapsUrl || "";
+      $("eventoNota").value = evDoc.nota || evDef.nota || "";
+
+      $("bazarNombre").value = d.nombre || def.nombre || "";
+      if ($("ownerEmailInput")) $("ownerEmailInput").value = d.ownerEmail || "";
+      $("bazarDescripcion").value = d.descripcion || def.descripcion || "";
+
+      const ctDef = def.contacto || {};
+      const ctDoc = d.contacto || {};
+      $("contactFullName").value = ctDoc.nombre || ctDef.nombre || d.nombre || def.nombre || "";
+      $("contactOrg").value = ctDoc.organizacion || ctDef.organizacion || "";
+
+      // Precargar teléfonos para Guardar contacto (independientes de WhatsApp)
+      if (Array.isArray(ctDoc.telefonos) && ctDoc.telefonos.some((p) => p && p.phone)) {
+        contactPhones = ctDoc.telefonos
+          .filter((p) => p && p.phone)
+          .map((p, i) => ({ label: p.label || `Teléfono ${i + 1}`, phone: formatWhatsappForDisplay(p.phone).slice(0, 10) }));
+      } else if (Array.isArray(rdDoc.whatsapps) && rdDoc.whatsapps.some((w) => w && w.phone)) {
+        contactPhones = rdDoc.whatsapps
+          .filter((w) => w && w.phone)
+          .map((w, i) => ({ label: `Teléfono ${i + 1}`, phone: formatWhatsappForDisplay(w.phone).slice(0, 10) }));
+      } else if (Array.isArray(ctDef.telefonos) && ctDef.telefonos.length > 0) {
+        contactPhones = ctDef.telefonos.map((p, i) => ({ label: p.label || `Teléfono ${i + 1}`, phone: formatWhatsappForDisplay(p.phone).slice(0, 10) }));
+      } else {
+        contactPhones = [];
+      }
+      renderContactPhones();
+
+
+      // Precargar lista de WhatsApps (si Firestore tiene lista o un solo número, no se borran los defaults si viene vacío)
+      if (Array.isArray(rdDoc.whatsapps) && rdDoc.whatsapps.some((w) => w && w.phone)) {
+        whatsapps = rdDoc.whatsapps
+          .filter((w) => w && w.phone)
+          .map((w, i) => ({ label: w.label || `WhatsApp ${i + 1}`, phone: formatWhatsappForDisplay(w.phone) }));
+      } else if (rdDoc.whatsapp && String(rdDoc.whatsapp).trim()) {
+        whatsapps = [{ label: "WhatsApp 1", phone: formatWhatsappForDisplay(rdDoc.whatsapp) }];
+      } else if (Array.isArray(rdDef.whatsapps) && rdDef.whatsapps.length > 0) {
+        whatsapps = rdDef.whatsapps.map((w, i) => ({ label: w.label || `WhatsApp ${i + 1}`, phone: formatWhatsappForDisplay(w.phone) }));
+      } else if (rdDef.whatsapp) {
+        whatsapps = [{ label: "WhatsApp 1", phone: formatWhatsappForDisplay(rdDef.whatsapp) }];
+      } else {
+        whatsapps = [];
+      }
+      renderWhatsapps();
+
+      $("redInstagram").value = rdDoc.instagram || rdDef.instagram || "";
+      $("redFacebook").value = rdDoc.facebook || rdDef.facebook || "";
+      $("redTiktok").value = rdDoc.tiktok || rdDef.tiktok || "";
+
+      const srcCuentas = Array.isArray(d.cuentas) && d.cuentas.length > 0
+        ? d.cuentas
+        : (Array.isArray(def.cuentas) ? def.cuentas : []);
+      cuentas = srcCuentas.map((c) => ({ ...c }));
+      renderCuentas();
     }
 
     async function loadBazar(bazarId) {
@@ -574,13 +1400,20 @@
       syncBackLinks(id);
       hideToast();
 
+      const def = DEFAULTS_BY_SLUG[id] || {};
+
       try {
         const ref = doc(db, "bazares", id);
         const snap = await getDoc(ref);
         if (!snap.exists()) {
           if (currentUser?.uid === ADMIN_UID) {
             currentOwnerUid = ADMIN_UID;
-            showToast(`"${id}" no existe aún. Al guardar se creará como Admin.`, "info");
+            fillFormFromData({}, def);
+            if (Object.keys(def).length > 0) {
+              showToast(`"${id}" aún no está en Firestore. Se precargaron sus datos actuales — toca «Guardar cambios» para crearlo.`, "info", { bubble: true });
+            } else {
+              showToast(`"${id}" no existe aún. Al guardar se creará como Admin.`, "info");
+            }
           } else {
             return showToast(`No se encontró el bazar "${id}".`, "err", { bubble: true });
           }
@@ -589,27 +1422,7 @@
 
         const d = snap.data();
         currentOwnerUid = d.ownerUid || "";
-        const ev = d.evento || {};
-        const rd = d.redes || {};
-
-        $("eventoActivo").checked = ev.activo !== false;
-        $("eventoTitulo").value = ev.titulo || "";
-        $("eventoFecha").value = ev.fecha || "";
-        $("eventoHorario").value = ev.horario || "";
-        $("eventoLugar").value = ev.lugar || "";
-        $("eventoMaps").value = ev.mapsUrl || "";
-        $("eventoNota").value = ev.nota || "";
-
-        $("bazarNombre").value = d.nombre || "";
-        $("bazarDescripcion").value = d.descripcion || "";
-
-        $("redWhatsapp").value = formatWhatsappForDisplay(rd.whatsapp || "");
-        $("redInstagram").value = rd.instagram || "";
-        $("redFacebook").value = rd.facebook || "";
-        $("redTiktok").value = rd.tiktok || "";
-
-        cuentas = Array.isArray(d.cuentas) ? d.cuentas.map((c) => ({ ...c })) : [];
-        renderCuentas();
+        fillFormFromData(d, def);
 
         showToast(`Bazar "${id}" cargado correctamente.`, "ok");
       } catch (err) {
@@ -655,23 +1468,82 @@
     $("bazarForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser || !currentDocId) return;
-      $("btnSave").disabled = true;
       hideToast();
+
+      // Validación estricta de dígitos exactos antes de guardar
+      for (let i = 0; i < contactPhones.length; i++) {
+        const p = String(contactPhones[i].phone || "").replace(/\D/g, "");
+        if (p.length !== 10) {
+          return showToast(`Teléfono #${i + 1} (Guardar contacto) debe tener exactamente 10 dígitos.`, "err", { bubble: true });
+        }
+      }
+      for (let i = 0; i < whatsapps.length; i++) {
+        const p = String(whatsapps[i].phone || "").replace(/\D/g, "");
+        if (p.length !== 10) {
+          return showToast(`WhatsApp #${i + 1} debe tener exactamente 10 dígitos.`, "err", { bubble: true });
+        }
+      }
+      for (let i = 0; i < cuentas.length; i++) {
+        const clabe = String(cuentas[i].clabe || "").replace(/\D/g, "");
+        if (clabe.length > 0 && clabe.length !== 18) {
+          return showToast(`Cuenta #${i + 1}: la CLABE debe tener exactamente 18 dígitos.`, "err", { bubble: true });
+        }
+        const sec = String(cuentas[i].secondaryValue || "").replace(/\D/g, "");
+        const isCard = (cuentas[i].secondaryLabel || "").toLowerCase().includes("tarjeta");
+        const exactSec = isCard ? 16 : 10;
+        if (sec.length > 0 && sec.length !== exactSec) {
+          return showToast(
+            `Cuenta #${i + 1}: el número de ${isCard ? "tarjeta" : "cuenta"} debe tener exactamente ${exactSec} dígitos.`,
+            "err",
+            { bubble: true }
+          );
+        }
+      }
+
+      $("btnSave").disabled = true;
 
       const payload = {
         nombre: $("bazarNombre").value.trim(),
         descripcion: $("bazarDescripcion").value.trim(),
+        contacto: {
+          nombre: $("contactFullName").value.trim(),
+          organizacion: $("contactOrg").value.trim(),
+          buttonLabel: "Guardar contacto",
+          telefonos: contactPhones
+            .map((p, i) => {
+              const full = formatWhatsappForSave(p.phone);
+              if (!full) return null;
+              return {
+                label: (p.label || `Teléfono ${i + 1}`).trim(),
+                phone: full,
+                display: formatWhatsappDisplaySpaced(full)
+              };
+            })
+            .filter(Boolean)
+        },
         evento: {
           activo: $("eventoActivo").checked,
           titulo: $("eventoTitulo").value.trim(),
           fecha: $("eventoFecha").value.trim(),
+          fechasIso: [...selectedDatesIso].sort(),
           horario: $("eventoHorario").value.trim(),
           lugar: $("eventoLugar").value.trim(),
           mapsUrl: $("eventoMaps").value.trim(),
           nota: $("eventoNota").value.trim()
         },
         redes: {
-          whatsapp: formatWhatsappForSave($("redWhatsapp").value),
+          whatsapp: whatsapps.length > 0 ? formatWhatsappForSave(whatsapps[0].phone) : "",
+          whatsapps: whatsapps
+            .map((w, i) => {
+              const p = formatWhatsappForSave(w.phone);
+              if (!p) return null;
+              return {
+                label: (w.label || `WhatsApp ${i + 1}`).trim(),
+                phone: p,
+                display: formatWhatsappDisplaySpaced(p)
+              };
+            })
+            .filter(Boolean),
           instagram: $("redInstagram").value.trim(),
           facebook: $("redFacebook").value.trim(),
           tiktok: $("redTiktok").value.trim()
@@ -680,7 +1552,9 @@
           banco: (c.banco || "").trim(),
           etiqueta: (c.etiqueta || "").trim(),
           titular: (c.titular || "").trim(),
-          clabe: (c.clabe || "").trim()
+          clabe: (c.clabe || "").trim(),
+          secondaryLabel: (c.secondaryLabel || "Número de Cuenta").trim(),
+          secondaryValue: (c.secondaryValue || "").trim()
         })),
         updatedAt: serverTimestamp()
       };
@@ -702,21 +1576,173 @@
       }
     });
 
-    onAuthStateChanged(auth, (user) => {
-      currentUser = user;
-      if (user) {
-        $("loginView").classList.add("hidden");
-        $("editorView").classList.remove("hidden");
-        $("btnLogout").classList.remove("hidden");
-        $("userEmailLabel").textContent = user.email || "";
-        $("roleBadge").textContent = user.uid === ADMIN_UID ? "Admin Go-Vex" : "Dueño de bazar";
-        loadBazar(currentDocId);
-      } else {
-        $("loginView").classList.remove("hidden");
-        $("editorView").classList.add("hidden");
-        $("btnLogout").classList.add("hidden");
+    // Generar contraseña aleatoria temporal para el alta automática del cliente
+    function generateTempPassword() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$";
+      let out = "Gv-";
+      const arr = new Uint32Array(14);
+      crypto.getRandomValues(arr);
+      for (let i = 0; i < arr.length; i++) out += chars[arr[i] % chars.length];
+      return out;
+    }
+
+    // Alta automática de cliente sin cerrar la sesión del Admin
+    $("btnSendAccess").addEventListener("click", async () => {
+      if (!currentUser || currentUser.uid !== ADMIN_UID) return;
+      const email = $("ownerEmailInput").value.trim().toLowerCase();
+      const slug = ($("bazarIdInput").value || currentDocId || "").trim();
+      if (!email || !email.includes("@")) {
+        return showToast("Escribe un correo válido del cliente.", "err", { bubble: true });
+      }
+      if (!slug) {
+        return showToast("Primero indica el ID del bazar (slug).", "err", { bubble: true });
+      }
+
+      const btn = $("btnSendAccess");
+      btn.disabled = true;
+      hideToast();
+
+      let secondaryApp = null;
+      let createdUid = "";
+      let alreadyExisted = false;
+
+      try {
+        // 1. Crear cuenta en una instancia temporal para no cerrar la sesión del Admin
+        secondaryApp = initializeApp(firebaseConfig, `temp-onboard-${Date.now()}`);
+        const tempAuth = getAuth(secondaryApp);
+        tempAuth.languageCode = "es";
+
+        try {
+          const cred = await createUserWithEmailAndPassword(tempAuth, email, generateTempPassword());
+          createdUid = cred.user.uid;
+          await signOut(tempAuth);
+        } catch (authErr) {
+          if (authErr.code === "auth/email-already-in-use") {
+            alreadyExisted = true;
+          } else {
+            throw authErr;
+          }
+        }
+
+        // 2. Guardar ownerEmail (y ownerUid si fue cuenta nueva) en Firestore
+        const ref = doc(db, "bazares", slug);
+        const snap = await getDoc(ref);
+        const patch = { ownerEmail: email, updatedAt: serverTimestamp() };
+        if (createdUid) patch.ownerUid = createdUid;
+        if (snap.exists()) {
+          await updateDoc(ref, patch);
+        } else {
+          await setDoc(ref, {
+            nombre: $("bazarNombre").value.trim() || slug,
+            descripcion: $("bazarDescripcion").value.trim(),
+            ownerUid: createdUid || currentUser.uid,
+            ownerEmail: email,
+            updatedAt: serverTimestamp()
+          });
+        }
+
+        // 3. Enviar enlace oficial en español para que el cliente cree su contraseña
+        await sendPasswordResetEmail(auth, email);
+
+        showToast(
+          alreadyExisted
+            ? `Correo vinculado y enlace enviado a ${email}. Avísale que revise Spam.`
+            : `¡Listo! Cuenta creada y enlace enviado a ${email}. Avísale que revise Spam.`,
+          "ok",
+          { bubble: true }
+        );
+      } catch (err) {
+        console.error(err);
+        showToast("No se pudo activar el acceso. Revisa el correo o las reglas de Firestore.", "err", { bubble: true });
+      } finally {
+        if (secondaryApp) {
+          try { await deleteApp(secondaryApp); } catch (_) {}
+        }
+        btn.disabled = false;
       }
     });
+
+    // Flujo de pantalla personalizada cuando el cliente abre el link del correo
+    async function initResetPasswordView() {
+      $("loginView").classList.add("hidden");
+      $("editorView").classList.add("hidden");
+      $("btnLogout").classList.add("hidden");
+      $("resetView").classList.remove("hidden");
+
+      try {
+        resetEmailResolved = await verifyPasswordResetCode(auth, oobCode);
+        $("resetEmailSubtitle").textContent = `Para tu cuenta Go-Vex: ${resetEmailResolved}`;
+      } catch (err) {
+        console.error(err);
+        $("resetForm").classList.add("hidden");
+        $("resetEmailSubtitle").textContent = "Enlace no disponible";
+        $("resetErrorBox").classList.remove("hidden");
+      }
+    }
+
+    $("toggleNewPwdBtn").addEventListener("click", () => {
+      const inp = $("newPassword");
+      inp.type = inp.type === "password" ? "text" : "password";
+    });
+
+    $("resetForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const p1 = $("newPassword").value;
+      const p2 = $("confirmPassword").value;
+      if (p1.length < 6) {
+        return showToast("La contraseña debe tener al menos 6 caracteres.", "err", { bubble: true });
+      }
+      if (p1 !== p2) {
+        return showToast("Las contraseñas no coinciden.", "err", { bubble: true });
+      }
+      $("btnResetSubmit").disabled = true;
+      hideToast();
+      try {
+        await confirmPasswordReset(auth, oobCode, p1);
+        $("resetForm").classList.add("hidden");
+        $("resetSuccessBox").classList.remove("hidden");
+        $("resetEmailSubtitle").textContent = resetEmailResolved || "";
+      } catch (err) {
+        console.error(err);
+        showToast("El enlace expiró o hubo un error al guardar la contraseña.", "err", { bubble: true });
+      } finally {
+        $("btnResetSubmit").disabled = false;
+      }
+    });
+
+    const exitResetToLogin = () => {
+      const cleanUrl = `${location.pathname}${currentDocId && currentDocId !== "bazar-ejemplo" ? `?id=${encodeURIComponent(currentDocId)}` : ""}`;
+      history.replaceState({}, "", cleanUrl);
+      $("resetView").classList.add("hidden");
+      $("loginView").classList.remove("hidden");
+      if (resetEmailResolved) $("loginEmail").value = resetEmailResolved;
+    };
+    $("btnGoToLogin").addEventListener("click", exitResetToLogin);
+    $("btnBackToLoginFromErr").addEventListener("click", exitResetToLogin);
+
+    if (actionMode === "resetPassword" && oobCode) {
+      initResetPasswordView();
+    } else {
+      onAuthStateChanged(auth, (user) => {
+        currentUser = user;
+        if (user) {
+          $("loginView").classList.add("hidden");
+          $("resetView").classList.add("hidden");
+          $("editorView").classList.remove("hidden");
+          $("btnLogout").classList.remove("hidden");
+          $("userEmailLabel").textContent = user.email || "";
+          const isAdmin = user.uid === ADMIN_UID;
+          $("roleBadge").textContent = isAdmin ? "Admin Go-Vex" : "Dueño de bazar";
+          $("adminAccessBox").classList.toggle("hidden", !isAdmin);
+          loadBazar(currentDocId);
+        } else {
+          $("loginView").classList.remove("hidden");
+          $("editorView").classList.add("hidden");
+          $("btnLogout").classList.add("hidden");
+          $("adminAccessBox").classList.add("hidden");
+        }
+      });
+    }
   </script>
 </body>
 </html>

@@ -287,10 +287,36 @@
         <div id="social-grid" class="grid grid-cols-4 gap-2 justify-items-center"></div>
       </section>
 
-      <!-- 3. CUADRÍCULA BENTO DINÁMICA (MÁX. 4 TARJETAS: 1.MENÚ 2.WI-FI 3.UBICACIÓN/HORARIOS) -->
-      <section id="bento-grid" aria-label="Accesos principales" class="reveal-item mt-5 grid grid-cols-2 gap-3.5" style="transition-delay: 360ms;">
+      <!-- 3. CUADRÍCULA BENTO (SERVICIOS A ANCHO COMPLETO ARRIBA + UBICACIÓN Y HORARIOS SIMÉTRICOS ABAJO) -->
+      <section id="bento-grid" aria-label="Accesos principales" class="reveal-item mt-7 grid grid-cols-2 gap-3.5" style="transition-delay: 360ms;">
 
-        <!-- Tarjeta 1: Menú -->
+        <!-- Tarjeta 1: Nuestros servicios (Ocupa todo el ancho superior) -->
+        <button
+          id="card-services"
+          type="button"
+          data-open-sheet="sheet-servicios"
+          class="col-span-2 group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[130px]"
+        >
+          <div class="w-full flex items-center justify-between">
+            <div class="w-[38px] h-[38px] rounded-full bg-[#EAF3F5] text-[#0B3C49] flex items-center justify-center">
+              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              </svg>
+            </div>
+            <svg class="w-4 h-4 text-[#6B7280] group-hover:text-[#4890A0] group-hover:translate-x-0.5 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+          <div class="mt-4">
+            <h2 id="services-card-title" class="text-[15px] font-semibold text-[#111827] leading-snug">Nuestros servicios</h2>
+            <p id="services-card-subtitle" class="text-xs font-medium text-[#6B7280] mt-0.5">Conoce cómo podemos ayudarte</p>
+          </div>
+        </button>
+
+        <!-- Tarjeta 1b: Menú (oculta) -->
         <button
           id="card-menu"
           type="button"
@@ -313,7 +339,7 @@
           </div>
         </button>
 
-        <!-- Tarjeta 2: Wi-Fi -->
+        <!-- Tarjeta 2: Wi-Fi (oculta) -->
         <button
           id="card-wifi"
           type="button"
@@ -339,23 +365,18 @@
           </div>
         </button>
 
-        <!-- Tarjeta 3 (Siempre abajo): Ubicación -->
+        <!-- Tarjeta 2 (Fila inferior izquierda): Ubicación / Cómo llegar -->
         <a
           id="link-maps"
           href="https://www.google.com/maps/place/Rehabilitacion+Fisica+Integral/@20.6775889,-103.3958774,17z/data=!3m1!4b1!4m6!3m5!1s0x8428af0628a610e5:0x70e408381bfdfc0b!8m2!3d20.6775889!4d-103.3933025!16s%2Fg%2F11xp2zn2qg?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
           target="_blank"
           rel="noopener noreferrer"
-          class="col-span-2 group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[124px]"
+          class="group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[130px]"
         >
-          <div class="w-full flex items-center justify-between">
-            <div class="w-[38px] h-[38px] rounded-full bg-[#EAF3F5] text-[#0B3C49] flex items-center justify-center">
-              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-            </div>
-            <svg class="w-4 h-4 text-[#6B7280] group-hover:text-[#4890A0] group-hover:translate-x-0.5 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="9 18 15 12 9 6"></polyline>
+          <div class="w-[38px] h-[38px] rounded-full bg-[#EAF3F5] text-[#0B3C49] flex items-center justify-center">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
             </svg>
           </div>
           <div class="mt-4">
@@ -364,22 +385,17 @@
           </div>
         </a>
 
-        <!-- Tarjeta 4 (Siempre abajo): Horarios -->
+        <!-- Tarjeta 3 (Fila inferior derecha): Horarios -->
         <button
           id="card-hours"
           type="button"
           data-open-sheet="sheet-horarios"
-          class="col-span-2 group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[124px]"
+          class="group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[130px]"
         >
-          <div class="w-full flex items-center justify-between">
-            <div class="w-[38px] h-[38px] rounded-full bg-[#EAF3F5] text-[#0B3C49] flex items-center justify-center">
-              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" />
-                <polyline points="12 6 12 12 16 14" />
-              </svg>
-            </div>
-            <svg class="w-4 h-4 text-[#6B7280] group-hover:text-[#8F933A] group-hover:translate-x-0.5 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="9 18 15 12 9 6"></polyline>
+          <div class="w-[38px] h-[38px] rounded-full bg-[#EAF3F5] text-[#0B3C49] flex items-center justify-center">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
             </svg>
           </div>
           <div class="mt-4">
@@ -408,6 +424,80 @@
     id="sheet-backdrop"
     class="hidden fixed inset-0 z-40 bg-[#111827]/45 backdrop-blur-[3px] opacity-0 pointer-events-none transition-opacity duration-300"
   ></div>
+
+  <!-- BOTTOM SHEET 0: NUESTROS SERVICIOS -->
+  <div
+    id="sheet-servicios"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="title-servicios"
+    class="bottom-sheet hidden fixed inset-x-0 bottom-0 z-50 mx-auto max-w-[430px] bg-white rounded-t-[28px] shadow-sheet px-5 pt-3 pb-7 translate-y-full transition-transform duration-300 ease-out overflow-hidden"
+  >
+    <div
+      class="absolute top-0 inset-x-0 h-[3px]"
+      style="background: linear-gradient(90deg, #4890A0 0%, #0B3C49 52%, #8F933A 100%);"
+    ></div>
+    <div class="w-10 h-1 rounded-full bg-stone-200 mx-auto mb-4 mt-1"></div>
+    <div class="flex items-center justify-between pb-3.5">
+      <div>
+        <h3 id="title-servicios" class="text-base font-bold text-[#111827]">Nuestros servicios</h3>
+        <p class="text-xs font-medium text-[#6B7280]">Cómo podemos ayudarte · RFI</p>
+      </div>
+      <button type="button" class="close-sheet-btn w-8 h-8 rounded-full bg-[#F8F9FA] hover:bg-stone-200/70 text-[#111827] flex items-center justify-center text-xs font-bold transition-colors" aria-label="Cerrar">
+        ✕
+      </button>
+    </div>
+
+    <ul class="mt-1 space-y-2.5">
+      <!-- Servicio 1: Análisis de pisada -->
+      <li class="rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB]/90 px-4 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#4890A0] shrink-0"></span>
+          <span class="text-[13.5px] font-semibold text-[#111827] leading-snug">Análisis de pisada</span>
+        </div>
+        <a
+          href="https://wa.me/524434375784?text=Hola%2C%20me%20interesa%20informaci%C3%B3n%20sobre%20An%C3%A1lisis%20de%20pisada"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0B3C49] hover:bg-[#4890A0] text-white text-[11.5px] font-semibold active:scale-95 transition-all"
+        >
+          <span>Agendar cita</span>
+        </a>
+      </li>
+
+      <!-- Servicio 2: Fisioterapia personalizada -->
+      <li class="rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB]/90 px-4 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#0B3C49] shrink-0"></span>
+          <span class="text-[13.5px] font-semibold text-[#111827] leading-snug">Fisioterapia personalizada</span>
+        </div>
+        <a
+          href="https://wa.me/524434375784?text=Hola%2C%20me%20interesa%20informaci%C3%B3n%20sobre%20Fisioterapia%20personalizada"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0B3C49] hover:bg-[#4890A0] text-white text-[11.5px] font-semibold active:scale-95 transition-all"
+        >
+          <span>Agendar cita</span>
+        </a>
+      </li>
+
+      <!-- Servicio 3: Plantillas ortopédicas -->
+      <li class="rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB]/90 px-4 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#8F933A] shrink-0"></span>
+          <span class="text-[13.5px] font-semibold text-[#111827] leading-snug">Plantillas ortopédicas</span>
+        </div>
+        <a
+          href="https://wa.me/524434375784?text=Hola%2C%20me%20interesa%20informaci%C3%B3n%20sobre%20Plantillas%20ortop%C3%A9dicas"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0B3C49] hover:bg-[#4890A0] text-white text-[11.5px] font-semibold active:scale-95 transition-all"
+        >
+          <span>Agendar cita</span>
+        </a>
+      </li>
+    </ul>
+  </div>
 
   <!-- BOTTOM SHEET 1: HORARIOS -->
   <div
@@ -822,12 +912,14 @@
         });
       }
 
-      // 3b. Lógica simétrica del Bento Grid (Prioridad: 1.Menú 2.Wi-Fi 3.Ubicación/Horarios abajo)
+      // 3b. Lógica simétrica del Bento Grid (1.Servicios arriba · 2.Cómo llegar / Horarios abajo)
+      const servicesCard = document.getElementById("card-services");
       const menuCard = document.getElementById("card-menu");
       const wifiCard = document.getElementById("card-wifi");
       const mapsCard = document.getElementById("link-maps");
       const hoursCard = document.getElementById("card-hours");
 
+      const hasServices = Boolean(servicesCard);
       const hasMenu = Array.isArray(BUSINESS_CONFIG.menuPages) && BUSINESS_CONFIG.menuPages.length > 0;
       const hasWifi = Boolean(BUSINESS_CONFIG.wifi && BUSINESS_CONFIG.wifi.network && BUSINESS_CONFIG.wifi.network.trim());
       const hasHours = Array.isArray(BUSINESS_CONFIG.schedule) && BUSINESS_CONFIG.schedule.length > 0;
@@ -835,6 +927,7 @@
       menuCard.classList.toggle("hidden", !hasMenu);
       wifiCard.classList.toggle("hidden", !hasWifi);
       hoursCard.classList.toggle("hidden", !hasHours);
+      if (servicesCard) servicesCard.classList.remove("col-span-2");
       menuCard.classList.remove("col-span-2");
       wifiCard.classList.remove("col-span-2");
       mapsCard.classList.remove("col-span-2");
@@ -846,6 +939,7 @@
       }
 
       const visibleCards = [
+        hasServices ? servicesCard : null,
         hasMenu ? menuCard : null,
         hasWifi ? wifiCard : null,
         mapsCard,

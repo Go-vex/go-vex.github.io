@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Mezcal Atemoc | Go-vex Perfil Digital</title>
+  <link rel="icon" href="mezcal.webp" type="image/webp" />
+  <link rel="apple-touch-icon" href="mezcal.webp" />
   <meta name="description" content="Perfil digital interactivo NFC y QR para bazares · Go-vex." />
   <meta name="theme-color" content="#140406" />
 
@@ -1071,6 +1073,24 @@
           if (typeof ct.titulo === "string" && ct.titulo.trim()) baseConfig.contact.title = cleanStr(ct.titulo, 60);
           if (typeof ct.email === "string") baseConfig.contact.email = cleanStr(ct.email, 120);
           if (typeof ct.buttonLabel === "string" && ct.buttonLabel.trim()) baseConfig.contact.buttonLabel = cleanStr(ct.buttonLabel, 40);
+          if (Array.isArray(ct.telefonos) && ct.telefonos.length > 0) {
+            baseConfig.contact.phoneOptions = ct.telefonos
+              .map((p, i) => {
+                const num = cleanDigits(p && p.phone, 15);
+                if (num.length < 8) return null;
+                const ten = num.length === 12 && num.startsWith("52") ? num.slice(2) : num;
+                const autoDisp = ten.length === 10 ? `${ten.slice(0, 3)} ${ten.slice(3, 6)} ${ten.slice(6)}` : ten;
+                return {
+                  label: cleanStr((p && p.label) || `Teléfono ${i + 1}`, 30),
+                  phone: num,
+                  display: cleanStr((p && p.display) || autoDisp, 24),
+                };
+              })
+              .filter(Boolean);
+            if (baseConfig.contact.phoneOptions.length > 0) {
+              baseConfig.contact.phone = baseConfig.contact.phoneOptions[0].phone;
+            }
+          }
         }
 
         if (d.redes && typeof d.redes === "object") {
@@ -1294,6 +1314,7 @@
       if (logoWrapper && holdOverlay && holdRingWrap && holdLabel) {
         let intentTimer = null;
         let lockTimer = null;
+        let navTimer = null;
         let isPressing = false;
         let isOverlayOpen = false;
         let isLocked = false;
@@ -1317,8 +1338,27 @@
           clearTimeout(lockTimer);
           if (isOverlayOpen) {
             isOverlayOpen = false;
-            holdOverlay.classList.remove("is-active", "is-holding");
+            holdOverlay.classList.remove("is-active", "is-holding", "is-completing");
           }
+        };
+
+        // Limpia por completo el overlay al regresar con la flecha de atrás del celular (bfcache)
+        const forceResetHold = () => {
+          isLocked = false;
+          isPressing = false;
+          isOverlayOpen = false;
+          clearTimeout(intentTimer);
+          clearTimeout(lockTimer);
+          clearTimeout(navTimer);
+          holdOverlay.classList.remove("is-active", "is-holding", "is-completing");
+          const circle = document.getElementById("admin-hold-circle");
+          if (circle) {
+            circle.style.transition = "none";
+            circle.style.strokeDashoffset = "";
+            void circle.offsetWidth;
+            circle.style.transition = "";
+          }
+          document.body.style.overflow = "";
         };
 
         const startHold = (e) => {
@@ -1330,6 +1370,7 @@
 
           clearTimeout(intentTimer);
           clearTimeout(lockTimer);
+          clearTimeout(navTimer);
 
           intentTimer = setTimeout(() => {
             if (!isPressing || isLocked) return;
@@ -1348,7 +1389,7 @@
               if (navigator.vibrate) navigator.vibrate(30);
 
               const slug = getRequestedSlug(cfg.remoteConfig?.slug || "mezcal-atemoc");
-              setTimeout(() => {
+              navTimer = setTimeout(() => {
                 window.location.href = `admin.html?id=${encodeURIComponent(slug)}`;
               }, 260);
             }, LOCK_AT_MS);
@@ -1368,6 +1409,13 @@
         logoWrapper.addEventListener("pointerup", cancelHold);
         logoWrapper.addEventListener("pointerleave", cancelHold);
         logoWrapper.addEventListener("pointercancel", cancelHold);
+
+        // Evita que la animación de "Abriendo panel de configuración" se quede pegada al volver atrás
+        window.addEventListener("pageshow", forceResetHold);
+        window.addEventListener("pagehide", forceResetHold);
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") forceResetHold();
+        });
       }
 
       const saveBtn = document.getElementById("btn-save-contact");
@@ -1517,23 +1565,27 @@
         });
       }
 
-      if (!contactDigits && waOptions.length === 0) {
+      const contactPhoneOptions = Array.isArray(cfg.contact && cfg.contact.phoneOptions) && cfg.contact.phoneOptions.length > 0
+        ? cfg.contact.phoneOptions
+        : waOptions;
+
+      if (!contactDigits && contactPhoneOptions.length === 0) {
         saveWrap.classList.add("hidden");
       } else {
         saveBtn.addEventListener("click", () => {
-          if (waOptions.length >= 2) {
+          if (contactPhoneOptions.length >= 2) {
             openPickerModal({
               title: "Elige un teléfono",
               subtitle: "Selecciona cuál número quieres guardar",
-              items: waOptions.map((opt, idx) => ({
-                label: `Teléfono ${idx + 1}`,
+              items: contactPhoneOptions.map((opt, idx) => ({
+                label: opt.label || `Teléfono ${idx + 1}`,
                 display: opt.display || opt.phone,
                 cta: isIOS ? "Guardar" : "Llamar",
                 onSelect: () => triggerSaveContactForPhone(opt.phone, `Linea_${idx + 1}`),
               })),
             });
           } else {
-            triggerSaveContactForPhone(contactDigits || (waOptions[0] && waOptions[0].phone));
+            triggerSaveContactForPhone((contactPhoneOptions[0] && contactPhoneOptions[0].phone) || contactDigits);
           }
         });
       }

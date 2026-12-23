@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Go-Vex Panel | Administrar Bazar</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23FFFFFF'/%3E%3Crect x='2.5' y='2.5' width='35' height='35' rx='3.5' fill='none' stroke='%230B0F19' stroke-width='2.8'/%3E%3Crect x='9' y='9' width='9' height='9' rx='1.2' fill='%230B0F19'/%3E%3Crect x='22' y='9' width='9' height='9' rx='1.2' fill='%233B82F6'/%3E%3Crect x='9' y='22' width='9' height='9' rx='1.2' fill='%230B0F19'/%3E%3Ccircle cx='26.5' cy='26.5' r='4.5' fill='%230B0F19'/%3E%3C/svg%3E" />
 
   <!-- Google Fonts: Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -496,13 +497,13 @@
             </div>
           </div>
 
-          <!-- 2.5 Guardar contacto (vCard para iPhone + Teléfonos compartidos con WhatsApp) -->
+          <!-- 2.5 Guardar contacto (vCard iPhone / Marcador Android) -->
           <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
             <div class="space-y-1">
-              <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Ficha de contacto</p>
-              <h2 class="text-lg font-bold text-ink tracking-tighter2">Guardar contacto y teléfonos</h2>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Botón negro</p>
+              <h2 class="text-lg font-bold text-ink tracking-tighter2">Guardar contacto</h2>
               <p class="text-xs text-slateBody bg-iconTint/70 border border-blue-100 rounded-xl px-3 py-2">
-                <strong>Solo para iPhone:</strong> el nombre y organización se usan en la ficha (.vcf) al tocar «Guardar contacto». En <strong>Android</strong>, el botón abre directamente el marcador telefónico.
+                <strong>Solo para iPhone:</strong> el nombre y organización se usan en la ficha (.vcf) al tocar «Guardar contacto». En <strong>Android</strong>, el botón abre el marcador telefónico con el número que elijas.
               </p>
             </div>
 
@@ -517,29 +518,47 @@
               </div>
             </div>
 
-            <!-- Lista dinámica de números (aplica para Guardar contacto y WhatsApp) -->
-            <div class="pt-2 border-t border-hairline space-y-2.5">
+            <div class="pt-3 border-t border-hairline space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <label class="lbl mb-0">Número(s) de teléfono / WhatsApp (10 dígitos)</label>
-                  <p class="text-[11px] text-slateBody">1 número abre directo · 2 o más activan el selector animado en «Guardar contacto» y «WhatsApp».</p>
+                  <label class="lbl mb-0">Teléfono(s) para guardar contacto</label>
+                  <p class="text-[11px] text-slateBody">Exactamente <strong>10 dígitos</strong>. Con 1 abre directo · con 2 o más muestra selector.</p>
                 </div>
-                <button id="btnAddWhatsapp" type="button"
+                <button id="btnAddContactPhone" type="button"
                         class="inline-flex items-center justify-center px-3 min-h-[34px] rounded-xl bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-xs font-semibold transition-colors">
-                  + Agregar número
+                  + Agregar teléfono
                 </button>
               </div>
-              <div id="whatsappsList" class="space-y-2.5"></div>
-              <p id="whatsappsEmpty" class="hidden text-xs text-slateBody bg-surfaceLight border border-dashed border-hairline rounded-xl p-3 text-center">
-                No hay números agregados.
+              <div id="contactPhonesList" class="space-y-2.5"></div>
+              <p id="contactPhonesEmpty" class="hidden text-xs text-slateBody bg-surfaceLight border border-dashed border-hairline rounded-xl p-3 text-center">
+                No hay teléfonos agregados para guardar contacto.
               </p>
             </div>
           </div>
 
-          <!-- 3. Redes sociales -->
+          <!-- 3. WhatsApp -->
+          <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Botón verde</p>
+                <h2 class="text-lg font-bold text-ink tracking-tighter2">WhatsApp</h2>
+                <p class="text-[11px] text-slateBody mt-0.5">Exactamente <strong>10 dígitos</strong>. Con 1 abre el chat directo · con 2 o más muestra selector.</p>
+              </div>
+              <button id="btnAddWhatsapp" type="button"
+                      class="inline-flex items-center justify-center px-3 min-h-[34px] rounded-xl bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-xs font-semibold transition-colors shrink-0">
+                + Agregar WhatsApp
+              </button>
+            </div>
+            <div id="whatsappsList" class="space-y-2.5"></div>
+            <p id="whatsappsEmpty" class="hidden text-xs text-slateBody bg-surfaceLight border border-dashed border-hairline rounded-xl p-3 text-center">
+              No hay números de WhatsApp agregados.
+            </p>
+          </div>
+
+          <!-- 4. Redes sociales -->
           <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
             <div>
-              <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Contacto</p>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Perfiles</p>
               <h2 class="text-lg font-bold text-ink tracking-tighter2">Redes sociales</h2>
             </div>
 
@@ -565,6 +584,7 @@
               <div>
                 <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Pagos</p>
                 <h2 class="text-lg font-bold text-ink tracking-tighter2">Cuentas para transferencias</h2>
+                <p class="text-[11px] text-slateBody mt-0.5">CLABE: <strong>18 dígitos exactos</strong> · Cuenta: <strong>10 dígitos exactos</strong> · Tarjeta: <strong>16 dígitos exactos</strong>.</p>
               </div>
               <button id="btnAddCuenta" type="button"
                       class="inline-flex items-center justify-center px-3.5 min-h-[38px] rounded-xl bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-xs font-semibold transition-colors">
@@ -631,9 +651,11 @@
         contacto: {
           nombre: "Mezcal Atemoc",
           organizacion: "Mezcal Atemoc · Morelia",
-          titulo: "Ventas y pedidos",
-          email: "",
-          buttonLabel: "Guardar contacto"
+          buttonLabel: "Guardar contacto",
+          telefonos: [
+            { label: "Teléfono 1", phone: "524433655041" },
+            { label: "Teléfono 2", phone: "524437350922" }
+          ]
         },
         evento: {
           activo: true,
@@ -682,6 +704,7 @@
     let currentOwnerUid = "";
     let cuentas = [];
     let whatsapps = [];
+    let contactPhones = [];
     let selectedDatesIso = [];
     const nowDate = new Date();
     let calYear = nowDate.getFullYear();
@@ -705,6 +728,7 @@
 
     setTimeout(() => {
       renderCalendar();
+      renderContactPhones();
       renderWhatsapps();
       requestAnimationFrame(() => document.body.classList.add("app-ready"));
     }, 40);
@@ -804,6 +828,20 @@
       return digits;
     }
 
+    function updateDigitCounter(counterEl, len, exact) {
+      if (!counterEl) return;
+      if (len === 0) {
+        counterEl.textContent = `0/${exact}`;
+        counterEl.className = "text-[11px] font-mono font-semibold text-slateBody";
+      } else if (len === exact) {
+        counterEl.textContent = `${len}/${exact} ✓`;
+        counterEl.className = "text-[11px] font-mono font-semibold text-emerald-600";
+      } else {
+        counterEl.textContent = `${len}/${exact}`;
+        counterEl.className = "text-[11px] font-mono font-semibold text-rose-600";
+      }
+    }
+
     function renderCuentas() {
       const list = $("cuentasList");
       list.textContent = "";
@@ -828,7 +866,7 @@
         });
         top.append(title, del);
 
-        const mkInput = (labelText, key, placeholder, extraClass = "", inputMode = "") => {
+        const mkInput = (labelText, key, placeholder, extraClass = "") => {
           const wrap = document.createElement("div");
           const lbl = document.createElement("label");
           lbl.className = "lbl";
@@ -836,7 +874,6 @@
           const inp = document.createElement("input");
           inp.className = `inp ${extraClass}`;
           inp.type = "text";
-          if (inputMode) inp.inputMode = inputMode;
           inp.placeholder = placeholder;
           inp.value = c[key] || "";
           inp.addEventListener("input", (e) => { cuentas[idx][key] = e.target.value; });
@@ -847,16 +884,102 @@
         const row = document.createElement("div");
         row.className = "grid grid-cols-1 sm:grid-cols-2 gap-3";
         row.append(
-          mkInput("Banco / App", "banco", "Ej. Nu, BBVA, Azteca"),
-          mkInput("Etiqueta (opcional)", "etiqueta", "Ej. Sin factura")
+          mkInput("Banco / App", "banco", "Ej. Banorte, Nu, BBVA"),
+          mkInput("Etiqueta (opcional)", "etiqueta", "Ej. SPEI")
         );
+
+        // CLABE interbancaria: exactamente 18 dígitos
+        const clabeWrap = document.createElement("div");
+        const clabeHead = document.createElement("div");
+        clabeHead.className = "flex items-center justify-between gap-2 mb-1";
+        const clabeLbl = document.createElement("label");
+        clabeLbl.className = "lbl mb-0";
+        clabeLbl.textContent = "CLABE interbancaria (18 dígitos exactos)";
+        const clabeCnt = document.createElement("span");
+        const clabeClean = String(c.clabe || "").replace(/\D/g, "").slice(0, 18);
+        cuentas[idx].clabe = clabeClean;
+        updateDigitCounter(clabeCnt, clabeClean.length, 18);
+        clabeHead.append(clabeLbl, clabeCnt);
+
+        const clabeInp = document.createElement("input");
+        clabeInp.className = "inp font-mono";
+        clabeInp.type = "text";
+        clabeInp.inputMode = "numeric";
+        clabeInp.maxLength = 18;
+        clabeInp.placeholder = "18 dígitos";
+        clabeInp.value = clabeClean;
+        clabeInp.addEventListener("input", (e) => {
+          const clean = e.target.value.replace(/\D/g, "").slice(0, 18);
+          e.target.value = clean;
+          cuentas[idx].clabe = clean;
+          updateDigitCounter(clabeCnt, clean.length, 18);
+        });
+        clabeWrap.append(clabeHead, clabeInp);
+
+        // Dato extra: selector de tipo (Número de Cuenta 10 dígitos exactos o Tarjeta 16 dígitos exactos)
+        const secWrap = document.createElement("div");
+        secWrap.className = "space-y-1.5";
+        const isCard = (c.secondaryLabel || "").toLowerCase().includes("tarjeta") ||
+          String(c.secondaryValue || "").replace(/\D/g, "").length === 16;
+        const secType = isCard ? "tarjeta" : "cuenta";
+        const getSecExact = (t) => (t === "tarjeta" ? 16 : 10);
+
+        const secHead = document.createElement("div");
+        secHead.className = "flex items-center justify-between gap-2";
+        const secSel = document.createElement("select");
+        secSel.className = "text-xs font-semibold text-slateBody bg-white border border-hairline rounded-lg px-2 py-1 focus:outline-none focus:border-brand";
+        const op1 = document.createElement("option");
+        op1.value = "cuenta";
+        op1.textContent = "Número de Cuenta (10 dígitos exactos)";
+        const op2 = document.createElement("option");
+        op2.value = "tarjeta";
+        op2.textContent = "Número de Tarjeta (16 dígitos exactos)";
+        secSel.append(op1, op2);
+        secSel.value = secType;
+        cuentas[idx].secondaryLabel = secType === "tarjeta" ? "Número de Tarjeta" : "Número de Cuenta";
+
+        const secCnt = document.createElement("span");
+        let curExact = getSecExact(secType);
+        const secClean = String(c.secondaryValue || "").replace(/\D/g, "").slice(0, curExact);
+        cuentas[idx].secondaryValue = secClean;
+        updateDigitCounter(secCnt, secClean.length, curExact);
+        secHead.append(secSel, secCnt);
+
+        const secInp = document.createElement("input");
+        secInp.className = "inp font-mono";
+        secInp.type = "text";
+        secInp.inputMode = "numeric";
+        secInp.maxLength = curExact;
+        secInp.placeholder = secType === "tarjeta" ? "16 dígitos (opcional)" : "10 dígitos (opcional)";
+        secInp.value = secClean;
+
+        secSel.addEventListener("change", () => {
+          const t = secSel.value;
+          curExact = getSecExact(t);
+          cuentas[idx].secondaryLabel = t === "tarjeta" ? "Número de Tarjeta" : "Número de Cuenta";
+          secInp.maxLength = curExact;
+          secInp.placeholder = t === "tarjeta" ? "16 dígitos (opcional)" : "10 dígitos (opcional)";
+          const trimmed = secInp.value.replace(/\D/g, "").slice(0, curExact);
+          secInp.value = trimmed;
+          cuentas[idx].secondaryValue = trimmed;
+          updateDigitCounter(secCnt, trimmed.length, curExact);
+        });
+
+        secInp.addEventListener("input", (e) => {
+          const clean = e.target.value.replace(/\D/g, "").slice(0, curExact);
+          e.target.value = clean;
+          cuentas[idx].secondaryValue = clean;
+          updateDigitCounter(secCnt, clean.length, curExact);
+        });
+
+        secWrap.append(secHead, secInp);
 
         box.append(
           top,
           row,
           mkInput("Titular", "titular", "Nombre completo"),
-          mkInput("CLABE o Tarjeta", "clabe", "18 dígitos o 16 dígitos", "font-mono", "numeric"),
-          mkInput("Número de Cuenta / Tarjeta extra (opcional)", "secondaryValue", "Ej. 1325308352", "font-mono", "numeric")
+          clabeWrap,
+          secWrap
         );
         list.append(box);
       });
@@ -868,13 +991,13 @@
       return d;
     }
 
-    function renderWhatsapps() {
-      const list = $("whatsappsList");
+    function renderPhoneList({ arr, listId, emptyId, prefixLabel, placeholderLabel, onChange }) {
+      const list = $(listId);
       if (!list) return;
       list.textContent = "";
-      $("whatsappsEmpty").classList.toggle("hidden", whatsapps.length > 0);
+      $(emptyId).classList.toggle("hidden", arr.length > 0);
 
-      whatsapps.forEach((w, idx) => {
+      arr.forEach((item, idx) => {
         const box = document.createElement("div");
         box.className = "rounded-xl border border-hairline bg-surfaceLight p-3.5 space-y-2.5";
 
@@ -882,14 +1005,14 @@
         top.className = "flex items-center justify-between";
         const title = document.createElement("span");
         title.className = "text-xs font-bold text-ink";
-        title.textContent = `Número #${idx + 1}`;
+        title.textContent = `${prefixLabel} #${idx + 1}`;
         const del = document.createElement("button");
         del.type = "button";
         del.className = "text-xs font-semibold text-rose-600 hover:underline min-h-[30px] px-1";
         del.textContent = "Eliminar";
         del.addEventListener("click", () => {
-          whatsapps.splice(idx, 1);
-          renderWhatsapps();
+          arr.splice(idx, 1);
+          onChange();
         });
         top.append(title, del);
 
@@ -903,29 +1026,70 @@
         const i1 = document.createElement("input");
         i1.className = "inp";
         i1.type = "text";
-        i1.placeholder = `Ej. WhatsApp ${idx + 1} / Ventas`;
-        i1.value = w.label || "";
-        i1.addEventListener("input", (e) => { whatsapps[idx].label = e.target.value; });
+        i1.placeholder = placeholderLabel.replace("#", String(idx + 1));
+        i1.value = item.label || "";
+        i1.addEventListener("input", (e) => { arr[idx].label = e.target.value; });
         wrapLbl.append(l1, i1);
 
         const wrapPh = document.createElement("div");
+        const phHead = document.createElement("div");
+        phHead.className = "flex items-center justify-between gap-2 mb-1";
         const l2 = document.createElement("label");
-        l2.className = "lbl";
-        l2.textContent = "Teléfono (10 dígitos)";
+        l2.className = "lbl mb-0";
+        l2.textContent = "10 dígitos exactos";
+        const phCnt = document.createElement("span");
+        const phClean = formatWhatsappForDisplay(item.phone || "").slice(0, 10);
+        arr[idx].phone = phClean;
+        updateDigitCounter(phCnt, phClean.length, 10);
+        phHead.append(l2, phCnt);
+
         const i2 = document.createElement("input");
         i2.className = "inp font-mono";
         i2.type = "tel";
         i2.inputMode = "numeric";
+        i2.maxLength = 10;
         i2.placeholder = "4430000000";
-        i2.value = formatWhatsappForDisplay(w.phone || "");
-        i2.addEventListener("input", (e) => { whatsapps[idx].phone = e.target.value; });
-        wrapPh.append(l2, i2);
+        i2.value = phClean;
+        i2.addEventListener("input", (e) => {
+          const clean = e.target.value.replace(/\D/g, "").slice(0, 10);
+          e.target.value = clean;
+          arr[idx].phone = clean;
+          updateDigitCounter(phCnt, clean.length, 10);
+        });
+        wrapPh.append(phHead, i2);
 
         row.append(wrapLbl, wrapPh);
         box.append(top, row);
         list.append(box);
       });
     }
+
+    function renderContactPhones() {
+      renderPhoneList({
+        arr: contactPhones,
+        listId: "contactPhonesList",
+        emptyId: "contactPhonesEmpty",
+        prefixLabel: "Teléfono",
+        placeholderLabel: "Ej. Teléfono # / Oficina",
+        onChange: renderContactPhones
+      });
+    }
+
+    function renderWhatsapps() {
+      renderPhoneList({
+        arr: whatsapps,
+        listId: "whatsappsList",
+        emptyId: "whatsappsEmpty",
+        prefixLabel: "WhatsApp",
+        placeholderLabel: "Ej. WhatsApp # / Ventas",
+        onChange: renderWhatsapps
+      });
+    }
+
+    $("btnAddContactPhone").addEventListener("click", () => {
+      contactPhones.push({ label: `Teléfono ${contactPhones.length + 1}`, phone: "" });
+      renderContactPhones();
+    });
 
     $("btnAddWhatsapp").addEventListener("click", () => {
       whatsapps.push({ label: `WhatsApp ${whatsapps.length + 1}`, phone: "" });
@@ -1142,6 +1306,22 @@
       $("contactFullName").value = ctDoc.nombre || ctDef.nombre || d.nombre || def.nombre || "";
       $("contactOrg").value = ctDoc.organizacion || ctDef.organizacion || "";
 
+      // Precargar teléfonos para Guardar contacto (independientes de WhatsApp)
+      if (Array.isArray(ctDoc.telefonos) && ctDoc.telefonos.some((p) => p && p.phone)) {
+        contactPhones = ctDoc.telefonos
+          .filter((p) => p && p.phone)
+          .map((p, i) => ({ label: p.label || `Teléfono ${i + 1}`, phone: formatWhatsappForDisplay(p.phone).slice(0, 10) }));
+      } else if (Array.isArray(rdDoc.whatsapps) && rdDoc.whatsapps.some((w) => w && w.phone)) {
+        contactPhones = rdDoc.whatsapps
+          .filter((w) => w && w.phone)
+          .map((w, i) => ({ label: `Teléfono ${i + 1}`, phone: formatWhatsappForDisplay(w.phone).slice(0, 10) }));
+      } else if (Array.isArray(ctDef.telefonos) && ctDef.telefonos.length > 0) {
+        contactPhones = ctDef.telefonos.map((p, i) => ({ label: p.label || `Teléfono ${i + 1}`, phone: formatWhatsappForDisplay(p.phone).slice(0, 10) }));
+      } else {
+        contactPhones = [];
+      }
+      renderContactPhones();
+
 
       // Precargar lista de WhatsApps (si Firestore tiene lista o un solo número, no se borran los defaults si viene vacío)
       if (Array.isArray(rdDoc.whatsapps) && rdDoc.whatsapps.some((w) => w && w.phone)) {
@@ -1246,8 +1426,39 @@
     $("bazarForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser || !currentDocId) return;
-      $("btnSave").disabled = true;
       hideToast();
+
+      // Validación estricta de dígitos exactos antes de guardar
+      for (let i = 0; i < contactPhones.length; i++) {
+        const p = String(contactPhones[i].phone || "").replace(/\D/g, "");
+        if (p.length !== 10) {
+          return showToast(`Teléfono #${i + 1} (Guardar contacto) debe tener exactamente 10 dígitos.`, "err", { bubble: true });
+        }
+      }
+      for (let i = 0; i < whatsapps.length; i++) {
+        const p = String(whatsapps[i].phone || "").replace(/\D/g, "");
+        if (p.length !== 10) {
+          return showToast(`WhatsApp #${i + 1} debe tener exactamente 10 dígitos.`, "err", { bubble: true });
+        }
+      }
+      for (let i = 0; i < cuentas.length; i++) {
+        const clabe = String(cuentas[i].clabe || "").replace(/\D/g, "");
+        if (clabe.length > 0 && clabe.length !== 18) {
+          return showToast(`Cuenta #${i + 1}: la CLABE debe tener exactamente 18 dígitos.`, "err", { bubble: true });
+        }
+        const sec = String(cuentas[i].secondaryValue || "").replace(/\D/g, "");
+        const isCard = (cuentas[i].secondaryLabel || "").toLowerCase().includes("tarjeta");
+        const exactSec = isCard ? 16 : 10;
+        if (sec.length > 0 && sec.length !== exactSec) {
+          return showToast(
+            `Cuenta #${i + 1}: el número de ${isCard ? "tarjeta" : "cuenta"} debe tener exactamente ${exactSec} dígitos.`,
+            "err",
+            { bubble: true }
+          );
+        }
+      }
+
+      $("btnSave").disabled = true;
 
       const payload = {
         nombre: $("bazarNombre").value.trim(),
@@ -1255,7 +1466,18 @@
         contacto: {
           nombre: $("contactFullName").value.trim(),
           organizacion: $("contactOrg").value.trim(),
-          buttonLabel: "Guardar contacto"
+          buttonLabel: "Guardar contacto",
+          telefonos: contactPhones
+            .map((p, i) => {
+              const full = formatWhatsappForSave(p.phone);
+              if (!full) return null;
+              return {
+                label: (p.label || `Teléfono ${i + 1}`).trim(),
+                phone: full,
+                display: formatWhatsappDisplaySpaced(full)
+              };
+            })
+            .filter(Boolean)
         },
         evento: {
           activo: $("eventoActivo").checked,

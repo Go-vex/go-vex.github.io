@@ -280,6 +280,24 @@
       color: #FFFFFF !important;
     }
 
+    /* Long press discreto en el logo (sin menú contextual ni selección en móvil) */
+    #hero-logo-trigger,
+    #hero-logo-trigger img {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #hero-logo-trigger {
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    #hero-logo-trigger.is-pressing {
+      transform: translateX(-50%) scale(0.94);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.35), 0 8px 20px -4px rgba(17, 24, 39, 0.18);
+    }
+
     /* Toast */
     #toast-saved {
       transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -309,12 +327,16 @@
       <!-- ================================================================= -->
       <section class="reveal-item relative bg-[#FFFFFF] border border-[#E5E7EB] rounded-[24px] shadow-card px-5 pt-[49px] pb-4 text-center" style="transition-delay: 80ms;">
 
-        <!-- Logo Circular -->
-        <div class="absolute -top-[41px] left-1/2 -translate-x-1/2 w-[82px] h-[82px] rounded-full bg-[#FFFFFF] ring-[4px] ring-[#E5E7EB] shadow-md flex items-center justify-center overflow-hidden p-[11px]">
+        <!-- Logo Circular (mantener presionado ~850 ms abre simulacion.html) -->
+        <div
+          id="hero-logo-trigger"
+          class="absolute -top-[41px] left-1/2 -translate-x-1/2 w-[82px] h-[82px] rounded-full bg-[#FFFFFF] ring-[4px] ring-[#E5E7EB] shadow-md flex items-center justify-center overflow-hidden p-[11px]"
+        >
           <img
             src="govex.webp"
             alt="Logo Go-Vex"
-            class="w-full h-full object-contain block"
+            draggable="false"
+            class="w-full h-full object-contain block pointer-events-none select-none"
           />
         </div>
 
@@ -1196,6 +1218,88 @@
           }
         });
       });
+
+      // =================================================================
+      // 5. LONG PRESS DISCRETO EN EL LOGO (~850 ms) -> simulacion.html
+      // =================================================================
+      const heroLogoTrigger = document.getElementById("hero-logo-trigger");
+      if (heroLogoTrigger) {
+        const LONG_PRESS_MS = 850;
+        const MOVE_CANCEL_PX = 10;
+        let pressTimer = null;
+        let pressStartX = 0;
+        let pressStartY = 0;
+        let lastTouchTime = 0;
+
+        function cancelLongPress() {
+          if (pressTimer !== null) {
+            clearTimeout(pressTimer);
+            pressTimer = null;
+          }
+          heroLogoTrigger.classList.remove("is-pressing");
+        }
+
+        function startLongPress(clientX, clientY) {
+          cancelLongPress();
+          pressStartX = clientX;
+          pressStartY = clientY;
+          heroLogoTrigger.classList.add("is-pressing");
+          pressTimer = setTimeout(() => {
+            pressTimer = null;
+            heroLogoTrigger.classList.remove("is-pressing");
+            if (navigator.vibrate) {
+              try { navigator.vibrate(25); } catch (err) {}
+            }
+            window.location.href = "./simulacion.html";
+          }, LONG_PRESS_MS);
+        }
+
+        // Bloquear menú contextual y arrastre de imagen en móvil y PC
+        heroLogoTrigger.addEventListener("contextmenu", (e) => e.preventDefault());
+        heroLogoTrigger.addEventListener("dragstart", (e) => e.preventDefault());
+
+        // Móvil (touchstart / touchmove / touchend / touchcancel)
+        heroLogoTrigger.addEventListener("touchstart", (e) => {
+          if (e.touches.length !== 1) {
+            cancelLongPress();
+            return;
+          }
+          lastTouchTime = Date.now();
+          const t = e.touches[0];
+          startLongPress(t.clientX, t.clientY);
+        }, { passive: true });
+
+        heroLogoTrigger.addEventListener("touchmove", (e) => {
+          if (pressTimer === null || e.touches.length !== 1) return;
+          const t = e.touches[0];
+          if (Math.hypot(t.clientX - pressStartX, t.clientY - pressStartY) > MOVE_CANCEL_PX) {
+            cancelLongPress();
+          }
+        }, { passive: true });
+
+        heroLogoTrigger.addEventListener("touchend", cancelLongPress, { passive: true });
+        heroLogoTrigger.addEventListener("touchcancel", cancelLongPress, { passive: true });
+
+        // PC (mousedown / mousemove / mouseup / mouseleave)
+        heroLogoTrigger.addEventListener("mousedown", (e) => {
+          if (e.button !== 0 || Date.now() - lastTouchTime < 500) return;
+          startLongPress(e.clientX, e.clientY);
+        });
+
+        heroLogoTrigger.addEventListener("mousemove", (e) => {
+          if (pressTimer === null) return;
+          if (Math.hypot(e.clientX - pressStartX, e.clientY - pressStartY) > MOVE_CANCEL_PX) {
+            cancelLongPress();
+          }
+        });
+
+        heroLogoTrigger.addEventListener("mouseup", cancelLongPress);
+        heroLogoTrigger.addEventListener("mouseleave", cancelLongPress);
+        window.addEventListener("blur", cancelLongPress);
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) cancelLongPress();
+        });
+      }
 
       // Cerrar modal con Escape
       document.addEventListener("keydown", (e) => {

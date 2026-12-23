@@ -2120,8 +2120,8 @@
 
           const ctaWrap = document.getElementById("event-empty-cta-wrap");
           ctaWrap.replaceChildren();
-          socialItems.slice(0, 2).forEach((sItem) => {
-            if (!sItem.href) return;
+          const emptySocials = socialItems.filter((s) => (s.kind === "instagram" || s.kind === "facebook") && s.href);
+          emptySocials.forEach((sItem) => {
             const link = el("a", `px-4 py-2 rounded-full text-white text-xs font-semibold inline-flex items-center gap-1.5 active:scale-[0.97] transition-transform ${sItem.cls}`);
             link.setAttribute("href", sItem.href);
             link.setAttribute("target", "_blank");

@@ -1,175 +1,1506 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rehabilitación Física Integral - Enlaces</title>
-    
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- PRECARGA DE IMAGEN LOCAL (Prioridad máxima) -->
-    <link rel="preload" as="image" href="RFI.webp">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>RFI · Rehabilitación Física Integral | Perfil Digital NFC & QR</title>
+  <meta name="description" content="RFI · Rehabilitación Física Integral en Guadalajara, Jalisco. Conecta por WhatsApp, Instagram, Facebook, TikTok, consulta nuestra ubicación, horarios y déjanos tu reseña en Google en un toque." />
+  <meta name="theme-color" content="#4890A0" />
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        petrol: '#062027',
-                        brandTeal: '#4890A0',
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+  <!-- ===================================================================== -->
+  <!-- VISTA PREVIA GRANDE EN WHATSAPP / REDES (Imagen 1200x630px < 150KB)   -->
+  <!-- IMPORTANTE: respeta mayúsculas y guiones exactos del repo en GitHub   -->
+  <!-- ===================================================================== -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="RFI · Rehabilitación Física Integral" />
+  <meta property="og:description" content="Ubicación, horarios, contacto por WhatsApp, Instagram, Facebook, TikTok y reseñas en Google en un toque." />
+  <meta property="og:url" content="https://go-vex.github.io/RFI-Rehabilitacion-Fisica-Integral/" />
+  <meta property="og:image" content="https://go-vex.github.io/RFI-Rehabilitacion-Fisica-Integral/og-preview.webp" />
+  <meta property="og:image:secure_url" content="https://go-vex.github.io/RFI-Rehabilitacion-Fisica-Integral/og-preview.webp" />
+  <meta property="og:image:type" content="image/webp" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RFI · Rehabilitación Física Integral" />
+  <meta name="twitter:description" content="Ubicación, horarios, contacto por WhatsApp, Instagram, Facebook, TikTok y reseñas en Google en un toque." />
+  <meta name="twitter:image" content="https://go-vex.github.io/RFI-Rehabilitacion-Fisica-Integral/og-preview.webp" />
 
-    <style>
-        body {
-            background-color: #062027;
-            color: #ffffff;
-            min-height: 100dvh;
-            margin: 0;
-            -webkit-font-smoothing: antialiased;
-        }
+  <!-- Google Fonts: Montserrat (Manual de Marca RFI) + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-        /* Fondo Hero con carga oculta y aparición suave */
-        .fondo-hero {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            min-height: 100dvh;
-            z-index: 0;
-            background-image: url('RFI.webp');
-            background-size: cover;
-            background-position: top center;
-            background-repeat: no-repeat;
-            opacity: 0;
-            transition: opacity 0.5s ease-in-out;
-        }
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            outerBg: '#F8F9FA',
+            canvas: '#F8F9FA',
+            obsidian: '#111827',
+            midnight: '#0B3C49',
+            slateDark: '#104D5E',
+            muted: '#6B7280',
+            inkSoft: '#4B5563',
+            cardBorder: '#E5E7EB',
+            brandPrimary: '#0B3C49',
+            brandTeal: '#4890A0',
+            brandOlive: '#8F933A',
+            brandHover: '#4890A0',
+            brandLight: '#EAF3F5',
+            iconTint: '#EAF3F5',
+          },
+          fontFamily: {
+            sans: ['Montserrat', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          letterSpacing: {
+            editorial: '-0.02em',
+          },
+          boxShadow: {
+            card: '0 12px 32px -8px rgba(17, 24, 39, 0.08), 0 2px 6px -1px rgba(17, 24, 39, 0.04)',
+            cardHover: '0 16px 38px -8px rgba(17, 24, 39, 0.12), 0 4px 10px -2px rgba(17, 24, 39, 0.05)',
+            pill: '0 8px 22px -6px rgba(11, 60, 73, 0.42)',
+            brandGlow: '0 10px 22px -5px rgba(21, 128, 61, 0.35)',
+            igGlow: '0 10px 22px -5px rgba(168, 56, 93, 0.36)',
+            sheet: '0 -16px 48px -12px rgba(17, 24, 39, 0.24)',
+          },
+          keyframes: {
+            sheenSweep: {
+              '0%': { transform: 'translateX(-160%) skewX(-22deg)' },
+              '38%, 100%': { transform: 'translateX(360%) skewX(-22deg)' },
+            },
+          },
+          animation: {
+            sheen: 'sheenSweep 4.2s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    #app-shell {
+      opacity: 0;
+      transform: scale(0.985);
+      filter: blur(6px);
+      transition:
+        opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .app-ready #app-shell {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .app-ready .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        /* Degradado inferior en azul petróleo sólido */
-        .fondo-hero::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background: linear-gradient(
-                to bottom,
-                rgba(6, 32, 39, 0) 45%,      /* Foto 100% limpia arriba */
-                rgba(6, 32, 39, 0.75) 58%,   /* Empieza a fundirse sobre los brazos */
-                #062027 68%                  /* Azul petróleo sólido */
-            );
-        }
+    /* ===================================================================== */
+    /* VISOR DE MENÚ LIGERO Y FLUIDO (SOLO DESLIZAMIENTO NATIVO)             */
+    /* ===================================================================== */
+    #menu-viewer-modal {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(72, 144, 160, 0.16) 0%, rgba(11, 60, 73, 0.52) 48%, rgba(5, 22, 27, 1) 100%),
+        #05161B;
+      overscroll-behavior: contain;
+      opacity: 0;
+      transition: opacity 0.24s ease;
+    }
+    #menu-viewer-modal.is-open {
+      opacity: 1;
+    }
 
-        /* Posición ajustada (60vh) */
-        .main-container {
-            min-height: 100dvh;
-            padding-top: 60vh;
-            padding-bottom: 2.5rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 100%;
-        }
+    #menu-viewer-stage {
+      width: 100%;
+      height: 100%;
+    }
 
-        /* Estilo idéntico a la referencia: píldora de un solo borde limpio */
-        .btn-rfi {
-            border-radius: 9999px;
-            border: 1.5px solid rgba(72, 144, 160, 0.85);
-            background-color: rgba(6, 32, 39, 0.55);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
-        }
+    /* Controles cristal (Glassmorphism) */
+    .menu-glass-ctrl {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.6);
+    }
+    .menu-glass-ctrl:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .menu-counter-pill {
+      background: rgba(72, 144, 160, 0.22);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(72, 144, 160, 0.55);
+      color: #E6F4F7;
+    }
 
-        .btn-rfi:active {
-            transform: scale(0.98);
-            background-color: rgba(72, 144, 160, 0.2);
-            border-color: #6bb3c2;
-        }
-    </style>
+    /* Ocultamiento suave de UI al hacer un solo toque (Tap to hide UI) */
+    .menu-ui-chrome {
+      transition: opacity 0.24s ease;
+    }
+    #menu-viewer-modal.ui-hidden .menu-ui-top,
+    #menu-viewer-modal.ui-hidden .menu-ui-bottom,
+    #menu-viewer-modal.ui-hidden .menu-ui-side,
+    #menu-viewer-modal.is-zoomed .menu-ui-side {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+    #menu-viewer-modal.ui-hidden .menu-ui-top *,
+    #menu-viewer-modal.ui-hidden .menu-ui-bottom * {
+      pointer-events: none !important;
+    }
+
+    /* Carrusel nativo limpio sin efectos pesados por frame */
+    #menu-carousel {
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x pinch-zoom;
+    }
+    .menu-slide {
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+    }
+
+    /* Hoja del menú con borde fino interior */
+    .menu-zoom-img {
+      transform-origin: center center;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: pan-x pinch-zoom;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 22px 54px -16px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Tira ultra delgada de miniaturas */
+    .menu-thumb {
+      opacity: 0.42;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+    .menu-thumb:hover {
+      opacity: 0.82;
+    }
+    .menu-thumb.is-active {
+      opacity: 1;
+      border-color: #8F933A;
+    }
+
+    /* Toast discreto de "Enlace copiado" */
+    #menu-share-toast {
+      opacity: 0;
+      transform: translate(-50%, -6px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #menu-share-toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
 </head>
-<body>
+<body class="bg-[#F8F9FA] sm:py-8 min-h-screen flex justify-center items-start font-sans text-[#111827] antialiased tracking-editorial selection:bg-[#0B3C49] selection:text-white overflow-x-hidden">
 
-    <!-- Capa de fondo con degradado que aparece al terminar de cargar -->
-    <div id="bg-layer" class="fondo-hero"></div>
+  <!-- CONTENEDOR MÓVIL PRINCIPAL -->
+  <div id="app-shell" class="relative w-full max-w-[430px] min-h-screen sm:min-h-[840px] bg-[#F8F9FA] sm:border sm:border-[#E5E7EB] sm:rounded-[40px] sm:shadow-[0_28px_80px_-16px_rgba(17,24,39,0.20)] overflow-x-hidden flex flex-col justify-between">
 
-    <div class="main-container px-5 max-w-md mx-auto relative z-10">
-        
-        <div class="w-full flex flex-col gap-3.5">
-            
-            <!-- Botón Principal: Déjanos una reseña -->
-            <a href="https://search.google.com/local/writereview?placeid=ChIJ5RCmKAavKIQRC_z9GzgI5HA" target="_blank" 
-               class="btn-rfi flex items-center justify-between w-full py-3.5 px-6 text-white font-semibold text-[1.1rem] tracking-normal">
-                <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24">
-                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-                </svg>
-                <span>Déjanos una reseña</span>
-                <svg class="w-5 h-5 text-[#9ec4cd] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"></path>
-                </svg>
-            </a>
-
-            <!-- Cuadrícula 2x2 inferior -->
-            <div class="grid grid-cols-2 gap-3 w-full">
-                
-                <!-- Instagram -->
-                <a href="https://www.instagram.com/fisio_rfi?psln=MXBhZDBxaTEybXRwNQ==" target="_blank" 
-                   class="btn-rfi flex items-center justify-center gap-2.5 w-full py-3.5 px-3 text-white font-semibold text-[1rem]">
-                    <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24">
-                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
-                    </svg>
-                    <span>Instagram</span>
-                </a>
-
-                <!-- Facebook -->
-                <a href="https://www.facebook.com/share/1CQuGWWsJC/" target="_blank" 
-                   class="btn-rfi flex items-center justify-center gap-2.5 w-full py-3.5 px-3 text-white font-semibold text-[1rem]">
-                    <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24">
-                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                    </svg>
-                    <span>Facebook</span>
-                </a>
-
-                <!-- TikTok -->
-                <a href="https://www.tiktok.com/@fisio_rfi?_r=1&_t=ZS-9BRjmHl1Ssy" target="_blank" 
-                   class="btn-rfi flex items-center justify-center gap-2.5 w-full py-3.5 px-3 text-white font-semibold text-[1rem]">
-                    <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24">
-                        <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
-                    </svg>
-                    <span>TikTok</span>
-                </a>
-
-                <!-- Contáctanos (WhatsApp) -->
-                <a href="https://wa.me/524434375784" target="_blank" 
-                   class="btn-rfi flex items-center justify-center gap-2 w-full py-3.5 px-3 text-white font-semibold text-[0.95rem]">
-                    <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                    </svg>
-                    <span>Contáctanos</span>
-                </a>
-
-            </div>
-        </div>
+    <!-- Cabecera Superior (Degradado oficial del Manual de Marca RFI: #4890A0 -> #0B3C49) -->
+    <div
+      id="hero-banner"
+      class="absolute top-0 inset-x-0 h-[195px] pointer-events-none overflow-hidden"
+      style="background: linear-gradient(145deg, #4890A0 0%, #246575 55%, #0B3C49 100%);"
+    >
+      <div
+        id="hero-glow"
+        class="absolute -top-16 left-1/2 -translate-x-1/2 w-[360px] h-[230px] rounded-full"
+        style="background: radial-gradient(circle, rgba(143, 147, 58, 0.24) 0%, rgba(72, 144, 160, 0.16) 44%, rgba(11, 60, 73, 0) 72%);"
+      ></div>
+      <div
+        class="absolute bottom-0 inset-x-0 h-[3px]"
+        style="background: linear-gradient(90deg, #4890A0 0%, #0B3C49 50%, #8F933A 100%);"
+      ></div>
     </div>
 
-    <!-- Script de carga oculta y aparición suave de la imagen -->
-    <script>
-        window.addEventListener('DOMContentLoaded', () => {
-            const img = new Image();
-            img.onload = () => {
-                document.getElementById('bg-layer').style.opacity = '1';
-            };
-            img.src = 'RFI.webp';
+    <!-- PANTALLA PRINCIPAL -->
+    <main class="relative z-10 px-5 pt-24 pb-6 flex-1 flex flex-col">
+
+      <!-- 1. TARJETA HERO CON LOGO CENTRADO Y BOTÓN DE RESEÑA -->
+      <section class="reveal-item relative bg-[#FFFFFF] border border-[#E5E7EB] rounded-[26px] shadow-card px-5 pt-14 pb-5 text-center" style="transition-delay: 120ms;">
+
+        <!-- Contenedor Circular del Logo (Negativo oficial: blanco sobre #0B3C49 con aro blanco) -->
+        <div
+          id="logo-wrapper"
+          class="absolute -top-11 left-1/2 -translate-x-1/2 w-[88px] h-[88px] rounded-full bg-[#0B3C49] ring-[3px] ring-[#FFFFFF] shadow-lg flex items-center justify-center overflow-hidden"
+        >
+          <img
+            id="biz-logo"
+            src="rfi-rehabilitacion.webp"
+            alt="Logo Rehabilitación Física Integral"
+            class="w-[84%] h-[84%] object-contain block"
+          />
+        </div>
+
+        <h1 id="biz-name" class="text-[21px] font-semibold text-[#111827] leading-tight tracking-editorial">
+          Rehabilitación Física Integral
+        </h1>
+        <p id="biz-tagline" class="text-[13px] font-medium text-[#6B7280] mt-1">
+          Guadalajara, Jalisco
+        </p>
+
+        <!-- Botón Principal Único -> Abre directo Google Maps Reseñas -->
+        <div class="mt-5">
+          <a
+            id="link-reviews"
+            href="https://www.google.com/maps/place//@19.7066752,-101.2006912,17z/data=!3m1!4b1!4m3!3m2!1s0x8428af0628a610e5:0x70e408381bfdfc0b!12e1?entry=ttu"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group relative overflow-hidden w-full min-h-[46px] px-4 py-2.5 rounded-full bg-[#0B3C49] hover:bg-[#104D5E] text-[#FFFFFF] text-[13.5px] font-semibold shadow-pill flex items-center justify-center gap-2.5 active:scale-[0.97] transition-all duration-150"
+          >
+            <span class="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-sheen"></span>
+            <svg class="w-4 h-4 text-[#FFFFFF] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.345-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z"/>
+            </svg>
+            <span>Déjanos una reseña</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. REDES SOCIALES (DINÁMICO: >=3 BURBUJAS CIRCULARES · 1-2 PASTILLAS) -->
+      <section id="social-section" aria-label="Redes y contacto directo" class="reveal-item mt-5" style="transition-delay: 240ms;">
+        <div id="social-grid" class="grid grid-cols-4 gap-2 justify-items-center"></div>
+      </section>
+
+      <!-- 3. CUADRÍCULA BENTO DINÁMICA (MÁX. 4 TARJETAS: 1.MENÚ 2.WI-FI 3.UBICACIÓN/HORARIOS) -->
+      <section id="bento-grid" aria-label="Accesos principales" class="reveal-item mt-5 grid grid-cols-2 gap-3.5" style="transition-delay: 360ms;">
+
+        <!-- Tarjeta 1: Menú -->
+        <button
+          id="card-menu"
+          type="button"
+          class="hidden group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[130px]"
+        >
+          <div class="w-full flex items-center justify-between">
+            <div class="w-[38px] h-[38px] rounded-full bg-[#EAF3F5] text-[#0B3C49] flex items-center justify-center">
+              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+            </div>
+            <svg class="w-4 h-4 text-[#6B7280] group-hover:text-[#4890A0] group-hover:translate-x-0.5 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+          <div class="mt-4">
+            <h2 class="text-[15px] font-semibold text-[#111827] leading-snug">Menú</h2>
+            <p id="menu-subtitle" class="text-xs font-medium text-[#6B7280] mt-0.5">Ver páginas</p>
+          </div>
+        </button>
+
+        <!-- Tarjeta 2: Wi-Fi -->
+        <button
+          id="card-wifi"
+          type="button"
+          data-open-sheet="sheet-wifi"
+          class="hidden group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[130px]"
+        >
+          <div class="w-full flex items-center justify-between">
+            <div class="w-[38px] h-[38px] rounded-full bg-[#EAF3F5] text-[#0B3C49] flex items-center justify-center">
+              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                <line x1="12" y1="20" x2="12.01" y2="20" />
+              </svg>
+            </div>
+            <svg class="w-4 h-4 text-[#6B7280] group-hover:text-[#4890A0] group-hover:translate-x-0.5 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+          <div class="mt-4">
+            <h2 class="text-[15px] font-semibold text-[#111827] leading-snug">Wi-Fi</h2>
+            <p class="text-xs font-medium text-[#6B7280] mt-0.5">Red y contraseña</p>
+          </div>
+        </button>
+
+        <!-- Tarjeta 3 (Siempre abajo): Ubicación -->
+        <a
+          id="link-maps"
+          href="https://www.google.com/maps/place/Rehabilitacion+Fisica+Integral/@20.6775889,-103.3958774,17z/data=!3m1!4b1!4m6!3m5!1s0x8428af0628a610e5:0x70e408381bfdfc0b!8m2!3d20.6775889!4d-103.3933025!16s%2Fg%2F11xp2zn2qg?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="col-span-2 group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[124px]"
+        >
+          <div class="w-full flex items-center justify-between">
+            <div class="w-[38px] h-[38px] rounded-full bg-[#EAF3F5] text-[#0B3C49] flex items-center justify-center">
+              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <svg class="w-4 h-4 text-[#6B7280] group-hover:text-[#4890A0] group-hover:translate-x-0.5 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+          <div class="mt-4">
+            <h2 class="text-[15px] font-semibold text-[#111827] leading-snug">Ubicación</h2>
+            <p class="text-xs font-medium text-[#6B7280] mt-0.5">Cómo llegar</p>
+          </div>
+        </a>
+
+        <!-- Tarjeta 4 (Siempre abajo): Horarios -->
+        <button
+          id="card-hours"
+          type="button"
+          data-open-sheet="sheet-horarios"
+          class="col-span-2 group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[22px] p-[18px] shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[124px]"
+        >
+          <div class="w-full flex items-center justify-between">
+            <div class="w-[38px] h-[38px] rounded-full bg-[#EAF3F5] text-[#0B3C49] flex items-center justify-center">
+              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <svg class="w-4 h-4 text-[#6B7280] group-hover:text-[#8F933A] group-hover:translate-x-0.5 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+          <div class="mt-4">
+            <h2 class="text-[15px] font-semibold text-[#111827] leading-snug">Horarios</h2>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span id="hours-dot" class="w-1.5 h-1.5 rounded-full bg-[#10B981] shrink-0"></span>
+              <p id="hours-subtitle" class="text-xs font-medium text-[#6B7280]">Abierto hoy</p>
+            </div>
+          </div>
+        </button>
+
+      </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="reveal-item relative z-10 py-5 text-center" style="transition-delay: 480ms;">
+      <p id="footer-text" class="text-[11px] font-medium text-[#6B7280]/85 tracking-wide">
+        By: Go Vex Morelia
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- BACKDROP PARA BOTTOM SHEETS -->
+  <div
+    id="sheet-backdrop"
+    class="hidden fixed inset-0 z-40 bg-[#111827]/45 backdrop-blur-[3px] opacity-0 pointer-events-none transition-opacity duration-300"
+  ></div>
+
+  <!-- BOTTOM SHEET 1: HORARIOS -->
+  <div
+    id="sheet-horarios"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="title-horarios"
+    class="bottom-sheet hidden fixed inset-x-0 bottom-0 z-50 mx-auto max-w-[430px] bg-white rounded-t-[28px] shadow-sheet px-5 pt-3 pb-8 translate-y-full transition-transform duration-300 ease-out"
+  >
+    <div class="w-10 h-1 rounded-full bg-stone-200 mx-auto mb-4"></div>
+    <div class="flex items-center justify-between pb-3.5">
+      <div>
+        <h3 id="title-horarios" class="text-base font-bold text-[#111827]">Horarios de Atención</h3>
+        <p id="hours-sheet-status" class="text-xs text-[#6B7280]">Guadalajara, Jalisco</p>
+      </div>
+      <button type="button" class="close-sheet-btn w-8 h-8 rounded-full bg-[#F8F9FA] hover:bg-stone-200/70 text-[#111827] flex items-center justify-center text-xs font-bold transition-colors" aria-label="Cerrar">
+        ✕
+      </button>
+    </div>
+
+    <ul id="schedule-list-container" class="mt-2 space-y-2"></ul>
+  </div>
+
+  <!-- BOTTOM SHEET 2: WI-FI PARA CLIENTES -->
+  <div
+    id="sheet-wifi"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="title-wifi"
+    class="bottom-sheet hidden fixed inset-x-0 bottom-0 z-50 mx-auto max-w-[430px] bg-white rounded-t-[28px] shadow-sheet px-5 pt-3 pb-8 translate-y-full transition-transform duration-300 ease-out"
+  >
+    <div class="w-10 h-1 rounded-full bg-stone-200 mx-auto mb-4"></div>
+    <div class="flex items-center justify-between pb-3.5">
+      <div>
+        <h3 id="title-wifi" class="text-base font-bold text-[#111827]">Wi-Fi para Pacientes</h3>
+        <p class="text-xs text-[#6B7280]">Conéctate rápido copiando la contraseña</p>
+      </div>
+      <button type="button" class="close-sheet-btn w-8 h-8 rounded-full bg-[#F8F9FA] hover:bg-stone-200/70 text-[#111827] flex items-center justify-center text-xs font-bold transition-colors" aria-label="Cerrar">
+        ✕
+      </button>
+    </div>
+
+    <div class="mt-2 space-y-2.5">
+      <!-- Red Wi-Fi -->
+      <div class="rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB]/80 px-4 py-3.5">
+        <p class="text-[11px] font-medium text-[#6B7280] uppercase tracking-wider">Red</p>
+        <p id="wifi-network-name" class="font-mono text-sm font-semibold text-[#111827] mt-0.5 truncate"></p>
+      </div>
+
+      <!-- Contraseña Wi-Fi -->
+      <div class="rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB]/80 px-4 py-3.5">
+        <p class="text-[11px] font-medium text-[#6B7280] uppercase tracking-wider">Contraseña</p>
+        <p id="wifi-password-value" class="font-mono text-sm font-semibold text-[#111827] mt-0.5 truncate"></p>
+      </div>
+    </div>
+
+    <!-- Botón Principal Copiar Contraseña -->
+    <div class="mt-5">
+      <button
+        id="btn-copy-wifi-pass"
+        type="button"
+        class="w-full min-h-[46px] rounded-full bg-[#0B3C49] hover:bg-[#104D5E] text-white text-xs font-semibold shadow-pill flex items-center justify-center gap-2 active:scale-[0.98] transition-all"
+      >
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span id="btn-copy-wifi-pass-label">Copiar contraseña</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VISOR MODAL DE MENÚ · DESLIZAMIENTO PURO Y FLUIDO                     -->
+  <!-- ===================================================================== -->
+  <div
+    id="menu-viewer-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Catálogo RFI · Rehabilitación Física Integral"
+    class="hidden fixed inset-0 z-[60] text-white"
+  >
+    <div id="menu-viewer-stage" class="relative z-10 flex flex-col">
+
+      <!-- Barra superior flotante minimalista -->
+      <div
+        id="menu-top-bar"
+        class="menu-ui-chrome menu-ui-top pointer-events-none absolute top-0 inset-x-0 z-30 grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3.5 sm:px-5 pb-5 pt-[max(0.75rem,env(safe-area-inset-top))]"
+        style="background: linear-gradient(to bottom, rgba(5,22,27,0.78) 0%, rgba(5,22,27,0) 100%);"
+      >
+        <div class="flex items-center min-w-0">
+          <span id="menu-modal-title" class="text-[12px] sm:text-[13px] font-semibold tracking-tight text-white/90 truncate drop-shadow-sm">
+            Rehabilitación Física Integral
+          </span>
+        </div>
+
+        <div class="flex justify-center">
+          <span
+            id="menu-page-counter"
+            class="menu-counter-pill font-mono text-[11.5px] font-semibold tracking-wider px-3 py-1 rounded-full whitespace-nowrap"
+          >
+            1 / 1
+          </span>
+        </div>
+
+        <div class="flex items-center justify-end gap-1.5">
+          <button
+            id="menu-reset-zoom"
+            type="button"
+            aria-label="Restablecer zoom"
+            class="pointer-events-auto hidden menu-glass-ctrl text-[11px] font-semibold h-8 px-2.5 rounded-full text-white/95 active:scale-90 transition-all"
+          >
+            1×
+          </button>
+
+          <button
+            id="menu-share-btn"
+            type="button"
+            aria-label="Compartir"
+            class="pointer-events-auto menu-glass-ctrl w-8 h-8 sm:w-9 sm:h-9 rounded-full text-white/95 flex items-center justify-center active:scale-90 transition-all"
+          >
+            <svg class="w-[15px] h-[15px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"></path>
+              <polyline points="16 6 12 2 8 6"></polyline>
+              <line x1="12" y1="2" x2="12" y2="15"></line>
+            </svg>
+          </button>
+
+          <button
+            id="menu-close-btn"
+            type="button"
+            aria-label="Cerrar"
+            class="pointer-events-auto menu-glass-ctrl w-8 h-8 sm:w-9 sm:h-9 rounded-full text-white flex items-center justify-center text-[13px] font-semibold active:scale-90 transition-all"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Toast discreto "Enlace copiado" -->
+      <div
+        id="menu-share-toast"
+        role="status"
+        aria-live="polite"
+        class="fixed left-1/2 top-[max(3.75rem,calc(env(safe-area-inset-top)+3.25rem))] z-40 px-3.5 py-1.5 rounded-full bg-[#0B3C49]/95 border border-[#4890A0]/50 backdrop-blur-md text-[12px] font-medium text-[#E6F4F7] shadow-xl whitespace-nowrap"
+      >
+        Enlace copiado
+      </div>
+
+      <!-- Botones flotantes laterales (< >) semitransparentes -->
+      <button
+        id="menu-prev-btn"
+        type="button"
+        aria-label="Página anterior"
+        class="menu-ui-chrome menu-ui-side menu-glass-ctrl absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full text-white flex items-center justify-center active:scale-90 transition-all disabled:opacity-20 disabled:pointer-events-none"
+      >
+        <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <button
+        id="menu-next-btn"
+        type="button"
+        aria-label="Página siguiente"
+        class="menu-ui-chrome menu-ui-side menu-glass-ctrl absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full text-white flex items-center justify-center active:scale-90 transition-all disabled:opacity-20 disabled:pointer-events-none"
+      >
+        <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+
+      <!-- Carrusel horizontal deslizable nativo -->
+      <div
+        id="menu-carousel"
+        class="relative z-10 flex-1 w-full overflow-x-auto overflow-y-hidden flex no-scrollbar pt-[max(3.4rem,calc(env(safe-area-inset-top)+2.95rem))] pb-[max(4.6rem,calc(env(safe-area-inset-bottom)+4.2rem))]"
+      ></div>
+
+      <!-- Dock inferior ultra delgado con miniaturas + línea de marca RFI -->
+      <div
+        id="menu-bottom-dock"
+        class="menu-ui-chrome menu-ui-bottom pointer-events-none absolute bottom-0 inset-x-0 z-30 flex flex-col items-center pt-5 pb-[max(0.65rem,env(safe-area-inset-bottom))]"
+        style="background: linear-gradient(to top, rgba(5,22,27,0.85) 0%, rgba(5,22,27,0.45) 55%, rgba(5,22,27,0) 100%);"
+      >
+        <div
+          id="menu-thumbs-strip"
+          class="pointer-events-auto flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-2xl bg-black/35 backdrop-blur-md border border-white/[0.12] shadow-2xl max-w-[calc(100%-1.5rem)] overflow-x-auto no-scrollbar"
+        ></div>
+
+        <!-- Línea de progreso con degradado oficial RFI (usa scaleX para 0 reflow) -->
+        <div class="w-full h-[2.5px] bg-white/[0.12] absolute bottom-0 inset-x-0 overflow-hidden">
+          <div
+            id="menu-progress-fill"
+            class="h-full w-full"
+            style="transform-origin: left center; transform: scaleX(1); background: linear-gradient(90deg, #0B3C49 0%, #4890A0 55%, #8F933A 100%);"
+          ></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONFIGURACIÓN ÚNICA DEL CLIENTE · RFI                                 -->
+  <!-- Paleta Manual de Marca: #0B3C49 · #4890A0 · #8F933A                   -->
+  <!-- ===================================================================== -->
+  <script>
+    const BUSINESS_CONFIG = {
+      businessName: "Rehabilitación Física Integral",
+      tagline: "Guadalajara, Jalisco",
+      footerText: "By: Go Vex Morelia",
+
+      /* LOGO: Blanco sin fondo sobre #0B3C49 (Negativo oficial del Manual de Marca) */
+      logoFile: "rfi-rehabilitacion.webp",
+      logoCircleBg: "#0B3C49",
+      logoFullBleed: false,
+
+      /* COLORES DEL BANNER SUPERIOR (Degradado oficial RFI: #4890A0 -> #0B3C49 + acento #8F933A) */
+      heroGradient: "linear-gradient(145deg, #4890A0 0%, #246575 55%, #0B3C49 100%)",
+      heroGlow: "radial-gradient(circle, rgba(143, 147, 58, 0.24) 0%, rgba(72, 144, 160, 0.16) 44%, rgba(11, 60, 73, 0) 72%)",
+
+      /* CREDENCIALES WI-FI (deja network vacío "" para ocultar la tarjeta Wi-Fi) */
+      wifi: {
+        network: "",
+        password: ""
+      },
+
+      /* PÁGINAS DEL MENÚ (deja [] vacío para ocultar la tarjeta Menú) */
+      menuPages: [],
+
+      /* ENLACES REALES DEL CLIENTE */
+      links: {
+        googleReviews: "https://www.google.com/maps/place//@19.7066752,-101.2006912,17z/data=!3m1!4b1!4m3!3m2!1s0x8428af0628a610e5:0x70e408381bfdfc0b!12e1?entry=ttu",
+        googleMaps: "https://www.google.com/maps/place/Rehabilitacion+Fisica+Integral/@20.6775889,-103.3958774,17z/data=!3m1!4b1!4m6!3m5!1s0x8428af0628a610e5:0x70e408381bfdfc0b!8m2!3d20.6775889!4d-103.3933025!16s%2Fg%2F11xp2zn2qg?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+        whatsappPhone: "524434375784",
+        whatsappLabel: "WhatsApp",
+        whatsappDefaultMsg: "",
+        instagram: "https://www.instagram.com/fisio_rfi?psln=MXBhZDBxaTEybXRwNQ==",
+        facebook: "https://www.facebook.com/share/1CQuGWWsJC/",
+        tiktok: "https://www.tiktok.com/@fisio_rfi?_r=1&_t=ZS-9BRjmHl1Ssy"
+      },
+
+      /* HORARIOS EN VIVO (ESPAÑOL) */
+      schedule: [
+        { dayIndex: 1, day: "Lunes", open: "10:00", close: "19:00", closed: false },
+        { dayIndex: 2, day: "Martes", open: "10:00", close: "19:00", closed: false },
+        { dayIndex: 3, day: "Miércoles", open: "10:00", close: "19:00", closed: false },
+        { dayIndex: 4, day: "Jueves", open: "10:00", close: "19:00", closed: false },
+        { dayIndex: 5, day: "Viernes", open: "10:00", close: "19:00", closed: false },
+        { dayIndex: 6, day: "Sábado", open: "10:00", close: "14:00", closed: false },
+        { dayIndex: 0, day: "Domingo", open: "10:00", close: "14:00", closed: true }
+      ]
+    };
+
+    function buildSocialIcon(kind) {
+      const ns = "http://www.w3.org/2000/svg";
+      const s = document.createElementNS(ns, "svg");
+      s.setAttribute("viewBox", "0 0 24 24");
+      s.setAttribute("aria-hidden", "true");
+
+      if (kind === "whatsapp") {
+        s.setAttribute("class", "w-5 h-5 fill-current shrink-0");
+        const p = document.createElementNS(ns, "path");
+        p.setAttribute("d", "M12.031 2C6.512 2 2.022 6.489 2.022 12.008c0 1.763.46 3.485 1.335 5.002L2 22l5.118-1.341a9.967 9.967 0 004.913 1.292h.004c5.518 0 10.008-4.489 10.008-10.008C22.043 6.489 17.55 2 12.031 2zm5.828 14.132c-.246.693-1.425 1.326-1.976 1.409-.506.076-1.163.108-1.878-.119-.435-.138-.993-.323-1.709-.632-3.008-1.298-4.972-4.337-5.122-4.537-.15-.2-1.224-1.629-1.224-3.108 0-1.479.774-2.206 1.049-2.506.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.515.25.6.85 2.077.925 2.227.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.778 1.284 1.671 2.08 1.148 1.024 2.116 1.341 2.416 1.491.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.418z");
+        s.appendChild(p);
+      } else if (kind === "instagram") {
+        s.setAttribute("class", "w-5 h-5 shrink-0");
+        s.setAttribute("fill", "none");
+        s.setAttribute("stroke", "currentColor");
+        s.setAttribute("stroke-width", "2");
+        s.setAttribute("stroke-linecap", "round");
+        s.setAttribute("stroke-linejoin", "round");
+        const r = document.createElementNS(ns, "rect");
+        r.setAttribute("x", "2"); r.setAttribute("y", "2"); r.setAttribute("width", "20"); r.setAttribute("height", "20"); r.setAttribute("rx", "5"); r.setAttribute("ry", "5");
+        const p = document.createElementNS(ns, "path");
+        p.setAttribute("d", "M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z");
+        const l = document.createElementNS(ns, "line");
+        l.setAttribute("x1", "17.5"); l.setAttribute("y1", "6.5"); l.setAttribute("x2", "17.51"); l.setAttribute("y2", "6.5");
+        s.append(r, p, l);
+      } else if (kind === "facebook") {
+        s.setAttribute("class", "w-5 h-5 fill-current shrink-0");
+        const p = document.createElementNS(ns, "path");
+        p.setAttribute("d", "M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.05.29-1.73 1.76-1.73z");
+        s.appendChild(p);
+      } else {
+        s.setAttribute("class", "w-[19px] h-[19px] fill-current shrink-0");
+        const p = document.createElementNS(ns, "path");
+        p.setAttribute("d", "M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z");
+        s.appendChild(p);
+      }
+      return s;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Entrada suave
+      const reveal = () => {
+        setTimeout(() => {
+          requestAnimationFrame(() => document.body.classList.add("app-ready"));
+        }, 60);
+      };
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(reveal);
+      } else {
+        reveal();
+      }
+
+      // 2. Aplicar textos, colores y logo
+      document.title = `RFI · ${BUSINESS_CONFIG.businessName} | Perfil Digital NFC & QR`;
+      document.getElementById("biz-name").textContent = BUSINESS_CONFIG.businessName;
+      document.getElementById("biz-tagline").textContent = BUSINESS_CONFIG.tagline;
+      document.getElementById("footer-text").textContent = BUSINESS_CONFIG.footerText;
+      document.getElementById("menu-modal-title").textContent = BUSINESS_CONFIG.businessName;
+
+      document.getElementById("hero-banner").style.background = BUSINESS_CONFIG.heroGradient;
+      document.getElementById("hero-glow").style.background = BUSINESS_CONFIG.heroGlow;
+
+      const logoWrapper = document.getElementById("logo-wrapper");
+      const logoImg = document.getElementById("biz-logo");
+      logoWrapper.style.backgroundColor = BUSINESS_CONFIG.logoCircleBg;
+      logoImg.src = BUSINESS_CONFIG.logoFile;
+      logoImg.alt = `Logo ${BUSINESS_CONFIG.businessName}`;
+      if (BUSINESS_CONFIG.logoFullBleed) {
+        logoWrapper.classList.add("p-0");
+        logoImg.className = "w-full h-full object-cover rounded-full block";
+      } else {
+        logoWrapper.classList.remove("p-0");
+        logoImg.className = "w-[84%] h-[84%] object-contain block";
+      }
+
+      // 3. Inyectar enlaces y renderizar redes (mínimo 3 = burbujas circulares · 1-2 = pastillas)
+      document.getElementById("link-reviews").href = BUSINESS_CONFIG.links.googleReviews;
+      document.getElementById("link-maps").href = BUSINESS_CONFIG.links.googleMaps;
+
+      const socialItems = [];
+      const waPhone = (BUSINESS_CONFIG.links.whatsappPhone || "").trim();
+      if (waPhone) {
+        const waUrl = BUSINESS_CONFIG.links.whatsappDefaultMsg
+          ? `https://wa.me/${waPhone}?text=${encodeURIComponent(BUSINESS_CONFIG.links.whatsappDefaultMsg)}`
+          : `https://wa.me/${waPhone}`;
+        socialItems.push({
+          kind: "whatsapp",
+          label: BUSINESS_CONFIG.links.whatsappLabel || "WhatsApp",
+          href: waUrl,
+          cls: "bg-[#15803D] hover:bg-[#166534] shadow-brandGlow ring-2 ring-[#15803D]/15"
         });
-    </script>
+      }
+      if (BUSINESS_CONFIG.links.instagram) {
+        socialItems.push({
+          kind: "instagram",
+          label: "Instagram",
+          href: BUSINESS_CONFIG.links.instagram,
+          cls: "bg-[#A8385D] hover:bg-[#8C2C4C] shadow-igGlow ring-2 ring-[#A8385D]/20"
+        });
+      }
+      if (BUSINESS_CONFIG.links.facebook) {
+        socialItems.push({
+          kind: "facebook",
+          label: "Facebook",
+          href: BUSINESS_CONFIG.links.facebook,
+          cls: "bg-[#1E4B7A] hover:bg-[#16385C] shadow-card"
+        });
+      }
+      if (BUSINESS_CONFIG.links.tiktok) {
+        socialItems.push({
+          kind: "tiktok",
+          label: "TikTok",
+          href: BUSINESS_CONFIG.links.tiktok,
+          cls: "bg-[#18181B] hover:bg-[#27272A] shadow-pill"
+        });
+      }
+
+      const socialSection = document.getElementById("social-section");
+      const socialGrid = document.getElementById("social-grid");
+      socialGrid.replaceChildren();
+
+      if (socialItems.length === 0) {
+        socialSection.classList.add("hidden");
+      } else if (socialItems.length >= 3) {
+        socialSection.classList.remove("hidden");
+        socialGrid.className = socialItems.length === 3
+          ? "grid grid-cols-3 gap-3 justify-items-center"
+          : "grid grid-cols-4 gap-2 justify-items-center";
+        socialItems.forEach((item) => {
+          const wrap = document.createElement("a");
+          wrap.href = item.href;
+          wrap.target = "_blank";
+          wrap.rel = "noopener noreferrer";
+          wrap.className = "group flex flex-col items-center gap-1.5 active:scale-[0.94] transition-transform duration-150";
+          const circle = document.createElement("div");
+          circle.className = `w-[56px] h-[56px] rounded-full text-white flex items-center justify-center transition-colors duration-150 ${item.cls}`;
+          circle.appendChild(buildSocialIcon(item.kind));
+          const lbl = document.createElement("span");
+          lbl.className = "text-[11.5px] font-semibold text-[#111827] leading-tight text-center";
+          lbl.textContent = item.label;
+          wrap.append(circle, lbl);
+          socialGrid.appendChild(wrap);
+        });
+      } else {
+        socialSection.classList.remove("hidden");
+        socialGrid.className = socialItems.length === 1 ? "grid grid-cols-1 gap-3" : "grid grid-cols-2 gap-3";
+        socialItems.forEach((item) => {
+          const a = document.createElement("a");
+          a.href = item.href;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.className = `w-full h-[48px] px-4 py-3 rounded-full text-white text-[13.5px] font-semibold flex items-center justify-center gap-2.5 active:scale-[0.96] transition-all duration-150 ${item.cls}`;
+          a.appendChild(buildSocialIcon(item.kind));
+          const span = document.createElement("span");
+          span.textContent = item.label;
+          a.appendChild(span);
+          socialGrid.appendChild(a);
+        });
+      }
+
+      // 3b. Lógica simétrica del Bento Grid (Prioridad: 1.Menú 2.Wi-Fi 3.Ubicación/Horarios abajo)
+      const menuCard = document.getElementById("card-menu");
+      const wifiCard = document.getElementById("card-wifi");
+      const mapsCard = document.getElementById("link-maps");
+      const hoursCard = document.getElementById("card-hours");
+
+      const hasMenu = Array.isArray(BUSINESS_CONFIG.menuPages) && BUSINESS_CONFIG.menuPages.length > 0;
+      const hasWifi = Boolean(BUSINESS_CONFIG.wifi && BUSINESS_CONFIG.wifi.network && BUSINESS_CONFIG.wifi.network.trim());
+      const hasHours = Array.isArray(BUSINESS_CONFIG.schedule) && BUSINESS_CONFIG.schedule.length > 0;
+
+      menuCard.classList.toggle("hidden", !hasMenu);
+      wifiCard.classList.toggle("hidden", !hasWifi);
+      hoursCard.classList.toggle("hidden", !hasHours);
+      menuCard.classList.remove("col-span-2");
+      wifiCard.classList.remove("col-span-2");
+      mapsCard.classList.remove("col-span-2");
+      hoursCard.classList.remove("col-span-2");
+
+      if (hasMenu) {
+        const count = BUSINESS_CONFIG.menuPages.length;
+        document.getElementById("menu-subtitle").textContent = count === 1 ? "Ver 1 página" : `Ver ${count} páginas`;
+      }
+
+      const visibleCards = [
+        hasMenu ? menuCard : null,
+        hasWifi ? wifiCard : null,
+        mapsCard,
+        hasHours ? hoursCard : null,
+      ].filter(Boolean);
+
+      if (visibleCards.length === 1) {
+        mapsCard.classList.add("col-span-2");
+      } else if (visibleCards.length === 2) {
+        visibleCards.forEach((c) => c.classList.add("col-span-2"));
+      } else if (visibleCards.length === 3) {
+        visibleCards[0].classList.add("col-span-2");
+      }
+
+      // 4. Control de Bottom Sheets (Horarios y Wi-Fi)
+      const backdrop = document.getElementById("sheet-backdrop");
+      const sheets = document.querySelectorAll(".bottom-sheet");
+      let closeTimer = null;
+
+      function openSheet(sheetId) {
+        const target = document.getElementById(sheetId);
+        if (!target) return;
+        clearTimeout(closeTimer);
+
+        sheets.forEach((s) => {
+          if (s !== target) {
+            s.classList.add("translate-y-full", "hidden");
+          }
+        });
+
+        backdrop.classList.remove("hidden");
+        target.classList.remove("hidden");
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            backdrop.classList.remove("opacity-0", "pointer-events-none");
+            target.classList.remove("translate-y-full");
+          });
+        });
+      }
+
+      function closeAllSheets() {
+        backdrop.classList.add("opacity-0", "pointer-events-none");
+        sheets.forEach((s) => s.classList.add("translate-y-full"));
+        clearTimeout(closeTimer);
+        closeTimer = setTimeout(() => {
+          backdrop.classList.add("hidden");
+          sheets.forEach((s) => s.classList.add("hidden"));
+        }, 300);
+      }
+
+      document.querySelectorAll("[data-open-sheet]").forEach((btn) => {
+        btn.addEventListener("click", () => openSheet(btn.getAttribute("data-open-sheet")));
+      });
+      document.querySelectorAll(".close-sheet-btn").forEach((btn) => btn.addEventListener("click", closeAllSheets));
+      backdrop.addEventListener("click", closeAllSheets);
+
+      // 4b. Configurar Wi-Fi y botón de copiar contraseña
+      const wifiNetworkEl = document.getElementById("wifi-network-name");
+      const wifiPasswordEl = document.getElementById("wifi-password-value");
+      const btnCopyWifiPass = document.getElementById("btn-copy-wifi-pass");
+      const btnCopyWifiPassLabel = document.getElementById("btn-copy-wifi-pass-label");
+      let wifiCopyTimer = null;
+
+      wifiNetworkEl.textContent = BUSINESS_CONFIG.wifi.network;
+      wifiPasswordEl.textContent = BUSINESS_CONFIG.wifi.password;
+
+      function fallbackCopyText(text, onDone) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        try {
+          document.execCommand("copy");
+          onDone();
+        } catch (err) {
+          // Sin soporte de portapapeles automático
+        }
+        document.body.removeChild(ta);
+      }
+
+      btnCopyWifiPass.addEventListener("click", () => {
+        const pass = BUSINESS_CONFIG.wifi.password;
+        const onCopied = () => {
+          clearTimeout(wifiCopyTimer);
+          btnCopyWifiPassLabel.textContent = "¡Contraseña copiada!";
+          btnCopyWifiPass.classList.remove("bg-[#0B3C49]", "hover:bg-[#104D5E]");
+          btnCopyWifiPass.classList.add("bg-[#10B981]");
+          wifiCopyTimer = setTimeout(() => {
+            btnCopyWifiPassLabel.textContent = "Copiar contraseña";
+            btnCopyWifiPass.classList.remove("bg-[#10B981]");
+            btnCopyWifiPass.classList.add("bg-[#0B3C49]", "hover:bg-[#104D5E]");
+          }, 2200);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(pass).then(onCopied).catch(() => fallbackCopyText(pass, onCopied));
+        } else {
+          fallbackCopyText(pass, onCopied);
+        }
+      });
+
+      // 5. VISOR MODAL DE MENÚ · DESLIZAMIENTO PURO + TAP-TO-HIDE + ZOOM + SHARE
+      const menuBtn = document.getElementById("card-menu");
+      const menuModal = document.getElementById("menu-viewer-modal");
+      const menuCarousel = document.getElementById("menu-carousel");
+      const menuCounter = document.getElementById("menu-page-counter");
+      const menuCloseBtn = document.getElementById("menu-close-btn");
+      const menuShareBtn = document.getElementById("menu-share-btn");
+      const menuShareToast = document.getElementById("menu-share-toast");
+      const menuResetZoomBtn = document.getElementById("menu-reset-zoom");
+      const menuPrevBtn = document.getElementById("menu-prev-btn");
+      const menuNextBtn = document.getElementById("menu-next-btn");
+      const menuThumbsStrip = document.getElementById("menu-thumbs-strip");
+      const menuProgressFill = document.getElementById("menu-progress-fill");
+
+      const totalPages = BUSINESS_CONFIG.menuPages.length;
+      const slideStates = [];
+      let currentPageIndex = 0;
+      let menuCloseTimer = null;
+      let scrollRafId = null;
+      let toastTimer = null;
+      let singleTapTimer = null;
+      let lastTouchEndTime = 0;
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function getTouchDistance(t1, t2) {
+        return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+      }
+
+      function applyImgTransform(img, state, animate) {
+        img.style.transition = animate ? "transform 0.24s ease-out" : "none";
+        img.style.transform = `translate3d(${state.x}px, ${state.y}px, 0) scale(${state.scale})`;
+      }
+
+      function clampTranslate(state, slide, img) {
+        const baseW = img.offsetWidth || slide.clientWidth;
+        const baseH = img.offsetHeight || slide.clientHeight;
+        const maxX = Math.max(0, (baseW * state.scale - slide.clientWidth) / 2);
+        const maxY = Math.max(0, (baseH * state.scale - slide.clientHeight) / 2);
+        state.x = clamp(state.x, -maxX, maxX);
+        state.y = clamp(state.y, -maxY, maxY);
+      }
+
+      function syncZoomLockUI(index) {
+        const st = slideStates[index];
+        const zoomed = Boolean(st && st.scale > 1.05);
+        menuCarousel.style.overflowX = zoomed ? "hidden" : "auto";
+        menuResetZoomBtn.classList.toggle("hidden", !zoomed);
+        menuModal.classList.toggle("is-zoomed", zoomed);
+      }
+
+      function resetSlideZoom(index, animate = true) {
+        const st = slideStates[index];
+        if (!st) return;
+        st.scale = 1;
+        st.x = 0;
+        st.y = 0;
+        applyImgTransform(st.img, st, animate);
+        if (index === currentPageIndex) {
+          syncZoomLockUI(index);
+        }
+      }
+
+      function setUIVisible(visible) {
+        menuModal.classList.toggle("ui-hidden", !visible);
+      }
+
+      function toggleUI() {
+        menuModal.classList.toggle("ui-hidden");
+      }
+
+      function showToast(message) {
+        menuShareToast.textContent = message;
+        menuShareToast.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          menuShareToast.classList.remove("is-visible");
+        }, 2100);
+      }
+
+      function copyShareUrl(url) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url)
+            .then(() => showToast("Enlace copiado"))
+            .catch(() => fallbackCopyUrl(url));
+        } else {
+          fallbackCopyUrl(url);
+        }
+      }
+
+      function fallbackCopyUrl(url) {
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Enlace copiado");
+        } catch (err) {
+          showToast("No se pudo copiar");
+        }
+        document.body.removeChild(ta);
+      }
+
+      async function shareMenu() {
+        const shareUrl = `${window.location.origin}${window.location.pathname}#menu`;
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: `Catálogo · ${BUSINESS_CONFIG.businessName}`,
+              text: `Consulta el perfil digital de ${BUSINESS_CONFIG.businessName}`,
+              url: shareUrl,
+            });
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+        copyShareUrl(shareUrl);
+      }
+
+      function syncPageControls(index) {
+        if (!totalPages) return;
+        menuCounter.textContent = `${index + 1} / ${totalPages}`;
+        menuPrevBtn.disabled = index <= 0;
+        menuNextBtn.disabled = index >= totalPages - 1;
+
+        menuThumbsStrip.querySelectorAll(".menu-thumb").forEach((thumb, i) => {
+          const isActive = i === index;
+          thumb.classList.toggle("is-active", isActive);
+          if (isActive && menuThumbsStrip.scrollWidth > menuThumbsStrip.clientWidth) {
+            const targetLeft = thumb.offsetLeft - menuThumbsStrip.clientWidth / 2 + thumb.offsetWidth / 2;
+            menuThumbsStrip.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          }
+        });
+      }
+
+      function updateScrollUI() {
+        if (!totalPages) return;
+        const width = menuCarousel.clientWidth;
+        if (!width) return;
+
+        const rawPage = clamp(menuCarousel.scrollLeft / width, 0, totalPages - 1);
+        const progressScale = (rawPage + 1) / totalPages;
+        menuProgressFill.style.transform = `scaleX(${progressScale.toFixed(4)})`;
+
+        const newIndex = clamp(Math.round(rawPage), 0, totalPages - 1);
+        if (newIndex !== currentPageIndex) {
+          resetSlideZoom(currentPageIndex, false);
+          currentPageIndex = newIndex;
+          syncZoomLockUI(currentPageIndex);
+          syncPageControls(currentPageIndex);
+        }
+      }
+
+      function goToMenuPage(index) {
+        if (!totalPages) return;
+        const target = clamp(index, 0, totalPages - 1);
+        const width = menuCarousel.clientWidth;
+        if (!width) return;
+        if (slideStates[currentPageIndex] && slideStates[currentPageIndex].scale > 1.05) {
+          resetSlideZoom(currentPageIndex, false);
+        }
+        menuCarousel.scrollTo({ left: target * width, behavior: "smooth" });
+      }
+
+      if (hasMenu) {
+        menuCarousel.innerHTML = BUSINESS_CONFIG.menuPages
+          .map((src, idx) => `
+            <div class="menu-slide w-full h-full shrink-0 flex items-center justify-center px-3 sm:px-14 py-1 overflow-hidden relative" data-slide-index="${idx}">
+              <img
+                src="${src}"
+                alt="${BUSINESS_CONFIG.businessName} - Página ${idx + 1}"
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+                class="menu-zoom-img max-w-full max-h-full w-auto h-auto object-contain rounded-xl"
+              />
+            </div>
+          `)
+          .join("");
+
+        menuThumbsStrip.innerHTML = BUSINESS_CONFIG.menuPages
+          .map((src, idx) => `
+            <button
+              type="button"
+              data-menu-jump="${idx}"
+              aria-label="Ir a la página ${idx + 1}"
+              class="menu-thumb${idx === 0 ? " is-active" : ""} shrink-0 w-[26px] h-[36px] sm:w-[30px] sm:h-[42px] rounded-md overflow-hidden bg-white/10 focus:outline-none"
+            >
+              <img
+                src="${src}"
+                alt="Miniatura página ${idx + 1}"
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+                class="w-full h-full object-cover"
+              />
+            </button>
+          `)
+          .join("");
+
+        document.querySelectorAll("[data-menu-jump]").forEach((el) => {
+          el.addEventListener("click", () => {
+            goToMenuPage(parseInt(el.getAttribute("data-menu-jump"), 10));
+          });
+        });
+
+        menuPrevBtn.addEventListener("click", () => goToMenuPage(currentPageIndex - 1));
+        menuNextBtn.addEventListener("click", () => goToMenuPage(currentPageIndex + 1));
+        menuShareBtn.addEventListener("click", shareMenu);
+
+        menuCarousel.querySelectorAll(".menu-slide").forEach((slide, idx) => {
+          const img = slide.querySelector(".menu-zoom-img");
+          const state = { scale: 1, x: 0, y: 0, img };
+          slideStates[idx] = state;
+
+          let isPinching = false;
+          let isPanning = false;
+          let pinchStartDist = 0;
+          let pinchStartScale = 1;
+          let pinchStartX = 0;
+          let pinchStartY = 0;
+          let pinchStartMidX = 0;
+          let pinchStartMidY = 0;
+          let panStartX = 0;
+          let panStartY = 0;
+          let touchStartX = 0;
+          let touchStartY = 0;
+          let singleTouchMoved = false;
+          let lastTapTime = 0;
+          let lastTapX = 0;
+          let lastTapY = 0;
+
+          slide.addEventListener("touchstart", (e) => {
+            if (e.touches.length === 2) {
+              clearTimeout(singleTapTimer);
+              singleTapTimer = null;
+              const t1 = e.touches[0];
+              const t2 = e.touches[1];
+              const rect = slide.getBoundingClientRect();
+              isPinching = true;
+              isPanning = false;
+              singleTouchMoved = true;
+              pinchStartDist = getTouchDistance(t1, t2);
+              pinchStartScale = state.scale;
+              pinchStartX = state.x;
+              pinchStartY = state.y;
+              pinchStartMidX = (t1.clientX + t2.clientX) / 2 - (rect.left + rect.width / 2);
+              pinchStartMidY = (t1.clientY + t2.clientY) / 2 - (rect.top + rect.height / 2);
+              menuCarousel.style.overflowX = "hidden";
+            } else if (e.touches.length === 1) {
+              touchStartX = e.touches[0].clientX;
+              touchStartY = e.touches[0].clientY;
+              singleTouchMoved = false;
+              if (state.scale > 1.05) {
+                isPanning = true;
+                panStartX = touchStartX - state.x;
+                panStartY = touchStartY - state.y;
+                menuCarousel.style.overflowX = "hidden";
+              }
+            }
+          }, { passive: true });
+
+          slide.addEventListener("touchmove", (e) => {
+            if (isPinching && e.touches.length === 2 && pinchStartDist > 0) {
+              e.preventDefault();
+              const t1 = e.touches[0];
+              const t2 = e.touches[1];
+              const dist = getTouchDistance(t1, t2);
+              const newScale = clamp(pinchStartScale * (dist / pinchStartDist), 1, 3.5);
+              const scaleRatio = newScale / pinchStartScale;
+              const rect = slide.getBoundingClientRect();
+              const currMidX = (t1.clientX + t2.clientX) / 2 - (rect.left + rect.width / 2);
+              const currMidY = (t1.clientY + t2.clientY) / 2 - (rect.top + rect.height / 2);
+              state.scale = newScale;
+              state.x = currMidX - (pinchStartMidX - pinchStartX) * scaleRatio;
+              state.y = currMidY - (pinchStartMidY - pinchStartY) * scaleRatio;
+              clampTranslate(state, slide, img);
+              applyImgTransform(img, state, false);
+            } else if (isPanning && e.touches.length === 1 && state.scale > 1.05) {
+              e.preventDefault();
+              const moveDist = Math.hypot(e.touches[0].clientX - touchStartX, e.touches[0].clientY - touchStartY);
+              if (moveDist > 8) singleTouchMoved = true;
+              state.x = e.touches[0].clientX - panStartX;
+              state.y = e.touches[0].clientY - panStartY;
+              clampTranslate(state, slide, img);
+              applyImgTransform(img, state, false);
+            } else if (e.touches.length === 1) {
+              const moveDist = Math.hypot(e.touches[0].clientX - touchStartX, e.touches[0].clientY - touchStartY);
+              if (moveDist > 10) singleTouchMoved = true;
+            }
+          }, { passive: false });
+
+          slide.addEventListener("touchend", (e) => {
+            if (e.touches.length < 2) {
+              isPinching = false;
+            }
+            if (e.touches.length === 0) {
+              lastTouchEndTime = Date.now();
+              const wasPanning = isPanning;
+              isPanning = false;
+
+              if (state.scale <= 1.05) {
+                resetSlideZoom(idx, true);
+              } else {
+                syncZoomLockUI(idx);
+              }
+
+              if (!singleTouchMoved && e.changedTouches.length === 1) {
+                const now = Date.now();
+                const touch = e.changedTouches[0];
+                const tapDist = Math.hypot(touch.clientX - lastTapX, touch.clientY - lastTapY);
+
+                if (now - lastTapTime < 280 && tapDist < 34) {
+                  clearTimeout(singleTapTimer);
+                  singleTapTimer = null;
+                  if (state.scale > 1.05) {
+                    resetSlideZoom(idx, true);
+                  } else {
+                    const rect = slide.getBoundingClientRect();
+                    const offsetX = touch.clientX - (rect.left + rect.width / 2);
+                    const offsetY = touch.clientY - (rect.top + rect.height / 2);
+                    state.scale = 2.2;
+                    state.x = -offsetX * (state.scale - 1);
+                    state.y = -offsetY * (state.scale - 1);
+                    clampTranslate(state, slide, img);
+                    applyImgTransform(img, state, true);
+                    syncZoomLockUI(idx);
+                  }
+                  lastTapTime = 0;
+                } else {
+                  lastTapTime = now;
+                  lastTapX = touch.clientX;
+                  lastTapY = touch.clientY;
+                  clearTimeout(singleTapTimer);
+                  singleTapTimer = setTimeout(() => {
+                    toggleUI();
+                    singleTapTimer = null;
+                  }, 280);
+                }
+              } else if (wasPanning) {
+                lastTapTime = 0;
+              }
+            }
+          }, { passive: true });
+
+          slide.addEventListener("touchcancel", () => {
+            isPinching = false;
+            isPanning = false;
+            clearTimeout(singleTapTimer);
+            singleTapTimer = null;
+            if (state.scale <= 1.05) {
+              resetSlideZoom(idx, true);
+            } else {
+              syncZoomLockUI(idx);
+            }
+          }, { passive: true });
+
+          slide.addEventListener("click", () => {
+            if (Date.now() - lastTouchEndTime < 480) return;
+            toggleUI();
+          });
+        });
+
+        menuCarousel.addEventListener("scroll", () => {
+          if (scrollRafId) return;
+          scrollRafId = requestAnimationFrame(() => {
+            scrollRafId = null;
+            updateScrollUI();
+          });
+        }, { passive: true });
+      }
+
+      window.addEventListener("resize", () => {
+        if (menuModal.classList.contains("hidden")) return;
+        const w = menuCarousel.clientWidth;
+        if (w) {
+          menuCarousel.scrollLeft = currentPageIndex * w;
+          updateScrollUI();
+        }
+      });
+
+      menuResetZoomBtn.addEventListener("click", () => {
+        resetSlideZoom(currentPageIndex, true);
+      });
+
+      function openMenuViewer() {
+        if (!hasMenu) return;
+        clearTimeout(menuCloseTimer);
+        clearTimeout(singleTapTimer);
+        singleTapTimer = null;
+        closeAllSheets();
+
+        document.documentElement.style.overflow = "hidden";
+        document.body.style.overflow = "hidden";
+
+        menuModal.classList.remove("hidden");
+        setUIVisible(true);
+        currentPageIndex = 0;
+        slideStates.forEach((_, i) => resetSlideZoom(i, false));
+        menuCarousel.scrollLeft = 0;
+        syncPageControls(0);
+        syncZoomLockUI(0);
+        menuProgressFill.style.transform = `scaleX(${(1 / totalPages).toFixed(4)})`;
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            menuModal.classList.add("is-open");
+          });
+        });
+      }
+
+      function closeMenuViewer() {
+        if (menuModal.classList.contains("hidden")) return;
+        clearTimeout(singleTapTimer);
+        singleTapTimer = null;
+        menuModal.classList.remove("is-open");
+        menuShareToast.classList.remove("is-visible");
+
+        if (window.location.hash === "#menu") {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+
+        document.documentElement.style.overflow = "";
+        document.body.style.overflow = "";
+
+        clearTimeout(menuCloseTimer);
+        menuCloseTimer = setTimeout(() => {
+          menuModal.classList.add("hidden");
+          setUIVisible(true);
+          resetSlideZoom(currentPageIndex, false);
+        }, 240);
+      }
+
+      if (hasMenu) menuBtn.addEventListener("click", openMenuViewer);
+      menuCloseBtn.addEventListener("click", closeMenuViewer);
+
+      document.addEventListener("keydown", (e) => {
+        if (!menuModal.classList.contains("hidden")) {
+          if (e.key === "Escape") {
+            closeMenuViewer();
+          } else if (e.key === "ArrowRight") {
+            goToMenuPage(currentPageIndex + 1);
+          } else if (e.key === "ArrowLeft") {
+            goToMenuPage(currentPageIndex - 1);
+          }
+          return;
+        }
+        if (e.key === "Escape") {
+          closeAllSheets();
+        }
+      });
+
+      // 6. Horarios en Tiempo Real (Morelia / America/Mexico_City)
+      function toMinutes(hhmm) {
+        const [h, m] = (hhmm || "00:00").split(":").map(Number);
+        return h * 60 + (m || 0);
+      }
+
+      function format12Hour(hhmm) {
+        const [h24, m] = (hhmm || "00:00").split(":").map(Number);
+        const period = h24 >= 12 ? "PM" : "AM";
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        const minPart = m === 0 ? ":00" : `:${String(m).padStart(2, "0")}`;
+        return `${h12}${minPart} ${period}`;
+      }
+
+      function getMoreliaTime() {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Mexico_City",
+          weekday: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }).formatToParts(now);
+
+        const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+        let dayIndex = now.getDay();
+        let hour = now.getHours();
+        let minute = now.getMinutes();
+
+        parts.forEach((p) => {
+          if (p.type === "weekday" && dayMap[p.value] !== undefined) dayIndex = dayMap[p.value];
+          if (p.type === "hour") hour = parseInt(p.value, 10) % 24;
+          if (p.type === "minute") minute = parseInt(p.value, 10);
+        });
+
+        return { dayIndex, minutesNow: hour * 60 + minute };
+      }
+
+      function syncSchedule() {
+        if (!hasHours) return;
+        const { dayIndex, minutesNow } = getMoreliaTime();
+        const byDay = {};
+        BUSINESS_CONFIG.schedule.forEach((item) => { byDay[item.dayIndex] = item; });
+
+        const today = byDay[dayIndex];
+        let isOpen = false;
+        if (today && !today.closed) {
+          isOpen = minutesNow >= toMinutes(today.open) && minutesNow < toMinutes(today.close);
+        }
+
+        const hoursDot = document.getElementById("hours-dot");
+        const hoursSubtitle = document.getElementById("hours-subtitle");
+        const hoursSheetStatus = document.getElementById("hours-sheet-status");
+
+        if (isOpen) {
+          hoursDot.className = "w-1.5 h-1.5 rounded-full bg-[#10B981] shrink-0";
+          hoursSubtitle.textContent = "Abierto hoy";
+          hoursSheetStatus.textContent = `Abierto ahora · Cierra ${format12Hour(today.close)}`;
+        } else {
+          hoursDot.className = "w-1.5 h-1.5 rounded-full bg-stone-400 shrink-0";
+          hoursSubtitle.textContent = "Cerrado hoy";
+          hoursSheetStatus.textContent = "Cerrado ahora · Guadalajara, Jal.";
+        }
+
+        const scheduleContainer = document.getElementById("schedule-list-container");
+        scheduleContainer.innerHTML = BUSINESS_CONFIG.schedule
+          .map((slot) => {
+            const isToday = slot.dayIndex === dayIndex;
+            const timeLabel = slot.closed ? "Cerrado" : `${format12Hour(slot.open)} – ${format12Hour(slot.close)}`;
+            return `
+              <li class="flex items-center justify-between px-4 py-2.5 rounded-xl text-xs ${
+                isToday ? "bg-[#EAF3F5] font-semibold text-[#111827]" : "bg-[#F8F9FA] text-[#6B7280]"
+              }">
+                <span class="flex items-center gap-2">
+                  ${isToday ? '<span class="w-2 h-2 rounded-full bg-[#8F933A]"></span>' : ""}
+                  <span>${slot.day}${isToday ? " (Hoy)" : ""}</span>
+                </span>
+                <span class="${isToday ? "text-[#0B3C49] font-bold" : ""}">${timeLabel}</span>
+              </li>
+            `;
+          })
+          .join("");
+      }
+
+      syncSchedule();
+      if (hasHours) setInterval(syncSchedule, 60000);
+
+      // Abrir visor del menú automáticamente si la URL incluye #menu
+      if (hasMenu && window.location.hash === "#menu") {
+        openMenuViewer();
+      }
+    });
+  </script>
 </body>
 </html>

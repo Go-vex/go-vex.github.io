@@ -403,36 +403,32 @@
             <div class="space-y-2">
               <label class="lbl mb-0">Selecciona los días que estará el bazar</label>
               <div class="rounded-xl border border-hairline bg-surfaceLight p-3.5 sm:p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <button id="calPrev" type="button" aria-label="Mes anterior"
-                        class="w-9 h-9 rounded-lg bg-white border border-hairline hover:bg-slate-100 text-ink flex items-center justify-center font-bold transition-colors">
-                  ‹
-                </button>
-                <p id="calMonthLabel" class="text-sm font-bold text-ink capitalize text-center"></p>
-                <button id="calNext" type="button" aria-label="Mes siguiente"
-                        class="w-9 h-9 rounded-lg bg-white border border-hairline hover:bg-slate-100 text-ink flex items-center justify-center font-bold transition-colors">
-                  ›
-                </button>
+                <div class="flex items-center justify-between gap-2">
+                  <button id="calPrev" type="button" aria-label="Mes anterior"
+                          class="w-9 h-9 rounded-lg bg-white border border-hairline hover:bg-slate-100 text-ink flex items-center justify-center font-bold transition-colors">
+                    ‹
+                  </button>
+                  <p id="calMonthLabel" class="text-sm font-bold text-ink capitalize text-center"></p>
+                  <button id="calNext" type="button" aria-label="Mes siguiente"
+                          class="w-9 h-9 rounded-lg bg-white border border-hairline hover:bg-slate-100 text-ink flex items-center justify-center font-bold transition-colors">
+                    ›
+                  </button>
+                </div>
+                <div class="grid grid-cols-7 gap-1 text-center text-[10.5px] font-semibold uppercase text-slateBody">
+                  <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+                </div>
+                <div id="calGrid" class="grid grid-cols-7 gap-1"></div>
+                <div class="flex items-center justify-between gap-2 pt-1 border-t border-hairline/80">
+                  <p id="calHint" class="text-[11px] font-medium text-slateBody">Toca uno o varios días para seleccionar la fecha</p>
+                  <button id="calClear" type="button" class="text-[11px] font-semibold text-rose-600 hover:underline shrink-0">
+                    Limpiar
+                  </button>
+                </div>
               </div>
-              <div class="grid grid-cols-7 gap-1 text-center text-[10.5px] font-semibold uppercase text-slateBody">
-                <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
-              </div>
-              <div id="calGrid" class="grid grid-cols-7 gap-1"></div>
-              <div class="flex items-center justify-between gap-2 pt-1 border-t border-hairline/80">
-                <p id="calHint" class="text-[11px] text-slateBody">Toca uno o varios días para llenar la fecha</p>
-                <button id="calClear" type="button" class="text-[11px] font-semibold text-rose-600 hover:underline shrink-0">
-                  Limpiar
-                </button>
-              </div>
-              </div>
+              <input id="eventoFecha" type="hidden" />
             </div>
 
-            <div>
-              <label class="lbl" for="eventoFecha">Fecha(s) (se llena solo con el calendario)</label>
-              <input id="eventoFecha" class="inp" type="text" placeholder="Ej. 20 y 21 de diciembre" />
-            </div>
-
-            <!-- Selector interactivo de horario (similar al calendario) -->
+            <!-- Selector interactivo de horario -->
             <div class="space-y-2">
               <label class="lbl mb-0">Selecciona el horario del bazar</label>
               <div class="rounded-xl border border-hairline bg-surfaceLight p-3.5 sm:p-4 space-y-3">
@@ -453,13 +449,13 @@
                   <button type="button" class="time-preset" data-start="4:00 PM" data-end="10:00 PM">4 PM – 10 PM</button>
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-1 border-t border-hairline/80">
-                  <p id="timeHint" class="text-[11px] text-slateBody">Elige hora de inicio y cierre</p>
+                  <p id="timeHint" class="text-[11px] font-medium text-slateBody">Elige hora de inicio y cierre</p>
                   <button id="timeClear" type="button" class="text-[11px] font-semibold text-rose-600 hover:underline shrink-0">
                     Limpiar
                   </button>
                 </div>
               </div>
-              <input id="eventoHorario" class="inp mt-2" type="text" placeholder="Ej. 11:00 AM a 8:00 PM" />
+              <input id="eventoHorario" type="hidden" />
             </div>
 
             <div>
@@ -642,8 +638,6 @@
 
     const ADMIN_UID = "ZA8ZHh7ZTuf0cGZQXn47wfVFuC63";
 
-    // Datos base para precargar el formulario si el documento aún no existe en Firestore
-    // o si le faltan campos. Al tocar "Guardar cambios" se sube completo a Firestore.
     const DEFAULTS_BY_SLUG = {
       "bio-mich": {
         nombre: "Bio-Mich",
@@ -658,7 +652,7 @@
           ]
         },
         evento: {
-          activo: true,
+          activo: false,
           titulo: "Próximo Bazar",
           fecha: "",
           horario: "",
@@ -700,7 +694,7 @@
           ]
         },
         evento: {
-          activo: true,
+          activo: false,
           titulo: "Próximo Bazar",
           fecha: "",
           horario: "",
@@ -804,7 +798,6 @@
       togglePasswordVisibility();
     });
 
-    // Burbuja flotante que baja desde arriba (ideal cuando el usuario está hasta abajo guardando)
     function showBubble(msg, type = "info") {
       const wrap = $("floatingToast");
       const inner = $("floatingToastInner");
@@ -845,7 +838,6 @@
       el.textContent = msg;
       el.classList.remove("hidden");
 
-      // Si el aviso fijo arriba no se ve en pantalla (por scroll) o se pidió burbuja, baja la burbuja flotante
       const rect = el.getBoundingClientRect();
       const isOffscreen = rect.bottom < 72 || rect.top > window.innerHeight;
       if (bubble || isOffscreen) {
@@ -857,7 +849,6 @@
       $("toast").classList.add("hidden");
     }
 
-    // Normaliza WhatsApp: el dueño escribe 10 dígitos y se guarda con 52 automáticamente para México
     function formatWhatsappForSave(raw) {
       const digits = (raw || "").replace(/\D/g, "");
       if (digits.length === 10) return `52${digits}`;
@@ -930,7 +921,6 @@
           mkInput("Etiqueta (opcional)", "etiqueta", "Ej. SPEI")
         );
 
-        // CLABE interbancaria: exactamente 18 dígitos
         const clabeWrap = document.createElement("div");
         const clabeHead = document.createElement("div");
         clabeHead.className = "flex items-center justify-between gap-2 mb-1";
@@ -958,7 +948,6 @@
         });
         clabeWrap.append(clabeHead, clabeInp);
 
-        // Dato extra: selector de tipo (Número de Cuenta 10 dígitos exactos o Tarjeta 16 dígitos exactos)
         const secWrap = document.createElement("div");
         secWrap.className = "space-y-1.5";
         const isCard = (c.secondaryLabel || "").toLowerCase().includes("tarjeta") ||
@@ -1193,6 +1182,9 @@
           else selectedDatesIso.push(iso);
           selectedDatesIso.sort();
           $("eventoFecha").value = formatSelectedDatesEs(selectedDatesIso);
+          if (selectedDatesIso.length === 0) {
+            $("eventoActivo").checked = false;
+          }
           renderCalendar();
         });
         grid.appendChild(btn);
@@ -1200,9 +1192,13 @@
 
       const hint = $("calHint");
       if (hint) {
-        hint.textContent = selectedDatesIso.length > 0
-          ? `${selectedDatesIso.length} día${selectedDatesIso.length > 1 ? "s" : ""} seleccionado${selectedDatesIso.length > 1 ? "s" : ""}`
-          : "Toca uno o varios días para llenar la fecha";
+        if (selectedDatesIso.length > 0) {
+          hint.textContent = `${formatSelectedDatesEs(selectedDatesIso)} (${selectedDatesIso.length} día${selectedDatesIso.length > 1 ? "s" : ""})`;
+          hint.className = "text-[11px] font-semibold text-brand";
+        } else {
+          hint.textContent = "Toca uno o varios días para seleccionar la fecha";
+          hint.className = "text-[11px] font-medium text-slateBody";
+        }
       }
     }
 
@@ -1219,7 +1215,16 @@
     $("calClear").addEventListener("click", () => {
       selectedDatesIso = [];
       $("eventoFecha").value = "";
+      $("eventoActivo").checked = false;
       renderCalendar();
+    });
+
+    // Impide marcar "Activo" si no hay fecha seleccionada en el calendario
+    $("eventoActivo").addEventListener("change", (e) => {
+      if (e.target.checked && selectedDatesIso.length === 0 && !$("eventoFecha").value.trim()) {
+        e.target.checked = false;
+        showToast("Primero selecciona al menos un día en el calendario para activar el evento.", "err", { bubble: true });
+      }
     });
 
     // Selector interactivo de horario (30 min steps)
@@ -1265,9 +1270,16 @@
       });
       const hint = $("timeHint");
       if (hint) {
-        if (s && e) hint.textContent = `${s} a ${e}`;
-        else if (s) hint.textContent = `Inicio: ${s} · falta cierre`;
-        else hint.textContent = "Elige hora de inicio y cierre";
+        if (s && e) {
+          hint.textContent = `${s} a ${e}`;
+          hint.className = "text-[11px] font-semibold text-brand";
+        } else if (s) {
+          hint.textContent = `Inicio: ${s} · falta elegir cierre`;
+          hint.className = "text-[11px] font-medium text-amber-600";
+        } else {
+          hint.textContent = "Elige hora de inicio y cierre";
+          hint.className = "text-[11px] font-medium text-slateBody";
+        }
       }
     }
 
@@ -1313,7 +1325,6 @@
       $("eventoHorario").value = "";
       syncTimePresetHighlight();
     });
-    $("eventoHorario").addEventListener("input", () => syncSelectsFromHorarioText($("eventoHorario").value));
 
     function fillFormFromData(d = {}, def = {}) {
       const evDef = def.evento || {};
@@ -1321,8 +1332,6 @@
       const rdDef = def.redes || {};
       const rdDoc = d.redes || {};
 
-      $("eventoActivo").checked = evDoc.activo !== undefined ? evDoc.activo !== false : evDef.activo !== false;
-      $("eventoTitulo").value = evDoc.titulo || evDef.titulo || "";
       selectedDatesIso = Array.isArray(evDoc.fechasIso)
         ? evDoc.fechasIso.filter((x) => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x)).sort()
         : [];
@@ -1332,7 +1341,16 @@
         calMonth = mm - 1;
       }
       renderCalendar();
-      $("eventoFecha").value = evDoc.fecha || evDef.fecha || (selectedDatesIso.length > 0 ? formatSelectedDatesEs(selectedDatesIso) : "");
+      const fechaStr = selectedDatesIso.length > 0
+        ? formatSelectedDatesEs(selectedDatesIso)
+        : (evDoc.fecha || evDef.fecha || "");
+      $("eventoFecha").value = fechaStr;
+
+      // Solo deja activo si realmente tiene fecha seleccionada
+      const rawActivo = evDoc.activo !== undefined ? evDoc.activo !== false : evDef.activo !== false;
+      $("eventoActivo").checked = rawActivo && Boolean(fechaStr.trim());
+
+      $("eventoTitulo").value = evDoc.titulo || evDef.titulo || "";
       $("eventoHorario").value = evDoc.horario || evDef.horario || "";
       syncSelectsFromHorarioText($("eventoHorario").value);
       $("eventoLugar").value = evDoc.lugar || evDef.lugar || "";
@@ -1348,7 +1366,6 @@
       $("contactFullName").value = ctDoc.nombre || ctDef.nombre || d.nombre || def.nombre || "";
       $("contactOrg").value = ctDoc.organizacion || ctDef.organizacion || "";
 
-      // Precargar teléfonos para Guardar contacto (independientes de WhatsApp)
       if (Array.isArray(ctDoc.telefonos) && ctDoc.telefonos.some((p) => p && p.phone)) {
         contactPhones = ctDoc.telefonos
           .filter((p) => p && p.phone)
@@ -1364,8 +1381,6 @@
       }
       renderContactPhones();
 
-
-      // Precargar lista de WhatsApps (si Firestore tiene lista o un solo número, no se borran los defaults si viene vacío)
       if (Array.isArray(rdDoc.whatsapps) && rdDoc.whatsapps.some((w) => w && w.phone)) {
         whatsapps = rdDoc.whatsapps
           .filter((w) => w && w.phone)
@@ -1470,7 +1485,13 @@
       if (!currentUser || !currentDocId) return;
       hideToast();
 
-      // Validación estricta de dígitos exactos antes de guardar
+      // Si intenta guardar como activo sin fecha seleccionada, bloquea el guardado
+      const fechaVal = $("eventoFecha").value.trim();
+      if ($("eventoActivo").checked && selectedDatesIso.length === 0 && !fechaVal) {
+        $("eventoActivo").checked = false;
+        return showToast("Para activar el evento primero selecciona al menos un día en el calendario.", "err", { bubble: true });
+      }
+
       for (let i = 0; i < contactPhones.length; i++) {
         const p = String(contactPhones[i].phone || "").replace(/\D/g, "");
         if (p.length !== 10) {
@@ -1522,9 +1543,9 @@
             .filter(Boolean)
         },
         evento: {
-          activo: $("eventoActivo").checked,
+          activo: $("eventoActivo").checked && Boolean(fechaVal),
           titulo: $("eventoTitulo").value.trim(),
-          fecha: $("eventoFecha").value.trim(),
+          fecha: fechaVal,
           fechasIso: [...selectedDatesIso].sort(),
           horario: $("eventoHorario").value.trim(),
           lugar: $("eventoLugar").value.trim(),
@@ -1576,7 +1597,6 @@
       }
     });
 
-    // Generar contraseña aleatoria temporal para el alta automática del cliente
     function generateTempPassword() {
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$";
       let out = "Gv-";
@@ -1586,7 +1606,6 @@
       return out;
     }
 
-    // Alta automática de cliente sin cerrar la sesión del Admin
     $("btnSendAccess").addEventListener("click", async () => {
       if (!currentUser || currentUser.uid !== ADMIN_UID) return;
       const email = $("ownerEmailInput").value.trim().toLowerCase();
@@ -1607,7 +1626,6 @@
       let alreadyExisted = false;
 
       try {
-        // 1. Crear cuenta en una instancia temporal para no cerrar la sesión del Admin
         secondaryApp = initializeApp(firebaseConfig, `temp-onboard-${Date.now()}`);
         const tempAuth = getAuth(secondaryApp);
         tempAuth.languageCode = "es";
@@ -1624,7 +1642,6 @@
           }
         }
 
-        // 2. Guardar ownerEmail (y ownerUid si fue cuenta nueva) en Firestore
         const ref = doc(db, "bazares", slug);
         const snap = await getDoc(ref);
         const patch = { ownerEmail: email, updatedAt: serverTimestamp() };
@@ -1641,7 +1658,6 @@
           });
         }
 
-        // 3. Enviar enlace oficial en español para que el cliente cree su contraseña
         await sendPasswordResetEmail(auth, email);
 
         showToast(
@@ -1662,7 +1678,6 @@
       }
     });
 
-    // Flujo de pantalla personalizada cuando el cliente abre el link del correo
     async function initResetPasswordView() {
       $("loginView").classList.add("hidden");
       $("editorView").classList.add("hidden");

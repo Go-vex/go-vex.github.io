@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Go-Vex | Showroom Tarjetas Inteligentes NFC + QR</title>
+  <meta name="description" content="Explora nuestro showroom interactivo de Tarjetas Inteligentes NFC + QR con Landing Page personalizada por $450 MXN pago único. by Go Vex." />
+  <meta name="theme-color" content="#0B0F19" />
+
+  <!-- Google Fonts: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0F19',
+            surfaceDark: '#1E293B',
+            midnight: '#131B2E',
+            textContrast: '#F8FAFC',
+            textMuted: '#94A3B8',
+            electric: '#3B82F6',
+            brandBlue: '#2563EB',
+            canvas: '#F6F8FB',
+            slateDark: '#1E293B',
+            muted: '#64748B',
+            inkSoft: '#475569',
+            iconTint: '#EFF6FF',
+            hairline: '#E2E8F0',
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          letterSpacing: {
+            editorial: '-0.03em',
+          },
+          boxShadow: {
+            glow: '0 14px 36px -8px rgba(59, 130, 246, 0.48)',
+            phone: '0 30px 80px -15px rgba(0, 0, 0, 0.72)',
+            card: '0 12px 32px -8px rgba(11, 15, 25, 0.08), 0 2px 6px -1px rgba(11, 15, 25, 0.04)',
+            cardHover: '0 16px 38px -8px rgba(11, 15, 25, 0.12), 0 4px 10px -2px rgba(11, 15, 25, 0.05)',
+            pill: '0 8px 22px -6px rgba(11, 15, 25, 0.34)',
+            waGlow: '0 10px 22px -5px rgba(37, 99, 235, 0.42)',
+            sheet: '0 -16px 48px -12px rgba(11, 15, 25, 0.24)',
+            nfcCardDark: '0 28px 60px -16px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08)',
+            nfcCardLight: '0 28px 60px -16px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(15, 23, 42, 0.08)',
+          },
+          keyframes: {
+            sheenSweep: {
+              '0%': { transform: 'translateX(-160%) skewX(-22deg)' },
+              '38%, 100%': { transform: 'translateX(360%) skewX(-22deg)' },
+            },
+            dashFlow: {
+              to: { strokeDashoffset: '-28' },
+            },
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-5px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.32', transform: 'translate(-50%, 0) scale(1)' },
+              '50%': { opacity: '0.52', transform: 'translate(-50%, 0) scale(1.06)' },
+            },
+          },
+          animation: {
+            sheen: 'sheenSweep 4.2s ease-in-out infinite',
+            dashFlow: 'dashFlow 1.2s linear infinite',
+            floatSlow: 'floatSlow 5.5s ease-in-out infinite',
+            pulseGlow: 'pulseGlow 6s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Transición Blur-Dissolve estilo Apple (Go-Vex) */
+    .smooth-screen {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0px);
+      transition:
+        opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity, filter;
+    }
+
+    .subpage-view {
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+      will-change: transform, opacity;
+    }
+
+    @keyframes itemPop {
+      0% { opacity: 0; transform: translateY(8px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .bento-pop {
+      animation: itemPop 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* ===================================================================== */
+    /* TARJETA 3D REALISTA (PURO CSS/HTML)                                   */
+    /* ===================================================================== */
+    .card-scene {
+      perspective: 1200px;
+    }
+
+    .card-3d {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.586 / 1;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      cursor: pointer;
+    }
+
+    .card-3d.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-3d.is-tapping {
+      animation: nfcCardTap 0.92s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-3d.is-flipped.is-tapping {
+      animation: nfcCardTapFlipped 0.92s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes nfcCardTap {
+      0% { transform: translateY(0) scale(1) rotateX(0deg) rotateY(0deg); }
+      35% { transform: translateY(-14px) scale(1.04) rotateX(12deg) rotateY(-8deg); }
+      65% { transform: translateY(-6px) scale(1.02) rotateX(4deg) rotateY(-3deg); }
+      100% { transform: translateY(0) scale(1) rotateX(0deg) rotateY(0deg); }
+    }
+
+    @keyframes nfcCardTapFlipped {
+      0% { transform: rotateY(180deg) translateY(0) scale(1); }
+      35% { transform: rotateY(188deg) translateY(-14px) scale(1.04) rotateX(10deg); }
+      65% { transform: rotateY(183deg) translateY(-6px) scale(1.02) rotateX(4deg); }
+      100% { transform: rotateY(180deg) translateY(0) scale(1); }
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .card-face-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Textura sutil de acabado mate (PVC/soft-touch) */
+    .matte-black-surface {
+      background:
+        radial-gradient(120% 90% at 15% 0%, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0) 55%),
+        linear-gradient(145deg, #17191F 0%, #101217 52%, #0B0D11 100%);
+      box-shadow:
+        0 26px 55px -16px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.65);
+    }
+
+    .matte-white-surface {
+      background:
+        radial-gradient(120% 90% at 18% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(244, 246, 249, 0.6) 55%),
+        linear-gradient(145deg, #F8F9FB 0%, #F1F3F6 56%, #E9EDF2 100%);
+      box-shadow:
+        0 26px 55px -16px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.10);
+    }
+
+    /* Micro-grano mate puro CSS */
+    .matte-grain::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.7) 0.5px, transparent 0.5px);
+      background-size: 4px 4px;
+    }
+
+    .matte-white-surface.matte-grain::before {
+      opacity: 0.06;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.45) 0.5px, transparent 0.5px);
+    }
+
+    /* Ondas de pulso NFC */
+    @keyframes nfcWaveExpand {
+      0% {
+        transform: translate(-50%, -50%) scale(0.35);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(2.35);
+        opacity: 0;
+      }
+    }
+
+    .nfc-wave-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 140px;
+      height: 140px;
+      border-radius: 9999px;
+      border: 2px solid currentColor;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .nfc-wave-active .nfc-wave-ring-1 {
+      animation: nfcWaveExpand 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .nfc-wave-active .nfc-wave-ring-2 {
+      animation: nfcWaveExpand 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.16s forwards;
+    }
+    .nfc-wave-active .nfc-wave-ring-3 {
+      animation: nfcWaveExpand 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.32s forwards;
+    }
+
+    /* Banner flotante estilo iOS NFC dentro del teléfono */
+    .ios-nfc-banner {
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+    }
+    .ios-nfc-banner.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-textContrast font-sans antialiased selection:bg-electric selection:text-white overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- 1. NAVBAR MINIMALISTA (ESTILO GO-VEX)                                 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5 focus:outline-none">
+        <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="35" height="35" rx="4" stroke="#F8FAFC" stroke-width="2.8"/>
+          <rect x="9" y="9" width="9" height="9" rx="1.4" fill="#F8FAFC"/>
+          <rect x="22" y="9" width="9" height="9" rx="1.4" fill="#3B82F6"/>
+          <rect x="9" y="22" width="9" height="9" rx="1.4" fill="#F8FAFC"/>
+          <circle cx="26.5" cy="26.5" r="4.5" fill="#F8FAFC"/>
+        </svg>
+        <div class="flex flex-col leading-none">
+          <span class="font-bold text-base sm:text-lg tracking-tight text-textContrast">Go-Vex</span>
+          <span class="text-[9px] font-semibold uppercase tracking-[0.18em] text-textMuted mt-0.5">Tarjetas NFC + QR</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-semibold text-slate-200">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>Paquete $450 MXN · Pago único</span>
+        </span>
+        <a
+          id="nav-wa-cta"
+          href="https://wa.me/524434796559?text=Hola%2C%20me%20interesa%20el%20paquete%20de%20Tarjeta%20Inteligente%20%2B%20Landing%20(%24450)%20para%20el%20estilo%20de%20Abogados"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-electric hover:bg-brandBlue text-white text-xs font-semibold shadow-glow transition-all active:scale-95"
+        >
+          <span>Quiero mi tarjeta</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- 2. HERO + SHOWROOM INTERACTIVO DE TARJETAS 3D + LANDING MÓVIL       -->
+    <!-- =================================================================== -->
+    <section class="relative pt-8 pb-14 sm:pt-12 sm:pb-20 overflow-hidden">
+      <!-- Destello radial dinámico según el nicho -->
+      <div
+        id="ambient-stage-glow"
+        class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[640px] h-[420px] rounded-full animate-pulseGlow transition-all duration-500"
+        style="background: radial-gradient(circle, rgba(212, 175, 55, 0.30) 0%, rgba(11, 15, 25, 0) 70%);"
+      ></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+        <!-- Encabezado -->
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-electric">
+            Showroom Interactivo · by Go Vex
+          </p>
+          <h1 class="mt-2 text-3xl sm:text-5xl font-bold tracking-editorial text-textContrast leading-[1.10]">
+            Tu presentación profesional.<br class="hidden sm:inline" /> En un solo toque.
+          </h1>
+          <p class="mt-3 text-sm sm:text-base text-textMuted max-w-xl mx-auto leading-relaxed">
+            Elige un estilo, voltea la tarjeta en 3D y simula el toque NFC para ver cómo se abre tu landing personalizada al instante.
+          </p>
+        </div>
+
+        <!-- SELECTOR DE 4 NICHOS (PESTAÑAS INTERACTIVAS) -->
+        <div class="mt-7 flex justify-center">
+          <div
+            id="niche-tabs"
+            role="tablist"
+            aria-label="Seleccionar nicho profesional"
+            class="w-full max-w-3xl grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-2xl bg-surfaceDark/80 border border-white/10 backdrop-blur-md"
+          >
+            <!-- Renderizado dinámicamente por JS -->
+          </div>
+        </div>
+
+        <!-- ESCENARIO PRINCIPAL: TARJETA 3D + CONTROLES (IZQ) | LANDING MÓVIL (DER) -->
+        <div class="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+
+          <!-- COLUMNA IZQUIERDA: TARJETA FÍSICA 3D + ACCIONES -->
+          <div class="lg:col-span-6 flex flex-col items-center">
+            <!-- Badge del acabado -->
+            <div class="mb-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-xs font-medium text-slate-200">
+              <span id="finish-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span id="finish-label">Negro mate · Detalles en dorado</span>
+            </div>
+
+            <!-- Contenedor de la Tarjeta 3D + Ondas NFC -->
+            <div class="relative w-full max-w-[368px] mx-auto px-1">
+              <!-- Ondas NFC animadas al tocar -->
+              <div id="nfc-wave-container" class="pointer-events-none absolute inset-0 z-20" style="color: #D4AF37;">
+                <span class="nfc-wave-ring nfc-wave-ring-1"></span>
+                <span class="nfc-wave-ring nfc-wave-ring-2"></span>
+                <span class="nfc-wave-ring nfc-wave-ring-3"></span>
+              </div>
+
+              <!-- Escena 3D -->
+              <div class="card-scene">
+                <div
+                  id="nfc-card-3d"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Voltear tarjeta NFC 3D"
+                  class="card-3d"
+                >
+                  <!-- FRENTE DE LA TARJETA -->
+                  <div id="card-face-front" class="card-face matte-black-surface matte-grain p-5 sm:p-6 flex flex-col justify-between select-none">
+                    <!-- Se inyecta dinámicamente con JS -->
+                  </div>
+
+                  <!-- REVERSO DE LA TARJETA (QR + NOMBRE CORTO) -->
+                  <div id="card-face-back" class="card-face card-face-back matte-black-surface matte-grain p-5 sm:p-6 flex flex-col justify-between select-none">
+                    <!-- Se inyecta dinámicamente con JS -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Indicador de cara actual -->
+            <p id="card-side-hint" class="mt-3 text-[11px] text-textMuted">
+              Vista: <strong class="text-slate-200">Frente (NFC)</strong> · Toca la tarjeta para ver el reverso con QR
+            </p>
+
+            <!-- Botones de interacción de la tarjeta -->
+            <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5 w-full max-w-[390px]">
+              <button
+                id="flip-card-btn"
+                type="button"
+                class="min-h-[46px] flex-1 sm:flex-none px-5 py-2.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-xs sm:text-sm font-semibold text-textContrast inline-flex items-center justify-center gap-2 transition-all active:scale-95"
+              >
+                <svg class="w-4 h-4 text-electric" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                <span>Voltear tarjeta</span>
+              </button>
+
+              <button
+                id="sim-nfc-btn"
+                type="button"
+                class="min-h-[46px] flex-1 sm:flex-none px-5 py-2.5 rounded-full bg-electric hover:bg-brandBlue text-white text-xs sm:text-sm font-semibold shadow-glow inline-flex items-center justify-center gap-2 transition-all hover:scale-[1.02] active:scale-95"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0"/></svg>
+                <span>Simular toque NFC</span>
+              </button>
+            </div>
+
+            <!-- TARJETA COMERCIAL DE PRECIO VISIBLE ($450 MXN) -->
+            <div class="mt-6 w-full max-w-[400px] rounded-2xl bg-surfaceDark/90 border border-white/10 p-4 sm:p-5 text-left shadow-xl">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-electric">
+                    Paquete Completo Go-Vex
+                  </span>
+                  <div class="mt-1 flex items-baseline gap-1.5">
+                    <span class="text-2xl sm:text-3xl font-extrabold text-textContrast tracking-tight">$450 MXN</span>
+                    <span class="text-xs font-medium text-emerald-400">Pago único</span>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/25 text-emerald-300 text-[10px] font-semibold shrink-0">
+                  Sin mensualidades
+                </span>
+              </div>
+
+              <p class="mt-2 text-xs text-textMuted leading-relaxed">
+                Incluye <strong class="text-slate-200">Tarjeta Física NFC + QR</strong> y <strong class="text-slate-200">Landing Page personalizada</strong> con tus datos, foto y enlaces.
+              </p>
+
+              <a
+                id="hero-wa-cta"
+                href="https://wa.me/524434796559?text=Hola%2C%20me%20interesa%20el%20paquete%20de%20Tarjeta%20Inteligente%20%2B%20Landing%20(%24450)%20para%20el%20estilo%20de%20Abogados"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-4 w-full min-h-[46px] px-5 py-2.5 rounded-full bg-electric hover:bg-brandBlue text-white text-sm font-semibold shadow-glow inline-flex items-center justify-center gap-2 transition-all hover:scale-[1.01] active:scale-95"
+              >
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2C6.512 2 2.022 6.489 2.022 12.008c0 1.763.46 3.485 1.335 5.002L2 22l5.118-1.341a9.967 9.967 0 004.913 1.292h.004c5.518 0 10.008-4.489 10.008-10.008C22.043 6.489 17.55 2 12.031 2zm5.828 14.132c-.246.693-1.425 1.326-1.976 1.409-.506.076-1.163.108-1.878-.119-.435-.138-.993-.323-1.709-.632-3.008-1.298-4.972-4.337-5.122-4.537-.15-.2-1.224-1.629-1.224-3.108 0-1.479.774-2.206 1.049-2.506.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.515.25.6.85 2.077.925 2.227.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.778 1.284 1.671 2.08 1.148 1.024 2.116 1.341 2.416 1.491.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.418z"/></svg>
+                <span id="hero-wa-cta-label">Quiero mi tarjeta · Estilo Abogados</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- COLUMNA DERECHA: VISTA PREVIA MÓVIL INTERACTIVA DE LA LANDING -->
+          <div id="phone-preview-anchor" class="lg:col-span-6 flex flex-col items-center">
+            <div class="mb-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium text-textMuted">
+              <span id="phone-live-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>Vista previa en vivo · Prueba los botones sin salir</span>
+            </div>
+
+            <!-- Marco del iPhone Completo -->
+            <div
+              id="landing-phone-frame"
+              class="relative w-full max-w-[336px] sm:max-w-[354px] mx-auto rounded-[42px] bg-[#161C2A] border-[6px] border-[#293347] p-2.5 shadow-phone transition-all duration-300 select-none"
+            >
+              <!-- Dynamic Island -->
+              <div class="w-24 h-4 bg-obsidian rounded-full mx-auto mb-2 relative z-40"></div>
+
+              <!-- Pantalla Interactiva de la Landing -->
+              <div class="relative w-full h-[576px] sm:h-[598px] rounded-[32px] overflow-hidden bg-canvas">
+                <!-- Banner flotante de detección NFC (iOS / Android) -->
+                <div
+                  id="ios-nfc-banner"
+                  class="ios-nfc-banner pointer-events-none absolute top-2.5 inset-x-3 z-50 -translate-y-20 opacity-0 rounded-2xl bg-obsidian/95 backdrop-blur-md border border-white/15 px-3 py-2.5 shadow-xl flex items-center gap-2.5"
+                >
+                  <div class="w-8 h-8 rounded-full bg-electric/20 text-electric flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0"/></svg>
+                  </div>
+                  <div class="min-w-0 flex-1 text-left">
+                    <p class="text-[11px] font-bold text-white leading-tight truncate">Etiqueta NFC Go-Vex detectada</p>
+                    <p id="ios-nfc-banner-sub" class="text-[10px] text-slate-300 truncate mt-0.5">Abriendo perfil digital...</p>
+                  </div>
+                  <span class="text-[10px] font-semibold text-electric shrink-0">Abrir</span>
+                </div>
+
+                <!-- Contenido dinámico de la Landing Page -->
+                <div
+                  id="live-landing-screen"
+                  class="smooth-screen relative w-full h-full flex flex-col justify-between bg-canvas text-obsidian tracking-editorial"
+                >
+                  <!-- Renderizado por JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FRANJA DE 3 BENEFICIOS -->
+        <div class="max-w-4xl mx-auto mt-12">
+          <div class="rounded-2xl bg-surfaceDark/90 border border-white/10 grid grid-cols-3 divide-x divide-white/10 py-5 px-2 text-center">
+            <div class="px-2">
+              <p class="text-sm sm:text-lg font-bold text-textContrast">$450 MXN</p>
+              <p class="text-[11px] sm:text-xs text-textMuted mt-0.5">Tarjeta NFC + Landing</p>
+            </div>
+            <div class="px-2">
+              <p class="text-sm sm:text-lg font-bold text-electric">iPhone & Android</p>
+              <p class="text-[11px] sm:text-xs text-textMuted mt-0.5">Sin instalar aplicaciones</p>
+            </div>
+            <div class="px-2">
+              <p class="text-sm sm:text-lg font-bold text-textContrast">$0 / mes</p>
+              <p class="text-[11px] sm:text-xs text-textMuted mt-0.5">Pago único sin rentas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. SECCIÓN CLARA: CÓMO FUNCIONA TU TARJETA INTELIGENTE              -->
+    <!-- =================================================================== -->
+    <section class="bg-white text-obsidian py-16 sm:py-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-xs font-bold uppercase tracking-widest text-brandBlue">
+            Diseñada para cerrar más clientes
+          </p>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-bold text-obsidian tracking-editorial leading-[1.15]">
+            Olvídate de reimprimir tarjetas de papel.
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+            Una sola tarjeta física con chip NFC y código QR al reverso que comparte tu contacto, WhatsApp, ubicación y redes en segundos.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-2xl bg-canvas border border-hairline p-6 space-y-3 shadow-card">
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-brandBlue flex items-center justify-center font-bold text-base">
+              1
+            </div>
+            <h3 class="text-base font-bold text-obsidian">Acercas o escaneas</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Acerca tu tarjeta a la parte trasera del celular de tu cliente o pídele escanear el código QR del reverso.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-canvas border border-hairline p-6 space-y-3 shadow-card">
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-brandBlue flex items-center justify-center font-bold text-base">
+              2
+            </div>
+            <h3 class="text-base font-bold text-obsidian">Se abre tu Landing</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Sin descargar ninguna app. Aparece tu foto, especialidad, botones directos a WhatsApp, Google Maps y redes sociales.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-canvas border border-hairline p-6 space-y-3 shadow-card">
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-brandBlue flex items-center justify-center font-bold text-base">
+              3
+            </div>
+            <h3 class="text-base font-bold text-obsidian">Te guardan en 1 toque</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Con el botón de Guardar Contacto, tu teléfono y nombre quedan en su agenda al instante. Nunca más pierden tu tarjeta.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. SECCIÓN OSCURA: QUÉ INCLUYE EL PAQUETE DE $450 MXN               -->
+    <!-- =================================================================== -->
+    <section class="bg-obsidian text-textContrast py-16 sm:py-20 border-t border-white/10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-7 space-y-4">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-electric">
+              Todo incluido · Sin mensualidades
+            </p>
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-editorial leading-[1.15]">
+              Acabado mate premium y perfil digital listo para vender.
+            </h2>
+            <p class="text-sm text-textMuted leading-relaxed">
+              Elige acabado <strong class="text-slate-200">negro mate</strong> para una presencia ejecutiva o <strong class="text-slate-200">blanco mate</strong> para un estilo clínico y moderno. Personalizamos ambos lados con tu marca.
+            </p>
+            <ul class="pt-2 space-y-3 text-sm text-slate-200">
+              <li class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-full bg-electric/15 text-electric flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                <span>Tarjeta física PVC mate con chip NFC de lectura rápida + QR al reverso</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-full bg-electric/15 text-electric flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                <span>Landing Page personalizada con foto, bio, Guardar Contacto, WhatsApp, Ubicación y Redes</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-full bg-electric/15 text-electric flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                <span>Enlace listo para poner también en tu Instagram, Facebook y firma de correo</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-5">
+            <div class="rounded-3xl bg-surfaceDark border border-white/10 p-6 sm:p-7 shadow-2xl">
+              <span class="inline-block px-3 py-1 rounded-full bg-electric/15 text-electric text-[11px] font-bold uppercase tracking-wider">
+                Precio transparente
+              </span>
+              <div class="mt-4 flex items-baseline gap-2">
+                <span class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">$450</span>
+                <span class="text-sm font-semibold text-textMuted">MXN</span>
+              </div>
+              <p class="mt-1.5 text-xs text-emerald-400 font-semibold">
+                Pago único · Sin rentas ni suscripciones
+              </p>
+
+              <div class="mt-5 pt-5 border-t border-white/10 space-y-2.5 text-xs text-slate-300">
+                <div class="flex items-center justify-between">
+                  <span>Tarjeta Física NFC + QR</span>
+                  <span class="text-emerald-400 font-semibold">Incluida</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span>Landing Page Personalizada</span>
+                  <span class="text-emerald-400 font-semibold">Incluida</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span>Botón Guardar Contacto (vCard)</span>
+                  <span class="text-emerald-400 font-semibold">Incluido</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span>Mensualidades</span>
+                  <span class="text-white font-semibold">$0 MXN</span>
+                </div>
+              </div>
+
+              <a
+                id="pricing-wa-cta"
+                href="https://wa.me/524434796559?text=Hola%2C%20me%20interesa%20el%20paquete%20de%20Tarjeta%20Inteligente%20%2B%20Landing%20(%24450)%20para%20el%20estilo%20de%20Abogados"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-6 w-full min-h-[48px] px-6 py-3 rounded-full bg-electric hover:bg-brandBlue text-white text-sm font-semibold shadow-glow inline-flex items-center justify-center gap-2 transition-all active:scale-95"
+              >
+                <span>Quiero mi tarjeta</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. PREGUNTAS FRECUENTES + CTA FINAL                                 -->
+    <!-- =================================================================== -->
+    <section class="bg-white text-obsidian py-16 sm:py-20">
+      <div class="max-w-2xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-10">
+          <p class="text-xs font-bold uppercase tracking-widest text-brandBlue">
+            Preguntas frecuentes
+          </p>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-editorial">
+            Resolvemos tus dudas antes de pedirla.
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          <div class="faq-item rounded-2xl border border-hairline bg-canvas/60 overflow-hidden">
+            <button type="button" class="faq-btn w-full px-5 py-4 flex items-center justify-between gap-4 text-left text-sm font-semibold text-obsidian">
+              <span>¿Funciona en todos los celulares?</span>
+              <span class="faq-icon text-brandBlue text-lg font-bold">+</span>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Sí. Cualquier iPhone o Android moderno lee el chip NFC al acercar la tarjeta. Además, incluye código QR en el reverso para celulares más antiguos o sin NFC activo.
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl border border-hairline bg-canvas/60 overflow-hidden">
+            <button type="button" class="faq-btn w-full px-5 py-4 flex items-center justify-between gap-4 text-left text-sm font-semibold text-obsidian">
+              <span>¿Qué incluye exactamente el paquete de $450 MXN?</span>
+              <span class="faq-icon text-brandBlue text-lg font-bold">+</span>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Incluye tu <strong>Tarjeta Física NFC + QR</strong> personalizada con tu diseño en acabado blanco mate o negro mate, más tu <strong>Landing Page personalizada</strong> con foto, datos de contacto descargables, WhatsApp, ubicación y redes sociales. Pago único, sin mensualidades.
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl border border-hairline bg-canvas/60 overflow-hidden">
+            <button type="button" class="faq-btn w-full px-5 py-4 flex items-center justify-between gap-4 text-left text-sm font-semibold text-obsidian">
+              <span>¿En cuánto tiempo me entregan mi tarjeta?</span>
+              <span class="faq-icon text-brandBlue text-lg font-bold">+</span>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              De 2 a 4 días hábiles una vez que nos pasas tu nombre, profesión, foto o logo y los enlaces que deseas mostrar. Te enviamos vista previa digital antes de fabricarla.
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 rounded-3xl bg-obsidian text-textContrast p-7 sm:p-9 text-center shadow-xl">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-electric">
+            $450 MXN · Pago único
+          </p>
+          <h3 class="mt-2 text-xl sm:text-2xl font-bold tracking-tight">
+            Lleva tu imagen profesional al siguiente nivel.
+          </h3>
+          <p class="mt-2 text-xs sm:text-sm text-textMuted max-w-md mx-auto">
+            Escríbenos por WhatsApp con el estilo que más te gustó y preparamos tu propuesta sin compromiso.
+          </p>
+          <a
+            id="footer-wa-cta"
+            href="https://wa.me/524434796559?text=Hola%2C%20me%20interesa%20el%20paquete%20de%20Tarjeta%20Inteligente%20%2B%20Landing%20(%24450)%20para%20el%20estilo%20de%20Abogados"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 min-h-[48px] px-7 py-3 rounded-full bg-electric hover:bg-brandBlue text-white text-sm font-semibold shadow-glow inline-flex items-center justify-center gap-2 transition-all active:scale-95"
+          >
+            <span>Quiero mi tarjeta por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-obsidian border-t border-white/10 py-6 text-center text-xs text-textMuted">
+    Showroom de Tarjetas Inteligentes NFC + QR · <strong class="text-slate-300">by Go Vex</strong> · Pago único sin mensualidades
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: 4 NICHOS, TARJETA 3D, ANIMACIÓN NFC Y LANDING INTERACTIVA -->
+  <!-- ===================================================================== -->
+  <script>
+    const WA_PHONE = "524434796559";
+
+    const ICONS = {
+      nfc: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5a4.5 4.5 0 0 1 0-5"/><path d="M11.8 17a8 8 0 0 1 0-10"/><path d="M15.2 19.5a11.5 11.5 0 0 1 0-15"/><circle cx="6" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>`,
+      userPlus: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>`,
+      whatsapp: `<svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2C6.512 2 2.022 6.489 2.022 12.008c0 1.763.46 3.485 1.335 5.002L2 22l5.118-1.341a9.967 9.967 0 004.913 1.292h.004c5.518 0 10.008-4.489 10.008-10.008C22.043 6.489 17.55 2 12.031 2zm5.828 14.132c-.246.693-1.425 1.326-1.976 1.409-.506.076-1.163.108-1.878-.119-.435-.138-.993-.323-1.709-.632-3.008-1.298-4.972-4.337-5.122-4.537-.15-.2-1.224-1.629-1.224-3.108 0-1.479.774-2.206 1.049-2.506.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.515.25.6.85 2.077.925 2.227.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.778 1.284 1.671 2.08 1.148 1.024 2.116 1.341 2.416 1.491.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.418z"/></svg>`,
+      pin: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      share: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>`,
+      instagram: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`,
+      linkedin: `<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>`,
+      briefcase: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`,
+      mail: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`,
+      phone: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+      check: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+    };
+
+    // Genera un código QR SVG estilizado y realista (sin imágenes externas)
+    function buildStyledQrSvg(fgColor, accentColor, bgColor, seed = 1) {
+      const cells = [];
+      const size = 21;
+      const isFinder = (r, c) =>
+        (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+
+      let hash = seed * 9301 + 49297;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (isFinder(r, c)) continue;
+          if ((r === 7 && c < 8) || (c === 7 && r < 8)) continue;
+          if ((r === 7 && c >= size - 8) || (c === size - 8 && r < 8)) continue;
+          if ((r === size - 8 && c < 8) || (c === 7 && r >= size - 8)) continue;
+          // Centro reservado para acento
+          if (r >= 8 && r <= 12 && c >= 8 && c <= 12) continue;
+
+          hash = (hash * 1664525 + 1013904223) % 4294967296;
+          if ((hash & 7) < 4 || ((r + c + seed) % 5 === 0)) {
+            cells.push(`<rect x="${c + 2}" y="${r + 2}" width="0.86" height="0.86" rx="0.22" fill="${fgColor}"/>`);
+          }
+        }
+      }
+
+      const finder = (x, y) => `
+        <rect x="${x}" y="${y}" width="7" height="7" rx="1.6" fill="none" stroke="${fgColor}" stroke-width="1.15"/>
+        <rect x="${x + 1.85}" y="${y + 1.85}" width="3.3" height="3.3" rx="0.85" fill="${accentColor}"/>
+      `;
+
+      return `
+        <svg viewBox="0 0 25 25" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="25" height="25" rx="3" fill="${bgColor}"/>
+          ${finder(2, 2)}
+          ${finder(16, 2)}
+          ${finder(2, 16)}
+          ${cells.join("")}
+          <rect x="10.2" y="10.2" width="4.6" height="4.6" rx="1.1" fill="${accentColor}"/>
+          <circle cx="12.5" cy="12.5" r="1.2" fill="${bgColor}"/>
+        </svg>
+      `;
+    }
+
+    const NICHES = [
+      {
+        id: "abogados",
+        tabLabel: "Abogados",
+        tabSub: "Negro mate · Dorado",
+        waNicheName: "Abogados",
+        finish: "dark",
+        finishLabel: "Negro mate · Detalles en dorado",
+        name: "Lic. Alejandro Mendoza",
+        shortName: "Alejandro Mendoza",
+        profession: "Derecho Corporativo",
+        firm: "Mendoza & Asociados",
+        location: "Morelia, Mich. · Torre Financiera",
+        address: "Av. Enrique Ramírez #740, Piso 6 · Las Américas",
+        phone: "+52 443 512 8840",
+        email: "amendoza@mendozalegal.mx",
+        handle: "@mendoza.legal",
+        bio: "Asesoría jurídica empresarial, contratos mercantiles, gobierno corporativo y defensa patrimonial.",
+        accentColor: "#D4AF37",
+        accentSecondary: "#F3D37A",
+        accentGradient: "linear-gradient(135deg, #B58B24 0%, #DFB953 100%)",
+        glowColor: "rgba(212, 175, 55, 0.30)",
+        headerBg: "linear-gradient(145deg, #0D0E12 0%, #171920 58%, #24262E 100%)",
+        canvasBg: "#F7F6F2",
+        primaryDark: "#121317",
+        tintBg: "#FBF4E0",
+        qrSeed: 11,
+        cardEmblemSvg: `
+          <svg width="34" height="34" viewBox="0 0 44 44" fill="none">
+            <rect x="2" y="2" width="40" height="40" rx="10" stroke="#D4AF37" stroke-width="1.4" stroke-opacity="0.7"/>
+            <path d="M22 10V32M14 32H30M13 16H31" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M13 16L10.5 22.5H15.5L13 16ZM31 16L28.5 22.5H33.5L31 16Z" stroke="#F3D37A" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        `,
+        avatarSvg: `
+          <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+            <rect width="64" height="64" fill="#14161D"/>
+            <circle cx="32" cy="24" r="10.5" fill="#D4AF37" fill-opacity="0.22" stroke="#D4AF37" stroke-width="1.8"/>
+            <path d="M15 54C16.5 43.5 23.2 38.5 32 38.5C40.8 38.5 47.5 43.5 49 54" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round"/>
+            <text x="32" y="28" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700" font-family="Inter, sans-serif">AM</text>
+          </svg>
+        `,
+        specialties: [
+          { title: "Contratos Mercantiles", desc: "Revisión y blindaje legal para empresas" },
+          { title: "Constitución de Sociedades", desc: "Actas, asambleas y cumplimiento corporativo" },
+          { title: "Consulta Jurídica Privada", desc: "Atención presencial o videollamada" }
+        ],
+        waGreeting: "Buen día. Soy el <strong>Lic. Alejandro Mendoza</strong>. ¿En qué asunto corporativo o legal puedo apoyarte?",
+        waChips: [
+          { label: "Agendar asesoría", msg: "Hola Lic. Mendoza, me gustaría agendar una asesoría legal corporativa." },
+          { label: "Revisión de contrato", msg: "Hola, necesito apoyo con la revisión de un contrato empresarial." }
+        ],
+        waAutoReply: "Con mucho gusto. Tenemos disponibilidad mañana a las <strong>11:00 AM</strong> y <strong>5:00 PM</strong> en oficina o por Zoom."
+      },
+      {
+        id: "doctores",
+        tabLabel: "Doctores",
+        tabSub: "Blanco mate · Clínico",
+        waNicheName: "Doctores / Dentistas",
+        finish: "light",
+        finishLabel: "Blanco mate · Turquesa / azul clínico",
+        name: "Dra. Sofía Morales",
+        shortName: "Dra. Sofía Morales",
+        profession: "Odontología Integral",
+        firm: "Clínica Dental Morales",
+        location: "Morelia, Mich. · Chapultepec Sur",
+        address: "Av. Camelinas #1890, Consultorio 4 · Chapultepec Sur",
+        phone: "+52 443 389 2214",
+        email: "contacto@drasofiamorales.mx",
+        handle: "@dra.sofia.dental",
+        bio: "Odontología estética, rehabilitación oral y prevención sin dolor con tecnología digital.",
+        accentColor: "#0EA5A4",
+        accentSecondary: "#0284C7",
+        accentGradient: "linear-gradient(135deg, #0D9488 0%, #0284C7 100%)",
+        glowColor: "rgba(14, 165, 164, 0.30)",
+        headerBg: "linear-gradient(145deg, #072A30 0%, #0E4D5C 58%, #0369A1 100%)",
+        canvasBg: "#F3F9FA",
+        primaryDark: "#0F2933",
+        tintBg: "#E6F7F7",
+        qrSeed: 27,
+        cardEmblemSvg: `
+          <svg width="34" height="34" viewBox="0 0 44 44" fill="none">
+            <rect x="2" y="2" width="40" height="40" rx="10" fill="#E6F7F7" stroke="#0EA5A4" stroke-width="1.3"/>
+            <path d="M22 12V32M12 22H32" stroke="#0EA5A4" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="31.5" cy="12.5" r="2.5" fill="#0284C7"/>
+          </svg>
+        `,
+        avatarSvg: `
+          <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+            <rect width="64" height="64" fill="#E6F7F7"/>
+            <circle cx="32" cy="24" r="10.5" fill="#0EA5A4" fill-opacity="0.18" stroke="#0EA5A4" stroke-width="1.8"/>
+            <path d="M15 54C16.5 43.5 23.2 38.5 32 38.5C40.8 38.5 47.5 43.5 49 54" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round"/>
+            <text x="32" y="28" text-anchor="middle" fill="#0F2933" font-size="11" font-weight="700" font-family="Inter, sans-serif">SM</text>
+          </svg>
+        `,
+        specialties: [
+          { title: "Valoración + Limpieza Ultrasónica", desc: "Diagnóstico completo con cámara intraoral" },
+          { title: "Diseño de Sonrisa & Resinas", desc: "Estética dental natural y mínimamente invasiva" },
+          { title: "Urgencias Dentales", desc: "Atención oportuna con cita el mismo día" }
+        ],
+        waGreeting: "¡Hola! Soy la <strong>Dra. Sofía Morales</strong>. Selecciona el motivo de tu consulta para apartar tu cita.",
+        waChips: [
+          { label: "Valoración y limpieza", msg: "Hola Dra. Sofía, quisiera agendar cita de valoración y limpieza dental." },
+          { label: "Consulta estética", msg: "Hola, me interesa información sobre diseño de sonrisa y blanqueamiento." }
+        ],
+        waAutoReply: "¡Con gusto! Tenemos espacios disponibles mañana a las <strong>10:30 AM</strong> y <strong>4:30 PM</strong>. ¿Cuál prefieres?"
+      },
+      {
+        id: "inmobiliaria",
+        tabLabel: "Inmobiliaria",
+        tabSub: "Blanco mate · Acero",
+        waNicheName: "Inmobiliaria / Asesores",
+        finish: "light",
+        finishLabel: "Blanco mate · Azul acero y naranja acento",
+        name: "Carlos Rivera",
+        shortName: "Carlos Rivera",
+        profession: "Asesor Inmobiliario",
+        firm: "Rivera Bienes Raíces",
+        location: "Morelia, Mich. · Altozano & Tres Marías",
+        address: "Blvd. Juan Pablo II #2450 · Altozano",
+        phone: "+52 443 614 9032",
+        email: "carlos@riverainmuebles.mx",
+        handle: "@carlosrivera.inmuebles",
+        bio: "Compra, venta y renta de residencias y terrenos en zonas de alta plusvalía. Asesoría en créditos.",
+        accentColor: "#EA580C",
+        accentSecondary: "#334155",
+        accentGradient: "linear-gradient(135deg, #334155 0%, #EA580C 100%)",
+        glowColor: "rgba(234, 88, 12, 0.28)",
+        headerBg: "linear-gradient(145deg, #1E293B 0%, #334155 62%, #475569 100%)",
+        canvasBg: "#F6F7F9",
+        primaryDark: "#1E293B",
+        tintBg: "#FFF1E8",
+        qrSeed: 43,
+        cardEmblemSvg: `
+          <svg width="34" height="34" viewBox="0 0 44 44" fill="none">
+            <rect x="2" y="2" width="40" height="40" rx="10" fill="#F1F5F9" stroke="#334155" stroke-width="1.3"/>
+            <path d="M11 23L22 13L33 23" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15 21.5V31H29V21.5" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="20" y="25" width="4" height="6" rx="0.8" fill="#EA580C"/>
+          </svg>
+        `,
+        avatarSvg: `
+          <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+            <rect width="64" height="64" fill="#F1F5F9"/>
+            <circle cx="32" cy="24" r="10.5" fill="#EA580C" fill-opacity="0.16" stroke="#334155" stroke-width="1.8"/>
+            <path d="M15 54C16.5 43.5 23.2 38.5 32 38.5C40.8 38.5 47.5 43.5 49 54" stroke="#EA580C" stroke-width="1.8" stroke-linecap="round"/>
+            <text x="32" y="28" text-anchor="middle" fill="#1E293B" font-size="11" font-weight="700" font-family="Inter, sans-serif">CR</text>
+          </svg>
+        `,
+        specialties: [
+          { title: "Catálogo Residencial", desc: "Casas y departamentos en Altozano y Tres Marías" },
+          { title: "Asesoría Hipotecaria", desc: "Simulación bancaria y créditos Infonavit / Cofinavit" },
+          { title: "Valuación de Propiedades", desc: "Promueve tu inmueble con fotografía profesional" }
+        ],
+        waGreeting: "¡Qué tal! Soy <strong>Carlos Rivera</strong>. Cuéntame si buscas comprar, rentar o vender tu propiedad.",
+        waChips: [
+          { label: "Ver propiedades disponibles", msg: "Hola Carlos, me gustaría ver opciones de casas en venta en Morelia." },
+          { label: "Quiero vender mi casa", msg: "Hola Carlos, quiero asesoría para promover y vender mi propiedad." }
+        ],
+        waAutoReply: "¡Excelente! Te comparto el catálogo actualizado y podemos agendar recorrido esta semana. ¿Qué zona prefieres?"
+      },
+      {
+        id: "ejecutivos",
+        tabLabel: "Ejecutivos",
+        tabSub: "Negro mate · Plata",
+        waNicheName: "Ejecutivos / Consultoría",
+        finish: "dark",
+        finishLabel: "Negro mate · Plata y azul ejecutivo",
+        name: "Daniela Torres",
+        shortName: "Daniela Torres",
+        profession: "Arquitecta & Consultora",
+        firm: "Torres Studio · Arquitectura",
+        location: "Morelia & CDMX · Proyectos Ejecutivos",
+        address: "Av. Acueducto #980, Suite 3B · Chapultepec Norte",
+        phone: "+52 443 720 4419",
+        email: "daniela@torresstudio.mx",
+        handle: "@daniela.torres.arq",
+        bio: "Diseño arquitectónico contemporáneo, interiorismo comercial y consultoría integral de obra.",
+        accentColor: "#60A5FA",
+        accentSecondary: "#CBD5E1",
+        accentGradient: "linear-gradient(135deg, #2563EB 0%, #60A5FA 100%)",
+        glowColor: "rgba(96, 165, 250, 0.30)",
+        headerBg: "linear-gradient(145deg, #0B0F19 0%, #141E33 58%, #1E293B 100%)",
+        canvasBg: "#F5F7FA",
+        primaryDark: "#0F172A",
+        tintBg: "#EFF6FF",
+        qrSeed: 68,
+        cardEmblemSvg: `
+          <svg width="34" height="34" viewBox="0 0 44 44" fill="none">
+            <rect x="2" y="2" width="40" height="40" rx="10" stroke="#94A3B8" stroke-width="1.3" stroke-opacity="0.7"/>
+            <path d="M13 31L22 12L31 31" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16.5 24.5H27.5" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="22" cy="12" r="2" fill="#60A5FA"/>
+          </svg>
+        `,
+        avatarSvg: `
+          <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+            <rect width="64" height="64" fill="#0F172A"/>
+            <circle cx="32" cy="24" r="10.5" fill="#60A5FA" fill-opacity="0.20" stroke="#CBD5E1" stroke-width="1.8"/>
+            <path d="M15 54C16.5 43.5 23.2 38.5 32 38.5C40.8 38.5 47.5 43.5 49 54" stroke="#60A5FA" stroke-width="1.8" stroke-linecap="round"/>
+            <text x="32" y="28" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700" font-family="Inter, sans-serif">DT</text>
+          </svg>
+        `,
+        specialties: [
+          { title: "Proyecto Arquitectónico", desc: "Diseño residencial, renders 3D y planos ejecutivos" },
+          { title: "Interiorismo Comercial", desc: "Oficinas, consultorios y locales de alto impacto" },
+          { title: "Consultoría de Obra", desc: "Presupuesto, supervisión y gestión de tiempos" }
+        ],
+        waGreeting: "Hola, soy <strong>Daniela Torres</strong>. Cuéntame sobre tu proyecto arquitectónico o consultoría.",
+        waChips: [
+          { label: "Cotizar proyecto", msg: "Hola Daniela, me gustaría cotizar un proyecto arquitectónico." },
+          { label: "Agendar reunión", msg: "Hola, quisiera agendar una sesión de consultoría para mi espacio." }
+        ],
+        waAutoReply: "Será un gusto conocer tu proyecto. Podemos reunirnos esta semana para revisar alcances y tiempos."
+      }
+    ];
+
+    let activeIndex = 0;
+    let isFlipped = false;
+    let nfcTimeout = null;
+
+    // Referencias DOM
+    const nicheTabsEl = document.getElementById("niche-tabs");
+    const ambientGlowEl = document.getElementById("ambient-stage-glow");
+    const finishDotEl = document.getElementById("finish-dot");
+    const finishLabelEl = document.getElementById("finish-label");
+    const card3dEl = document.getElementById("nfc-card-3d");
+    const cardFrontEl = document.getElementById("card-face-front");
+    const cardBackEl = document.getElementById("card-face-back");
+    const cardSideHintEl = document.getElementById("card-side-hint");
+    const nfcWaveContainerEl = document.getElementById("nfc-wave-container");
+    const phoneFrameEl = document.getElementById("landing-phone-frame");
+    const phoneLiveDotEl = document.getElementById("phone-live-dot");
+    const iosNfcBannerEl = document.getElementById("ios-nfc-banner");
+    const iosNfcBannerSubEl = document.getElementById("ios-nfc-banner-sub");
+    const landingScreenEl = document.getElementById("live-landing-screen");
+
+    // Enlaces WhatsApp dinámicos según nicho
+    const navWaCta = document.getElementById("nav-wa-cta");
+    const heroWaCta = document.getElementById("hero-wa-cta");
+    const heroWaCtaLabel = document.getElementById("hero-wa-cta-label");
+    const pricingWaCta = document.getElementById("pricing-wa-cta");
+    const footerWaCta = document.getElementById("footer-wa-cta");
+
+    function buildWaUrl(niche) {
+      const msg = `Hola, me interesa el paquete de Tarjeta Inteligente + Landing ($450) para el estilo de ${niche.waNicheName}`;
+      return `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function updateCommercialCtas(niche) {
+      const url = buildWaUrl(niche);
+      navWaCta.href = url;
+      heroWaCta.href = url;
+      pricingWaCta.href = url;
+      footerWaCta.href = url;
+      heroWaCtaLabel.textContent = `Quiero mi tarjeta · Estilo ${niche.tabLabel}`;
+    }
+
+    // Renderizar pestañas de los 4 nichos
+    function renderTabs() {
+      nicheTabsEl.innerHTML = NICHES.map((niche, idx) => {
+        const active = idx === activeIndex;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            data-niche-idx="${idx}"
+            class="px-3 py-2.5 rounded-xl text-left sm:text-center transition-all duration-200 focus:outline-none ${
+              active
+                ? "bg-obsidian text-white shadow-lg ring-1 ring-white/20"
+                : "text-textMuted hover:text-white hover:bg-white/[0.05]"
+            }"
+          >
+            <div class="flex items-center sm:justify-center gap-1.5">
+              <span class="w-2 h-2 rounded-full shrink-0" style="background:${niche.accentColor};"></span>
+              <span class="text-xs sm:text-[13px] font-bold truncate">${niche.tabLabel}</span>
+            </div>
+            <p class="text-[10px] mt-0.5 truncate ${active ? "text-slate-300" : "text-slate-400/80"}">${niche.tabSub}</p>
+          </button>
+        `;
+      }).join("");
+
+      nicheTabsEl.querySelectorAll("[data-niche-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.getAttribute("data-niche-idx"), 10);
+          if (idx === activeIndex) {
+            triggerNfcSimulation(false);
+            return;
+          }
+          activeIndex = idx;
+          if (isFlipped) {
+            isFlipped = false;
+            card3dEl.classList.remove("is-flipped");
+            updateCardSideHint();
+          }
+          selectNiche(true);
+        });
+      });
+    }
+
+    function updateCardSideHint() {
+      cardSideHintEl.innerHTML = isFlipped
+        ? `Vista: <strong class="text-slate-200">Reverso (Código QR)</strong> · Toca la tarjeta para ver el frente`
+        : `Vista: <strong class="text-slate-200">Frente (NFC)</strong> · Toca la tarjeta para ver el reverso con QR`;
+    }
+
+    // Renderizar Frente y Reverso de la Tarjeta 3D
+    function renderCard3D(niche) {
+      const isDark = niche.finish === "dark";
+      const surfaceClass = isDark ? "matte-black-surface" : "matte-white-surface";
+      const textPrimary = isDark ? "text-slate-50" : "text-slate-900";
+      const textMuted = isDark ? "text-slate-400" : "text-slate-500";
+      const hairline = isDark ? "rgba(255,255,255,0.10)" : "rgba(15,23,42,0.09)";
+      const nfcIconColor = isDark ? "rgba(248,250,252,0.52)" : "rgba(15,23,42,0.45)";
+
+      cardFrontEl.className = `card-face ${surfaceClass} matte-grain p-5 sm:p-6 flex flex-col justify-between select-none`;
+      cardBackEl.className = `card-face card-face-back ${surfaceClass} matte-grain p-5 sm:p-6 flex flex-col justify-between select-none`;
+
+      // FRENTE: Logo/emblema + ícono NFC sutil arriba a la derecha + Nombre + Profesión
+      cardFrontEl.innerHTML = `
+        <!-- Línea de acento superior muy sutil -->
+        <div class="pointer-events-none absolute top-0 inset-x-0 h-[3px]" style="background:${niche.accentGradient}; opacity:${isDark ? "0.9" : "0.95"};"></div>
+
+        <!-- Fila superior: Emblema + Ícono NFC esquina superior derecha -->
+        <div class="relative z-10 flex items-start justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            ${niche.cardEmblemSvg}
+            <div class="leading-tight">
+              <p class="text-[10px] font-bold uppercase tracking-[0.16em]" style="color:${niche.accentColor};">${niche.firm}</p>
+              <p class="text-[9px] ${textMuted} mt-0.5">Tarjeta Inteligente</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1" style="color:${nfcIconColor};" title="NFC Integrado">
+            <span class="text-[9px] font-mono tracking-wider uppercase opacity-75">NFC</span>
+            ${ICONS.nfc}
+          </div>
+        </div>
+
+        <!-- Zona inferior: Nombre + Profesión -->
+        <div class="relative z-10 pt-3" style="border-top: 1px solid ${hairline};">
+          <h2 class="text-[18px] sm:text-[20px] font-bold tracking-tight leading-tight ${textPrimary} truncate">
+            ${niche.name}
+          </h2>
+          <div class="mt-1 flex items-center justify-between gap-2">
+            <p class="text-xs font-semibold truncate" style="color:${niche.accentColor};">
+              ${niche.profession}
+            </p>
+            <span class="text-[9px] font-mono ${textMuted} shrink-0 opacity-80">by Go Vex</span>
+          </div>
+        </div>
+      `;
+
+      // REVERSO: QR estilizado + nombre corto
+      const qrFg = isDark ? "#F8FAFC" : "#0F172A";
+      const qrBg = isDark ? "#151820" : "#FFFFFF";
+
+      cardBackEl.innerHTML = `
+        <div class="pointer-events-none absolute bottom-0 inset-x-0 h-[3px]" style="background:${niche.accentGradient}; opacity:0.9;"></div>
+
+        <div class="relative z-10 flex items-center justify-between">
+          <span class="text-[10px] font-bold uppercase tracking-[0.16em]" style="color:${niche.accentColor};">Escanea o acerca</span>
+          <span class="text-[9px] font-mono ${textMuted}">QR · NFC</span>
+        </div>
+
+        <div class="relative z-10 flex items-center justify-between gap-4 my-auto py-1">
+          <div class="min-w-0 flex-1 space-y-1">
+            <p class="text-sm sm:text-base font-bold leading-tight ${textPrimary} truncate">${niche.shortName}</p>
+            <p class="text-[11px] font-medium ${textMuted} truncate">${niche.profession}</p>
+            <p class="text-[10px] font-mono pt-1 truncate" style="color:${niche.accentColor};">${niche.handle}</p>
+          </div>
+
+          <div
+            class="w-[92px] h-[92px] sm:w-[100px] sm:h-[100px] rounded-2xl p-1.5 shrink-0 shadow-md"
+            style="background:${qrBg}; border: 1px solid ${hairline};"
+          >
+            ${buildStyledQrSvg(qrFg, niche.accentColor, qrBg, niche.qrSeed)}
+          </div>
+        </div>
+
+        <div class="relative z-10 flex items-center justify-between text-[9px] ${textMuted}">
+          <span>Compatible con iPhone y Android</span>
+          <span class="font-mono font-semibold opacity-80">by Go Vex</span>
+        </div>
+      `;
+    }
+
+    // Construir HTML de la Landing Page simulada dentro del iPhone
+    function buildLandingHTML(niche) {
+      const specialtiesHTML = niche.specialties.map((item) => `
+        <button
+          type="button"
+          data-sim-select-service="${item.title}"
+          class="w-full text-left rounded-2xl p-3 transition-colors hover:opacity-95"
+          style="background:${niche.canvasBg};"
+        >
+          <p class="text-xs font-bold" style="color:${niche.primaryDark};">${item.title}</p>
+          <p class="text-[11px] text-muted mt-0.5 leading-relaxed">${item.desc}</p>
+        </button>
+      `).join("");
+
+      const waChipsHTML = niche.waChips.map((chip) => `
+        <button
+          type="button"
+          class="sim-wa-chip px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[10px] font-semibold text-obsidian transition-colors"
+          data-msg="${chip.msg}"
+        >
+          ${chip.label}
+        </button>
+      `).join("");
+
+      return `
+        <!-- Cabecera Superior con gradiente del nicho -->
+        <div class="absolute top-0 inset-x-0 h-[126px] pointer-events-none overflow-hidden" style="background:${niche.headerBg};">
+          <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-[280px] h-[160px] rounded-full" style="background: radial-gradient(circle, ${niche.glowColor} 0%, rgba(11, 15, 25, 0) 72%);"></div>
+        </div>
+
+        <!-- PANTALLA PRINCIPAL DE LA LANDING -->
+        <div class="relative z-10 px-4 pt-[54px] pb-2.5 flex-1 flex flex-col justify-between overflow-y-auto no-scrollbar">
+          <div>
+            <!-- 1. TARJETA HERO CON AVATAR + NOMBRE + PROFESIÓN + GUARDAR CONTACTO -->
+            <div class="bento-pop relative bg-white rounded-[22px] shadow-card px-4 pt-9 pb-3.5 text-center" style="animation-delay: 20ms;">
+              <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-[66px] h-[66px] rounded-full ring-[4px] shadow-md overflow-hidden" style="--tw-ring-color:${niche.canvasBg};">
+                ${niche.avatarSvg}
+              </div>
+
+              <h3 class="text-[17px] font-bold leading-tight tracking-editorial truncate" style="color:${niche.primaryDark};">
+                ${niche.name}
+              </h3>
+              <p class="text-[11.5px] font-semibold mt-0.5 truncate" style="color:${niche.accentColor};">
+                ${niche.profession}
+              </p>
+              <p class="text-[10.5px] text-muted mt-0.5 truncate">
+                ${niche.firm} · ${niche.location}
+              </p>
+
+              <!-- Botón principal: Guardar contacto -->
+              <div class="mt-3">
+                <button
+                  type="button"
+                  data-open-sheet="sim-sheet-contact"
+                  class="group relative overflow-hidden w-full min-h-[42px] px-3.5 py-2 rounded-full text-white text-[12px] font-semibold shadow-pill flex items-center justify-center gap-2 active:scale-[0.97] transition-all duration-150"
+                  style="background:${niche.primaryDark};"
+                >
+                  <span class="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-sheen"></span>
+                  <span style="color:${niche.accentColor};">${ICONS.userPlus}</span>
+                  <span>Guardar contacto</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. BOTONES PRINCIPALES DE ACCIÓN: WHATSAPP, UBICACIÓN Y REDES -->
+            <div class="bento-pop mt-4 px-1" style="animation-delay: 70ms;">
+              <div class="grid grid-cols-3 gap-2.5 text-center">
+                <button type="button" data-open-view="sim-view-whatsapp" class="group flex flex-col items-center gap-1 focus:outline-none">
+                  <div class="w-[48px] h-[48px] rounded-full text-white shadow-waGlow flex items-center justify-center group-hover:scale-105 group-active:scale-[0.93] transition-all duration-150" style="background:${niche.accentGradient};">
+                    ${ICONS.whatsapp}
+                  </div>
+                  <span class="text-[11px] font-semibold" style="color:${niche.primaryDark};">WhatsApp</span>
+                </button>
+
+                <button type="button" data-open-view="sim-view-maps" class="group flex flex-col items-center gap-1 focus:outline-none">
+                  <div class="w-[48px] h-[48px] rounded-full text-white shadow-card flex items-center justify-center group-hover:scale-105 group-active:scale-[0.93] transition-all duration-150" style="background:${niche.primaryDark};">
+                    ${ICONS.pin}
+                  </div>
+                  <span class="text-[11px] font-medium" style="color:${niche.primaryDark};">Ubicación</span>
+                </button>
+
+                <button type="button" data-open-sheet="sim-sheet-socials" class="group flex flex-col items-center gap-1 focus:outline-none">
+                  <div class="w-[48px] h-[48px] rounded-full text-white shadow-card flex items-center justify-center group-hover:scale-105 group-active:scale-[0.93] transition-all duration-150" style="background:${niche.primaryDark};">
+                    ${ICONS.share}
+                  </div>
+                  <span class="text-[11px] font-medium" style="color:${niche.primaryDark};">Redes</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. BLOQUE BIO + TARJETAS RÁPIDAS -->
+            <div class="bento-pop mt-4 space-y-2.5" style="animation-delay: 120ms;">
+              <div class="bg-white rounded-[18px] p-3.5 shadow-card text-left">
+                <p class="text-[10px] font-bold uppercase tracking-wider" style="color:${niche.accentColor};">Perfil profesional</p>
+                <p class="text-[11.5px] text-inkSoft mt-1 leading-relaxed">${niche.bio}</p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" data-open-sheet="sim-sheet-services" class="text-left bg-white rounded-[18px] p-3 shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all flex flex-col justify-between min-h-[82px]">
+                  <div class="w-[30px] h-[30px] rounded-full flex items-center justify-center" style="background:${niche.tintBg}; color:${niche.accentColor};">
+                    ${ICONS.briefcase}
+                  </div>
+                  <div class="mt-2">
+                    <h4 class="text-[12.5px] font-semibold leading-snug" style="color:${niche.primaryDark};">Especialidades</h4>
+                    <p class="text-[10px] text-muted mt-0.5 truncate">Ver servicios</p>
+                  </div>
+                </button>
+
+                <button type="button" data-open-sheet="sim-sheet-contact" class="text-left bg-white rounded-[18px] p-3 shadow-card hover:shadow-cardHover active:scale-[0.97] transition-all flex flex-col justify-between min-h-[82px]">
+                  <div class="w-[30px] h-[30px] rounded-full flex items-center justify-center" style="background:${niche.tintBg}; color:${niche.accentColor};">
+                    ${ICONS.mail}
+                  </div>
+                  <div class="mt-2">
+                    <h4 class="text-[12.5px] font-semibold leading-snug" style="color:${niche.primaryDark};">Datos directos</h4>
+                    <p class="text-[10px] text-muted mt-0.5 truncate">Tel · Correo</p>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pie interior con marca Go Vex -->
+          <div class="pt-2.5 pb-0.5 text-center">
+            <p class="text-[10px] font-medium text-muted/80 tracking-wide truncate">
+              ${niche.shortName} · <span class="font-semibold">by Go Vex</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- BACKDROP PARA BOTTOM SHEETS -->
+        <div id="sim-sheet-backdrop" class="absolute inset-0 z-40 bg-obsidian/45 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+        <!-- BOTTOM SHEET 1: GUARDAR CONTACTO (VCARD SIMULADA) -->
+        <div id="sim-sheet-contact" class="sim-bottom-sheet absolute inset-x-0 bottom-0 z-50 bg-white rounded-t-[24px] shadow-sheet px-4 pt-2.5 pb-6 translate-y-full transition-transform duration-300 ease-out">
+          <div class="w-9 h-1 rounded-full bg-slate-200 mx-auto mb-3"></div>
+          <div class="flex items-center justify-between pb-2.5">
+            <div>
+              <h4 class="text-sm font-bold text-obsidian">Tarjeta de Contacto</h4>
+              <p class="text-[11px] text-muted">Se guarda directo en la agenda del celular</p>
+            </div>
+            <button type="button" class="sim-close-sheet w-7 h-7 rounded-full bg-canvas text-obsidian flex items-center justify-center text-xs font-bold">✕</button>
+          </div>
+
+          <div class="mt-1 rounded-2xl p-3.5 space-y-2.5 text-left" style="background:${niche.canvasBg};">
+            <div class="flex items-center justify-between text-xs gap-2">
+              <span class="text-muted font-medium">Nombre</span>
+              <span class="font-semibold text-obsidian truncate">${niche.name}</span>
+            </div>
+            <div class="flex items-center justify-between text-xs gap-2 pt-2 border-t border-slate-200/70">
+              <span class="text-muted font-medium">Teléfono</span>
+              <span class="font-mono text-[11px] font-semibold text-obsidian">${niche.phone}</span>
+            </div>
+            <div class="flex items-center justify-between text-xs gap-2 pt-2 border-t border-slate-200/70">
+              <span class="text-muted font-medium">Correo</span>
+              <span class="font-mono text-[10.5px] font-semibold truncate" style="color:${niche.accentColor};">${niche.email}</span>
+            </div>
+          </div>
+
+          <div class="mt-3.5">
+            <button
+              id="sim-save-vcard-btn"
+              type="button"
+              class="w-full min-h-[44px] rounded-full text-white text-xs font-semibold shadow-pill flex items-center justify-center gap-2 active:scale-[0.98] transition-all"
+              style="background:${niche.primaryDark};"
+            >
+              ${ICONS.userPlus}
+              <span>Agregar a mis contactos</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BOTTOM SHEET 2: REDES SOCIALES -->
+        <div id="sim-sheet-socials" class="sim-bottom-sheet absolute inset-x-0 bottom-0 z-50 bg-white rounded-t-[24px] shadow-sheet px-4 pt-2.5 pb-6 translate-y-full transition-transform duration-300 ease-out">
+          <div class="w-9 h-1 rounded-full bg-slate-200 mx-auto mb-3"></div>
+          <div class="flex items-center justify-between pb-2.5">
+            <div>
+              <h4 class="text-sm font-bold text-obsidian">Redes y Canales</h4>
+              <p class="text-[11px] text-muted">Conecta con ${niche.shortName}</p>
+            </div>
+            <button type="button" class="sim-close-sheet w-7 h-7 rounded-full bg-canvas text-obsidian flex items-center justify-center text-xs font-bold">✕</button>
+          </div>
+
+          <div class="mt-1 space-y-2">
+            <button type="button" class="sim-social-action w-full flex items-center justify-between p-3 rounded-2xl text-left transition-colors" style="background:${niche.canvasBg};" data-label="Instagram abierto">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full flex items-center justify-center" style="background:${niche.tintBg}; color:${niche.accentColor};">${ICONS.instagram}</span>
+                <div>
+                  <p class="text-xs font-bold text-obsidian">Instagram</p>
+                  <p class="text-[10.5px] text-muted">${niche.handle}</p>
+                </div>
+              </div>
+              <span class="sim-social-status text-[11px] font-semibold" style="color:${niche.accentColor};">Seguir →</span>
+            </button>
+
+            <button type="button" class="sim-social-action w-full flex items-center justify-between p-3 rounded-2xl text-left transition-colors" style="background:${niche.canvasBg};" data-label="LinkedIn abierto">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full flex items-center justify-center" style="background:${niche.tintBg}; color:${niche.accentColor};">${ICONS.linkedin}</span>
+                <div>
+                  <p class="text-xs font-bold text-obsidian">LinkedIn</p>
+                  <p class="text-[10.5px] text-muted">${niche.name}</p>
+                </div>
+              </div>
+              <span class="sim-social-status text-[11px] font-semibold" style="color:${niche.accentColor};">Conectar →</span>
+            </button>
+
+            <button type="button" data-open-view="sim-view-whatsapp" class="w-full flex items-center justify-between p-3 rounded-2xl text-left transition-colors" style="background:${niche.canvasBg};">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full flex items-center justify-center" style="background:${niche.tintBg}; color:${niche.accentColor};">${ICONS.phone}</span>
+                <div>
+                  <p class="text-xs font-bold text-obsidian">WhatsApp Directo</p>
+                  <p class="text-[10.5px] text-muted">${niche.phone}</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-semibold" style="color:${niche.accentColor};">Escribir →</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BOTTOM SHEET 3: ESPECIALIDADES / SERVICIOS -->
+        <div id="sim-sheet-services" class="sim-bottom-sheet absolute inset-x-0 bottom-0 z-50 bg-white rounded-t-[24px] shadow-sheet px-4 pt-2.5 pb-6 translate-y-full transition-transform duration-300 ease-out">
+          <div class="w-9 h-1 rounded-full bg-slate-200 mx-auto mb-3"></div>
+          <div class="flex items-center justify-between pb-2.5">
+            <div>
+              <h4 class="text-sm font-bold text-obsidian">Especialidades</h4>
+              <p class="text-[11px] text-muted">${niche.firm}</p>
+            </div>
+            <button type="button" class="sim-close-sheet w-7 h-7 rounded-full bg-canvas text-obsidian flex items-center justify-center text-xs font-bold">✕</button>
+          </div>
+          <div class="mt-1 space-y-2">${specialtiesHTML}</div>
+        </div>
+
+        <!-- SUB-PÁGINA 1: WHATSAPP SIMULADO -->
+        <div id="sim-view-whatsapp" class="sim-subpage subpage-view absolute inset-0 z-30 bg-[#EFEAE2] text-obsidian flex flex-col translate-x-full opacity-0 pointer-events-none">
+          <div class="sticky top-0 z-10 text-white px-3 h-14 flex items-center justify-between gap-2 shadow-sm" style="background:${niche.primaryDark};">
+            <div class="flex items-center gap-2 min-w-0">
+              <button type="button" class="sim-close-view min-h-[34px] px-1.5 -ml-1 rounded-xl inline-flex items-center text-xs font-semibold text-white/90">← Volver</button>
+              <div class="w-8 h-8 rounded-full overflow-hidden shrink-0">
+                ${niche.avatarSvg}
+              </div>
+              <div class="min-w-0 text-left">
+                <p class="text-xs font-bold text-white truncate">${niche.shortName}</p>
+                <p class="text-[10px] text-emerald-400 truncate">en línea · ${niche.profession}</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="sim-wa-stream" class="flex-1 overflow-y-auto no-scrollbar p-3.5 space-y-2.5 text-left">
+            <div class="bg-white rounded-2xl rounded-tl-none px-3.5 py-2.5 text-xs text-obsidian shadow-sm max-w-[88%] leading-relaxed">
+              <p>${niche.waGreeting}</p>
+              <span class="block text-right text-[9px] text-muted mt-1">Ahora</span>
+            </div>
+          </div>
+
+          <div class="bg-canvas border-t border-slate-200/90 p-3 space-y-2">
+            <div class="flex flex-wrap gap-1">${waChipsHTML}</div>
+            <div class="flex items-center gap-1.5">
+              <input id="sim-wa-input" type="text" value="${niche.waChips[0].msg}" class="flex-1 bg-white rounded-full border border-slate-200 px-3 py-1.5 text-[11px] text-obsidian focus:outline-none" />
+              <button id="sim-wa-send" type="button" class="min-h-[34px] px-3 rounded-full text-white text-[11px] font-semibold shrink-0" style="background:${niche.primaryDark};">Enviar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-PÁGINA 2: UBICACIÓN SIMULADA (GOOGLE MAPS) -->
+        <div id="sim-view-maps" class="sim-subpage subpage-view absolute inset-0 z-30 bg-[#E6ECF4] text-obsidian flex flex-col translate-x-full opacity-0 pointer-events-none">
+          <div class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-3 h-12 flex items-center justify-between gap-2">
+            <button type="button" class="sim-close-view min-h-[34px] px-1.5 -ml-1 rounded-xl inline-flex items-center text-xs font-semibold" style="color:${niche.accentColor};">← Volver</button>
+            <div class="flex-1 bg-canvas rounded-full px-2.5 py-1 flex items-center justify-between min-w-0">
+              <span class="text-[11px] font-bold text-obsidian truncate">${niche.firm}</span>
+              <span class="text-[10px] font-medium text-muted shrink-0">Mapa</span>
+            </div>
+          </div>
+
+          <div class="relative flex-1 overflow-hidden bg-[#E5ECF4]">
+            <svg viewBox="0 0 430 470" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+              <rect width="430" height="470" fill="#E8EEF6" />
+              <path d="M250 175 L340 165 L350 235 L260 245 Z" fill="#CBEAD6" />
+              <path d="M45 290 L118 282 L128 345 L55 352 Z" fill="#CBEAD6" />
+              <rect x="35" y="50" width="95" height="65" rx="8" fill="#DCE5F0" />
+              <rect x="270" y="42" width="120" height="75" rx="8" fill="#DCE5F0" />
+              <rect x="150" y="265" width="105" height="80" rx="8" fill="#DCE5F0" />
+              <g stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none">
+                <path d="M-10 135 L440 110" /><path d="M-10 255 L440 240" /><path d="M138 -10 L152 480" /><path d="M268 -10 L282 480" />
+              </g>
+              <g stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" fill="none">
+                <path d="M-15 198 Q 210 184 445 168" /><path d="M210 -15 L222 485" />
+              </g>
+              <g id="sim-route-layer" class="opacity-0 transition-opacity duration-300">
+                <path d="M90 335 L146 330 L142 191 L215 185 L214 140" stroke="${niche.accentColor}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" fill="none" class="animate-dashFlow" />
+                <circle cx="90" cy="335" r="6" fill="${niche.accentColor}" stroke="#FFFFFF" stroke-width="2" />
+              </g>
+              <g transform="translate(214, 140)">
+                <circle cx="0" cy="0" r="22" fill="${niche.accentColor}" fill-opacity="0.22" />
+                <path d="M0 -34 C-11 -34 -20 -25 -20 -14 C-20 -1 0 14 0 14 C0 14 20 -1 20 -14 C20 -25 11 -34 0 -34 Z" fill="${niche.accentColor}" stroke="#FFFFFF" stroke-width="2.5" />
+                <circle cx="0" cy="-15" r="6" fill="#FFFFFF" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="relative z-20 -mt-4 bg-white rounded-t-[22px] px-4 pt-2.5 pb-4 shadow-lg text-left">
+            <div class="w-9 h-1 rounded-full bg-slate-200 mx-auto mb-2.5"></div>
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <h4 class="text-sm font-bold text-obsidian truncate">${niche.firm}</h4>
+                <p class="text-[11px] text-muted mt-0.5">${niche.address}</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold shrink-0">Abierto</span>
+            </div>
+            <div id="sim-eta-banner" class="hidden mt-2.5 rounded-xl px-3 py-2 text-[11px]" style="background:${niche.tintBg};">
+              <p class="font-bold" style="color:${niche.accentColor};">8 min · Ruta trazada</p>
+              <p class="text-inkSoft mt-0.5">${niche.address}</p>
+            </div>
+            <div class="mt-3">
+              <button id="sim-route-btn" type="button" class="w-full min-h-[38px] rounded-full text-white text-xs font-semibold shadow-sm" style="background:${niche.primaryDark};">
+                Cómo llegar
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Vincular eventos interactivos dentro del iPhone (sin salir de la página)
+    function bindLandingInteractions(niche) {
+      const backdrop = document.getElementById("sim-sheet-backdrop");
+      const sheets = landingScreenEl.querySelectorAll(".sim-bottom-sheet");
+      const subpages = landingScreenEl.querySelectorAll(".sim-subpage");
+
+      function openSheet(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        backdrop.classList.remove("opacity-0", "pointer-events-none");
+        el.classList.remove("translate-y-full");
+      }
+
+      function closeSheets() {
+        backdrop.classList.add("opacity-0", "pointer-events-none");
+        sheets.forEach((s) => s.classList.add("translate-y-full"));
+      }
+
+      function openSubpage(id) {
+        closeSheets();
+        subpages.forEach((v) => {
+          if (v.id !== id) {
+            v.classList.add("translate-x-full", "opacity-0", "pointer-events-none");
+          }
+        });
+        const target = document.getElementById(id);
+        if (target) target.classList.remove("translate-x-full", "opacity-0", "pointer-events-none");
+      }
+
+      function closeSubpages() {
+        subpages.forEach((v) => v.classList.add("translate-x-full", "opacity-0", "pointer-events-none"));
+      }
+
+      landingScreenEl.querySelectorAll("[data-open-sheet]").forEach((btn) => {
+        btn.addEventListener("click", () => openSheet(btn.getAttribute("data-open-sheet")));
+      });
+      landingScreenEl.querySelectorAll(".sim-close-sheet").forEach((btn) => {
+        btn.addEventListener("click", closeSheets);
+      });
+      backdrop.addEventListener("click", closeSheets);
+
+      landingScreenEl.querySelectorAll("[data-open-view]").forEach((btn) => {
+        btn.addEventListener("click", () => openSubpage(btn.getAttribute("data-open-view")));
+      });
+      landingScreenEl.querySelectorAll(".sim-close-view").forEach((btn) => {
+        btn.addEventListener("click", closeSubpages);
+      });
+
+      // Guardar contacto simulado
+      const saveVcardBtn = document.getElementById("sim-save-vcard-btn");
+      saveVcardBtn.addEventListener("click", () => {
+        saveVcardBtn.style.background = "#059669";
+        saveVcardBtn.innerHTML = `${ICONS.check}<span>¡Contacto guardado en tu agenda!</span>`;
+        setTimeout(() => {
+          saveVcardBtn.style.background = niche.primaryDark;
+          saveVcardBtn.innerHTML = `${ICONS.userPlus}<span>Agregar a mis contactos</span>`;
+        }, 2300);
+      });
+
+      // Botones de Redes sociales simulados
+      landingScreenEl.querySelectorAll(".sim-social-action").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const status = btn.querySelector(".sim-social-status");
+          const prev = status.textContent;
+          status.textContent = "Conectado ✓";
+          status.style.color = "#059669";
+          setTimeout(() => {
+            status.textContent = prev;
+            status.style.color = niche.accentColor;
+          }, 1800);
+        });
+      });
+
+      // Seleccionar especialidad -> abre chat WhatsApp simulado
+      landingScreenEl.querySelectorAll("[data-sim-select-service]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const svc = btn.getAttribute("data-sim-select-service");
+          const waInput = document.getElementById("sim-wa-input");
+          if (waInput) waInput.value = `Hola ${niche.shortName}, me interesa información sobre: ${svc}.`;
+          openSubpage("sim-view-whatsapp");
+        });
+      });
+
+      // Chat WhatsApp simulado
+      const waStream = document.getElementById("sim-wa-stream");
+      const waInput = document.getElementById("sim-wa-input");
+
+      function sendSimWa(txt) {
+        const clean = txt.trim();
+        if (!clean) return;
+        const userMsg = document.createElement("div");
+        userMsg.className = "bg-[#D9FDD3] text-obsidian rounded-2xl rounded-tr-none px-3.5 py-2 text-[11.5px] shadow-sm max-w-[85%] ml-auto leading-relaxed";
+        userMsg.innerHTML = `<p>${clean}</p><span class="block text-right text-[9px] text-emerald-800/70 mt-0.5">✓✓ Ahora</span>`;
+        waStream.appendChild(userMsg);
+        waStream.scrollTop = waStream.scrollHeight;
+
+        setTimeout(() => {
+          const botMsg = document.createElement("div");
+          botMsg.className = "bg-white text-obsidian rounded-2xl rounded-tl-none px-3.5 py-2 text-[11.5px] shadow-sm max-w-[85%] leading-relaxed";
+          botMsg.innerHTML = `<p>${niche.waAutoReply}</p>`;
+          waStream.appendChild(botMsg);
+          waStream.scrollTop = waStream.scrollHeight;
+        }, 360);
+      }
+
+      landingScreenEl.querySelectorAll(".sim-wa-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const msg = chip.getAttribute("data-msg");
+          waInput.value = msg;
+          sendSimWa(msg);
+        });
+      });
+      document.getElementById("sim-wa-send").addEventListener("click", () => sendSimWa(waInput.value));
+
+      // Mapa simulado con ruta animada
+      let routeOn = false;
+      const routeBtn = document.getElementById("sim-route-btn");
+      routeBtn.addEventListener("click", () => {
+        routeOn = !routeOn;
+        document.getElementById("sim-route-layer").classList.toggle("opacity-0", !routeOn);
+        document.getElementById("sim-eta-banner").classList.toggle("hidden", !routeOn);
+        routeBtn.textContent = routeOn ? "Ocultar ruta" : "Cómo llegar";
+      });
+    }
+
+    // Transición Blur-Dissolve estilo Apple para la pantalla del teléfono
+    function renderLandingScreen(niche, withTransition = false) {
+      const mount = () => {
+        landingScreenEl.style.backgroundColor = niche.canvasBg;
+        landingScreenEl.innerHTML = buildLandingHTML(niche);
+        bindLandingInteractions(niche);
+      };
+
+      if (!withTransition) {
+        mount();
+        return;
+      }
+
+      landingScreenEl.style.opacity = "0";
+      landingScreenEl.style.filter = "blur(8px)";
+      landingScreenEl.style.transform = "scale(0.975)";
+
+      setTimeout(() => {
+        mount();
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            landingScreenEl.style.opacity = "1";
+            landingScreenEl.style.filter = "blur(0px)";
+            landingScreenEl.style.transform = "scale(1)";
+          });
+        });
+      }, 190);
+    }
+
+    // Animación completa de "Toque NFC" (ondas + tarjeta acercándose + notificación en teléfono)
+    function triggerNfcSimulation(scrollOnMobile = true) {
+      const niche = NICHES[activeIndex];
+      clearTimeout(nfcTimeout);
+
+      // 1. Ondas NFC desde la tarjeta + animación física de acercamiento
+      nfcWaveContainerEl.style.color = niche.accentColor;
+      nfcWaveContainerEl.classList.remove("nfc-wave-active");
+      card3dEl.classList.remove("is-tapping");
+      void nfcWaveContainerEl.offsetWidth; // force reflow
+      nfcWaveContainerEl.classList.add("nfc-wave-active");
+      card3dEl.classList.add("is-tapping");
+
+      // 2. Pulso en el marco del teléfono + banner iOS NFC
+      phoneFrameEl.classList.add("ring-4", "ring-electric/60", "scale-[1.015]");
+      iosNfcBannerSubEl.textContent = `Abriendo perfil de ${niche.shortName}...`;
+      iosNfcBannerEl.classList.add("is-visible");
+
+      // 3. Re-render con blur-dissolve para mostrar la apertura en vivo
+      renderLandingScreen(niche, true);
+
+      // En pantallas móviles, si el usuario pulsó el botón "Simular toque NFC", acercar a la vista del teléfono
+      if (scrollOnMobile && window.innerWidth < 1024) {
+        setTimeout(() => {
+          document.getElementById("phone-preview-anchor").scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+          });
+        }, 280);
+      }
+
+      nfcTimeout = setTimeout(() => {
+        card3dEl.classList.remove("is-tapping");
+        phoneFrameEl.classList.remove("ring-4", "ring-electric/60", "scale-[1.015]");
+        iosNfcBannerEl.classList.remove("is-visible");
+      }, 1600);
+    }
+
+    // Seleccionar nicho
+    function selectNiche(animateNfc = false) {
+      const niche = NICHES[activeIndex];
+
+      renderTabs();
+      renderCard3D(niche);
+      updateCommercialCtas(niche);
+
+      ambientGlowEl.style.background = `radial-gradient(circle, ${niche.glowColor} 0%, rgba(11, 15, 25, 0) 70%)`;
+      finishDotEl.style.backgroundColor = niche.accentColor;
+      finishLabelEl.textContent = niche.finishLabel;
+      phoneLiveDotEl.style.backgroundColor = niche.accentColor;
+
+      if (animateNfc) {
+        triggerNfcSimulation(false);
+      } else {
+        renderLandingScreen(niche, false);
+      }
+    }
+
+    // Voltear tarjeta 3D al hacer clic en ella o en el botón
+    function toggleFlipCard() {
+      isFlipped = !isFlipped;
+      card3dEl.classList.toggle("is-flipped", isFlipped);
+      updateCardSideHint();
+    }
+
+    card3dEl.addEventListener("click", toggleFlipCard);
+    card3dEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleFlipCard();
+      }
+    });
+    document.getElementById("flip-card-btn").addEventListener("click", toggleFlipCard);
+    document.getElementById("sim-nfc-btn").addEventListener("click", () => triggerNfcSimulation(true));
+
+    // Acordeón FAQ
+    document.querySelectorAll(".faq-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".faq-item");
+        const content = item.querySelector(".faq-content");
+        const icon = item.querySelector(".faq-icon");
+        const isOpen = !content.classList.contains("hidden");
+
+        document.querySelectorAll(".faq-content").forEach((c) => c.classList.add("hidden"));
+        document.querySelectorAll(".faq-icon").forEach((i) => (i.textContent = "+"));
+
+        if (!isOpen) {
+          content.classList.remove("hidden");
+          icon.textContent = "−";
+        }
+      });
+    });
+
+    // Inicializar showroom
+    selectNiche(false);
+  </script>
+</body>
+</html>

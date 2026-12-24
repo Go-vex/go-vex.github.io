@@ -3,9 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Go-Vex Morelia | Showroom Tarjetas Inteligentes NFC + QR</title>
-  <meta name="description" content="Explora nuestra Tarjeta Inteligente NFC + QR con Landing Page personalizada por $450 MXN pago único, sin mensualidades. by Go Vex." />
+  <title>Go-Vex | Tu Tarjeta Inteligente NFC + QR</title>
+  <meta name="description" content="Deja de gastar en tarjetas de cartón que se pierden. Acércala al celular de tu cliente y guarda tu contacto, WhatsApp, redes y datos en 2 segundos. $450 MXN pago único." />
   <meta name="theme-color" content="#0B0F19" />
+
+  <!-- Open Graph / WhatsApp / Redes Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://go-vex.github.io/Demo-tarjetas/" />
+  <meta property="og:title" content="Go-Vex | Tu Tarjeta Inteligente NFC + QR" />
+  <meta property="og:description" content="Deja de gastar en tarjetas de cartón que se pierden. Tus clientes guardan tu contacto, WhatsApp, redes y datos en 2 segundos." />
+  <meta property="og:image" content="https://go-vex.github.io/Demo-tarjetas/og-preview.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Go-Vex | Tu Tarjeta Inteligente NFC + QR" />
+  <meta name="twitter:description" content="Deja de gastar en tarjetas de cartón que se pierden. Tus clientes guardan tu contacto en 2 segundos." />
+  <meta name="twitter:image" content="https://go-vex.github.io/Demo-tarjetas/og-preview.jpeg" />
 
   <!-- Google Fonts: Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -252,7 +263,7 @@
           Tu presentación. A un solo toque.
         </h1>
         <p class="mt-2.5 text-sm sm:text-base text-textMuted max-w-xl mx-auto leading-relaxed">
-          Personalizada con tu marca para cualquier profesión o negocio. Prueba la tarjeta y abre la simulación en vivo.
+          Deja de gastar en tarjetas de cartón que terminan perdidas. Acércala al celular de tu cliente y guarda tu contacto, WhatsApp, redes y datos en 2 segundos.
         </p>
 
         <!-- Badge indicador (estilo Demo/index.html, reemplaza el botón extra de voltear) -->
@@ -278,73 +289,60 @@
                 aria-label="Tarjeta inteligente NFC Go-Vex. Presiona para voltear."
                 class="card-3d"
               >
-                <!-- FRENTE: PVC blanco mate realista, logo real Go-Vex centrado e ícono NFC sutil arriba derecha -->
-                <div class="card-face p-6 sm:p-7 flex items-center justify-center">
-                  <!-- Ícono NFC sutil esquina superior derecha (como la foto de referencia) -->
-                  <svg
-                    class="absolute top-5 right-5 w-5 h-5 text-slate-400/90 z-10"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M8.5 14.5a4.5 4.5 0 0 1 0-5"/>
-                    <path d="M12 17a8 8 0 0 1 0-10"/>
-                    <path d="M15.5 19.5a11.5 11.5 0 0 1 0-15"/>
-                  </svg>
-
-                  <!-- Logo real Go-Vex centrado (estética limpia tipo estudio) -->
-                  <div class="relative z-10 flex flex-col items-center justify-center">
-                    <img
-                      src="govex.webp"
-                      alt="Go-Vex"
-                      draggable="false"
-                      class="w-[155px] sm:w-[172px] max-h-[118px] object-contain select-none"
-                    />
-                  </div>
+                <!-- FRENTE: imagen real frente.png -->
+                <div class="card-face">
+                  <img
+                    src="frente.png"
+                    alt="Frente de la Tarjeta Inteligente Go-Vex"
+                    draggable="false"
+                    class="w-full h-full object-cover block select-none"
+                  />
                 </div>
 
-                <!-- REVERSO: PVC blanco mate limpio con QR negro nítido en la esquina inferior derecha -->
-                <div class="card-face card-face-back p-6 sm:p-7 flex items-end justify-end">
-                  <div id="card-qr-slot" class="relative z-10 w-[86px] h-[86px] sm:w-[96px] sm:h-[96px]">
-                    <!-- QR negro minimalista generado en SVG -->
-                  </div>
+                <!-- REVERSO: imagen real reverso.png -->
+                <div class="card-face card-face-back">
+                  <img
+                    src="reverso.png"
+                    alt="Reverso con código QR de la Tarjeta Inteligente Go-Vex"
+                    draggable="false"
+                    class="w-full h-full object-cover block select-none"
+                  />
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- BOTÓN PRINCIPAL ÚNICO: LEER TARJETA NFC -->
+        <!-- BOTÓN PRINCIPAL ÚNICO: CLARO Y FÁCIL DE ENTENDER -->
         <div class="mt-8 flex flex-col items-center">
           <button
             id="btn-read-nfc"
             type="button"
             class="min-h-[50px] px-8 py-3 rounded-full bg-electric hover:bg-brandBlue text-white text-sm font-semibold shadow-glow inline-flex items-center justify-center gap-2.5 transition-all hover:scale-[1.02] active:scale-95"
           >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0"/></svg>
-            <span>Leer tarjeta NFC</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            <span>Ver qué pasa al acercarla</span>
             <span>→</span>
           </button>
+          <p class="mt-2.5 text-[11px] sm:text-xs text-textMuted">
+            Toca aquí para probar lo que se abre en el celular de tu cliente
+          </p>
         </div>
 
-        <!-- FRANJA DE 3 BENEFICIOS (ESTILO DEMO/INDEX.HTML) -->
-        <div class="max-w-4xl mx-auto mt-12">
+        <!-- FRANJA DE 3 BENEFICIOS (EL MAYOR PLUS: TODO EN UN LADO EN 2 SEG) -->
+        <div class="max-w-4xl mx-auto mt-10">
           <div class="rounded-2xl bg-surfaceDark/90 border border-white/10 grid grid-cols-3 divide-x divide-white/10 py-5 px-2 text-center">
             <div class="px-2">
-              <p class="text-sm sm:text-lg font-bold text-textContrast">100%</p>
-              <p class="text-[11px] sm:text-xs text-textMuted mt-0.5">Personalizada con tu marca</p>
+              <p class="text-sm sm:text-lg font-bold text-textContrast">En 2 seg</p>
+              <p class="text-[11px] sm:text-xs text-textMuted mt-0.5">Guardan tu contacto sin perderlo</p>
             </div>
             <div class="px-2">
-              <p class="text-sm sm:text-lg font-bold text-electric">NFC + QR</p>
-              <p class="text-[11px] sm:text-xs text-textMuted mt-0.5">Tarjeta física + Landing</p>
+              <p class="text-sm sm:text-lg font-bold text-electric">Todo en 1</p>
+              <p class="text-[11px] sm:text-xs text-textMuted mt-0.5">Tel, WhatsApp, redes y CLABE</p>
             </div>
             <div class="px-2">
-              <p class="text-sm sm:text-lg font-bold text-textContrast">$0 / mes</p>
-              <p class="text-[11px] sm:text-xs text-textMuted mt-0.5">Pago único sin rentas</p>
+              <p class="text-sm sm:text-lg font-bold text-textContrast">Adiós cartón</p>
+              <p class="text-[11px] sm:text-xs text-textMuted mt-0.5">Nunca vuelves a reimprimir</p>
             </div>
           </div>
         </div>
@@ -2235,45 +2233,7 @@
   <!-- JAVASCRIPT DEL SHOWROOM: QR, TARJETA 3D Y MODAL DE SIMULACIÓN         -->
   <!-- ===================================================================== -->
   <script>
-    // 1. Generar QR negro nítido para el reverso de la tarjeta
-    function buildMinimalQrSvg() {
-      const size = 21;
-      const cells = [];
-      const isFinder = (r, c) =>
-        (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
-
-      let seed = 4219;
-      for (let r = 0; r < size; r++) {
-        for (let c = 0; c < size; c++) {
-          if (isFinder(r, c)) continue;
-          if ((r === 7 && c < 8) || (c === 7 && r < 8)) continue;
-          if ((r === 7 && c >= size - 8) || (c === size - 8 && r < 8)) continue;
-          if ((r === size - 8 && c < 8) || (c === 7 && r >= size - 8)) continue;
-
-          seed = (seed * 1664525 + 1013904223) % 4294967296;
-          if ((seed & 7) < 4 || ((r * 3 + c) % 7 === 0)) {
-            cells.push(`<rect x="${c + 1}" y="${r + 1}" width="0.92" height="0.92" fill="#0B0F19"/>`);
-          }
-        }
-      }
-
-      const finder = (x, y) => `
-        <rect x="${x}" y="${y}" width="7" height="7" fill="none" stroke="#0B0F19" stroke-width="1.15"/>
-        <rect x="${x + 1.9}" y="${y + 1.9}" width="3.2" height="3.2" fill="#0B0F19"/>
-      `;
-
-      return `
-        <svg viewBox="0 0 23 23" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" aria-label="Código QR">
-          ${finder(1, 1)}
-          ${finder(15, 1)}
-          ${finder(1, 15)}
-          ${cells.join("")}
-        </svg>
-      `;
-    }
-    document.getElementById("card-qr-slot").innerHTML = buildMinimalQrSvg();
-
-    // 2. Giro 3D al presionar la tarjeta + inclinación sutil en escritorio
+    // 1. Giro 3D al presionar la tarjeta + inclinación sutil en escritorio
     const cardEl = document.getElementById("nfc-card");
     const tiltWrap = document.getElementById("card-tilt-wrap");
     const cardHintBadge = document.getElementById("card-hint-badge");
